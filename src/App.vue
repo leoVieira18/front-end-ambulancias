@@ -1,0 +1,79 @@
+<template>
+    <div id="app-container">
+        <Loading v-if="dados.isLoading" />
+        <AppHeader sistema="Sistema de Ambulâncias - Vaga-Zero" :usuario="dados.usuario.nome"
+            :unidade="dados.usuario.unidade" />
+
+        <main id="main-container">
+            <router-view />
+        </main>
+
+        <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="$refs.modalSucesso.hide()" hide-cancel
+            centered no-close-on-backdrop width="320px">
+            <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
+        </vue-modality>
+
+        <vue-modality ref="modalErro" hide-header error ok-title="Fechar" @ok="$refs.modalErro.hide()" hide-cancel centered
+            no-close-on-backdrop>
+            <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
+        </vue-modality>
+
+        <AppFooter />
+    </div>
+</template>
+
+<script setup>
+import { onMounted, reactive, ref, watch, computed } from 'vue'
+import Loading from '@/components/layout/Loading.vue'
+import AppHeader from '@/components/layout/AppHeader.vue'
+import AppFooter from '@/components/layout/AppFooter.vue'
+
+import { useBaseStore } from "@/stores/base";
+const baseStore = useBaseStore();
+
+onMounted(() => {
+    console.log("bem-vindo(a) ao console.");
+    baseStore.atualizaToken()
+});
+
+const dados = reactive({
+    usuario: computed(() => baseStore.usuario),
+    isLoading: computed(() => baseStore.loading),
+    statusAjax: computed(() => baseStore.error),
+});
+
+const modalSucesso = ref(null);
+const modalErro = ref(null);
+
+
+watch(
+    () => dados.statusAjax,
+    (value) => {
+        if (value && value.status) modalSucesso.value.open();
+        if (value && !value.status) modalErro.value.open();
+    }
+);
+</script>
+
+<style>
+#app-container {
+    min-height: 100vh;
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#main-container {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+main {
+    flex-grow: 1;
+}
+
+header {
+    margin-bottom: 0.6rem;
+}
+</style>

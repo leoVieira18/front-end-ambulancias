@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400');
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: 'Roboto', "Helvetica", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+    line-height: 1.42857143;
+}
+
+body {
+    background-color: rgb(236, 236, 236);
+    /* background-image: url(/publico/img/background.jpg); */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    margin: 0;
+    overflow: auto;
+    min-height: 100vh;
+}
+
+
+a,
+a:hover,
+a:visited,
+a:link,
+a:active {
+    text-decoration: none;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+figure,
+h1,
+h2,
+h3,
+h4,
+h5 {
+    margin: 0;
+}
+
+.bordas {
+    box-sizing: border-box;
+    border: 1px solid #e6e6e6;
+    margin-bottom: 10px;
+    padding: 0.6rem 1rem
+}
+
+.box-branco {
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 14px;
+    position: relative;
+    margin-bottom: 26px;
+}
+
+.sombra {
+    box-shadow: 15px 15px 15px rgba(0, 0, 0, 0.2);
+}
+
+.menu-ativo:after {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+#data-picker {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #495057;
+    background-color: #fff;
+    background-image: none;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.25rem;
+    transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+
+    text-transform: uppercase;
+}
+
+#data-picker:disabled {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.vdp-datepicker__calendar-button {
+    position: absolute;
+    right: 10px;
+    top: 6px;
+}
+
+.ocultado {
+    display: none;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.abas {
+    border-bottom: 1px solid #dee2e6;
+    margin: 0;
+    padding: 0;
+}
+
+.abas li {
+    display: inline-block;
+    padding: 10px;
+    margin-bottom: -1px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-top-left-radius: .25rem;
+    border-top-right-radius: .25rem;
+    color: #007bff;
+}
+
+.liativa {
+    color: #495057 !important;
+    background-color: #fff;
+    border-color: #dee2e6 #dee2e6 #fff !important;
+}
+
+.box-field {
+    padding: .6em 1em;
+    box-sizing: border-box;
+    border: 1px solid #e6e6e6;
+    margin-bottom: 12px;
+}
+
+.box-field legend {
+    width: auto;
+    float: none !important;
+    margin: 0px auto;
+    font-size: .9rem;
+    background-color: #fff;
+    border-radius: .25em;
+    border: 1px solid #e6e6e6;
+    padding: .6em 1em;
+    box-sizing: border-box;
+}
+
+.error-msg-cns {
+    margin-top: 14px;
+    font-size: 16px;
+    text-align: center;
+    color: #cb1d1d;
+}
+
+.thead-eletivas tr th {
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+    background-color: #efefef;
+    vertical-align: middle;
+}
+
+.tbody-eletivas tr td {
+    font-size: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+.paginacao .pagination-container {
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    padding: 10px 0px;
+}
+
+.paginacao .paginate-buttons {
+    width: 40px;
+    height: 40px;
+    margin-inline: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    border-radius: 2px;
+}
+
+.paginacao .back-button {
+    width: 70px;
+}
+
+.paginacao .next-button {
+    width: 70px;
+}
+
+.paginacao .back-button svg {
+    transform: rotate(180deg);
+}
+
+.paginacao .active-page {
+    background-color: #2980b9;
+    color: #fff;
+}
+
+.paginacao .paginate-buttons:hover {
+    background-color: #e5e5e5;
+}
+
+.paginacao .active-page:hover {
+    background-color: #3b8cc3;
+    color: #fff;
+}
+
+.paginacao .back-button:active,
+.paginacao .next-button:active {
+    background-color: #dedede;
+}
