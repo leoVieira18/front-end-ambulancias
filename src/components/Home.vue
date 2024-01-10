@@ -42,7 +42,7 @@ const items = [
     { title: 'HISTÓRICO GERAL', link: '#', icone: 'SistemaAmbulancias-Icones_HistoricoGeral.svg' },
     { title: 'CADASTRAR AMBULÂNCIA', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
     { title: 'CADASTRAR MOTORISTA', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
-    { title: 'CADASTRAR EQUIPE', link: '#', icone: 'SistemaAmbulancias-Icones_HistoricoGeral.svg' },
+    { title: 'CADASTRAR EQUIPE', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
 ]
 
 onMounted(async () => {
@@ -87,11 +87,11 @@ const porcentagem = computed(() => {
     margin: 0 auto;
 }
 
-.notificacao-container h4 {
+/* .notificacao-container h4 {
     color: #004a88;
     font-size: 18px;
     margin-bottom: 6px;
-}
+} */
 
 .box-item a {
     color: white;

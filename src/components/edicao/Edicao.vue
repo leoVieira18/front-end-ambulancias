@@ -97,9 +97,9 @@ const listagem = () => {
     margin: 0 auto;
 }
 
-.notificacao-container h4 {
+/* .notificacao-container h4 {
     color: #004a88;
     font-size: 18px;
     margin-bottom: 6px;
-}
+} */
 </style>

@@ -1,145 +1,212 @@
 <template>
   <div>
-    <div class="row">
-      <!-- <div class="col-sm-4 mb-3">
-                <label class="form-label">Número da Notificação</label>
-                <input class="form-control" :class="v.numero_notificacao.$error ? 'is-invalid' : ''" v-maska
-                    data-maska="#########################" v-model="store.dados_gerais.numero_notificacao">
-            </div> -->
-      <!-- <div class="col-sm-4 mb-3">
-                <label class="form-label">Tipo de Notificação</label>
-                <select class="form-select" :class="v.tipo_notificacao.$error ? 'is-invalid' : ''"
-                    v-model="store.dados_gerais.tipo_notificacao">
-                    <option value="" disabled>Selecione</option>
-                    <option value="0">Não Trauma</option>
-                    <option value="1">Trauma</option>
-                </select>
-            </div> -->
-    </div>
-
-    <div class="row">
-      <!-- <div class="col-sm-8 mb-3">
-                <label class="form-label">Etiologia</label>
-                <select class="form-select" :class="v.etiologia_id.$error ? 'is-invalid' : ''"
-                    v-model="store.dados_gerais.etiologia_id">
-                    <option value="" disabled>Selecione</option>
-                    <option v-for="(item, index) in selects.etiologia" :key="index" :value="item.id">{{ item.valor }}
-                    </option>
-                </select>
-            </div>
-            <div class="col-sm-4 mb-3">
-                <label class="form-label">Data do Procedimento</label>
-                <div class="input-group">
-                    <input type="date" class="form-control" :class="v.data_procedimento.$error ? 'is-invalid' : ''"
-                        v-model="store.dados_gerais.data_procedimento">
-
-                    <button class="btn btn-secondary input-group-text" @click="setHoje('data_procedimento')">Hoje</button>
-                </div>
-            </div> -->
-    </div>
-
-    <div class="row" v-if="store.dados_gerais.etiologia_id == 9">
-      <!-- <div class="col-sm-8 mb-3">
-                <label class="form-label">Especifique a etiologia</label>
-                <input class="form-control text-uppercase" :class="v.etiologia_outros.$error ? 'is-invalid' : ''"
-                    v-model="store.dados_gerais.etiologia_outros">
-            </div> -->
-    </div>
-
-    <hr />
-
-    <div class="row">
-      <!-- <div class="col-sm-2 mb-3">
-                <label class="form-label">UF</label>
-                <input type="text" class="form-control" :value="store.dados_gerais.uf" disabled>
-            </div>
-
-            <div class="col-sm-6 mb-3">
-                <label class="form-label">Município</label>
-                <input type="text" class="form-control" :value="store.dados_gerais.municipio" disabled>
-            </div>
-
-            <div class="col-sm-4 mb-3">
-                <label class="form-label">Código IBGE</label>
-                <input class="form-control text-uppercase" v-model="store.dados_gerais.codigo_ibge" disabled>
-            </div> -->
-    </div>
-
-    <div class="row align-items-end">
-      <div class="col-sm-6 mb-3">
-        <label class="form-label">Unidade de Saúde</label>
-        <vue3-basic-autocomplete
-          v-if="baseStore.usuarioGestao"
-          v-model="unidadeSelecionada"
-          :options="listaUnidades"
-          trackby="NOME_FANTA"
-          none-find="sem resultados"
-          :input-class="
-            v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-          "
-          :minlength="3"
-          clear-btn
-          list-max-height="190"
-        />
-        <input
-          v-else
-          type="text"
-          class="form-control"
-          :value="baseStore.usuario.unidade"
-          disabled
-        />
+    <div class="box-branco sombra borda">
+      <h4 class="mb-3"><strong>Dados da Solicitante</strong></h4>
+      <div class="row align-items-end">
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">AP Solicitante: </label>
+        </div>
+        <div class="col-sm-2 mb-3">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+        </div>
+        <div class="col-sm-1 mb-3">
+          <label class="form-label">CNES</label>
+        </div>
+        <div class="col-sm-3 mb-3">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
+        </div>
       </div>
-      <div class="col-sm-2 mb-3">
-        <label class="form-label">CNES</label>
-        <vue3-basic-autocomplete
-          v-if="baseStore.usuarioGestao"
-          v-model="cnesSelecionado"
-          :options="listaUnidades"
-          trackby="COD_UB"
-          none-find="sem resultados"
-          :input-class="
-            v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-          "
-          :minlength="2"
-          clear-btn
-          list-max-height="190"
-        />
-        <input
-          v-else
-          type="text"
-          class="form-control"
-          :value="baseStore.usuario.cnes"
-          disabled
-        />
-      </div>
-      <div class="col-sm-4 mb-3">
-        <label class="form-label"
-          >Data do início dos sintomas / data do acidente</label
-        >
-        <div class="input-group">
-          <input
-            type="date"
-            class="form-control"
-            :class="v.data_ocorrencia.$error ? 'is-invalid' : ''"
-            v-model="store.dados_gerais.data_ocorrencia"
-          />
 
-          <button
-            class="btn btn-secondary input-group-text"
-            @click="setHoje('data_ocorrencia')"
-          >
-            Hoje
-          </button>
+      <div class="row align-items-end">
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">Unidade de Solicitante</label>
+        </div>
+        <div class="col-sm-9 mb-3">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+        </div>
+      </div>
+
+      <div class="row align-items-end">
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">Data da Solicitação: </label>
+        </div>
+        <div class="col-sm-3 mb-3">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+        </div>
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">Hora da Solicitação: </label>
+        </div>
+        <div class="col-sm-3 mb-3">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+        </div>
+      </div>
+      <div class="row align-items-end">
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">Telefone: </label>
+        </div>
+        <div class="col-sm-3 mb-3">
+          <label class="form-label">2234-5678 </label>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="box-branco sombra borda">
+
+      <h4 class="mb-3"><strong>Dados do Paciente</strong></h4>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-12">
+          <label class="form-label">Nome do Paciente:</label>
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+        </div>
+      </div>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-3">
+          <div>
+            <label class="form-label">Possui CPF?</label>
+          </div>
+          <div class="mr-3 form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio1" value="1">
+            <label class="form-check-label" for="inlineRadio1">Sim</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio2" value="0">
+            <label class="form-check-label" for="inlineRadio2">Não</label>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <label class="form-label">CPF / DNV do Paciente: </label>
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
+        </div>
+      </div>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-3">
+          <div class="mb-3">
+            <label class="form-label">Sexo</label>
+          </div>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div class="col-sm-1">
+          <label class="form-label">Idade: </label>
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
+        </div>
+        <div class="col-sm-1">
+          <span>anos</span>
+        </div>
+        <div class="col-sm-1">
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
+        </div>
+        <div class="col-sm-6">
+          <span>meses (para menores de um ano)</span>
         </div>
       </div>
     </div>
 
-    <hr />
+    <div class="box-branco sombra borda">
 
-    <div class="clearfix">
+      <h4 class="mb-3"><strong>Dados Clínicos</strong></h4>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-4">
+          <label class="form-label">Classificação de Risco</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label">Tipo de Ambulância</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label">Tipo de Urgência</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-4">
+          <label class="form-label">Há médico em sua unidade?</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label">Profissional Solicitante</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label">Número do Conselho do Profissional</label>
+          <select class="form-select">
+            <option selected>Selecione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="clearfix mb-5">
       <button class="btn btn-primary float-end" @click="prosseguir()">
-        Prosseguir
-        <i class="bi bi-chevron-right"></i>
+        Enviar Solicitação
+        <i class="bi bi-send"></i>
       </button>
     </div>
   </div>

@@ -1,13 +1,10 @@
 <template>
   <div class="notificacao-container">
     <div class="titulo-externo">
-      <h3>Solicitação Vaga Zero</h3>
-      {{ etapa }}
+      <h3><strong>Solicitação Vaga Zero</strong></h3>
     </div>
-    <div class="box-branco sombra borda">
-      <DadosGerais v-if="etapa == 1" />
-      <DadosClinicos v-if="etapa == 2" />
-    </div>
+    <DadosGerais v-if="etapa == 1" />
+    <DadosClinicos v-if="etapa == 2" />
   </div>
 </template>
 
@@ -31,34 +28,35 @@ const etapa = computed(() => store.etapa);
 <style>
 .titulo-externo {
   display: inline-block;
-  text-align: center;
-  white-space: nowrap;
-  vertical-align: middle;
+  /* text-align: center; */
+  /* white-space: nowrap; */
+  /* vertical-align: middle; */
   color: #004980;
-  background-color: #01bef0;
-  border: 1px solid transparent;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  border-radius: 0.25rem;
-  margin-bottom: 30px;
+  /* background-color: #01bef0; */
+  /* border: 1px solid transparent; */
+  /* padding: 0.375rem 0.75rem; */
+  /* font-size: 1rem; */
+  /* line-height: 1.5; */
+  /* border-radius: 1rem; */
+  margin-bottom: 20px;
 }
 
 .borda {
-  border-style: solid;
+  /* border-style: solid;
   border-width: 3px;
-  border-color: #004980;
-  border-radius: 30px;
+  border-color: #004980; */
+  border-radius: 10px;
 }
 
 .notificacao-container {
   width: 99%;
   max-width: 800px;
   margin: 0 auto;
+  margin-top: 25px;
 }
 
 .notificacao-container h4 {
-  color: #004a88;
+  color: #000;
   font-size: 18px;
   margin-bottom: 6px;
 }
