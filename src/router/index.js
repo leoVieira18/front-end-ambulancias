@@ -25,6 +25,11 @@ const router = createRouter({
       component: () => import('@/components/listagem/Listagem.vue'),
     },
     {
+      path: '/regular',
+      name: 'regular',
+      component: () => import('@/components/regularSolicitacao/RegularSolicitacao.vue'),
+    },
+    {
       path: '/solicitarVagaZero',
       name: 'solicitar',
       component: () => import('@/components/solicitarAmbulancia/SolicitarAmbulancia.vue'),

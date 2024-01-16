@@ -583,6 +583,24 @@
       </b-col> -->
     </div>
 
+    <div class="box-branco sombra borda">
+      <h4 class="mb-3"><strong>Histórico</strong></h4>
+      <textarea
+        class="form-control"
+        name="historico"
+        id=""
+        rows="10"
+      ></textarea>
+    </div>
+    <div class="box-branco sombra borda">
+      <h4 class="mb-3"><strong>Hipótese Diagnóstica </strong></h4>
+      <textarea class="form-control" name="historico" id="" rows="5"></textarea>
+    </div>
+    <div class="box-branco sombra borda">
+      <h4 class="mb-3"><strong>Observações da solicitação</strong></h4>
+      <textarea class="form-control" name="historico" id="" rows="5"></textarea>
+    </div>
+
     <div class="clearfix mb-5">
       <button class="btn btn-primary float-end" @click="prosseguir()">
         Enviar Solicitação
