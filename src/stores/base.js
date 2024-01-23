@@ -22,20 +22,25 @@ export const useBaseStore = defineStore('base', {
       listaUnidades: [],
 
       selects: {
-        etiologia: [],
-        gestante: [],
-        racaCor: [],
-        escolaridade: [],
-        zona: [],
-        membrosAfetados: [],
-        nivelAmputacaoMsd: [],
-        nivelAmputacaoMse: [],
-        nivelAmputacaoMid: [],
-        nivelAmputacaoMie: []
+        TipoAmbulancia: [],
+        Cargo: [],
+        Glasgow: [],
+        TipoUrgencia: []
       }
     }
   },
   actions: {
+    async getOpcao(param) {
+      try {
+        const resp = await axios.get(`/opcao/get${param}`)
+        this.selects[param] = resp.data
+      }
+      catch (e) {
+        console.error(e.message)
+      }
+    },
+
+
     async listaUnidades() {
       this.loading = true
       this.error = null

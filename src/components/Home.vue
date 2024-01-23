@@ -34,8 +34,8 @@ const store = useNotificacaoStore()
 const etapa = computed(() => store.etapa)
 
 const items = [
-    { title: 'SOLICITAR AMBULÂNCIA', link: '#', icone: '../SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
-    { title: 'REGULAR SOLICITAÇÃO', link: 'https://web2.smsrio.org/regulador/notificareg/#/', icone: '../SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
+    { title: 'SOLICITAR AMBULÂNCIA', link: '#', icone: 'SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
+    { title: 'REGULAR SOLICITAÇÃO', link: 'https://web2.smsrio.org/regulador/notificareg/#/', icone: 'SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
     { title: 'AUTORIZAR LIBERAÇÃO', link: '#', icone: 'SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
     { title: 'ACOMPANHAR REMOÇÕES', link: '#', icone: 'SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
     { title: 'ACOMPANHAR SOLICITAÇÃO', link: '#', icone: 'SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },

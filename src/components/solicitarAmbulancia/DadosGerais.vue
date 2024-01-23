@@ -7,51 +7,19 @@
           <label class="form-label">AP Solicitante: </label>
         </div>
         <div class="col-sm-2 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="listaUnidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
         <div class="col-sm-1 mb-3">
           <label class="form-label">CNES</label>
         </div>
         <div class="col-sm-3 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="cnesSelecionado"
-            :options="listaUnidades"
-            trackby="COD_UB"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="2"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.cnes"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
         </div>
       </div>
 
@@ -60,26 +28,10 @@
           <label class="form-label">Unidade de Solicitante</label>
         </div>
         <div class="col-sm-9 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="listaUnidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
       </div>
 
@@ -88,51 +40,19 @@
           <label class="form-label">Data da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="listaUnidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
         <div class="col-sm-3 mb-3">
           <label class="form-label">Hora da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="listaUnidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
       </div>
       <div class="row align-items-end">
@@ -151,26 +71,10 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-12">
           <label class="form-label">Nome do Paciente:</label>
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="listaUnidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
+            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="3" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
       </div>
 
@@ -180,48 +84,20 @@
             <label class="form-label">Possui CPF?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio1"
-              value="1"
-            />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio1" value="1" />
             <label class="form-check-label" for="inlineRadio1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio2"
-              value="0"
-            />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio2" value="0" />
             <label class="form-check-label" for="inlineRadio2">Não</label>
           </div>
         </div>
         <div class="col-sm-3">
           <label class="form-label">CPF / DNV do Paciente: </label>
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="cnesSelecionado"
-            :options="listaUnidades"
-            trackby="COD_UB"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="2"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.cnes"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
         </div>
       </div>
 
@@ -237,49 +113,19 @@
         </div>
         <div class="col-sm-1">
           <label class="form-label">Idade: </label>
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="cnesSelecionado"
-            :options="listaUnidades"
-            trackby="COD_UB"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="2"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.cnes"
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
         </div>
         <div class="col-sm-1">
           <span>anos</span>
         </div>
         <div class="col-sm-1">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="cnesSelecionado"
-            :options="listaUnidades"
-            trackby="COD_UB"
-            none-find="sem resultados"
-            :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            "
-            :minlength="2"
-            clear-btn
-            list-max-height="190"
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.cnes"
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
+            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
+              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
         </div>
         <div class="col-sm-6">
           <span>meses (para menores de um ano)</span>
@@ -293,29 +139,26 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
-          <select class="form-select">
-            <option selected>Selecione</option>
-            <option value="1">Masculino</option>
-            <option value="2">Feminino</option>
-            <option value="3">Outros</option>
+          <select class="form-select" v-model="classificacaoSelecionada">
+            <option v-for="option in classificaco" :value="selects.nome">
+              {{ option.nome }}
+            </option>
           </select>
         </div>
         <div class="col-sm-4">
           <label class="form-label">Tipo de Ambulância</label>
-          <select class="form-select">
-            <option selected>Selecione</option>
-            <option value="1">Masculino</option>
-            <option value="2">Feminino</option>
-            <option value="3">Outros</option>
+          <select class="form-select" v-model="tipoAmbulanciaSelecionada">
+            <option v-for="option in selects.TipoAmbulancia" :value="selects.TipoAmbulancia">
+              {{ option.tipo }}
+            </option>
           </select>
         </div>
         <div class="col-sm-4">
           <label class="form-label">Tipo de Urgência</label>
           <select class="form-select">
-            <option selected>Selecione</option>
-            <option value="1">Masculino</option>
-            <option value="2">Feminino</option>
-            <option value="3">Outros</option>
+            <option v-for=" option in selects.TipoUrgencia" :value="selects">
+              {{ option.descricao }}
+            </option>
           </select>
         </div>
       </div>
@@ -326,24 +169,12 @@
             <label class="form-label">Há médico em sua unidade?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio1"
-              value="1"
-            />
-            <label class="form-check-label" for="inlineRadio1">Sim</label>
+            <input class="form-check-input" type="radio" name="cpf" id="perguntaMedico1" value="1" />
+            <label class="form-check-label" for="perguntaMedico1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio2"
-              value="0"
-            />
-            <label class="form-check-label" for="inlineRadio2">Não</label>
+            <input class="form-check-input" type="radio" name="cpf" id="perguntaMedico2" value="0" />
+            <label class="form-check-label" for="perguntaMedico2">Não</label>
           </div>
         </div>
 
@@ -455,142 +286,11 @@
           </div>
         </div>
       </div>
-
-      <!-- <b-col cols="4" lg="2">
-        <b-form-group
-          :state="!errors.has('formulario.pa')"
-          :invalid-feedback="errors.first('formulario.pa')"
-          label-for="pa"
-        >
-          <label class="form-label"> PA: </label>
-          <b-input-group size="sm">
-            <b-form-input
-              size="sm"
-              ref="pa"
-              name="pa"
-              id="pa"
-              v-mask="'###/###'"
-              v-validate="'required'"
-              :class="{ 'is-invalid': errors.has('formulario.pa') }"
-              :disabled="perfil == 1 || perfil == 3 || status_id >= 3"
-            >
-            </b-form-input>
-            <b-input-group-append>
-              <b-input-group-text>mmHg</b-input-group-text>
-            </b-input-group-append>
-          </b-input-group>
-        </b-form-group>
-      </b-col>
-      <b-col cols="4" lg="2">
-        <b-form-group
-          :state="!errors.has('formulario.fc')"
-          :invalid-feedback="errors.first('formulario.fc')"
-          label-for="fc"
-        >
-          <label class="form-label"> FC: </label>
-          <b-input-group size="sm">
-            <b-form-input
-              size="sm"
-              ref="fc"
-              name="fc"
-              id="fc"
-              v-mask="'###'"
-              v-validate="'required'"
-              :class="{ 'is-invalid': errors.has('formulario.fc') }"
-              :disabled="perfil == 1 || perfil == 3 || status_id >= 3"
-            >
-            </b-form-input>
-            <b-input-group-append>
-              <b-input-group-text>bpm</b-input-group-text>
-            </b-input-group-append>
-          </b-input-group>
-        </b-form-group>
-      </b-col>
-      <b-col cols="4" lg="2">
-        <b-form-group
-          :state="!errors.has('formulario.fr')"
-          :invalid-feedback="errors.first('formulario.fr')"
-          label-for="fr"
-        >
-          <label class="form-label"> FR: </label>
-          <b-input-group size="sm">
-            <b-form-input
-              size="sm"
-              ref="fr"
-              name="fr"
-              id="fr"
-              v-mask="'###'"
-              v-validate="'required'"
-              :class="{ 'is-invalid': errors.has('formulario.fr') }"
-              :disabled="perfil == 1 || perfil == 3 || status_id >= 3"
-            >
-            </b-form-input>
-            <b-input-group-append>
-              <b-input-group-text>irpm</b-input-group-text>
-            </b-input-group-append>
-          </b-input-group>
-        </b-form-group>
-      </b-col>
-      <b-col cols="4" lg="2">
-        <b-form-group
-          :state="!errors.has('formulario.temperatura')"
-          :invalid-feedback="errors.first('formulario.temperatura')"
-          label-for="temperatura"
-        >
-          <label class="form-label"> Temperatura: </label>
-          <b-input-group size="sm">
-            <b-form-input
-              size="sm"
-              ref="temperatura"
-              name="temperatura"
-              id="temperatura"
-              v-mask="'##,#'"
-              v-validate="'required'"
-              :class="{ 'is-invalid': errors.has('formulario.temperatura') }"
-              :disabled="perfil == 1 || perfil == 3 || status_id >= 3"
-            >
-            </b-form-input>
-            <b-input-group-append>
-              <b-input-group-text>ºC</b-input-group-text>
-            </b-input-group-append>
-          </b-input-group>
-        </b-form-group>
-      </b-col>
-      <b-col cols="4" lg="2">
-        <b-form-group
-          :state="!errors.has('formulario.peso')"
-          :invalid-feedback="errors.first('formulario.peso')"
-          label-for="peso"
-        >
-          <label class="form-label"> Peso: </label>
-          <b-input-group size="sm">
-            <b-form-input
-              size="sm"
-              ref="peso"
-              name="peso"
-              id="peso"
-              v-mask="'###'"
-              v-validate="'required'"
-              :class="{ 'is-invalid': errors.has('formulario.peso') }"
-              :disabled="perfil == 1 || perfil == 3 || status_id >= 3"
-            >
-            </b-form-input>
-            <b-input-group-append>
-              <b-input-group-text>kg</b-input-group-text>
-            </b-input-group-append>
-          </b-input-group>
-        </b-form-group>
-      </b-col> -->
     </div>
 
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
-      <textarea
-        class="form-control"
-        name="historico"
-        id=""
-        rows="10"
-      ></textarea>
+      <textarea class="form-control" name="historico" id="" rows="10"></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Hipótese Diagnóstica </strong></h4>
@@ -611,7 +311,7 @@
 </template>
 
 <script setup>
-import { computed, watch, ref, onMounted } from "vue";
+import { computed, watch, ref, onMounted, reactive } from "vue";
 import { vMaska } from "maska";
 import { useBaseStore } from "@/stores/base";
 import { useNotificacaoStore } from "@/stores/notificacao";
@@ -638,8 +338,14 @@ onMounted(() => {
   }
 });
 
+const classificaco = reactive([{ nome: 'Emergência', valor: '1' }, { nome: 'Urgência', valor: '2' }])
+
+
+const classificacaoSelecionada = ref("");
 const unidadeSelecionada = ref("");
+const tipoAmbulanciaSelecionada = ref("");
 const cnesSelecionado = ref("");
+
 watch(unidadeSelecionada, (v) => {
   if (v && typeof v == "object") {
     cnesSelecionado.value = v;

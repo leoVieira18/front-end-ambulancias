@@ -34,6 +34,11 @@ const baseStore = useBaseStore();
 onMounted(() => {
     console.log("bem-vindo(a) ao console.");
     baseStore.atualizaToken()
+
+    baseStore.getOpcao('TipoAmbulancia')
+    baseStore.getOpcao('Cargo')
+    baseStore.getOpcao('Glasgow')
+    baseStore.getOpcao('TipoUrgencia')
 });
 
 const dados = reactive({

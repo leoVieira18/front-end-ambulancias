@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const instance = axios.create({
-    baseURL: '/regulador//',
+    baseURL: 'https://dev2.smsrio.org/ambulancias/api/',
     headers: {
         'Access-Control-Allow-Origin': '*'
     }
