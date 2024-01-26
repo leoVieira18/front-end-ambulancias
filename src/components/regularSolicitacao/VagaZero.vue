@@ -78,20 +78,8 @@
 
 
     <vue-modality ref="myRef" title="Dados Clinicos do Paciente
-" centered width="690px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-md-6">
-            <label for="Nome">Nome: </label>
-            <span>teste</span>
-          </div>
-
-          <div class="col-md-6">
-            <label for="Nome">Nome: </label>
-            <span>teste</span>
-          </div>
-        </div>
-      </div>
+" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
+      <DadosClinicos />
     </vue-modality>
 
 
@@ -100,6 +88,7 @@
 
 <script setup>
 import { ref } from "vue";
+import DadosClinicos from "./modais/DadosClinicos.vue";
 
 const myRef = ref(null)
 const openMyModal = () => { myRef.value.open() }

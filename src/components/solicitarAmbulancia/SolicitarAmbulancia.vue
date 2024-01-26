@@ -11,7 +11,6 @@
 <script setup>
 import { computed, onMounted } from "vue";
 import DadosGerais from "./DadosGerais.vue";
-import DadosClinicos from "./DadosClinicos.vue";
 
 import { useBaseStore } from "@/stores/base";
 import { useNotificacaoStore } from "@/stores/notificacao";
