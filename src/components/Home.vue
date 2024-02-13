@@ -16,12 +16,6 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 
-import Titulo from '@/components/layout/Titulo.vue'
-import DadosGerais from '@/components/etapas/DadosGerais.vue'
-import NotificacaoIndividual from '@/components/etapas/NotificacaoIndividual.vue';
-import DadosResidencia from '@/components/etapas/DadosResidencia.vue';
-import Investigacao from '@/components/etapas/Investigacao.vue';
-
 import { useBaseStore } from '@/stores/base'
 import { useNotificacaoStore } from '@/stores/notificacao'
 import { useRouter } from 'vue-router'
@@ -34,15 +28,15 @@ const store = useNotificacaoStore()
 const etapa = computed(() => store.etapa)
 
 const items = [
-    { title: 'SOLICITAR AMBULÂNCIA', link: '/regulador/ambulancia/#/solicitarVagaZero', icone: 'SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
-    { title: 'REGULAR SOLICITAÇÃO', link: '/regulador/ambulancia/#/regular', icone: 'SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
-    { title: 'AUTORIZAR LIBERAÇÃO', link: '#', icone: 'SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
-    { title: 'ACOMPANHAR REMOÇÕES', link: '#', icone: 'SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
-    { title: 'ACOMPANHAR SOLICITAÇÃO', link: '#', icone: 'SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },
-    { title: 'HISTÓRICO GERAL', link: '#', icone: 'SistemaAmbulancias-Icones_HistoricoGeral.svg' },
-    { title: 'CADASTRAR AMBULÂNCIA', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
-    { title: 'CADASTRAR MOTORISTA', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
-    { title: 'CADASTRAR EQUIPE', link: '#', icone: 'SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
+    { title: 'SOLICITAR AMBULÂNCIA', link: '/regulador/ambulancia/#/solicitarVagaZero', icone: 'img/SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
+    { title: 'REGULAR SOLICITAÇÃO', link: '/regulador/ambulancia/#/regular', icone: 'img/SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
+    { title: 'AUTORIZAR LIBERAÇÃO', link: '#', icone: 'img/SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
+    { title: 'ACOMPANHAR REMOÇÕES', link: '#', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
+    { title: 'ACOMPANHAR SOLICITAÇÃO', link: '#', icone: 'img/SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },
+    { title: 'HISTÓRICO GERAL', link: '#', icone: 'img/SistemaAmbulancias-Icones_HistoricoGeral.svg' },
+    { title: 'CADASTRAR AMBULÂNCIA', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
+    { title: 'CADASTRAR MOTORISTA', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
+    { title: 'CADASTRAR EQUIPE', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
 ]
 
 onMounted(async () => {

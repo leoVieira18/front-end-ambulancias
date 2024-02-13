@@ -69,43 +69,41 @@
       <h4 class="mb-3"><strong>Dados do Paciente</strong></h4>
 
       <div class="row align-items-end mb-3">
-        <div class="col-sm-12">
-          <label class="form-label">Nome do Paciente:</label>
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
-            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="3" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
-        </div>
-      </div>
-
-      <div class="row align-items-end mb-3">
         <div class="col-sm-3">
           <div>
             <label class="form-label">Possui CPF?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio1" value="1" />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio1" value="1" v-model="cpf" />
             <label class="form-check-label" for="inlineRadio1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio2" value="0" />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio2" value="0" v-model="cpf" />
             <label class="form-check-label" for="inlineRadio2">Não</label>
           </div>
         </div>
         <div class="col-sm-3">
           <label class="form-label">CPF / DNV do Paciente: </label>
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
-            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="2" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
+          <input type="text" class="form-control" :value="baseStore.usuario.cnes" :disabled="cpf == 0" />
+        </div>
+        <div v-if="cpf == 0" class="col-sm-6">
+          <label class="form-label">Justifique o não preenchimento </label>
+          <input type="text" class="form-control" :value="baseStore.usuario.cnes" :disabled="cpf == 1" />
+        </div>
+      </div>
+
+      <div class="row align-items-end mb-3">
+        <div class="col-sm-12">
+          <label class="form-label">Nome do Paciente:</label>
+          <input type="text" class="form-control" :value="baseStore.usuario.unidade" :disabled="cpf == 1" />
         </div>
       </div>
 
       <div class="row align-items-end mb-3">
         <div class="col-sm-3">
           <label class="form-label">Sexo</label>
-          <select class="form-select">
-            <option selected>Selecione</option>
+          <select class="form-select" :disabled="cpf == 1">
+            <option selected disabled>Selecione</option>
             <option value="1">Masculino</option>
             <option value="2">Feminino</option>
             <option value="3">Outros</option>
@@ -113,19 +111,13 @@
         </div>
         <div class="col-sm-1">
           <label class="form-label">Idade: </label>
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
-            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="2" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
+          <input type="text" class="form-control" :value="baseStore.usuario.cnes" :disabled="cpf == 1" />
         </div>
         <div class="col-sm-1">
           <span>anos</span>
         </div>
         <div class="col-sm-1">
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
-            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="2" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" />
+          <input type="text" class="form-control" :value="baseStore.usuario.cnes" :disabled="cpf == 1" />
         </div>
         <div class="col-sm-6">
           <span>meses (para menores de um ano)</span>
@@ -140,6 +132,7 @@
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
           <select class="form-select" v-model="classificacaoSelecionada">
+            <option v-if="!classificacaoSelecionada" disabled value="">Selecione</option>
             <option v-for="option in classificaco" :value="selects.nome">
               {{ option.nome }}
             </option>
@@ -148,6 +141,7 @@
         <div class="col-sm-4">
           <label class="form-label">Tipo de Ambulância</label>
           <select class="form-select" v-model="tipoAmbulanciaSelecionada">
+            <option v-if="!tipoAmbulanciaSelecionada" disabled value="">Selecione</option>
             <option v-for="option in selects.TipoAmbulancia" :value="selects.TipoAmbulancia">
               {{ option.tipo }}
             </option>
@@ -155,7 +149,8 @@
         </div>
         <div class="col-sm-4">
           <label class="form-label">Tipo de Urgência</label>
-          <select class="form-select">
+          <select class="form-select" v-model="tipoUrgenciaSelecionada">
+            <option v-if="!tipoUrgenciaSelecionada" disabled value="">Selecione</option>
             <option v-for=" option in selects.TipoUrgencia" :value="selects">
               {{ option.descricao }}
             </option>
@@ -169,11 +164,13 @@
             <label class="form-label">Há médico em sua unidade?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="cpf" id="perguntaMedico1" value="1" />
+            <input class="form-check-input" type="radio" name="medicoUnidade" id="perguntaMedico1" value="1"
+              v-model="medicoUnidade" />
             <label class="form-check-label" for="perguntaMedico1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="cpf" id="perguntaMedico2" value="0" />
+            <input class="form-check-input" type="radio" name="medicoUnidade" id="perguntaMedico2" value="0"
+              v-model="medicoUnidade" />
             <label class="form-check-label" for="perguntaMedico2">Não</label>
           </div>
         </div>
@@ -181,20 +178,21 @@
         <div class="col-sm-4">
           <label class="form-label">Profissional Solicitante</label>
           <select class="form-select">
-            <option selected>Selecione</option>
-            <option value="1">Masculino</option>
-            <option value="2">Feminino</option>
-            <option value="3">Outros</option>
+            <template v-if="medicoUnidade == 1">
+              <option selected disabled>Selecione</option>
+              <option value="1">Médico</option>
+            </template>
+            <template v-else-if="medicoUnidade == 0">
+              <option selected disabled>Selecione</option>
+              <option value="2">Dentista</option>
+              <option value="3">Enfermeiro</option>
+            </template>
           </select>
+
         </div>
         <div class="col-sm-4">
           <label class="form-label">Número do Conselho do Profissional</label>
-          <select class="form-select">
-            <option selected>Selecione</option>
-            <option value="1">Masculino</option>
-            <option value="2">Feminino</option>
-            <option value="3">Outros</option>
-          </select>
+          <input class="form-control" type="text" name="a" id="a" />
         </div>
       </div>
       <div class="row align-items-end mb-3">
@@ -245,9 +243,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="row align-items-end mb-3">
         <div class="col-sm-2">
           <label for="peso">Peso:</label>
           <div class="input-group mb-3">
@@ -257,36 +252,77 @@
             </div>
           </div>
         </div>
-        <div class="col-sm-2">
-          <label for="pa">Glasgow:</label>
+      </div>
+
+      <div class="row align-items-end mb-3">
+
+        <div class="col-sm-3">
+          <label for="pa">Resposta Ocular</label>
           <div class="mb-3">
-            <input type="text" class="form-control" id="pa" />
+            <select class="form-select" v-model="respostaOcular">
+              <option v-if="!respostaOcular" disabled value="">Selecione</option>
+              <option v-for="option in selects.Glasgow.ocular" :value="option.valor">
+                {{ option.descricao }}
+              </option>
+            </select>
           </div>
         </div>
+        <div class="col-sm-3">
+          <label for="pa">Resposta Verbal</label>
+          <div class="mb-3">
+            <select class="form-select" v-model="respostaVerbal">
+              <option v-if="!respostaVerbal" disabled value="">Selecione</option>
+              <option v-for="option in selects.Glasgow.verbal" :value="option.valor">
+                {{ option.descricao }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <label for="pa">Resposta Motora</label>
+          <div class="mb-3">
+            <select class="form-select" v-model="respostaMotora">
+              <option v-if="!respostaMotora" disabled value="">Selecione</option>
+              <option v-for="option in selects.Glasgow.motora" :value="option.valor">
+                {{ option.descricao }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="col-sm-2">
+          <label for="glasgow">Glasgow:</label>
+          <div class="mb-3">
+            <input type="text" class="form-control" id="glasgow" v-model="pontuacaoTotal" disabled />
+          </div>
+        </div>
+      </div>
+      <div class="row align-items-end mb-3">
         <div class="col-sm-5">
           <label for="pa">Teste de antígeno para COVID na data de hoje?:</label>
           <div class="mb-3">
             <select class="form-select">
               <option selected>Selecione</option>
-              <option value="1">Masculino</option>
-              <option value="2">Feminino</option>
-              <option value="3">Outros</option>
+              <option value="1">Sem Informação</option>
+              <option value="2">Positivo</option>
+              <option value="3">Negativo</option>
             </select>
           </div>
         </div>
         <div class="col-sm-3">
           <label for="pa">Ventilação:</label>
           <div class="mb-3">
-            <select class="form-select">
-              <option selected>Selecione</option>
-              <option value="1">Masculino</option>
-              <option value="2">Feminino</option>
-              <option value="3">Outros</option>
+            <select class="form-select" v-model="ventilacaoSelecionada">
+              <option v-if="!ventilacaoSelecionada" disabled value="">Selecione</option>
+              <option v-for="option in selects.OpcaoVentilacao" :value="selects.OpcaoVentilacao">
+                {{ option.descricao }}
+              </option>
             </select>
           </div>
         </div>
       </div>
     </div>
+
+    {{ OpcaoVentilacao }}
 
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
@@ -340,11 +376,28 @@ onMounted(() => {
 
 const classificaco = reactive([{ nome: 'Emergência', valor: '1' }, { nome: 'Urgência', valor: '2' }])
 
-
 const classificacaoSelecionada = ref("");
 const unidadeSelecionada = ref("");
 const tipoAmbulanciaSelecionada = ref("");
 const cnesSelecionado = ref("");
+const tipoUrgenciaSelecionada = ref("");
+const ventilacaoSelecionada = ref("");
+const medicoUnidade = ref(null);
+const cpf = ref("1");
+
+const respostaOcular = ref("4");
+const respostaVerbal = ref("5");
+const respostaMotora = ref("6");
+
+const pontuacaoTotal = computed(() =>
+  parseInt(respostaOcular.value) +
+  parseInt(respostaVerbal.value) +
+  parseInt(respostaMotora.value)
+);
+
+// watch(pontuacaoTotal, (newVal) => {
+//   console.log("New GCS Total:", newVal);
+// });
 
 watch(unidadeSelecionada, (v) => {
   if (v && typeof v == "object") {

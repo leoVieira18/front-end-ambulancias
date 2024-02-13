@@ -29,5 +29,4 @@ const mudaAba = (v) => {
 };
 </script>
 
-<style>
-</style>
+<style></style>

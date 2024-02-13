@@ -39,6 +39,8 @@ onMounted(() => {
     baseStore.getOpcao('Cargo')
     baseStore.getOpcao('Glasgow')
     baseStore.getOpcao('TipoUrgencia')
+    baseStore.getOpcao('OpcaoVentilacao')
+    baseStore.getOpcao('Unidades')
 });
 
 const dados = reactive({

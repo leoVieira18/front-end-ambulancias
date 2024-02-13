@@ -19,7 +19,7 @@
         <router-link to="/regular">Regular Solicitação</router-link>
       </li>
       <li>
-        <router-link to="/naoautorizado">Autorizar Liberação</router-link>
+        <router-link to="/autorizar">Autorizar Liberação</router-link>
       </li>
       <li>
         <router-link to="/naoautorizado">Acompanhamento</router-link>

@@ -3,8 +3,7 @@
     <div class="titulo-externo">
       <h3><strong>Solicitação Vaga Zero</strong></h3>
     </div>
-    <DadosGerais v-if="etapa == 1" />
-    <DadosClinicos v-if="etapa == 2" />
+    <DadosGerais />
   </div>
 </template>
 

@@ -13,16 +13,16 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: Home,
-      beforeEnter: (to, from, next) => {
-        const baseStore = useBaseStore()
-        if (baseStore.usuario.pamp == 1) next({ name: 'listagem' })
-        else next()
-      },
+      // beforeEnter: (to, from, next) => {
+      //   const baseStore = useBaseStore()
+      //   if (baseStore.usuario.pamp == 1) next({ name: 'listagem' })
+      //   else next()
+      // },
     },
     {
-      path: '/listagem',
-      name: 'listagem',
-      component: () => import('@/components/listagem/Listagem.vue'),
+      path: '/autorizar',
+      name: 'autorizar',
+      component: () => import('@/components/autorizarLiberacao/AutorizarLiberacao.vue'),
     },
     {
       path: '/regular',
@@ -39,16 +39,16 @@ const router = createRouter({
       name: 'solicitarAgendamento',
       component: () => import('@/components/solicitarAmbulancia/SolicitarAmbulancia.vue'),
     },
-    {
-      path: '/edicao/:id',
-      name: 'edicao',
-      component: () => import('@/components/edicao/Edicao.vue'),
-      beforeEnter: (to, from, next) => {
-        const baseStore = useBaseStore()
-        if (baseStore.usuario.pamp == 1) next({ name: 'listagem' })
-        else next()
-      },
-    },
+    // {
+    //   path: '/edicao/:id',
+    //   name: 'edicao',
+    //   component: () => import('@/components/edicao/Edicao.vue'),
+    //   beforeEnter: (to, from, next) => {
+    //     const baseStore = useBaseStore()
+    //     if (baseStore.usuario.pamp == 1) next({ name: 'listagem' })
+    //     else next()
+    //   },
+    // },
     {
       path: '/naoautorizado',
       name: 'naoautorizado',

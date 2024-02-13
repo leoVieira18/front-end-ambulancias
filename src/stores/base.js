@@ -25,7 +25,9 @@ export const useBaseStore = defineStore('base', {
         TipoAmbulancia: [],
         Cargo: [],
         Glasgow: [],
-        TipoUrgencia: []
+        TipoUrgencia: [],
+        OpcaoVentilacao: [],
+        Unidades: [],
       }
     }
   },
