@@ -7,18 +7,16 @@
           <label class="form-label">AP Solicitante: </label>
         </div>
         <div class="col-sm-2 mb-3">
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
-            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="3" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+          <input v-if="baseStore.usuarioGestao" type="text" class="form-control" v-maska data-maska="#.#"
+            :value="baseStore.usuario.ap" disabled />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.ap" disabled />
         </div>
         <div class="col-sm-1 mb-3">
           <label class="form-label">CNES</label>
         </div>
         <div class="col-sm-3 mb-3">
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="cnesSelecionado" :options="listaUnidades"
-            trackby="COD_UB" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="2" clear-btn list-max-height="190" />
+          <input v-if="baseStore.usuarioGestao" type="text" class="form-control" :value="baseStore.usuario.cnes"
+            disabled />
           <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
         </div>
       </div>
@@ -40,10 +38,7 @@
           <label class="form-label">Data da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="listaUnidades"
-            trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-              " :minlength="3" clear-btn list-max-height="190" />
-          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
+          <input type="text" class="form-control" v-model="dataSolicitacao" disabled />
         </div>
         <div class="col-sm-3 mb-3">
           <label class="form-label">Hora da Solicitação: </label>
@@ -322,8 +317,6 @@
       </div>
     </div>
 
-    {{ OpcaoVentilacao }}
-
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
       <textarea class="form-control" name="historico" id="" rows="10"></textarea>
@@ -377,9 +370,11 @@ onMounted(() => {
 const classificaco = reactive([{ nome: 'Emergência', valor: '1' }, { nome: 'Urgência', valor: '2' }])
 
 const classificacaoSelecionada = ref("");
+const dataSolicitacao = ref(new Date());
 const unidadeSelecionada = ref("");
 const tipoAmbulanciaSelecionada = ref("");
 const cnesSelecionado = ref("");
+const capSelecionada = ref("");
 const tipoUrgenciaSelecionada = ref("");
 const ventilacaoSelecionada = ref("");
 const medicoUnidade = ref(null);

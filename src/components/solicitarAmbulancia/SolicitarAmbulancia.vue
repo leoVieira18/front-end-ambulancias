@@ -3,13 +3,13 @@
     <div class="titulo-externo">
       <h3><strong>Solicitação Vaga Zero</strong></h3>
     </div>
-    <DadosGerais />
+    <VagaZero />
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted } from "vue";
-import DadosGerais from "./DadosGerais.vue";
+import VagaZero from "./VagaZero.vue";
 
 import { useBaseStore } from "@/stores/base";
 import { useNotificacaoStore } from "@/stores/notificacao";

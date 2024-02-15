@@ -60,6 +60,8 @@ const router = createRouter({
 // router.beforeEach((to, from, next) => {
 //   const baseStore = useBaseStore()
 
+//   console.log('AUQI');
+
 //   axiosRoot.get("publico/controller/listarSessao.php")
 //     .then(resp => {
 //       if (resp.data.status) {
@@ -69,7 +71,7 @@ const router = createRouter({
 //           baseStore.usuarioGestao = true
 //         }
 
-//         if (!resp.data.pamp && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
+//         if (!resp.data.pamb && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
 //         else next()
 //       } else window.location.href = "/login"
 //     })
