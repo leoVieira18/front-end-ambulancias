@@ -6,6 +6,7 @@ import {
     useBaseStore
 } from '@/stores/base'
 
+import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
 
 const baseStore = useBaseStore();
@@ -54,8 +55,49 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idGlasgow: 4,
             },
         ],
+        cpf: '',
+        dadosCadsus: ''
     }),
     actions: {
+        async consultarCadweb() {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            this.dadosCadsus = null
+
+            let config = {
+                headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
+                params: {
+                    tipoDocumento: 'cpf_cns',
+                    numeroDocumento: this.cpf,
+                    'g-recaptcha-response': baseStore.recaptcha
+                }
+            }
+
+            try {
+                const resp = await axiosRoot.get("publico/controller/consultarCADWEB.php", config)
+                baseStore.loading = false
+
+                if (resp.data.status == false) baseStore.error = { status: false, msg: resp.data.msg }
+                if (resp.data.status == true) {
+                    this.dadosCadsus = resp.data
+                    this.preencheDadosCadsus()
+                    // this.buscaRegistrosPaciente(resp.data.idPaciente)
+                }
+            }
+            catch (e) {
+                baseStore.loading = false
+                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a consulta (${e.message})` }
+            }
+
+            baseStore.atualizaToken()
+        },
+        preencheDadosCadsus() {
+            this.paciente.idSMS = this.dadosCadsus.idPaciente
+            this.paciente.nome = this.dadosCadsus.dados.nomeCompleto
+            this.paciente.sexo = this.dadosCadsus.dados.sexo
+            this.paciente.idade = this.dadosCadsus.dados.idade
+        },
         async salvar(payload) {
             const baseStore = useBaseStore()
             baseStore.loading = true
@@ -72,7 +114,6 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 const resp = await axios.post('solicitacao/inserir', payload, config)
                 baseStore.loading = false
                 if (resp.data.success) {
-                    // baseStore.error = { status: true, msg: `Solicitação registrada com sucesso! Número da notificação: ${resp.data.content.numero_notificacao}` }
                     baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
                     this.limpaDados()
                 }
@@ -126,78 +167,8 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                         tipo: 'ocular',
                         idGlasgow: 4,
                     },
-                ];
+                ],
+                this.cpf = ''
         }
     }
 })
-
-// export const useEdicaoStore = defineStore('edicao', {
-//     state: () => {
-//         return {
-//             etapa: 1,
-//             dadosEdicao: null,
-//         }
-//     },
-//     actions: {
-//         async buscarDados(payload) {
-//             const baseStore = useBaseStore()
-//             baseStore.loading = true
-//             baseStore.error = null
-//             this.dadosEdicao = null
-
-//             let config = {
-//                 headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
-//             }
-
-//             try {
-//                 const resp = await axios.get(`/busca/${payload}`, config)
-//                 baseStore.loading = false;
-//                 if (resp.data.success) {
-//                     let dados = resp.data.content
-
-//                     if (dados.data_ocorrencia) dados.data_ocorrencia = dados.data_ocorrencia.substr(0, 10)
-//                     if (dados.data_procedimento) dados.data_procedimento = dados.data_procedimento.substr(0, 10)
-
-//                     if (dados.investigacao.data_investigacao) dados.investigacao.data_investigacao = dados.investigacao.data_investigacao.substr(0, 10)
-//                     if (dados.investigacao.data_obito) dados.investigacao.data_obito = dados.investigacao.data_obito.substr(0, 10)
-//                     if (dados.investigacao.data_encerramento) dados.investigacao.data_encerramento = dados.investigacao.data_encerramento.substr(0, 10)
-
-//                     this.dadosEdicao = dados
-//                 }
-//                 else baseStore.error = { status: false, msg: resp.data.content }
-//             }
-//             catch (e) {
-//                 baseStore.loading = false;
-//                 baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a consulta (${e.message})` }
-//             }
-//         },
-//         async salvaEdicao() {
-//             const baseStore = useBaseStore()
-//             baseStore.loading = true
-//             baseStore.error = null
-
-//             const config = {
-//                 headers: {
-//                     Authorization: "Bearer " + baseStore.usuario.tokenAcesso
-//                 },
-//             }
-
-
-//             try {
-//                 const resp = await axios.post('edita', this.dadosEdicao, config)
-//                 baseStore.loading = false
-//                 if (resp.data.success) {
-//                     // baseStore.error = { status: true, msg: 'Notificação editada com sucesso!' }
-//                     this.etapa = 5
-//                 }
-//                 else if (!resp.data.success) {
-//                     baseStore.error = { status: false, msg: resp.data.content }
-//                 }
-//             }
-//             catch (e) {
-//                 baseStore.loading = false
-//                 baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a notificação (${e.message})` }
-//             }
-//         }
-//     },
-// })

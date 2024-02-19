@@ -84,7 +84,7 @@ export const useBaseStore = defineStore('base', {
     atualizaToken() {
       grecaptcha.ready(() => {
         grecaptcha.execute('6Lcuqo0UAAAAAF17gmxYKvTIXD5ZYhgSwukNr9YE', {
-          action: 'sistemaAmputacao_buscaCPF'
+          action: 'sistemaAmbulancia_buscaCPF'
         })
           .then((token) => {
             this.recaptcha = token

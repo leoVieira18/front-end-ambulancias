@@ -7,43 +7,18 @@
           <label class="form-label">AP Solicitante: </label>
         </div>
         <div class="col-sm-2 mb-3">
-          <input
-            v-if="baseStore.usuarioGestao"
-            type="text"
-            class="form-control"
-            v-maska
-            data-maska="#.#"
-            v-model="apUnidadeSelecionada"
-            disabled
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            v-maska
-            data-maska="#.#"
-            :value="baseStore.usuario.ap"
-            disabled
-          />
+          <input v-if="baseStore.usuarioGestao" type="text" class="form-control" v-maska data-maska="#.#"
+            v-model="apUnidadeSelecionada" disabled />
+          <input v-else type="text" class="form-control" v-maska data-maska="#.#" :value="baseStore.usuario.ap"
+            disabled />
         </div>
         <div class="col-sm-1 mb-3">
           <label class="form-label">CNES</label>
         </div>
         <div class="col-sm-3 mb-3">
-          <input
-            v-if="baseStore.usuarioGestao"
-            type="text"
-            class="form-control"
-            v-model="store.solicitacao.cnesSolicitante"
-            disabled
-          />
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.cnes"
-            disabled
-          />
+          <input v-if="baseStore.usuarioGestao" type="text" class="form-control"
+            v-model="store.solicitacao.cnesSolicitante" disabled />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.cnes" disabled />
         </div>
       </div>
 
@@ -52,27 +27,10 @@
           <label class="form-label">Unidade Solicitante</label>
         </div>
         <div class="col-sm-9 mb-3">
-          <vue3-basic-autocomplete
-            v-if="baseStore.usuarioGestao"
-            v-model="unidadeSelecionada"
-            :options="selects.Unidades"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            input-class="form-control"
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
-          <!-- :input-class="
-              v.unidade_cnes.$error ? 'form-control is-invalid' : 'form-control'
-            " -->
-          <input
-            v-else
-            type="text"
-            class="form-control"
-            :value="baseStore.usuario.unidade"
-            disabled
-          />
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="selects.Unidades"
+            trackby="NOME_FANTA" none-find="sem resultados" input-class="form-control" :minlength="3" clear-btn
+            list-max-height="190" />
+          <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
       </div>
 
@@ -81,23 +39,13 @@
           <label class="form-label">Data da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            v-model="dataSolicitacao"
-            disabled
-          />
+          <input type="date" class="form-control" v-model="dataSolicitacao" />
         </div>
         <div class="col-sm-3 mb-3">
           <label class="form-label">Hora da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            :value="horaSolicitacao"
-            disabled
-          />
+          <input type="time" class="form-control" :value="horaSolicitacao" />
         </div>
       </div>
       <div class="row align-items-end">
@@ -105,13 +53,8 @@
           <label class="form-label">Telefone: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            v-maska
-            data-maska="####-####"
-            :value="telefoneUnidadeSelecionada"
-          />
+          <input type="text" class="form-control" v-maska data-maska="####-####" :value="telefoneUnidadeSelecionada"
+            disabled />
         </div>
       </div>
     </div>
@@ -122,74 +65,47 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-3">
           <label class="form-label">CPF do Paciente: </label>
-          <input
-            type="text"
-            class="form-control"
-            v-model="cpfPaciente"
-            v-maska
-            data-maska="###.###.###-##"
-            :disabled="cpf == 0"
-          />
+          <div class="input-group">
+            <input type="text" class="form-control" v-model="store.cpf" v-maska data-maska="###.###.###-##"
+              :disabled="cpf == 0" />
+            <div class="input-group-append">
+              <button type="button" class="btn btn-primary" @click="store.consultarCadweb"><i
+                  class="bi bi-search"></i></button>
+            </div>
+          </div>
         </div>
         <div class="col-sm-3">
           <div>
             <label class="form-label">Possui CPF?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio1"
-              value="1"
-              v-model="cpf"
-            />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio1" value="1" v-model="cpf" />
             <label class="form-check-label" for="inlineRadio1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="cpf"
-              id="inlineRadio2"
-              value="0"
-              v-model="cpf"
-            />
+            <input class="form-check-input" type="radio" name="cpf" id="inlineRadio2" value="0"
+              @click="limparDadosPaciente" v-model="cpf" />
             <label class="form-check-label" for="inlineRadio2">Não</label>
           </div>
         </div>
         <div v-if="cpf == 0" class="col-sm-6">
           <label class="form-label">Justifique o não preenchimento </label>
-          <input
-            type="text"
-            class="form-control"
-            :value="store.paciente.justificativa"
-            :disabled="cpf == 1"
-          />
+          <input type="text" class="form-control" :value="store.paciente.justificativa" :disabled="cpf == 1" />
         </div>
       </div>
 
       <div class="row align-items-end mb-3">
         <div class="col-sm-12">
           <label class="form-label">Nome do Paciente:</label>
-          <input
-            type="text"
-            class="text-uppercase"
-            v-model="store.paciente.nome"
-            :class="v.nome.$error ? 'form-control is-invalid' : 'form-control'"
-            :disabled="cpf == 1"
-          />
+          <input type="text" class="text-uppercase" v-model="store.paciente.nome"
+            :class="v.nome.$error ? 'form-control is-invalid' : 'form-control'" :disabled="cpf == 1" />
         </div>
       </div>
 
       <div class="row align-items-end mb-3">
         <div class="col-sm-3">
           <label class="form-label">Sexo</label>
-          <select
-            class="form-select"
-            v-model="store.paciente.sexo"
-            :disabled="cpf == 1"
-          >
+          <select class="form-select" v-model="store.paciente.sexo" :disabled="cpf == 1">
             <option selected disabled>Selecione</option>
             <option value="M">Masculino</option>
             <option value="F">Feminino</option>
@@ -198,25 +114,16 @@
         </div>
         <div class="col-sm-1">
           <label class="form-label">Idade: </label>
-          <input
-            type="text"
-            class="form-control"
-            v-model="store.paciente.idade"
-            :disabled="cpf == 1"
-          />
+          <input type="text" class="form-control" v-model="store.paciente.idade"
+            :disabled="cpf == 1 || store.paciente.idade > 0" />
         </div>
         <div class="col-sm-1">
           <span>anos</span>
         </div>
-        <div class="col-sm-1">
-          <input
-            type="text"
-            class="form-control"
-            v-model="store.paciente.idade"
-            :disabled="cpf == 1"
-          />
+        <div v-if="store.paciente.idade == 1" class="col-sm-1">
+          <input type="text" class="form-control" v-model="store.paciente.idade" :disabled="cpf == 1" />
         </div>
-        <div class="col-sm-6">
+        <div v-if="store.paciente.idade == 1" class="col-sm-6">
           <span>meses (para menores de um ano)</span>
         </div>
       </div>
@@ -228,44 +135,22 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
-          <select
-            class="form-select"
-            v-model="store.solicitacao.classificacoRisco"
-          >
-            <option
-              v-if="!store.solicitacao.classificacoRisco"
-              disabled
-              value=""
-            >
+          <select class="form-select" v-model="store.solicitacao.classificacoRisco">
+            <option v-if="!store.solicitacao.classificacoRisco" disabled value="">
               Selecione
             </option>
-            <option
-              v-for="(option, index) in classificaco"
-              :value="option.id"
-              :key="index"
-            >
+            <option v-for="(option, index) in classificaco" :value="option.id" :key="index">
               {{ option.nome }}
             </option>
           </select>
         </div>
         <div class="col-sm-4">
           <label class="form-label">Tipo de Ambulância</label>
-          <select
-            class="form-select"
-            v-model="store.solicitacao.idTipoAmbulanciaSolicitacao"
-          >
-            <option
-              v-if="!store.solicitacao.idTipoAmbulanciaSolicitacao"
-              disabled
-              value=""
-            >
+          <select class="form-select" v-model="store.solicitacao.idTipoAmbulanciaSolicitacao">
+            <option v-if="!store.solicitacao.idTipoAmbulanciaSolicitacao" disabled value="">
               Selecione
             </option>
-            <option
-              v-for="(option, index) in selects.TipoAmbulancia"
-              :value="option.id"
-              :key="index"
-            >
+            <option v-for="(option, index) in selects.TipoAmbulancia" :value="option.id" :key="index">
               {{ option.tipo }}
             </option>
           </select>
@@ -273,22 +158,11 @@
 
         <div class="col-sm-4">
           <label class="form-label">Tipo de Urgência</label>
-          <select
-            class="form-select"
-            v-model="store.solicitacao.idOpcaoTipoUrgencia"
-          >
-            <option
-              v-if="!store.solicitacao.idOpcaoTipoUrgencia"
-              disabled
-              value=""
-            >
+          <select class="form-select" v-model="store.solicitacao.idOpcaoTipoUrgencia">
+            <option v-if="!store.solicitacao.idOpcaoTipoUrgencia" disabled value="">
               Selecione
             </option>
-            <option
-              v-for="(option, index) in selects.TipoUrgencia"
-              :value="option.id"
-              :key="index"
-            >
+            <option v-for="(option, index) in selects.TipoUrgencia" :value="option.id" :key="index">
               {{ option.descricao }}
             </option>
           </select>
@@ -301,35 +175,20 @@
             <label class="form-label">Há médico em sua unidade?</label>
           </div>
           <div class="mr-3 form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="medicoUnidade"
-              id="perguntaMedico1"
-              value="1"
-              v-model="medicoUnidade"
-            />
+            <input class="form-check-input" type="radio" name="medicoUnidade" id="perguntaMedico1" value="1"
+              v-model="medicoUnidade" />
             <label class="form-check-label" for="perguntaMedico1">Sim</label>
           </div>
           <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="medicoUnidade"
-              id="perguntaMedico2"
-              value="0"
-              v-model="medicoUnidade"
-            />
+            <input class="form-check-input" type="radio" name="medicoUnidade" id="perguntaMedico2" value="0"
+              v-model="medicoUnidade" />
             <label class="form-check-label" for="perguntaMedico2">Não</label>
           </div>
         </div>
 
         <div class="col-sm-4">
           <label class="form-label">Profissional Solicitante</label>
-          <select
-            class="form-select"
-            v-model="store.solicitacao.idOpcaoProfSolicitacao"
-          >
+          <select class="form-select" v-model="store.solicitacao.idOpcaoProfSolicitacao">
             <template v-if="medicoUnidade == 1">
               <option selected disabled>Selecione</option>
               <option value="1">Médico</option>
@@ -361,12 +220,7 @@
         <div class="col-sm-3">
           <label for="pa">PA:</label>
           <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="pa"
-              v-model="store.solicitacao.pa"
-            />
+            <input type="text" class="form-control" id="pa" v-model="store.solicitacao.pa" v-maska data-maska="###/###" />
             <div class="input-group-append">
               <span class="input-group-text" id="basic-addon2">mmHg</span>
             </div>
@@ -375,12 +229,7 @@
         <div class="col-sm-2">
           <label for="fc">FC:</label>
           <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="fc"
-              v-model="store.solicitacao.pfc"
-            />
+            <input type="text" class="form-control" id="fc" v-maska data-maska="###" v-model="store.solicitacao.pfc" />
             <div class="input-group-append">
               <span class="input-group-text" id="basic-addon2">bpm</span>
             </div>
@@ -389,12 +238,7 @@
         <div class="col-sm-2">
           <label for="fr">FR:</label>
           <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="fr"
-              v-model="store.solicitacao.fr"
-            />
+            <input type="text" class="form-control" id="fr" v-maska data-maska="##" v-model="store.solicitacao.fr" />
             <div class="input-group-append">
               <span class="input-group-text" id="basic-addon2">Irpm</span>
             </div>
@@ -403,26 +247,17 @@
         <div class="col-sm-2">
           <label for="temperatura">Temp:</label>
           <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="temperatura"
-              v-model="store.solicitacao.temp"
-            />
+            <input type="text" class="form-control" id="temperatura" v-maska data-maska="##,#"
+              v-model="store.solicitacao.temp" />
             <div class="input-group-append">
-              <span class="input-group-text" id="basic-addon2">Cº</span>
+              <span class="input-group-text" id="basic-addon2">ºC</span>
             </div>
           </div>
         </div>
         <div class="col-sm-2">
           <label for="peso">Peso:</label>
           <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="peso"
-              v-model="store.solicitacao.peso"
-            />
+            <input type="text" class="form-control" id="peso" v-maska data-maska="###" v-model="store.solicitacao.peso" />
             <div class="input-group-append">
               <span class="input-group-text" id="peso">Kg</span>
             </div>
@@ -438,11 +273,7 @@
               <option v-if="!store.glasgow.idGlasgow" disabled value="">
                 Selecione
               </option>
-              <option
-                v-for="(option, index) in selects.Glasgow.ocular"
-                :value="option.valor"
-                :key="index"
-              >
+              <option v-for="(option, index) in selects.Glasgow.ocular" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
             </select>
@@ -456,11 +287,7 @@
               <option v-if="!store.glasgow.idGlasgow" disabled value="">
                 Selecione
               </option>
-              <option
-                v-for="(option, index) in selects.Glasgow.verbal"
-                :value="option.valor"
-                :key="index"
-              >
+              <option v-for="(option, index) in selects.Glasgow.verbal" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
             </select>
@@ -473,11 +300,7 @@
               <option v-if="!store.glasgow.idGlasgow" disabled value="">
                 Selecione
               </option>
-              <option
-                v-for="(option, index) in selects.Glasgow.motora"
-                :value="option.valor"
-                :key="index"
-              >
+              <option v-for="(option, index) in selects.Glasgow.motora" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
             </select>
@@ -486,13 +309,7 @@
         <div class="col-sm-2">
           <label for="glasgow">Glasgow:</label>
           <div class="mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="glasgow"
-              v-model="store.solicitacao.glasgowValor"
-              disabled
-            />
+            <input type="text" class="form-control" id="glasgow" v-model="store.solicitacao.glasgowValor" disabled />
           </div>
         </div>
       </div>
@@ -500,10 +317,7 @@
         <div class="col-sm-5">
           <label for="pa">Teste de antígeno para COVID na data de hoje?:</label>
           <div class="mb-3">
-            <select
-              class="form-select"
-              v-model="store.solicitacao.testeAntigeno"
-            >
+            <select class="form-select" v-model="store.solicitacao.testeAntigeno">
               <option selected>Selecione</option>
               <option value="1">Sem Informação</option>
               <option value="2">Positivo</option>
@@ -514,22 +328,11 @@
         <div class="col-sm-3">
           <label for="pa">Ventilação:</label>
           <div class="mb-3">
-            <select
-              class="form-select"
-              v-model="store.solicitacao.idOpcaoVentilacao"
-            >
-              <option
-                v-if="!store.solicitacao.idOpcaoVentilacao"
-                disabled
-                value=""
-              >
+            <select class="form-select" v-model="store.solicitacao.idOpcaoVentilacao">
+              <option v-if="!store.solicitacao.idOpcaoVentilacao" disabled value="">
                 Selecione
               </option>
-              <option
-                v-for="(option, index) in selects.OpcaoVentilacao"
-                :value="option.id"
-                :key="index"
-              >
+              <option v-for="(option, index) in selects.OpcaoVentilacao" :value="option.id" :key="index">
                 {{ option.descricao }}
               </option>
             </select>
@@ -540,27 +343,15 @@
 
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
-      <textarea
-        class="form-control"
-        v-model="store.solicitacao.historico"
-        rows="10"
-      ></textarea>
+      <textarea class="form-control" v-model="store.solicitacao.historico" rows="10"></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Hipótese Diagnóstica </strong></h4>
-      <textarea
-        class="form-control"
-        v-model="store.solicitacao.hipoteseDiagnostica"
-        rows="5"
-      ></textarea>
+      <textarea class="form-control" v-model="store.solicitacao.hipoteseDiagnostica" rows="5"></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Observações da solicitação</strong></h4>
-      <textarea
-        class="form-control"
-        v-model="store.solicitacao.observacao"
-        rows="5"
-      ></textarea>
+      <textarea class="form-control" v-model="store.solicitacao.observacao" rows="5"></textarea>
     </div>
 
     <div class="clearfix mb-5">
@@ -573,7 +364,7 @@
 </template>
 
 <script setup>
-import { computed, watch, ref, onMounted, reactive } from "vue";
+import { computed, watch, ref, onMounted, reactive, watchEffect } from "vue";
 import { vMaska } from "maska";
 import { useBaseStore } from "@/stores/base";
 import { useSolicitacaoStore } from "@/stores/solicitacao";
@@ -584,14 +375,13 @@ const baseStore = useBaseStore();
 const store = useSolicitacaoStore();
 
 const paciente = computed(() => store.paciente);
-const solicitacao = computed(() => store.solicitacao);
+// const solicitacao = computed(() => store.solicitacao);
 const selects = computed(() => baseStore.selects);
 const listaUnidades = computed(() => baseStore.listaUnidades);
 
 const telefoneUnidadeSelecionada = ref("");
-const cpfPaciente = ref("");
 
-onMounted(() => {
+watchEffect(() => {
   const selectedUnidade = selects.value.Unidades.find(
     (unit) => unit.NOME_FANTA === unidadeSelecionada.value
   );
@@ -599,6 +389,13 @@ onMounted(() => {
   if (selectedUnidade) {
     telefoneUnidadeSelecionada.value = selectedUnidade.TELEFONE;
   }
+})
+
+onMounted(() => {
+  dataSolicitacao.value = new Date().toISOString().split('T')[0]
+  let hora = new Date().getHours() < 10 ? `0${new Date().getHours()}` : `${new Date().getHours()}`;
+  let min = new Date().getMinutes() < 10 ? `0${new Date().getMinutes()}` : `${new Date().getMinutes()}`;
+  horaSolicitacao.value = `${hora}:${min}`
 });
 
 const classificaco = reactive([
@@ -606,21 +403,12 @@ const classificaco = reactive([
   { nome: "Urgência", valor: "2" },
 ]);
 
-const classificacaoSelecionada = ref("");
-const ventilacaoSelecionada = ref("");
-const dataSolicitacao = ref("17/02/2024");
-const horaSolicitacao = ref("14:15:12");
+const dataSolicitacao = ref("");
+const horaSolicitacao = ref("");
 const unidadeSelecionada = ref(baseStore.usuario.unidade);
-const tipoAmbulanciaSelecionada = ref("");
-// const cnesUnidadeSelecionada = ref(baseStore.usuario.cnes);
 const apUnidadeSelecionada = ref(baseStore.usuario.ap);
-const tipoUrgenciaSelecionada = ref;
 const medicoUnidade = ref(null);
 const cpf = ref("1");
-
-// const respostaOcular = ref("4");
-// const respostaVerbal = ref("5");
-// const respostaMotora = ref("6");
 
 store.solicitacao.glasgowValor = computed(
   () =>
@@ -652,11 +440,14 @@ const rules = {
 
 const v = useVuelidate(rules, paciente);
 
-// const prosseguir = () => {
-//     v.value.$touch()
-//     if (v.value.$invalid) console.log('inválido');
-//     else store.etapa = 2
-// }
+const limparDadosPaciente = () => {
+  store.paciente.idSMS = '';
+  store.cpf = '';
+  store.paciente.nome = '';
+  store.paciente.sexo = '';
+  store.paciente.idade = '';
+  store.paciente.iddMeses = '';
+}
 
 const enviar = () => {
   v.value.$touch();
@@ -676,10 +467,6 @@ const enviar = () => {
 
     store.salvar(dados);
   }
-};
-
-const prosseguir = () => {
-  store.etapa = 2;
 };
 </script>
 
