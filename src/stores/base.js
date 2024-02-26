@@ -14,7 +14,7 @@ export const useBaseStore = defineStore('base', {
         tokenAcesso: '',
         unidade: '',
         cnes: '',
-        pamp: ''
+        pamb: ''
       },
       usuarioGestao: false,
       error: null,
@@ -28,6 +28,7 @@ export const useBaseStore = defineStore('base', {
         TipoUrgencia: [],
         OpcaoVentilacao: [],
         Unidades: [],
+        Lista: [],
       }
     }
   },
@@ -41,7 +42,6 @@ export const useBaseStore = defineStore('base', {
         console.error(e.message)
       }
     },
-
 
     async listaUnidades() {
       this.loading = true
