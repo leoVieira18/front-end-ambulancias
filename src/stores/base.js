@@ -43,25 +43,6 @@ export const useBaseStore = defineStore('base', {
     },
 
 
-    // async listaUnidades() {
-    //   this.loading = true
-    //   this.error = null
-
-    //   let config = {
-    //     headers: { Authorization: "Bearer " + this.usuario.tokenAcesso },
-    //   }
-
-    //   try {
-    //     const resp = await axios.get('select/unidade', config)
-    //     this.loading = false
-    //     this.listaUnidades = resp.data.content
-    //   }
-    //   catch (e) {
-    //     this.loading = false
-    //     this.error = e.message
-    //     console.log(e.message);
-    //   }
-    // },
     async listaUnidades() {
       this.loading = true
       this.error = null

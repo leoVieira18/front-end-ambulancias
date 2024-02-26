@@ -16,8 +16,10 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
         paciente: {
             nome: '',
+            cpfPaciente: '',
             sexo: '',
             idade: '',
+            iddMeses: '',
             justificativa: '',
             idSMS: '',
         },
@@ -69,7 +71,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
                 params: {
                     tipoDocumento: 'cpf_cns',
-                    numeroDocumento: this.cpf,
+                    numeroDocumento: this.paciente.cpfPaciente,
                     'g-recaptcha-response': baseStore.recaptcha
                 }
             }
@@ -132,6 +134,8 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 sexo: '',
                 idade: '',
                 justificativa: '',
+                cpfPaciente: '',
+                iddMeses: '',
                 idSMS: '',
             },
                 this.solicitacao = {

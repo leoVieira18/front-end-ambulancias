@@ -48,7 +48,7 @@
           'trFinalizado': item.status === '8' || item.status === '9' || item.status === '10',
           'trEmRegula': item.status === '7',
         }
-          " @click="openMyModal">
+          ">
 
           <td class="text-center">{{ item.dataHora }}</td>
           <td class="text-center">{{ item.nomePaciente }}</td>
@@ -83,7 +83,7 @@
             {{ item.tempoDecorrido }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="">
+            <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="">
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="">
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="">
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="">
@@ -300,6 +300,10 @@ const toggleFilterStatus = (status) => {
   }
 };
 
+const teste = () => {
+  console.log('teste');
+}
+
 
 </script>
 
@@ -349,7 +353,7 @@ td {
   border-collapse: separate;
   border-spacing: 4px;
   background-color: #aeaeae;
-  cursor: pointer;
+  /* cursor: pointer; */
 }
 
 .bg-transparent {
@@ -364,7 +368,7 @@ td {
   color: #fff;
   font-weight: 500;
   padding: 6px !important;
-  cursor: default;
+  /* cursor: default; */
 }
 
 .table-vaga-zero tbody td {
@@ -377,5 +381,6 @@ td {
 
 .iconeLiberar {
   height: 40px;
+  cursor: pointer;
 }
 </style>

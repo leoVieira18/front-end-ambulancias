@@ -8,7 +8,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed } from "vue";
 import VagaZero from "./VagaZero.vue";
 
 import { useBaseStore } from "@/stores/base";
