@@ -29,6 +29,7 @@ export const useBaseStore = defineStore('base', {
         OpcaoVentilacao: [],
         Unidades: [],
         Lista: [],
+        UnidadesExecutantes: [],
       }
     }
   },

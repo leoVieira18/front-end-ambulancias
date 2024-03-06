@@ -6,22 +6,23 @@
   <div class="row">
     <div class="col-sm-12 text-center mb-3">
       <h5>
-        <strong>Unidade Solicitante: </strong>{{ dados[0].unidadeSolicitante }}
+        <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
       </h5>
     </div>
   </div>
   <div class="box-sol text-center">
     <div class="row mb-4">
-      <div class="col">Data Solicitação:  {{ dados[0].dataHora }}</div>
+      <div class="col"><strong>Data Solicitação: </strong>{{ props.item.dhSolicitacao }} </div>
 
       <div class="col">
-        Telefone de Contato da Unidade: {{ dados[0].telefoneMotorista }}
+        Telefone de Contato da Unidade: {{ props.item.unidade_solicitante.TELEFONE }}
       </div>
     </div>
     <div class="row">
-      <div class="col">Profissional Solicitante:  {{ dados[0].dataHora }}</div>
+      <!-- <div class="col">Profissional Solicitante:  {{ props.item }}</div> -->
+      <div class="col">Profissional Solicitante: {{ props.item.nomeProfissional }}</div>
 
-      <div class="col">Telefone de Contato: {{ dados[0].telefoneMedico }}</div>
+      <div class="col">Telefone de Contato: {{ props.item.telefoneProfissional }}</div>
     </div>
   </div>
   <div>
@@ -36,10 +37,14 @@
   </div>
   <div class="box-sol">
     <div class="row mb-4">
-      <div class="col-5">Nome do Paciente:  {{ dados[0].nomePaciente }}</div>
-      <div class="col-2">Idade: {{ dados[0].idadePaciente }}</div>
-      <div class="col-3">CPF: {{ dados[0].cpfPaciente }}</div>
-      <div class="col-2">Sexo: {{ dados[0].sexoPaciente }}</div>
+      <div class="col-5">Nome do Paciente:  {{ props.item.paciente.nome }}</div>
+      <div class="col-2">Idade: {{ props.item.paciente.idade }}</div>
+      <div class="col-3">CPF: {{ props.item.paciente.cpfPaciente }}</div>
+      <div class="col-2">Sexo: 
+        <span v-if="props.item.paciente.sexo === 'M'">Masculino</span>
+        <span v-else-if="props.item.paciente.sexo === 'F'">Feminino</span>
+        <span v-else>Outros</span>
+      </div>
     </div>
   </div>
   <div class="row">
@@ -64,20 +69,24 @@
       </thead>
       <tbody>
         <tr>
-          <td>{{ dados[0].pa }} mmHg</td>
-          <td>{{ dados[0].fc }} bpm</td>
-          <td>{{ dados[0].fr }} irpm</td>
-          <td>{{ dados[0].temp }} ºC</td>
-          <td>{{ dados[0].glasgow }}</td>
-          <td>{{ dados[0].peso }} kg</td>
-          <td>{{ dados[0].ventilacao }}</td>
+          <td>{{ props.item.pa }} mmHg</td>
+          <td>{{ props.item.fc }} bpm</td>
+          <td>{{ props.item.fr }} irpm</td>
+          <td>{{ props.item.temp }} ºC</td>
+          <td>{{ props.item.glasgowValor }}</td>
+          <td>{{ props.item.peso }} kg</td>
+          <td>{{ props.item.ventilacao }}</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <div>Classificação de Risco:  {{ dados[0].classificacao }}</div>
-  <div>CID Diagnóstico: {{ dados[0].cid }}</div>
-  <div>Teste de antígeno para COVID: {{ dados[0].covid }}</div>
+  <div>Classificação de Risco:  {{ props.item.classificacaoRisco }}</div>
+  <div>CID Diagnóstico: {{ props.item.cid10 }}</div>
+  <div>Teste de antígeno para COVID: 
+    <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
+    <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
+    <span v-else>Negativo</span>
+  </div>
   <div class="row mt-4">
     <div class="col-sm-12 text-start">
       <h5 style="color: #004a80">
@@ -86,7 +95,7 @@
     </div>
   </div>
   <hr />
-  {{ dados[0].historico }}
+  {{ props.item.historico }}
   <div class="row mt-4">
     <div class="col-sm-12 text-start">
       <h5 style="color: #004a80">
@@ -95,7 +104,7 @@
     </div>
   </div>
   <hr />
-  {{ dados[0].hipotese }}
+  {{ props.item.hipoteseDiagnostica }}
   <div class="row mt-4">
     <div class="col-sm-12 text-start">
       <h5 style="color: #004a80">
@@ -104,7 +113,7 @@
     </div>
   </div>
   <hr />
-  {{ dados[0].observacoes }}
+  {{ props.item.observacao }}
   <div>
     <Titulo nome="Informações do Destino/Executante" />
   </div>
@@ -127,18 +136,24 @@
     </thead>
     <tbody>
       <tr>
-        <td>{{ dados[0].pa }}</td>
-        <td>{{ dados[0].fc }}</td>
-        <td>{{ dados[0].fr }}</td>
-        <td>{{ dados[0].temp }}</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
       </tr>
     </tbody>
   </table>
 
   <div class="row">
-    <div class="col-8">Unidade de Destino: {{ dados[0].unidadeDestino }}</div>
-    <div class="col-4 text-end">
-      <button class="btn btn-primary">Alterar</button>
+    <div class="col-7">Unidade de Destino: 
+      <span v-if="props.item.regulacao.length > 0"> {{ props.item.regulacao.unidade_executante.NOME_FANTA }}</span>
+      <span v-else> A definir </span>
+    </div>
+    <div class="col-5 text-end">
+      <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada"
+        :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3" clear-btn
+        list-max-height="190" />
+      <!-- <button class="btn btn-primary">Alterar</button> -->
     </div>
   </div>
 
@@ -146,7 +161,7 @@
     <div class="text-center mb-2">
       <span><strong> Definição da Regulação </strong></span>
     </div>
-    <div>Não há definição da reguação</div>
+    <div>Não há definição da regulação</div>
   </div>
 
   <div>
@@ -157,29 +172,22 @@
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
-      <span
-        ><strong>Tipo de Ambulância: </strong> {{ dados[0].tipoAmbulancia }}
+      <span><strong>Tipo de Ambulância: </strong> {{ props.item.tipo_ambulancia.tipo }}
       </span>
     </div>
     <div class="col-md-3">
-      <buttton class="btn btn-primary me-md-1">Alterar</buttton>
+      <button class="btn btn-primary me-md-1">Alterar</button>
     </div>
   </div>
 
   <div class="d-grid gap-2 d-md-flex mb-4">
     <div class="col-md-3">
-      <span
-        ><strong>Tipo de Urgência:</strong> {{ dados[0].tipoUrgencia }}</span
-      >
+      <span><strong>Tipo de Urgência:</strong> {{ dados[0].tipoUrgencia }}</span>
     </div>
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          value="item.descricao"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
           {{ item.descricao }}
         </option>
       </select>
@@ -320,9 +328,7 @@
       Alterar
     </button>
     <div class="mb-2">
-      <small style="color: red"
-        ><strong>(Somente preencher se houver segunda unidade.)</strong></small
-      >
+      <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
     </div>
     <div class="alert alert-warning py-2">
       <div class="row text-center mb-1">
@@ -337,9 +343,7 @@
   </div>
   <div class="row">
     <div class="col-md-2">
-      <span
-        ><strong>Definição da Regulação pelo médico regulador:</strong></span
-      >
+      <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
     </div>
 
     <div class="col-md-10 mb-3">
@@ -354,22 +358,25 @@
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" selected disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          value="item.descricao"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
           {{ item.descricao }}
         </option>
       </select>
     </div>
-    <div class="col-md-6">
+    <!-- <div class="col-md-6">
       <div class="d-grid gap-2 d-md-flex justify-content-md-end">
         <span><strong>Alterar DATA e HORA da regulação:</strong></span>
         <button class="btn btn-primary me-md-1">Alterar</button>
       </div>
-    </div>
+    </div> -->
   </div>
+
+  <code>
+        <pre>
+      {{ props.item }}
+    </pre>
+        </code>
+
 
   <div class="row">
     <div class="col-4">
@@ -385,12 +392,20 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { onMounted, computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
-
 import Titulo from "../../layout/Titulo.vue";
+
+
 const baseStore = useBaseStore();
 
+onMounted(() => {
+
+  baseStore.getOpcao("UnidadesExecutantes");
+});
+
+const unidadeSelecionada = ref(null)
+const props = defineProps(['item']);
 const selects = computed(() => baseStore.selects);
 
 const dados = [
@@ -450,7 +465,7 @@ const dadosAmbulancia = [
 
 <style>
 .box-sol {
-  max-width: 70%;
+  max-width: 80%;
   margin: auto;
   /* border: 0.05rem solid #004980; */
   padding: 10px;

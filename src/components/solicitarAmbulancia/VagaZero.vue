@@ -149,12 +149,15 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
-          <select class="form-select" v-model="store.solicitacao.classificacoRisco">
-            <option v-if="!store.solicitacao.classificacoRisco" disabled value="">
+          <select class="form-select" v-model="store.solicitacao.classificacaoRisco">
+            <option v-if="!store.solicitacao.classificacaoRisco" disabled value="">
               Selecione
             </option>
-            <option v-for="( option, index ) in  classificaco " :value="option.id" :key="index">
-              {{ option.nome }}
+            <option value="EMERGENCIA">
+              EMERGENCIA
+            </option>
+            <option value="URGENCIA">
+              URGENCIA
             </option>
           </select>
         </div>
@@ -243,7 +246,7 @@
         <div class="col-sm-2">
           <label for="fc">FC:</label>
           <div class="input-group mb-3">
-            <input type="text" class="form-control" id="fc" v-maska data-maska="###" v-model="store.solicitacao.pfc" />
+            <input type="text" class="form-control" id="fc" v-maska data-maska="###" v-model="store.solicitacao.fc" />
             <div class="input-group-append">
               <span class="input-group-text" id="basic-addon2">bpm</span>
             </div>
@@ -408,17 +411,17 @@ const possuiCPF = computed(() => {
 
 const telefoneUnidadeSelecionada = ref("");
 
-// watchEffect(() => {
-//   const selectedUnidade = selects.value.Unidades.find(
-//     (unit) => unit.NOME_FANTA === unidadeSelecionada.value
-//   );
-
-//   if (selectedUnidade) {
-//     telefoneUnidadeSelecionada.value = selectedUnidade.TELEFONE;
-//   }
-// });
-
 onMounted(() => {
+  watchEffect(() => {
+    const selectedUnidade = selects.value.Unidades.find(
+      (unit) => unit.NOME_FANTA === unidadeSelecionada.value
+    );
+
+    if (selectedUnidade) {
+      telefoneUnidadeSelecionada.value = selectedUnidade.TELEFONE;
+    }
+  });
+
   dataSolicitacao.value = new Date().toISOString().split("T")[0];
   let hora =
     new Date().getHours() < 10
@@ -430,11 +433,6 @@ onMounted(() => {
       : `${new Date().getMinutes()}`;
   horaSolicitacao.value = `${hora}:${min}`;
 });
-
-const classificaco = reactive([
-  { nome: "Emergência", valor: "1" },
-  { nome: "Urgência", valor: "2" },
-]);
 
 const dataSolicitacao = ref("");
 const horaSolicitacao = ref("");
@@ -529,6 +527,7 @@ const enviar = () => {
       },
     };
     dados.paciente.cpfPaciente = dados.paciente.cpfPaciente.replaceAll('.', '').replaceAll('-', '')
+    dados.solicitacao.dhSolicitacao = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
 
     store.salvar(dados);
   }
