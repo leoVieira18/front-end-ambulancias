@@ -53,19 +53,19 @@
 
       <tbody>
         <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-          trCancelado: item.status_sol.cod == '0',
-          trAguardando: item.status_sol.cod == '1' || item.status_sol.cod == '2',
-          trNormal:
-            item.status_sol.cod == '3' ||
-            item.status_sol.cod == '4' ||
-            item.status_sol.cod == '5' ||
-            item.status_sol.cod == '6',
-          trFinalizado:
-            item.status_sol.cod == '7' ||
-            item.status_sol.cod == '9' ||
-            item.status_sol.cod == '10',
-          trEmRegula: item.status_sol.cod == '8',
-        }">
+        trCancelado: item.status_sol.cod == '0',
+        trAguardando: item.status_sol.cod == '1' || item.status_sol.cod == '2',
+        trNormal:
+          item.status_sol.cod == '3' ||
+          item.status_sol.cod == '4' ||
+          item.status_sol.cod == '5' ||
+          item.status_sol.cod == '6',
+        trFinalizado:
+          item.status_sol.cod == '7' ||
+          item.status_sol.cod == '9' ||
+          item.status_sol.cod == '10',
+        trEmRegula: item.status_sol.cod == '8',
+      }">
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -82,9 +82,10 @@
               {{ item.regulacao[0].unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="item.status_sol.cod == 1 || item.status_sol.cod == 2 || item.status_sol.cod == 7" class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)" src="/img/SistemaAmbulancias-Icones_icone01.svg"
-              alt="" />
+          <td v-if="item.status_sol.cod == 1 || item.status_sol.cod == 2 || item.status_sol.cod == 7"
+            class="text-center">
+            <img class="iconeLiberar" @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
           <td v-else class="text-center">
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
@@ -113,7 +114,8 @@
       </tbody>
     </table>
 
-    <vue-modality ref="regular" title="" centered width="55%" hide-footer ok-title="Fechar" @ok="regular.hide()">
+    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer ok-title="Fechar"
+      @ok="regular.hide()">
       <Regular :item="itemSelecionado" />
     </vue-modality>
 
@@ -305,7 +307,7 @@ const toggleFilterStatus = (status) => {
 
 
 <style>
-.vue-modality-dialog {
+.regular .vue-modality-dialog {
   height: 85vh;
 }
 

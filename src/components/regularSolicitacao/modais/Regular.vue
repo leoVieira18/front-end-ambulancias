@@ -146,7 +146,8 @@
 
   <div class="row">
     <div class="col-7">Unidade de Destino: 
-      <span v-if="props.item.regulacao.length > 0"> {{ props.item.regulacao.unidade_executante.NOME_FANTA }}</span>
+      <span v-if="props.item.regulacao.length > 0 && props.item.regulacao.unidade_executante"> {{
+          props.item.regulacao.unidade_executante.NOME_FANTA }}</span>
       <span v-else> A definir </span>
     </div>
     <div class="col-5 text-end">
@@ -176,13 +177,13 @@
       </span>
     </div>
     <div class="col-md-3">
-      <button class="btn btn-primary me-md-1">Alterar</button>
+      <button class="btn btn-primary me-md-1" @click="openModal">Alterar</button>
     </div>
   </div>
 
   <div class="d-grid gap-2 d-md-flex mb-4">
     <div class="col-md-3">
-      <span><strong>Tipo de Urgência:</strong> {{ dados[0].tipoUrgencia }}</span>
+      <span><strong>Tipo de Urgência:</strong> Next</span>
     </div>
     <div class="col-md-4">
       <select class="form-select">
@@ -217,7 +218,7 @@
         </td>
       </tr>
       <tr>
-        <td colspan="3">{{ dados[0].unidadeDestino }}</td>
+        <td colspan="3">SMS HOSPITAL MUNICIPAL SOUZA AGUIAR AP 10</td>
         <td colspan="1">6</td>
         <td colspan="1">0</td>
         <td colspan="1">0</td>
@@ -389,12 +390,37 @@
       <button class="btn btn-primary">Autorizar Liberação</button>
     </div>
   </div>
+
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+    <div class="text-center">
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="BASICA">
+        <label class="form-check-label">Básica</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="UTI MOVEL">
+        <label class="form-check-label">UTI Móvel</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="UTI NEOPED">
+        <label class="form-check-label">UTI NEOPED</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="CEGONHA">
+        <label class="form-check-label">Cegonha Carioca</label>
+      </div>
+    </div>
+  </vue-modality>
+
+
 </template>
 
 <script setup>
 import { onMounted, computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
+import axios from '@/axios/axios-api'
 
 
 const baseStore = useBaseStore();
@@ -408,62 +434,50 @@ const unidadeSelecionada = ref(null)
 const props = defineProps(['item']);
 const selects = computed(() => baseStore.selects);
 
-const dados = [
-  {
-    id: "15588",
-    cnsPaciente: "701522458512546",
-    dataHora: "26/10/2023 10:27:43",
-    nomePaciente: "José da Silva",
-    cpfPaciente: "158.568.457-51",
-    idadePaciente: "51",
-    sexoPaciente: "Masculino",
-    nomeMedico: "JOAQUIM PEREIRA",
-    telefoneMedico: "(21) 96425-8888",
-    telefoneMotorista: "(21) 99852-1218",
-    cid: "Z72 - Problemas relacionados com o estilo de vida.",
-    pa: "120/080",
-    fc: "106",
-    fr: "30",
-    temp: "36,3",
-    glasgow: "15",
-    peso: "95",
-    covid: "Sem Informação",
-    ventilacao: "AR AMBIENTE",
-    classificacao: "Urgência",
-    historico:
-      "PACIENTE COM QUADRO DE DE DOR ABDOMINAL EM QID INTENSA COM PIORA A COMPRESSAO E PIOR AINDA AO DESCOMPRIMIR HÁ 02 DIAS. RELATA QUE TEVE UM QUADRO DE SINCOPE HOJE EM SUA RESIDENCIA DEVIDO INTENSIDADE DA DOR",
-    hipotese: "DOR ADBOMINAL",
-    observacoes: "-",
-    tipoAmbulancia: "UTI Móvel",
-    tipoUrgencia: "Clínica",
-    unidadeSolicitante: "SMS CF PADRE JOSE DE AZEVEDO TIUBA AP 40",
-    unidadeDestino: " SMS HOSPITAL MUNICIPAL SOUZA AGUIAR AP 10",
-    liberarCancelar: "1",
-    status: "2",
-    mensagem: "2",
-    horaLiberacao: "26/10/2023 10:35:13",
-    tempoDecorrido: "00:02:15",
-    informacoes: "1 2 3 4 5",
-  },
-];
+const openModal = () => {
+  tipoAmbulancia.value.open();
+};
 
-const dadosAmbulancia = [
-  {
-    frota: "T-301",
-    placa: "LRO-8967",
-    tipoAmbulancia: "BÁSICA",
-    horaLiberacao: "16:29:35",
-    classificação: "Urgência",
-    motorista: "Daniel Gullo",
-    telefoneMotorista: "(21) 2234-5678",
-    medico: "CHARLES DE GAULLE",
-    enfermeiro: "ALBERTO SANTOS DUMONT",
-    tecnicoEnfermagem: "CHESLEY SULLENBERG",
-  },
-];
+const tipoAmbulancia = ref(null);
+
+const changeAmbulanceType = async (payload) => {
+  baseStore.loading = true;
+  baseStore.error = null;
+
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    },
+  };
+
+  const dados = {
+    idSolicitacao: "45",
+    tipoAmbulancia: "2"
+  }
+
+  try {
+    const resp = await axios.post('regulacao/setTipoAmbulancia', dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` };
+  }
+  tipoAmbulancia.value.hide();
+};
+
 </script>
 
 <style>
+.tpAmb .vue-modality-dialog {
+  max-height: 20vh;
+  /* text-align: center; */
+}
+
 .box-sol {
   max-width: 80%;
   margin: auto;

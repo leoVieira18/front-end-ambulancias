@@ -1,40 +1,20 @@
 <template>
   <div id="app-container">
     <Loading v-if="dados.isLoading" />
-    <AppHeader
-      sistema="Sistema de Ambulâncias - Vaga-Zero"
-      :usuario="dados.usuario.nome"
-      :unidade="dados.usuario.unidade"
-    />
+    <AppHeader sistema="Sistema de Ambulâncias - Vaga-Zero" :usuario="dados.usuario.nome"
+      :unidade="dados.usuario.unidade" />
 
     <main id="main-container">
       <router-view />
     </main>
 
-    <vue-modality
-      ref="modalSucesso"
-      hide-header
-      success
-      ok-title="Fechar"
-      @ok="$refs.modalSucesso.hide()"
-      hide-cancel
-      centered
-      no-close-on-backdrop
-      width="320px"
-    >
+    <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="$refs.modalSucesso.hide()" hide-cancel
+      centered no-close-on-backdrop width="320px">
       <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
     </vue-modality>
 
-    <vue-modality
-      ref="modalErro"
-      hide-header
-      error
-      ok-title="Fechar"
-      @ok="$refs.modalErro.hide()"
-      hide-cancel
-      centered
-      no-close-on-backdrop
-    >
+    <vue-modality ref="modalErro" hide-header error ok-title="Fechar" @ok="$refs.modalErro.hide()" hide-cancel centered
+      no-close-on-backdrop>
       <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
     </vue-modality>
 
