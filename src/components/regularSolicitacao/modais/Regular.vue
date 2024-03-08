@@ -183,12 +183,12 @@
 
   <div class="d-grid gap-2 d-md-flex mb-4">
     <div class="col-md-3">
-      <span><strong>Tipo de Urgência:</strong> Next</span>
+      <span><strong>Tipo de Urgência:</strong></span>
     </div>
     <div class="col-md-4">
-      <select class="form-select">
+      <select class="form-select" v-model="props.item.tipo_urgencia">
         <option value="0" disabled>Selecione</option>
-        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
           {{ item.descricao }}
         </option>
       </select>
@@ -372,13 +372,6 @@
     </div> -->
   </div>
 
-  <code>
-        <pre>
-      {{ props.item }}
-    </pre>
-        </code>
-
-
   <div class="row">
     <div class="col-4">
       <button class="btn btn-warning" style="color: #fff !important">
@@ -393,31 +386,22 @@
 
   <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
     ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+
     <div class="text-center">
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="BASICA">
-        <label class="form-check-label">Básica</label>
-      </div>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="UTI MOVEL">
-        <label class="form-check-label">UTI Móvel</label>
-      </div>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="UTI NEOPED">
-        <label class="form-check-label">UTI NEOPED</label>
-      </div>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" value="CEGONHA">
-        <label class="form-check-label">Cegonha Carioca</label>
+      <div v-for="option in tipoAmbulanciaoOptions" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option.id"
+          v-model="props.item.tipo_ambulancia.id" />
+        <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
+
   </vue-modality>
 
 
 </template>
 
 <script setup>
-import { onMounted, computed, ref } from "vue";
+import { onMounted, computed, ref, watch } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from '@/axios/axios-api'
@@ -440,6 +424,29 @@ const openModal = () => {
 
 const tipoAmbulancia = ref(null);
 
+watch(() => props.item.tipo_ambulancia.id, (newId) => {
+  props.item.tipo_ambulancia = tipoAmbulanciaoOptions.find(option => option.id === newId);
+});
+
+const tipoAmbulanciaoOptions = [
+  {
+    id: 1,
+    tipo: 'Básica'
+  },
+  {
+    id: 2,
+    tipo: 'UTI Móvel'
+  },
+  {
+    id: 3,
+    tipo: 'UTI NEOPED'
+  },
+  {
+    id: 4,
+    tipo: 'Cegonha Carioca'
+  },
+]
+
 const changeAmbulanceType = async (payload) => {
   baseStore.loading = true;
   baseStore.error = null;
@@ -451,7 +458,9 @@ const changeAmbulanceType = async (payload) => {
   };
 
   const dados = {
-    idSolicitacao: "45",
+    // idSolicitacao: props.item.id,
+    // tipoAmbulancia: props.item.tipoAmbulancia
+    idSolicitacao: "47",
     tipoAmbulancia: "2"
   }
 
@@ -469,6 +478,8 @@ const changeAmbulanceType = async (payload) => {
   }
   tipoAmbulancia.value.hide();
 };
+
+
 
 </script>
 
