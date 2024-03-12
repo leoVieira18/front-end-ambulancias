@@ -1,25 +1,44 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: emRegulacaoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(8)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: emRegulacaoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(8)"
+      >
         Em Regulação ({{ countEmRegulacao }})
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
         Cancelados ({{ countCancelados }} )
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterFinalizados">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: finalizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterFinalizados"
+      >
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
   </div>
@@ -52,20 +71,25 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-        trCancelado: item.status_sol.cod == '0',
-        trAguardando: item.status_sol.cod == '1' || item.status_sol.cod == '2',
-        trNormal:
-          item.status_sol.cod == '3' ||
-          item.status_sol.cod == '4' ||
-          item.status_sol.cod == '5' ||
-          item.status_sol.cod == '6',
-        trFinalizado:
-          item.status_sol.cod == '7' ||
-          item.status_sol.cod == '9' ||
-          item.status_sol.cod == '10',
-        trEmRegula: item.status_sol.cod == '8',
-      }">
+        <tr
+          v-for="(item, index) in filteredDados"
+          :key="index"
+          :class="{
+            trCancelado: item.status_sol.cod == '0',
+            trAguardando:
+              item.status_sol.cod == '1' || item.status_sol.cod == '2',
+            trNormal:
+              item.status_sol.cod == '3' ||
+              item.status_sol.cod == '4' ||
+              item.status_sol.cod == '5' ||
+              item.status_sol.cod == '6',
+            trFinalizado:
+              item.status_sol.cod == '7' ||
+              item.status_sol.cod == '9' ||
+              item.status_sol.cod == '10',
+            trEmRegula: item.status_sol.cod == '8',
+          }"
+        >
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -82,19 +106,36 @@
               {{ item.regulacao[0].unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="item.status_sol.cod == 1 || item.status_sol.cod == 2 || item.status_sol.cod == 7"
-            class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+          <td
+            v-if="
+              item.status_sol.cod == 1 ||
+              item.status_sol.cod == 2 ||
+              item.status_sol.cod == 7
+            "
+            class="text-center"
+          >
+            <img
+              class="iconeLiberar"
+              @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg"
+              alt=""
+            />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone02.svg"
+              alt=""
+            />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone04.svg"
+            />
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod == 1">Aguarda</span>
@@ -104,25 +145,59 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              @click="openMyModal"
+              src="/img/SistemaAmbulancias-Icones_icone06.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone07.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone09.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone03.svg"
+              alt=""
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer ok-title="Fechar"
-      @ok="regular.hide()">
-      <Regular :item="itemSelecionado" />
+    <vue-modality
+      class="regular"
+      ref="regular"
+      title=""
+      centered
+      width="55%"
+      hide-footer
+    >
+      <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
-    <vue-modality ref="myRef" title="" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
+    <vue-modality
+      ref="myRef"
+      title=""
+      centered
+      width="890px"
+      hide-cancel
+      ok-title="Fechar"
+      @ok="myRef.hide()"
+    >
       <DadosClinicos />
     </vue-modality>
-
   </div>
 </template>
 
@@ -134,18 +209,16 @@ import Regular from "./modais/Regular.vue";
 import { useRegulacaoStore } from "@/stores/regulacao";
 const regulacaoStore = useRegulacaoStore();
 
-
-
 const myRef = ref(null);
 const regular = ref(null);
-const itemSelecionado = ref(null)
+const itemSelecionado = ref(null);
 
 const dados = computed(() => regulacaoStore.selects);
 
 const openModalRegular = (id) => {
   if (dados.value && dados.value.Lista) {
-    itemSelecionado.value = null
-    const item = dados.value.Lista.find(item => item.id === id);
+    itemSelecionado.value = null;
+    const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
       console.log(itemSelecionado);
@@ -154,10 +227,13 @@ const openModalRegular = (id) => {
       console.error(`Item with id ${id} not found`);
     }
   } else {
-    console.error('dados or dados.Lista is undefined');
+    console.error("dados or dados.Lista is undefined");
   }
 };
 
+const closeModalRegular = () => {
+  regular.value.hide();
+};
 
 const openMyModal = () => {
   myRef.value.open();
@@ -167,7 +243,6 @@ onMounted(() => {
   regulacaoStore.getLista("Lista");
   updateElapsedTimes();
 });
-
 
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
@@ -191,11 +266,10 @@ const updateElapsedTimes = () => {
 
       return `${pad(hoursDiff)}:${pad(minutesDiff)}:${pad(secondsDiff)}`;
     } else {
-      return '-';
+      return "-";
     }
   });
 };
-
 
 const pad = (num) => {
   return num < 10 ? `0${num}` : num;
@@ -210,19 +284,18 @@ onBeforeUnmount(() => {
 });
 
 const formattedDate = (dateString) => {
-  const date = new Date(dateString.replace(/-/g, '/'));
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const date = new Date(dateString.replace(/-/g, "/"));
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
   const year = date.getFullYear();
-  const hours = String(date.getHours()).padStart(2, '0');
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  const seconds = String(date.getSeconds()).padStart(2, '0');
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
 
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
 
-const { emit } = defineEmits(['mudaAba']);
-
+const { emit } = defineEmits(["mudaAba"]);
 
 const countCancelados = computed(
   () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
@@ -232,7 +305,9 @@ const countEmRegulacao = computed(
 );
 const countFinalizados = computed(
   () =>
-    dados.value.Lista.filter((item) => item.status_sol.cod == "7" || item.status_sol.cod == "9").length
+    dados.value.Lista.filter(
+      (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
+    ).length
 );
 
 const filteredDados = computed(() => {
@@ -258,27 +333,27 @@ const filteredDados = computed(() => {
 const getStatusLabel = (cod) => {
   switch (cod) {
     case 0:
-      return 'Cancelado';
+      return "Cancelado";
     case 1:
-      return 'Aguardando Liberação';
+      return "Aguardando Liberação";
     case 2:
-      return 'Aguardando disparo';
+      return "Aguardando disparo";
     case 3:
-      return 'Caminho da Solicitante';
+      return "Caminho da Solicitante";
     case 4:
-      return 'Parada na solicitante';
+      return "Parada na solicitante";
     case 5:
-      return 'Caminho da Executante';
+      return "Caminho da Executante";
     case 6:
-      return 'Parada na Executante';
+      return "Parada na Executante";
     case 7:
-      return 'Finalizado';
+      return "Finalizado";
     case 8:
-      return 'Em Regulação';
+      return "Em Regulação";
     case 9:
-      return 'Ambulância própria';
+      return "Ambulância própria";
     default:
-      return 'Unknown';
+      return "Unknown";
   }
 };
 

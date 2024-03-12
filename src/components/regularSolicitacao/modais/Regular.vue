@@ -6,23 +6,32 @@
   <div class="row">
     <div class="col-sm-12 text-center mb-3">
       <h5>
-        <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
+        <strong>Unidade Solicitante: </strong
+        >{{ props.item.unidade_solicitante.NOME_FANTA }}
       </h5>
     </div>
   </div>
   <div class="box-sol text-center">
     <div class="row mb-4">
-      <div class="col"><strong>Data Solicitação: </strong>{{ props.item.dhSolicitacao }} </div>
+      <div class="col">
+        <strong>Data Solicitação: </strong>{{ props.item.dhSolicitacao }}
+      </div>
 
       <div class="col">
-        Telefone de Contato da Unidade: {{ props.item.unidade_solicitante.TELEFONE }}
+        Telefone de Contato da Unidade: {{
+          props.item.unidade_solicitante.TELEFONE
+        }}
       </div>
     </div>
     <div class="row">
       <!-- <div class="col">Profissional Solicitante:  {{ props.item }}</div> -->
-      <div class="col">Profissional Solicitante: {{ props.item.nomeProfissional }}</div>
+      <div class="col">
+        Profissional Solicitante: {{ props.item.nomeProfissional }}
+      </div>
 
-      <div class="col">Telefone de Contato: {{ props.item.telefoneProfissional }}</div>
+      <div class="col">
+        Telefone de Contato: {{ props.item.telefoneProfissional }}
+      </div>
     </div>
   </div>
   <div>
@@ -40,7 +49,8 @@
       <div class="col-5">Nome do Paciente:  {{ props.item.paciente.nome }}</div>
       <div class="col-2">Idade: {{ props.item.paciente.idade }}</div>
       <div class="col-3">CPF: {{ props.item.paciente.cpfPaciente }}</div>
-      <div class="col-2">Sexo: 
+      <div class="col-2">
+        Sexo: 
         <span v-if="props.item.paciente.sexo === 'M'">Masculino</span>
         <span v-else-if="props.item.paciente.sexo === 'F'">Feminino</span>
         <span v-else>Outros</span>
@@ -82,7 +92,8 @@
   </div>
   <div>Classificação de Risco:  {{ props.item.classificacaoRisco }}</div>
   <div>CID Diagnóstico: {{ props.item.cid10 }}</div>
-  <div>Teste de antígeno para COVID: 
+  <div>
+    Teste de antígeno para COVID: 
     <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
     <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
     <span v-else>Negativo</span>
@@ -145,16 +156,34 @@
   </table>
 
   <div class="row">
-    <div class="col-7">Unidade de Destino: 
-      <span v-if="props.item.regulacao.length > 0 && props.item.regulacao.unidade_executante"> {{
-          props.item.regulacao.unidade_executante.NOME_FANTA }}</span>
+    <div class="col-7">
+      Unidade de Destino: 
+      <span
+        v-if="
+          props.item.regulacao.length > 0 &&
+          props.item.regulacao[0].unidade_executante
+        "
+      >
+        {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}</span
+      >
       <span v-else> A definir </span>
     </div>
-    <div class="col-5 text-end">
-      <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada"
-        :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3" clear-btn
-        list-max-height="190" />
-      <!-- <button class="btn btn-primary">Alterar</button> -->
+    <div class="col-4 text-end">
+      <vue3-basic-autocomplete
+        input-class="form-control"
+        v-model="unidadeSelecionada"
+        :options="selects.UnidadesExecutantes"
+        trackby="NOME_FANTA"
+        none-find="sem resultados"
+        :minlength="3"
+        clear-btn
+        list-max-height="190"
+      />
+    </div>
+    <div class="col-1">
+      <button class="btn btn-primary" @click="changeUnidadeExecutante">
+        Alterar
+      </button>
     </div>
   </div>
 
@@ -173,11 +202,15 @@
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
-      <span><strong>Tipo de Ambulância: </strong> {{ props.item.tipo_ambulancia.tipo }}
+      <span
+        ><strong>Tipo de Ambulância: </strong>
+        {{ props.item.tipo_ambulancia.tipo }}
       </span>
     </div>
     <div class="col-md-3">
-      <button class="btn btn-primary me-md-1" @click="openModal">Alterar</button>
+      <button class="btn btn-primary me-md-1" @click="openModal">
+        Alterar
+      </button>
     </div>
   </div>
 
@@ -186,9 +219,17 @@
       <span><strong>Tipo de Urgência:</strong></span>
     </div>
     <div class="col-md-4">
-      <select class="form-select" v-model="props.item.tipo_urgencia">
+      <select
+        class="form-select"
+        v-model="tipoUrgenciaSelecionada"
+        @change="changeTipoUrgencia"
+      >
         <option value="0" disabled>Selecione</option>
-        <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
+        <option
+          v-for="item in selects.TipoUrgencia"
+          :key="item.id"
+          :value="item.id"
+        >
           {{ item.descricao }}
         </option>
       </select>
@@ -329,7 +370,9 @@
       Alterar
     </button>
     <div class="mb-2">
-      <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
+      <small style="color: red"
+        ><strong>(Somente preencher se houver segunda unidade.)</strong></small
+      >
     </div>
     <div class="alert alert-warning py-2">
       <div class="row text-center mb-1">
@@ -344,7 +387,9 @@
   </div>
   <div class="row">
     <div class="col-md-2">
-      <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
+      <span
+        ><strong>Definição da Regulação pelo médico regulador:</strong></span
+      >
     </div>
 
     <div class="col-md-10 mb-3">
@@ -359,7 +404,11 @@
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" selected disabled>Selecione</option>
-        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
+        <option
+          v-for="item in selects.TipoUrgencia"
+          :key="item.id"
+          value="item.descricao"
+        >
           {{ item.descricao }}
         </option>
       </select>
@@ -380,43 +429,67 @@
     </div>
     <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
       <button class="btn btn-danger me-md-1">Cancelar Solicitação</button>
-      <button class="btn btn-primary">Autorizar Liberação</button>
+      <button class="btn btn-primary" @click="autorizarLiberacao">
+        Autorizar Liberação
+      </button>
     </div>
+
+    <code>
+      <pre
+        >{{ props.item }}
+      </pre>
+    </code>
   </div>
 
-  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
-    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
-
+  <vue-modality
+    class="tpAmb"
+    ref="tipoAmbulancia"
+    title="Novo tipo de Ambulância"
+    centered
+    width="28%"
+    ok-title="Salvar"
+    hide-cancel
+    @ok="changeAmbulanceType"
+  >
     <div class="text-center">
-      <div v-for="option in tipoAmbulanciaoOptions" :key="option.id" class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option.id"
-          v-model="props.item.tipo_ambulancia.id" />
+      <div
+        v-for="option in selects.TipoAmbulancia"
+        :key="option.id"
+        class="form-check form-check-inline"
+      >
+        <input
+          class="form-check-input"
+          type="radio"
+          name="tpAmbulaNew"
+          :value="option"
+          v-model="tipoAmbulanciaSelecionada"
+        />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
-
   </vue-modality>
-
-
 </template>
 
 <script setup>
 import { onMounted, computed, ref, watch } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
-import axios from '@/axios/axios-api'
-
+import axios from "@/axios/axios-api";
 
 const baseStore = useBaseStore();
 
 onMounted(() => {
-
   baseStore.getOpcao("UnidadesExecutantes");
 });
 
-const unidadeSelecionada = ref(null)
-const props = defineProps(['item']);
+const unidadeSelecionada = ref(
+  props.item.regulacao[0]?.unidade_executante || null
+);
+const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
+const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia);
+const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
+const emit = defineEmits(["close"]);
 
 const openModal = () => {
   tipoAmbulancia.value.open();
@@ -424,63 +497,158 @@ const openModal = () => {
 
 const tipoAmbulancia = ref(null);
 
-watch(() => props.item.tipo_ambulancia.id, (newId) => {
-  props.item.tipo_ambulancia = tipoAmbulanciaoOptions.find(option => option.id === newId);
-});
-
-const tipoAmbulanciaoOptions = [
-  {
-    id: 1,
-    tipo: 'Básica'
-  },
-  {
-    id: 2,
-    tipo: 'UTI Móvel'
-  },
-  {
-    id: 3,
-    tipo: 'UTI NEOPED'
-  },
-  {
-    id: 4,
-    tipo: 'Cegonha Carioca'
-  },
-]
-
 const changeAmbulanceType = async (payload) => {
   baseStore.loading = true;
   baseStore.error = null;
 
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
     },
   };
 
   const dados = {
-    // idSolicitacao: props.item.id,
-    // tipoAmbulancia: props.item.tipoAmbulancia
-    idSolicitacao: "47",
-    tipoAmbulancia: "2"
-  }
+    idSolicitacao: props.item.id,
+    tipoAmbulancia: tipoAmbulanciaSelecionada.value.id,
+  };
 
   try {
-    const resp = await axios.post('regulacao/setTipoAmbulancia', dados, config);
+    const resp = await axios.post("regulacao/setTipoAmbulancia", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
-      baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` };
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação registrada com sucesso!`,
+      };
+      props.item.tipo_ambulancia = {
+        id: tipoAmbulanciaSelecionada.value.id,
+        tipo: tipoAmbulanciaSelecionada.value.tipo,
+      };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
   } catch (e) {
     baseStore.loading = false;
-    baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` };
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+    };
   }
   tipoAmbulancia.value.hide();
 };
 
+const changeUnidadeExecutante = async (payload) => {
+  baseStore.loading = true;
+  baseStore.error = null;
 
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
 
+  const dados = {
+    idSolicitacao: props.item.id,
+    tipoUrgencia: unidadeSelecionada.value.id,
+  };
+
+  try {
+    const resp = await axios.post(
+      "regulacao/setUnidadeExecutante",
+      dados,
+      config
+    );
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação registrada com sucesso!`,
+      };
+      props.item = {
+        tipo_urgencia: unidadeSelecionada.id,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+    };
+  }
+};
+
+const changeTipoUrgencia = async (payload) => {
+  console.log("Changed");
+  // baseStore.loading = true;
+  // baseStore.error = null;
+
+  // const config = {
+  //   headers: {
+  //     Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+  //   },
+  // };
+
+  // const dados = {
+  //   idSolicitacao: props.item.id,
+  //   tipoUrgencia: tipoUrgenciaSelecionada.value.id,
+  // };
+
+  // try {
+  //   const resp = await axios.post("regulacao/setTipoUrgencia", dados, config);
+  //   baseStore.loading = false;
+  //   if (resp.data.success) {
+  //     baseStore.error = {
+  //       status: true,
+  // msg: `Solicitação registrada com sucesso!`,
+  //     };
+  //     props.item.tipo_urgencia = {
+  //       id: tipoUrgenciaSelecionada.value.id,
+  //     };
+  //   } else {
+  //     baseStore.error = { status: false, msg: resp.data.content };
+  //   }
+  // } catch (e) {
+  //   baseStore.loading = false;
+  //   baseStore.error = {
+  //     status: false,
+  //     msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+  //   };
+  // }
+};
+
+const autorizarLiberacao = async (payload) => {
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+  const dados = {
+    idSolicitacao: props.item.id,
+  };
+  try {
+    const resp = await axios.post("regulacao/setRegulacao", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação registrada com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+    };
+  }
+  emit("close");
+};
 </script>
 
 <style>
