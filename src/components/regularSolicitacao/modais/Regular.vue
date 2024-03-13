@@ -6,8 +6,7 @@
   <div class="row">
     <div class="col-sm-12 text-center mb-3">
       <h5>
-        <strong>Unidade Solicitante: </strong
-        >{{ props.item.unidade_solicitante.NOME_FANTA }}
+        <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
       </h5>
     </div>
   </div>
@@ -156,32 +155,23 @@
   </table>
 
   <div class="row">
-    <div class="col-7">
+    <div class="col">
       Unidade de Destino: 
-      <span
-        v-if="
-          props.item.regulacao.length > 0 &&
-          props.item.regulacao[0].unidade_executante
-        "
-      >
-        {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}</span
-      >
+      <span v-if="props.item.regulacao.length > 0">
+        {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}
+      </span>
       <span v-else> A definir </span>
     </div>
-    <div class="col-4 text-end">
-      <vue3-basic-autocomplete
-        input-class="form-control"
-        v-model="unidadeSelecionada"
-        :options="selects.UnidadesExecutantes"
-        trackby="NOME_FANTA"
-        none-find="sem resultados"
-        :minlength="3"
-        clear-btn
-        list-max-height="190"
-      />
+  </div>
+  <div class="row mt-3">
+
+    <div class="col-8 text-end">
+      <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada"
+        :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3" clear-btn
+        list-max-height="190" />
     </div>
     <div class="col-1">
-      <button class="btn btn-primary" @click="changeUnidadeExecutante">
+      <button class="btn btn-primary" @click="changeUnidadeExecutante" :disabled="!unidadeSelecionada">
         Alterar
       </button>
     </div>
@@ -202,8 +192,7 @@
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
-      <span
-        ><strong>Tipo de Ambulância: </strong>
+      <span><strong>Tipo de Ambulância: </strong>
         {{ props.item.tipo_ambulancia.tipo }}
       </span>
     </div>
@@ -219,17 +208,9 @@
       <span><strong>Tipo de Urgência:</strong></span>
     </div>
     <div class="col-md-4">
-      <select
-        class="form-select"
-        v-model="tipoUrgenciaSelecionada"
-        @change="changeTipoUrgencia"
-      >
+      <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
         <option value="0" disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          :value="item.id"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
           {{ item.descricao }}
         </option>
       </select>
@@ -370,9 +351,7 @@
       Alterar
     </button>
     <div class="mb-2">
-      <small style="color: red"
-        ><strong>(Somente preencher se houver segunda unidade.)</strong></small
-      >
+      <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
     </div>
     <div class="alert alert-warning py-2">
       <div class="row text-center mb-1">
@@ -387,9 +366,7 @@
   </div>
   <div class="row">
     <div class="col-md-2">
-      <span
-        ><strong>Definição da Regulação pelo médico regulador:</strong></span
-      >
+      <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
     </div>
 
     <div class="col-md-10 mb-3">
@@ -404,11 +381,7 @@
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" selected disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          value="item.descricao"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
           {{ item.descricao }}
         </option>
       </select>
@@ -423,7 +396,7 @@
 
   <div class="row">
     <div class="col-4">
-      <button class="btn btn-warning" style="color: #fff !important">
+      <button class="btn btn-warning" @click="setEmRegulacao" style="color: #fff !important">
         Em Regulação
       </button>
     </div>
@@ -433,37 +406,14 @@
         Autorizar Liberação
       </button>
     </div>
-
-    <code>
-      <pre
-        >{{ props.item }}
-      </pre>
-    </code>
   </div>
 
-  <vue-modality
-    class="tpAmb"
-    ref="tipoAmbulancia"
-    title="Novo tipo de Ambulância"
-    centered
-    width="28%"
-    ok-title="Salvar"
-    hide-cancel
-    @ok="changeAmbulanceType"
-  >
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
-      <div
-        v-for="option in selects.TipoAmbulancia"
-        :key="option.id"
-        class="form-check form-check-inline"
-      >
-        <input
-          class="form-check-input"
-          type="radio"
-          name="tpAmbulaNew"
-          :value="option"
-          v-model="tipoAmbulanciaSelecionada"
-        />
+      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+          v-model="tipoAmbulanciaSelecionada" />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
@@ -486,7 +436,7 @@ const unidadeSelecionada = ref(
   props.item.regulacao[0]?.unidade_executante || null
 );
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
-const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia);
+const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
 const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
 const emit = defineEmits(["close"]);
@@ -518,7 +468,7 @@ const changeAmbulanceType = async (payload) => {
     if (resp.data.success) {
       baseStore.error = {
         status: true,
-        msg: `Solicitação registrada com sucesso!`,
+        msg: `Tipo de Ambulância alterado com sucesso!`,
       };
       props.item.tipo_ambulancia = {
         id: tipoAmbulanciaSelecionada.value.id,
@@ -549,7 +499,7 @@ const changeUnidadeExecutante = async (payload) => {
 
   const dados = {
     idSolicitacao: props.item.id,
-    tipoUrgencia: unidadeSelecionada.value.id,
+    cnesExecutante: unidadeSelecionada.value.COD_UB,
   };
 
   try {
@@ -564,9 +514,9 @@ const changeUnidadeExecutante = async (payload) => {
         status: true,
         msg: `Solicitação registrada com sucesso!`,
       };
-      props.item = {
-        tipo_urgencia: unidadeSelecionada.id,
-      };
+      props.item.regulacao[0].unidade_executante = {
+        NOME_FANTA: unidadeSelecionada.value.NOME_FANTA
+      }
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
@@ -580,42 +530,41 @@ const changeUnidadeExecutante = async (payload) => {
 };
 
 const changeTipoUrgencia = async (payload) => {
-  console.log("Changed");
-  // baseStore.loading = true;
-  // baseStore.error = null;
+  baseStore.loading = true;
+  baseStore.error = null;
 
-  // const config = {
-  //   headers: {
-  //     Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-  //   },
-  // };
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
 
-  // const dados = {
-  //   idSolicitacao: props.item.id,
-  //   tipoUrgencia: tipoUrgenciaSelecionada.value.id,
-  // };
+  const dados = {
+    idSolicitacao: props.item.id,
+    tipoUrgencia: tipoUrgenciaSelecionada.value,
+  };
 
-  // try {
-  //   const resp = await axios.post("regulacao/setTipoUrgencia", dados, config);
-  //   baseStore.loading = false;
-  //   if (resp.data.success) {
-  //     baseStore.error = {
-  //       status: true,
-  // msg: `Solicitação registrada com sucesso!`,
-  //     };
-  //     props.item.tipo_urgencia = {
-  //       id: tipoUrgenciaSelecionada.value.id,
-  //     };
-  //   } else {
-  //     baseStore.error = { status: false, msg: resp.data.content };
-  //   }
-  // } catch (e) {
-  //   baseStore.loading = false;
-  //   baseStore.error = {
-  //     status: false,
-  //     msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
-  //   };
-  // }
+  try {
+    const resp = await axios.post("regulacao/setTipoUrgencia", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Tipo de Urgência alterado com sucesso!`,
+      };
+      props.item.tipo_urgencia = {
+        id: tipoUrgenciaSelecionada.value.id,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+    };
+  }
 };
 
 const autorizarLiberacao = async (payload) => {
@@ -645,6 +594,39 @@ const autorizarLiberacao = async (payload) => {
     baseStore.error = {
       status: false,
       msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+    };
+  }
+  emit("close");
+};
+
+// adicionar confirmação
+const setEmRegulacao = async () => {
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+  const dados = {
+    idSolicitacao: props.item.id,
+  };
+  try {
+    const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação cancelada com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
     };
   }
   emit("close");
