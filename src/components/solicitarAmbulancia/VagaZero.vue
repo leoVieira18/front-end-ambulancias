@@ -27,8 +27,8 @@
           <label class="form-label">Unidade Solicitante</label>
         </div>
         <div class="col-sm-9 mb-3">
-          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada" :options="selects.Unidades"
-            trackby="NOME_FANTA" none-find="sem resultados"
+          <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada"
+            :options="selects.Unidades" trackby="NOME_FANTA" none-find="sem resultados"
             :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'" :minlength="3" clear-btn
             list-max-height="190" />
           <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
@@ -237,7 +237,8 @@
         <div class="col-sm-3">
           <label for="pa">PA:</label>
           <div class="input-group mb-3">
-            <input type="text" class="form-control" id="pa" v-model="store.solicitacao.pa" v-maska data-maska="###/###" />
+            <input type="text" class="form-control" id="pa" v-model="store.solicitacao.pa" v-maska
+              data-maska="###/###" />
             <div class="input-group-append">
               <span class="input-group-text" id="basic-addon2">mmHg</span>
             </div>
@@ -274,7 +275,8 @@
         <div class="col-sm-2">
           <label for="peso">Peso:</label>
           <div class="input-group mb-3">
-            <input type="text" class="form-control" id="peso" v-maska data-maska="###" v-model="store.solicitacao.peso" />
+            <input type="text" class="form-control" id="peso" v-maska data-maska="###"
+              v-model="store.solicitacao.peso" />
             <div class="input-group-append">
               <span class="input-group-text" id="peso">Kg</span>
             </div>

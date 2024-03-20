@@ -171,10 +171,6 @@
                 <button class="btn btn-danger">Cancelar Solicitação</button>
                 <button class="btn btn-primary">Autorizar Liberação</button>
             </div>
-
-
-
-
         </div>
     </div>
 </template>

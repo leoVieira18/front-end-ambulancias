@@ -116,7 +116,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 const resp = await axios.post('solicitacao/inserir', payload, config)
                 baseStore.loading = false
                 if (resp.data.success) {
-                    baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
+                    baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!`, rota: '/' }
                     this.limpaDados()
                 }
                 else if (!resp.data.success) {

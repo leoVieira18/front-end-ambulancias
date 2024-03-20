@@ -157,7 +157,8 @@
   <div class="row">
     <div class="col">
       Unidade de Destino: 
-      <span v-if="props.item.regulacao.length > 0">
+      <span
+        v-if="props.item.regulacao.length > 0 && props.item.regulacao[0].unidade_executante && props.item.regulacao[0].unidade_executante.NOME_FANTA">
         {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}
       </span>
       <span v-else> A definir </span>
@@ -401,7 +402,7 @@
       </button>
     </div>
     <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
-      <button class="btn btn-danger me-md-1">Cancelar Solicitação</button>
+      <button class="btn btn-danger me-md-1" @click="setCancelar">Cancelar Solicitação</button>
       <button class="btn btn-primary" @click="autorizarLiberacao">
         Autorizar Liberação
       </button>
@@ -487,7 +488,7 @@ const changeAmbulanceType = async (payload) => {
   tipoAmbulancia.value.hide();
 };
 
-const changeUnidadeExecutante = async (payload) => {
+const changeUnidadeExecutante = async () => {
   baseStore.loading = true;
   baseStore.error = null;
 
@@ -508,15 +509,13 @@ const changeUnidadeExecutante = async (payload) => {
       dados,
       config
     );
+
     baseStore.loading = false;
     if (resp.data.success) {
       baseStore.error = {
         status: true,
         msg: `Solicitação registrada com sucesso!`,
       };
-      props.item.regulacao[0].unidade_executante = {
-        NOME_FANTA: unidadeSelecionada.value.NOME_FANTA
-      }
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
@@ -526,6 +525,12 @@ const changeUnidadeExecutante = async (payload) => {
       status: false,
       msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
     };
+  }
+
+  if (props.item.regulacao && props.item.regulacao[0]) {
+    props.item.regulacao[0].unidade_executante = {
+      NOME_FANTA: unidadeSelecionada.value.NOME_FANTA
+    }
   }
 };
 
@@ -613,6 +618,38 @@ const setEmRegulacao = async () => {
   };
   try {
     const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação cancelada com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+    };
+  }
+  emit("close");
+};
+
+const setCancelar = async () => {
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+  const dados = {
+    idSolicitacao: props.item.id,
+  };
+  try {
+    const resp = await axios.post("regulacao/setCancelar", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
       baseStore.error = {

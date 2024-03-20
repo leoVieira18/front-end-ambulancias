@@ -24,8 +24,14 @@
       <li>
         <router-link to="/naoautorizado">Acompanhamento</router-link>
       </li>
-      <li>
-        <router-link to="/naoautorizado">Cadastro</router-link>
+      <li class="dropdown">
+        <a href="#" class="dropbtn">Cadastro</a>
+        <div class="dropdown-content">
+          <router-link to="/cadastroAmbulancia">Ambulância</router-link>
+          <router-link to="#">Equipe</router-link>
+          <router-link to="#">Motorista</router-link>
+          <router-link to="#">Desbloquear Solicitação</router-link>
+        </div>
       </li>
       <li>
         <router-link to="/naoautorizado">Histórico</router-link>

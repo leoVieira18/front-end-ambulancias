@@ -8,7 +8,7 @@
       <router-view />
     </main>
 
-    <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="$refs.modalSucesso.hide()" hide-cancel
+    <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="fechaModalSucesso()" hide-cancel
       centered no-close-on-backdrop width="320px">
       <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
     </vue-modality>
@@ -24,12 +24,22 @@
 
 <script setup>
 import { onMounted, reactive, ref, watch, computed } from "vue";
+import { useRouter } from 'vue-router'
 import Loading from "@/components/layout/Loading.vue";
 import AppHeader from "@/components/layout/AppHeader.vue";
 import AppFooter from "@/components/layout/AppFooter.vue";
 
 import { useBaseStore } from "@/stores/base";
 const baseStore = useBaseStore();
+
+const router = useRouter();
+
+const fechaModalSucesso = () => {
+  modalSucesso.value.hide()
+  if (dados.statusAjax.rota) {
+    router.push(dados.statusAjax.rota);
+  }
+}
 
 onMounted(() => {
   console.log("bem-vindo(a) ao console.");

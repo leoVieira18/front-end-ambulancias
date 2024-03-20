@@ -80,7 +80,8 @@
             {{ item.unidade_solicitante.NOME_FANTA }}
           </td>
           <td class="text-center">
-            <template v-if="item.regulacao.length > 0 && item.regulacao[0].unidade_executante.NOME_FANTA">
+            <template
+              v-if="item.regulacao.length > 0 && item.regulacao[0].unidade_executante && item.regulacao[0].unidade_executante.NOME_FANTA">
               {{ item.regulacao[0].unidade_executante.NOME_FANTA }}
             </template>
           </td>
