@@ -42,7 +42,12 @@ const router = createRouter({
     {
       path: '/cadastro',
       name: 'cadastro',
-      component: () => import('@/components/cadastro/Cadastro.vue'),
+      component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
+    },
+    {
+      path: '/equipe',
+      name: 'equipe',
+      component: () => import('@/components/cadastro/equipe/Equipe.vue'),
     },
     {
       path: '/cadastroAmbulancia',

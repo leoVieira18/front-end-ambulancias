@@ -27,7 +27,7 @@
       <li class="dropdown">
         <a href="#" class="dropbtn">Cadastro</a>
         <div class="dropdown-content">
-          <router-link to="/cadastroAmbulancia">Ambulância</router-link>
+          <router-link to="/cadastro">Ambulância</router-link>
           <router-link to="#">Equipe</router-link>
           <router-link to="#">Motorista</router-link>
           <router-link to="#">Desbloquear Solicitação</router-link>

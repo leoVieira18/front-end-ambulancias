@@ -6,8 +6,6 @@ import {
     useBaseStore
 } from '@/stores/base'
 
-
-import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
 
 const baseStore = useBaseStore();
