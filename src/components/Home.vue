@@ -3,10 +3,12 @@
         <div class="box-sistemas">
             <div class="box-sistemas-container">
                 <div v-for="(item, index) in items" :key="index" class="box-item">
-                    <a :href="item.link">
+                    <RouterLink :to="item.link">
                         <img class="icone" :src="item.icone" alt="">
                         <h5>{{ item.title }}</h5>
-                    </a>
+                    </RouterLink>
+                    <!-- <a :href="item.link">
+                    </a> -->
                 </div>
             </div>
         </div>
@@ -28,15 +30,15 @@ const store = useNotificacaoStore()
 const etapa = computed(() => store.etapa)
 
 const items = [
-    { title: 'SOLICITAR AMBULÂNCIA', link: '/regulador/ambulancia/#/solicitarVagaZero', icone: 'img/SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
-    { title: 'REGULAR SOLICITAÇÃO', link: '/regulador/ambulancia/#/regular', icone: 'img/SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
-    { title: 'AUTORIZAR LIBERAÇÃO', link: '#', icone: 'img/SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
-    { title: 'ACOMPANHAR REMOÇÕES', link: '#', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
-    { title: 'ACOMPANHAR SOLICITAÇÃO', link: '#', icone: 'img/SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },
+    { title: 'SOLICITAR AMBULÂNCIA', link: '/solicitarVagaZero', icone: 'img/SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
+    { title: 'REGULAR SOLICITAÇÃO', link: '/regular', icone: 'img/SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
+    { title: 'AUTORIZAR LIBERAÇÃO', link: '/autorizar', icone: 'img/SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
+    { title: 'ACOMPANHAR REMOÇÕES', link: '/acompanhar', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
+    { title: 'ACOMPANHAR SOLICITAÇÃO', link: '/acompanhar', icone: 'img/SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },
     { title: 'HISTÓRICO GERAL', link: '#', icone: 'img/SistemaAmbulancias-Icones_HistoricoGeral.svg' },
-    { title: 'CADASTRAR AMBULÂNCIA', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
-    { title: 'CADASTRAR MOTORISTA', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
-    { title: 'CADASTRAR EQUIPE', link: '#', icone: 'img/SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
+    { title: 'CADASTRAR AMBULÂNCIA', link: '/cadastro', icone: 'img/SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
+    { title: 'CADASTRAR MOTORISTA', link: '/cadastro/motorista', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
+    { title: 'CADASTRAR EQUIPE', link: '/cadastro/equipe', icone: 'img/SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
 ]
 
 onMounted(async () => {

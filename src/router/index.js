@@ -45,25 +45,25 @@ const router = createRouter({
       component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
     },
     {
-      path: '/equipe',
+      path: '/cadastro/equipe',
       name: 'equipe',
       component: () => import('@/components/cadastro/equipe/Equipe.vue'),
     },
     {
-      path: '/cadastroAmbulancia',
-      name: 'cadastroAmbulancia',
-      component: () => import('@/components/cadastro/CadastroAmbulancia.vue'),
+      path: '/cadastro/ambulancia',
+      name: 'ambulancia',
+      component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
     },
-    // {
-    //   path: '/edicao/:id',
-    //   name: 'edicao',
-    //   component: () => import('@/components/edicao/Edicao.vue'),
-    //   beforeEnter: (to, from, next) => {
-    //     const baseStore = useBaseStore()
-    //     if (baseStore.usuario.pamp == 1) next({ name: 'listagem' })
-    //     else next()
-    //   },
-    // },
+    {
+      path: '/cadastro/motorista',
+      name: 'motorista',
+      component: () => import('@/components/cadastro/motorista/Motorista.vue'),
+    },
+    {
+      path: '/cadastro/desbloquear',
+      name: 'desbloquear',
+      component: () => import('@/components/cadastro/desbloquear/DesbloquearSolicitacao.vue'),
+    },
     {
       path: '/naoautorizado',
       name: 'naoautorizado',

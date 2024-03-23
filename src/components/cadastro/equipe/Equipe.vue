@@ -1,18 +1,18 @@
 <template>
-    <div class="conteudo-maior-extra">
+    <div class="conteudo-maior">
         <ul class="abas">
             <li :class="aba == 1 ? 'liativa' : ''" @click="mudaAba(1)">
                 <i class="fa fa-hospital-o mr-2"></i>
-                <span class="texto-mobile">Lista de Ambulâncias</span>
+                <span class="texto-mobile">Lista de Profissionais</span>
             </li>
             <li :class="aba == 2 ? 'liativa' : ''" @click="mudaAba(2)">
                 <i class="fa fa-cog mr-2"></i>
-                <span class="texto-mobile"> Cadastrar Ambulância </span>
+                <span class="texto-mobile"> Cadastrar Profissionais </span>
             </li>
         </ul>
 
         <ListarProfissional v-if="aba == 1" @mudaAba="mudaAba" />
-        <CadastarProfissional v-if="aba == 2" @mudaAba="mudaAba" />
+        <CadastroProfissional v-if="aba == 2" @mudaAba="mudaAba" />
 
     </div>
 </template>
@@ -20,7 +20,7 @@
 <script setup>
 import { ref } from "vue";
 import ListarProfissional from "./ListarProfissional.vue";
-import CadastarProfissional from "./CadastarProfissional.vue";
+import CadastroProfissional from "./CadastroProfissional.vue";
 
 const aba = ref(1);
 
@@ -29,4 +29,4 @@ const mudaAba = (novaAba) => {
 };
 </script>
 
-<style></style>
+<style></style>./CadastroProfissional.vue

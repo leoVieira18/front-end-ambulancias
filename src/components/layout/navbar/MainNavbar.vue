@@ -9,7 +9,7 @@
         <router-link to="/">Início</router-link>
       </li>
       <li class="dropdown">
-        <a href="#" class="dropbtn">Solicitar Ambulância</a>
+        <a href="/solicitarVagaZero" class="dropbtn">Solicitar Ambulância</a>
         <div class="dropdown-content">
           <router-link to="/solicitarVagaZero">Vaga Zero</router-link>
           <router-link to="/solicitarAgendamento">Agendamento</router-link>
@@ -25,19 +25,30 @@
         <router-link to="/naoautorizado">Acompanhamento</router-link>
       </li>
       <li class="dropdown">
-        <a href="#" class="dropbtn">Cadastro</a>
+        <a class="dropbtn">Cadastro</a>
         <div class="dropdown-content">
           <router-link to="/cadastro">Ambulância</router-link>
-          <router-link to="#">Equipe</router-link>
-          <router-link to="#">Motorista</router-link>
-          <router-link to="#">Desbloquear Solicitação</router-link>
+          <router-link to="/cadastro/equipe">Equipe</router-link>
+          <router-link to="/cadastro/motorista">Motorista</router-link>
+          <router-link to="/cadastro/desbloquear">Desbloquear Solicitação</router-link>
         </div>
       </li>
-      <li>
-        <router-link to="/naoautorizado">Histórico</router-link>
+      <li class="dropdown">
+        <a class="dropbtn">Relatórios</a>
+        <div class="dropdown-content">
+          <router-link to="/naoautorizado">Indicadores CTA</router-link>
+          <router-link to="/naoautorizado">Vaga Zero - Técnico</router-link>
+          <router-link to="/naoautorizado">Vaga Zero - Administrativo</router-link>
+          <router-link to="/naoautorizado">Vaga Zero - Recusas</router-link>
+          <router-link to="/naoautorizado">Vaga Zero - Dashboards</router-link>
+          <router-link to="/naoautorizado">Pesquisa de Satisfação</router-link>
+        </div>
       </li>
-      <li>
-        <router-link to="/naoautorizado">Relatórios</router-link>
+      <li class="dropdown">
+        <a class="dropbtn">Histórico</a>
+        <router-link to="/naoautorizado">Histórico - Vaga-Zero</router-link>
+        <router-link to="/naoautorizado">Histórico Agendamento</router-link>
+        <router-link to="/naoautorizado">Histórico Simplificado</router-link>
       </li>
       <li>
         <router-link to="/naoautorizado">Suporte</router-link>
