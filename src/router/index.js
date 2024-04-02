@@ -65,6 +65,16 @@ const router = createRouter({
       component: () => import('@/components/cadastro/desbloquear/DesbloquearSolicitacao.vue'),
     },
     {
+      path: '/acompanhar/acompanharSolicitacao',
+      name: 'acompanharSolicitacao',
+      component: () => import('@/components/acompanhar/acompanharSolicitacao.vue'),
+    },
+    {
+      path: '/acompanhar/acompanharRemocoes',
+      name: 'acompanharRemocoes',
+      component: () => import('@/components/acompanhar/desbloquear/acompanharRemocoes.vue'),
+    },
+    {
       path: '/naoautorizado',
       name: 'naoautorizado',
       component: () => import('@/components/NaoAutorizado.vue'),
