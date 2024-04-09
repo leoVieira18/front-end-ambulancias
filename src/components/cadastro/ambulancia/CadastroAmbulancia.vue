@@ -1,5 +1,6 @@
 <template>
     <div class="col-md-3 d-flex flex-column p-4">
+
         <div>
             <h4 class="mb-3"><strong>Dados do profissional</strong></h4>
         </div>
@@ -13,22 +14,34 @@
         </div>
         <div>
             <label for="empresa" class="form-label">Empresa: </label>
-            <input type="text" class="form-control mb-3" name="empresa" id="empresa">
-        </div>
-        <div>
-            <label for="tipo" class="form-label">Tipo de Ambulância</label>
-            <select name="tipo" class="form-select mb-3" id="tipo">
-                <option value="1">BASICA</option>
-                <option value="1">UTI</option>
-                <option value="1">UTI NEOPED</option>
+            <select class="form-select mb-3" id="empresa" v-model="idEmpresaAmbulancia">
+                <option selected disabled value="">
+                    Selecione
+                </option>
+                <option value="1">Tuise</option>
+                <option value="2">Vida</option>
+                <option value="3">Third</option>
             </select>
         </div>
         <div>
-            <label for="status">Status ambulância</label>
-            <select name="status" class="form-select mb-3" id="status">
-                <option value="1">BASICA</option>
-                <option value="1">UTI</option>
-                <option value="1">UTI NEOPED</option>
+            <label for="tipo" class="form-label">Tipo de Ambulância</label>
+            <select class="form-select mb-3" v-model="idTipoAmbulanciaSolicitacao">
+                <option disabled value="">
+                    Selecione
+                </option>
+                <option v-for="( option, index ) in  selects.TipoAmbulancia " :value="option.id" :key="index">
+                    {{ option.tipo }}
+                </option>
+            </select>
+        </div>
+        <div>
+            <label for="status" class="form-label">Status ambulância</label>
+            <select class="form-select mb-3" id="status" v-model="statusAmbulancia">
+                <option selected disabled value="">
+                    Selecione
+                </option>
+                <option value="1">Disponível</option>
+                <option value="0">Inoperante</option>
             </select>
         </div>
         <div>
@@ -41,6 +54,16 @@
 </template>
 
 <script setup>
+import { computed, ref } from "vue";
+import { useBaseStore } from "@/stores/base";
+
+const baseStore = useBaseStore();
+const selects = computed(() => baseStore.selects);
+
+const idTipoAmbulanciaSolicitacao = ref("");
+const idEmpresaAmbulancia = ref("");
+const statusAmbulancia = ref("");
+
 </script>
 
 <style>

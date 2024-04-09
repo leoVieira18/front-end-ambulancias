@@ -13,74 +13,10 @@ const baseStore = useBaseStore();
 
 export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
     state: () => ({
-        id: '',
-        cnesSolicitante: '',
-        pa: '',
-        fr: '',
-        fc: '',
-        peso: '',
-        glasgowValor: '',
-        temp: '',
-        classificacaoRisco: '',
-        testeAntigeno: '',
-        historico: '',
-        hipoteseDiagnostica: '',
-        observacao: '',
-        dhSolicitacao: '',
-        cpfSolicitante: '',
-        cid10: '',
-        paciente: {
-            id: '',
-            nome: '',
-            sexo: '',
-            idade: '',
-            justificativa: '',
-            idSolicitacao: '',
-            idSMS: '',
-            iddMeses: '',
-            cpfPaciente: ''
-        },
-        tipo_ambulancia: {
-            id: '',
-            tipo: ''
-        },
-        unidade_solicitante: {
-            COD_UB: '',
-            DIST_SANIT: '',
-            NOME_FANTA: '',
-            LAT: '',
-            LNG: ''
-        },
-        tipo_urgencia: {
-            id: '',
-            descricao: '',
-            sexo: '',
-            idadeMin: ''
-        },
-        status_sol: {
-            cod: '',
-            descricao: ''
-        },
-        regulacao: [
-            {
-                id: '',
-                idSolicitacao: '',
-                cnesExecutante: '',
-                cpfProfissional: '',
-                idEquipe: '',
-                dhRegulacao: '',
-                unidade_executante: {
-                    COD_UB: '',
-                    NOME_FANTA: '',
-                    DIST_SANIT: '',
-                    LAT: '',
-                    LNG: ''
-                }
-            }
-        ],
-        selects: {
-            Lista: [],
-        }
+        idTipoAmbulancia: '',
+        frota: '',
+        placa: '',
+        idEmpresaAmbulancia: '',
     }),
     actions: {
         async getLista(param) {

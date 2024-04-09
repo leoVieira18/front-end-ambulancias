@@ -93,7 +93,8 @@
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+            <img class="iconeLiberar" @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}

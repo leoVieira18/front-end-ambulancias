@@ -50,20 +50,20 @@
             }"> -->
             <tbody>
                 <tr>
-                    <td class="text-center">1</td>
-                    <td class="text-center">2</td>
-                    <td class="text-center">3</td>
-                    <td class="text-center">4</td>
-                    <td class="text-center">5</td>
-                    <td class="text-center">6</td>
-                    <td class="text-center">7</td>
-                    <td class="text-center">8</td>
-                    <td class="text-center">9</td>
-                    <td class="text-center">10</td>
-                    <td class="text-center">11</td>
-                    <td class="text-center">12</td>
-                    <td class="text-center">13</td>
-                    <td class="text-center">14</td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
 
                 </tr>
             </tbody>

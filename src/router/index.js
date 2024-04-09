@@ -40,11 +40,6 @@ const router = createRouter({
       component: () => import('@/components/solicitarAmbulancia/SolicitarAmbulancia.vue'),
     },
     {
-      path: '/cadastro',
-      name: 'cadastro',
-      component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
-    },
-    {
       path: '/cadastro/equipe',
       name: 'equipe',
       component: () => import('@/components/cadastro/equipe/Equipe.vue'),
@@ -67,12 +62,12 @@ const router = createRouter({
     {
       path: '/acompanhar/acompanharSolicitacao',
       name: 'acompanharSolicitacao',
-      component: () => import('@/components/acompanhar/acompanharSolicitacao.vue'),
+      component: () => import('@/components/acompanhar/AcompanharSolicitacao.vue'),
     },
     {
       path: '/acompanhar/acompanharRemocoes',
       name: 'acompanharRemocoes',
-      component: () => import('@/components/acompanhar/desbloquear/acompanharRemocoes.vue'),
+      component: () => import('@/components/acompanhar/AcompanharRemocao.vue'),
     },
     {
       path: '/naoautorizado',
