@@ -3,39 +3,47 @@
         <table class="table table-vaga-zero">
             <thead>
                 <tr>
-                    <th scope="col" class="text-center">ID</th>
                     <th scope="col" class="text-center">Nome</th>
                     <th scope="col" class="text-center">CPF</th>
-                    <th scope="col" class="text-center">RH</th>
-                    <th scope="col" class="text-center">Telefone Celular</th>
-                    <th scope="col" class="text-center">Data de Nascimento</th>
-                    <th scope="col" class="text-center">Número da CNH</th>
+                    <th scope="col" class="text-center">CRM</th>
+                    <th scope="col" class="text-center">COREN</th>
+                    <th scope="col" class="text-center">CNH</th>
+                    <th style="width: 15%" scope="col" class="text-center">Telefone Celular</th>
+                    <th style="width: 15%" scope="col" class="text-center">Cargo</th>
                     <th scope="col" class="text-center">Ações</th>
                 </tr>
             </thead>
 
             <tbody>
                 <tr>
-                    <td class="text-center">1236</td>
-                    <td class="text-center">ACHILLES GOMES DE ALMEIDA </td>
-                    <td class="text-center">533.640.907-34</td>
-                    <td class="text-center">2031194</td>
+                    <td class="text-center">ALEXANDRE MIGLIANI DE CASTRO</td>
+                    <td class="text-center">021.057.967-61</td>
+                    <td class="text-center">52-9855-4</td>
+                    <td class="text-center"></td>
+                    <td class="text-center"></td>
                     <td class="text-center">(21) 99588-7420</td>
-                    <td class="text-center">23/12/1958</td>
-                    <td class="text-center">00015720322</td>
+                    <td class="text-center">MEDICO</td>
                     <td class="text-center"><i class="bi bi-book"></i>  <i class="bi bi-book"></i></td>
                 </tr>
             </tbody>
         </table>
-
+        {{ dados.Lista }}
     </div>
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, computed } from "vue";
+
+import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
+const cadastroProfissionalStore = useCadastroProfissionalStore();
+
+const emits = defineEmits(['mudaAba']);
+const dados = computed(() => cadastroProfissionalStore.selects);
 
 
-onMounted;
+onMounted(() => {
+    cadastroProfissionalStore.getLista("Lista");
+});
 
 </script>
 

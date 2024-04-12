@@ -4,16 +4,18 @@
             <h4 class="mb-3"><strong>Dados do profissional</strong></h4>
         </div>
         <div class="form-row">
-            <label for="frota" class="form-label">Nome</label>
-            <input type="text" class="form-control mb-3" name="frota" id="frota">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control mb-3" v-model="store.profissional.nome" name="nome" id="nome">
         </div>
         <div>
-            <label for="placa" class="form-label">CPF</label>
-            <input type="text" class="form-control mb-3" name="placa" id="placa">
+            <label for="cpf" class="form-label">CPF</label>
+            <input type="text" class="form-control mb-3" v-model="store.profissional.cpfProfissional" name="cpf"
+                id="cpf">
         </div>
         <div>
-            <label for="empresa" class="form-label">Telefone</label>
-            <input type="text" class="form-control mb-3" name="empresa" id="empresa">
+            <label for="telefone" class="form-label">Telefone</label>
+            <input type="text" class="form-control mb-3" v-model="store.profissional.telefone" name="telefone"
+                id="telefone">
         </div>
         <div>
             <label for="tipo" class="form-label">Cargo</label>
@@ -21,14 +23,17 @@
                 <option value="1">Médico(a)</option>
                 <option value="2">Enfermeiro(a)</option>
                 <option value="3">Técnico(a) de Enfermagem</option>
+                <option value="4">Motorista</option>
             </select>
         </div>
         <div>
             <label for="conselho" class="form-label">
                 <span v-if="tipoProfissional == 1">CRM</span>
+                <span v-else-if="tipoProfissional == 4">CNH</span>
                 <span v-else>COREN</span>
             </label>
-            <input type="text" class="form-control mb-3" name="conselho" id="conselho">
+            <input type="text" class="form-control mb-3" v-model="store.profissional.conselho" name="conselho"
+                id="conselho">
         </div>
         <div>
             <button class="btn btn-primary float-end" @click="enviar()">
@@ -40,9 +45,32 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
+
+import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
+
+const store = useCadastroProfissionalStore();
+
+const profissional = computed(() => store.profissional);
 
 const tipoProfissional = ref('1');
+
+const enviar = () => {
+    // v.value.$touch();
+    // if (v.value.$invalid) {
+    //     console.log('inválido');
+    //     scrollToLabel();
+    // } else {
+    let dados = {
+        ...store.profissional,
+    };
+    dados.cpfProfissional = dados.cpfProfissional.replaceAll('.', '').replaceAll('-', '')
+    dados.idOpcaoCargo = tipoProfissional.value
+
+    // console.log(dados);
+    store.salvar(dados);
+    // }
+};
 
 </script>
 

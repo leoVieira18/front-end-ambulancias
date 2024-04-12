@@ -9,7 +9,9 @@
         <router-link to="/">Início</router-link>
       </li>
       <li class="dropdown">
-        <a href="/solicitarVagaZero" class="dropbtn">Solicitar Ambulância</a>
+        <span class="dropbtn">
+          <router-link to="/solicitarVagaZero">Vaga Zero</router-link>
+        </span>
         <div class="dropdown-content">
           <router-link to="/solicitarVagaZero">Vaga Zero</router-link>
           <router-link to="/solicitarAgendamento">Agendamento</router-link>
@@ -33,7 +35,7 @@
         <div class="dropdown-content">
           <router-link to="/cadastro/ambulancia">Ambulância</router-link>
           <router-link to="/cadastro/equipe">Equipe</router-link>
-          <router-link to="/cadastro/motorista">Motorista</router-link>
+          <!-- <router-link to="/cadastro/motorista">Motorista</router-link> -->
           <router-link to="/cadastro/desbloquear">Desbloquear Solicitação</router-link>
         </div>
       </li>

@@ -10,7 +10,6 @@ import axios from '@/axios/axios-api'
 
 const baseStore = useBaseStore();
 
-
 export const useRegulacaoStore = defineStore('regulacao', {
     state: () => ({
         id: '',

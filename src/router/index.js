@@ -49,11 +49,11 @@ const router = createRouter({
       name: 'ambulancia',
       component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
     },
-    {
-      path: '/cadastro/motorista',
-      name: 'motorista',
-      component: () => import('@/components/cadastro/motorista/Motorista.vue'),
-    },
+    // {
+    //   path: '/cadastro/motorista',
+    //   name: 'motorista',
+    //   component: () => import('@/components/cadastro/motorista/Motorista.vue'),
+    // },
     {
       path: '/cadastro/desbloquear',
       name: 'desbloquear',
@@ -77,25 +77,25 @@ const router = createRouter({
   ]
 })
 
-// router.beforeEach((to, from, next) => {
-//   const baseStore = useBaseStore()
+router.beforeEach((to, from, next) => {
+  const baseStore = useBaseStore()
 
-//   axiosRoot.get("publico/controller/listarSessao.php")
-//     .then(resp => {
-//       if (resp.data.status) {
-//         baseStore.usuario = resp.data
+  axiosRoot.get("publico/controller/listarSessao.php")
+    .then(resp => {
+      if (resp.data.status) {
+        baseStore.usuario = resp.data
 
-//         if (resp.data.tipo_unidade == 7 || resp.data.cnes == '5462886' || resp.data.cnes == '7106513') {
-//           baseStore.usuarioGestao = true
-//         }
+        if (resp.data.tipo_unidade == 7 || resp.data.cnes == '5462886' || resp.data.cnes == '7106513') {
+          baseStore.usuarioGestao = true
+        }
 
-//         if (!resp.data.pamb && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
-//         else next()
-//       } else window.location.href = "/login"
-//     })
-//     .catch(e => {
-//       console.log(e.message)
-//     })
-// })
+        if (!resp.data.pamb && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
+        else next()
+      } else window.location.href = "/login"
+    })
+    .catch(e => {
+      console.log(e.message)
+    })
+})
 
 export default router
