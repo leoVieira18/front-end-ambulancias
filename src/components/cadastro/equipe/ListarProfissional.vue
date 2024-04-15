@@ -15,19 +15,27 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td class="text-center">ALEXANDRE MIGLIANI DE CASTRO</td>
-                    <td class="text-center">021.057.967-61</td>
-                    <td class="text-center">52-9855-4</td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center">(21) 99588-7420</td>
-                    <td class="text-center">MEDICO</td>
-                    <td class="text-center"><i class="bi bi-book"></i>  <i class="bi bi-book"></i></td>
+                <tr v-for="(item, index) in dados.Lista" :key="index">
+                    <td class="text-center">{{ item.nome }}</td>
+                    <td class="text-center">{{ item.cpfProfissional }}</td>
+                    <td class="text-center" v-if="item.cargo == 'MEDICO'">{{ item.conselho }}</td>
+                    <td class="text-center" v-else> - </td>
+                    <td class="text-center" v-if="item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'">
+                        {{ item.conselho }}</td>
+                    <td class="text-center" v-else> - </td>
+                    <td class="text-center" v-if="item.cargo == 'MOTORISTA'">{{ item.conselho }}
+                    </td>
+                    <td class="text-center" v-else> - </td>
+                    <td class="text-center">{{ item.telefone }}</td>
+                    <td class="text-center">{{ item.cargo }}</td>
+                    <td class="text-center">
+                        <h5>
+                            <i class="bi bi-pencil-square"></i>  <i class="bi bi-x"></i>
+                        </h5>
+                    </td>
                 </tr>
             </tbody>
         </table>
-        {{ dados.Lista }}
     </div>
 </template>
 

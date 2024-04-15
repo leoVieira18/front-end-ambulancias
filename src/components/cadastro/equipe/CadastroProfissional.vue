@@ -53,6 +53,8 @@ const store = useCadastroProfissionalStore();
 
 const profissional = computed(() => store.profissional);
 
+const emit = defineEmits(['emitAba'])
+
 const tipoProfissional = ref('1');
 
 const enviar = () => {
@@ -69,6 +71,7 @@ const enviar = () => {
 
     // console.log(dados);
     store.salvar(dados);
+    emit('emitAba', 1);
     // }
 };
 

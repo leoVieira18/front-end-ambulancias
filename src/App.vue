@@ -51,6 +51,7 @@ onMounted(() => {
   baseStore.getOpcao("TipoUrgencia");
   baseStore.getOpcao("OpcaoVentilacao");
   baseStore.getOpcao("Unidades");
+  baseStore.getOpcao("EmpresaAmbulancia");
 });
 
 const dados = reactive({

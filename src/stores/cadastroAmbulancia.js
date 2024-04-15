@@ -13,26 +13,14 @@ const baseStore = useBaseStore();
 
 export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
     state: () => ({
-        idTipoAmbulancia: '',
-        frota: '',
-        placa: '',
-        idEmpresaAmbulancia: '',
+        ambulancia: {
+            idTipoAmbulancia: '',
+            frota: '',
+            placa: '',
+            idEmpresaAmbulancia: '',
+        }
     }),
     actions: {
-        async getLista(param) {
-            const baseStore = useBaseStore()
-            baseStore.loading = true
-            baseStore.error = null
-            try {
-                const resp = await axios.get(`/regulacao/get${param}`)
-                baseStore.loading = false
-                this.selects[param] = resp.data
-            }
-            catch (e) {
-                baseStore.loading = false
-                console.error(e.message)
-            }
-        },
         async salvar(payload) {
             const baseStore = useBaseStore()
             baseStore.loading = true
@@ -46,7 +34,7 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
 
 
             try {
-                const resp = await axios.post('solicitacao/inserir', payload, config)
+                const resp = await axios.post('cadambulancia/setambulancia', payload, config)
                 baseStore.loading = false
                 if (resp.data.success) {
                     baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
@@ -62,50 +50,12 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             }
         },
         limpaDados() {
-            this.paciente = {
-                nome: '',
-                sexo: '',
-                idade: '',
-                justificativa: '',
-                cpfPaciente: '',
-                iddMeses: '',
-                idSMS: '',
-            },
-                this.solicitacao = {
-                    cnesSolicitante: baseStore.usuario.cnes,
-                    pa: '',
-                    fr: '',
-                    fc: '',
-                    peso: '',
-                    glasgowValor: '',
-                    temp: '',
-                    classificacaoRisco: '',
-                    idTipoAmbulanciaSolicitacao: '',
-                    idOpcaoProfSolicitacao: '',
-                    historico: '',
-                    hipoteseDiagnostica: '',
-                    observacao: '',
-                    dhSolicitacao: '',
-                    testeAntigeno: '',
-                    idOpcaoVentilacao: '',
-                    idOpcaoTipoUrgencia: '',
-                    idOpcaoIdadeGestacional: '',
-                },
-                this.glasgow = [
-                    {
-                        tipo: 'motora',
-                        idGlasgow: 6,
-                    },
-                    {
-                        tipo: 'verbal',
-                        idGlasgow: 5,
-                    },
-                    {
-                        tipo: 'ocular',
-                        idGlasgow: 4,
-                    },
-                ],
-                this.cpf = ''
+            this.ambulancia = {
+                idTipoAmbulancia: '',
+                frota: '',
+                placa: '',
+                idEmpresaAmbulancia: '',
+            }
         }
     }
 })

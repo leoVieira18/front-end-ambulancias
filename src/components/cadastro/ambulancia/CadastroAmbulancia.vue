@@ -1,31 +1,27 @@
 <template>
     <div class="col-md-3 d-flex flex-column p-4">
-
-        <div>
-            <h4 class="mb-3"><strong>Dados do profissional</strong></h4>
-        </div>
         <div class="form-row">
             <label for="frota" class="form-label">Frota: </label>
-            <input type="text" class="form-control mb-3" name="frota" id="frota">
+            <input type="text" class="form-control mb-3" v-model="store.ambulancia.frota" name="frota" id="frota">
         </div>
         <div>
             <label for="placa" class="form-label">Placa: </label>
-            <input type="text" class="form-control mb-3" name="placa" id="placa">
+            <input type="text" class="form-control mb-3" v-model="store.ambulancia.placa" name="placa" id="placa">
         </div>
         <div>
             <label for="empresa" class="form-label">Empresa: </label>
-            <select class="form-select mb-3" id="empresa" v-model="idEmpresaAmbulancia">
-                <option selected disabled value="">
+            <select class="form-select mb-3" id="empresa" v-model="store.ambulancia.idEmpresaAmbulancia">
+                <option disabled value="">
                     Selecione
                 </option>
-                <option value="1">Tuise</option>
-                <option value="2">Vida</option>
-                <option value="3">Third</option>
+                <option v-for="( option, index ) in  selects.EmpresaAmbulancia " :value="option.id" :key="index">
+                    {{ option.descricao }}
+                </option>
             </select>
         </div>
         <div>
             <label for="tipo" class="form-label">Tipo de Ambulância</label>
-            <select class="form-select mb-3" v-model="idTipoAmbulanciaSolicitacao">
+            <select class="form-select mb-3" v-model="store.ambulancia.idTipoAmbulancia">
                 <option disabled value="">
                     Selecione
                 </option>
@@ -34,7 +30,7 @@
                 </option>
             </select>
         </div>
-        <div>
+        <!-- <div>
             <label for="status" class="form-label">Status ambulância</label>
             <select class="form-select mb-3" id="status" v-model="statusAmbulancia">
                 <option selected disabled value="">
@@ -43,7 +39,7 @@
                 <option value="1">Disponível</option>
                 <option value="0">Inoperante</option>
             </select>
-        </div>
+        </div> -->
         <div>
             <button class="btn btn-primary float-end" @click="enviar()">
                 Cadastrar
@@ -56,13 +52,29 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
+import { useCadastroAmbulanciaStore } from "@/stores/CadastroAmbulancia";
 
 const baseStore = useBaseStore();
+const store = useCadastroAmbulanciaStore();
 const selects = computed(() => baseStore.selects);
+const ambulancia = computed(() => store.ambulancia);
 
-const idTipoAmbulanciaSolicitacao = ref("");
-const idEmpresaAmbulancia = ref("");
-const statusAmbulancia = ref("");
+const emit = defineEmits(['emitAba'])
+
+const enviar = () => {
+    // v.value.$touch();
+    // if (v.value.$invalid) {
+    //     console.log('inválido');
+    //     scrollToLabel();
+    // } else {
+    let dados = {
+        ...store.ambulancia,
+    };
+
+    store.salvar(dados);
+    emit('emitAba', 1);
+    // }
+};
 
 </script>
 

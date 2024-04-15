@@ -8,19 +8,9 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+
 import VagaZero from "./VagaZero.vue";
 
-import { useBaseStore } from "@/stores/base";
-import { useNotificacaoStore } from "@/stores/notificacao";
-import { useRouter } from "vue-router";
-
-const router = useRouter();
-
-const baseStore = useBaseStore();
-const store = useNotificacaoStore();
-
-const etapa = computed(() => store.etapa);
 </script>
 
 <style>

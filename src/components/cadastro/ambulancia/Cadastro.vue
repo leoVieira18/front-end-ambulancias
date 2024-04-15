@@ -16,7 +16,7 @@
         </ul>
 
         <ListarAmbulancia v-if="aba == 1" @mudaAba="mudaAba" />
-        <CadastroAmbulancia v-if="aba == 2" @mudaAba="mudaAba" />
+        <CadastroAmbulancia v-if="aba == 2" @mudaAba="mudaAba" @emitAba="resetAba" />
         <AtualizacaoDiaria v-if="aba == 3" @mudaAba="mudaAba" />
 
     </div>
@@ -33,6 +33,10 @@ const aba = ref(1);
 const mudaAba = (novaAba) => {
     aba.value = novaAba;
 };
+
+const resetAba = () => {
+    aba.value = 1
+}
 </script>
 
 <style></style>

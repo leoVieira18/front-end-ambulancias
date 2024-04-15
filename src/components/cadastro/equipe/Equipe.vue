@@ -12,7 +12,7 @@
         </ul>
 
         <ListarProfissional v-if="aba == 1" @mudaAba="mudaAba" />
-        <CadastroProfissional v-if="aba == 2" @mudaAba="mudaAba" />
+        <CadastroProfissional v-if="aba == 2" @mudaAba="mudaAba" @emitAba="resetAba" />
 
     </div>
 </template>
@@ -27,6 +27,11 @@ const aba = ref(1);
 const mudaAba = (novaAba) => {
     aba.value = novaAba;
 };
+
+const resetAba = () => {
+    aba.value = 1
+}
+
 </script>
 
-<style></style>./CadastroProfissional.vue
+<style></style>
