@@ -18,9 +18,24 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             frota: '',
             placa: '',
             idEmpresaAmbulancia: '',
-        }
+        },
+        Lista: [],
     }),
     actions: {
+        async getLista(param) {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            try {
+                const resp = await axios.get(`/cadambulancia/get${param}`)
+                baseStore.loading = false
+                this.selects[param] = resp.data
+            }
+            catch (e) {
+                baseStore.loading = false
+                console.error(e.message)
+            }
+        },
         async salvar(payload) {
             const baseStore = useBaseStore()
             baseStore.loading = true
