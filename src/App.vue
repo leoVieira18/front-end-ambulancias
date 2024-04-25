@@ -1,20 +1,40 @@
 <template>
   <div id="app-container">
     <Loading v-if="dados.isLoading" />
-    <AppHeader sistema="Sistema de Ambulâncias - Vaga-Zero" :usuario="dados.usuario.nome"
-      :unidade="dados.usuario.unidade" />
+    <AppHeader
+      sistema="Sistema de Ambulâncias - Vaga-Zero"
+      :usuario="dados.usuario.nome"
+      :unidade="dados.usuario.unidade"
+    />
 
     <main id="main-container">
       <router-view />
     </main>
 
-    <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="fechaModalSucesso()" hide-cancel
-      centered no-close-on-backdrop width="320px">
+    <vue-modality
+      ref="modalSucesso"
+      hide-header
+      success
+      ok-title="Fechar"
+      @ok="fechaModalSucesso()"
+      hide-cancel
+      centered
+      no-close-on-backdrop
+      width="320px"
+    >
       <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
     </vue-modality>
 
-    <vue-modality ref="modalErro" hide-header error ok-title="Fechar" @ok="$refs.modalErro.hide()" hide-cancel centered
-      no-close-on-backdrop>
+    <vue-modality
+      ref="modalErro"
+      hide-header
+      error
+      ok-title="Fechar"
+      @ok="$refs.modalErro.hide()"
+      hide-cancel
+      centered
+      no-close-on-backdrop
+    >
       <span v-if="dados.statusAjax">{{ dados.statusAjax.msg }}</span>
     </vue-modality>
 
@@ -24,7 +44,7 @@
 
 <script setup>
 import { onMounted, reactive, ref, watch, computed } from "vue";
-import { useRouter } from 'vue-router'
+import { useRouter } from "vue-router";
 import Loading from "@/components/layout/Loading.vue";
 import AppHeader from "@/components/layout/AppHeader.vue";
 import AppFooter from "@/components/layout/AppFooter.vue";
@@ -35,11 +55,11 @@ const baseStore = useBaseStore();
 const router = useRouter();
 
 const fechaModalSucesso = () => {
-  modalSucesso.value.hide()
+  modalSucesso.value.hide();
   if (dados.statusAjax.rota) {
     router.push(dados.statusAjax.rota);
   }
-}
+};
 
 onMounted(() => {
   console.log("bem-vindo(a) ao console.");
@@ -52,6 +72,7 @@ onMounted(() => {
   baseStore.getOpcao("OpcaoVentilacao");
   baseStore.getOpcao("Unidades");
   baseStore.getOpcao("EmpresaAmbulancia");
+  baseStore.getOpcao("Cid");
 });
 
 const dados = reactive({

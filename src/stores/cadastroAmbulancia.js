@@ -19,7 +19,9 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             placa: '',
             idEmpresaAmbulancia: '',
         },
-        Lista: [],
+        selects: {
+            Lista: []
+        }
     }),
     actions: {
         async getLista(param) {

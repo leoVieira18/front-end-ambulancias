@@ -42,6 +42,10 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             idOpcaoVentilacao: '',
             idOpcaoTipoUrgencia: '',
             idOpcaoIdadeGestacional: '',
+            cid10: '',
+            nomeProfissional: '',
+            conselhoProfissional: '',
+            telefoneProfissional: ''
         },
         glasgow: [
             {
