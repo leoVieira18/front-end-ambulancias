@@ -8,7 +8,9 @@
                     <th scope="col" class="text-center">CRM</th>
                     <th scope="col" class="text-center">COREN</th>
                     <th scope="col" class="text-center">CNH</th>
-                    <th style="width: 15%" scope="col" class="text-center">Telefone Celular</th>
+                    <th style="width: 15%" scope="col" class="text-center">
+                        Telefone Celular
+                    </th>
                     <th style="width: 15%" scope="col" class="text-center">Cargo</th>
                     <th scope="col" class="text-center">Ações</th>
                 </tr>
@@ -55,7 +57,7 @@ import EditarProfissisonal from "./modais/EditarProfissional.vue";
 
 const cadastroProfissionalStore = useCadastroProfissionalStore();
 
-const emits = defineEmits(['mudaAba']);
+// const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroProfissionalStore.selects);
 const editar = ref(null);
 
@@ -88,7 +90,6 @@ const closeModaleditar = () => {
 onMounted(() => {
     cadastroProfissionalStore.getLista("Lista");
 });
-
 </script>
 
 <style>
