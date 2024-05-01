@@ -30,23 +30,59 @@
                     <td class="text-center">{{ item.cargo }}</td>
                     <td class="text-center">
                         <h5>
-                            <i class="bi bi-pencil-square"></i>  <i class="bi bi-x"></i>
+                            <i class="bi bi-pencil-square" style="cursor: pointer;"
+                                @click="openModalEditar(item.id)"></i>
+
+
+                            <i class=" bi bi-x"></i>
                         </h5>
                     </td>
                 </tr>
             </tbody>
         </table>
+
+        <vue-modality class="editar" ref="editar" title="" centered width="55%" hide-footer>
+            <EditarProfissisonal :item="itemSelecionado" @close="closeModaleditar" />
+        </vue-modality>
+
     </div>
 </template>
 
 <script setup>
-import { onMounted, computed } from "vue";
-
+import { ref, onMounted, computed } from "vue";
 import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
+import EditarProfissisonal from "./modais/EditarProfissional.vue";
+
 const cadastroProfissionalStore = useCadastroProfissionalStore();
 
 const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroProfissionalStore.selects);
+const editar = ref(null);
+
+
+
+const itemSelecionado = ref(null);
+
+const openModalEditar = (id) => {
+    if (dados.value && dados.value.Lista) {
+        itemSelecionado.value = null;
+        const item = dados.value.Lista.find((item) => item.id === id);
+        if (item) {
+            itemSelecionado.value = { ...item };
+            editar.value.open();
+        } else {
+            console.error(`Item with id ${id} not found`);
+        }
+    } else {
+        console.error("dados or dados.Lista is undefined");
+    }
+};
+
+const closeModaleditar = () => {
+    console.log('teste');
+    cadastroProfissionalStore.getLista("Lista");
+    editar.value.hide();
+};
 
 
 onMounted(() => {
