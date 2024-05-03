@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -21,16 +18,34 @@
       <tbody>
         <tr v-for="(item, index) in dados.Lista.content" :key="index">
           <td class="text-center">{{ item.empresa }}</td>
-          <td class="text-center">ÁLVARO RAMOS</td>
-          <td class="text-center">MANHÃ</td>
-          <td class="text-center">ROGÉRIO BARBOSA</td>
-          <td class="text-center">Equipe?</td>
+          <td class="text-center" v-if="item.equipe && item.equipe.base">
+            {{ item.equipe.base.sigla }}
+          </td>
+          <td class="text-center" v-else>-</td>
+          <td class="text-center" v-if="item.equipe">
+            {{ item.equipe.turno }}
+          </td>
+          <td class="text-center" v-else>-</td>
+          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
+            {{ item.equipe.profissional.filter(e => e.idOpcaoCargo == 1)[0].nome }}
+          </td>
+          <td class="text-center" v-else>-</td>
+          <td>
+            <div v-if="item.equipe">
+              <div v-for="profissional in item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)"
+                :key="profissional.id">
+                <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
+                {{ profissional.nome }} - {{ profissional.cargo }}
+              </div>
+            </div>
+          </td>
           <td class="text-center">{{ item.frota }}</td>
           <td class="text-center">(21) 96425-8009</td>
           <td class="text-center">{{ item.tipo }}</td>
           <td class="text-center">Status?</td>
         </tr>
       </tbody>
+
     </table>
   </div>
 </template>

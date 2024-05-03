@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -20,19 +17,15 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in dados.Lista" :key="index">
+        <tr v-for="(item, index) in dados.Lista.content" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center" v-if="item.cargo == 'MEDICO'">
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td
-            class="text-center"
-            v-if="
-              item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
-            "
-          >
+          <td class="text-center" v-if="item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
+    ">
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
@@ -44,10 +37,7 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
               <i class="bi bi-x"></i>
             </div>
@@ -56,14 +46,7 @@
       </tbody>
     </table>
 
-    <vue-modality
-      class="editar"
-      ref="editar"
-      title=""
-      centered
-      width="25%"
-      hide-footer
-    >
+    <vue-modality class="editar" ref="editar" title="" centered width="25%" hide-footer>
       <EditarProfissisonal :item="itemSelecionado" @close="closeModaleditar" />
     </vue-modality>
   </div>
@@ -83,9 +66,9 @@ const editar = ref(null);
 const itemSelecionado = ref(null);
 
 const openModalEditar = (id) => {
-  if (dados.value && dados.value.Lista) {
+  if (dados.value && dados.value.Lista.content) {
     itemSelecionado.value = null;
-    const item = dados.value.Lista.find((item) => item.id === id);
+    const item = dados.value.Lista.content.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = { ...item };
       editar.value.open();
