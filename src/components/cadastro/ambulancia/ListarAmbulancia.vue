@@ -1,5 +1,8 @@
 <template>
-  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+  <div
+    class="my-4 p-2"
+    :class="{ 'table-responsive': true, 'table-hover': true }"
+  >
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -26,26 +29,42 @@
             {{ item.equipe.turno }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
-            {{ item.equipe.profissional.filter(e => e.idOpcaoCargo == 1)[0].nome }}
+          <td
+            class="text-center"
+            v-if="item.equipe && item.equipe.profissional"
+          >
+            {{
+              (item.equipe &&
+                item.equipe.profissional &&
+                item.equipe.profissional.find((e) => e.idOpcaoCargo == 1)
+                  ?.nome) ||
+              "-"
+            }}
           </td>
           <td class="text-center" v-else>-</td>
           <td>
             <div v-if="item.equipe">
-              <div v-for="profissional in item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)"
-                :key="profissional.id">
+              <div
+                class="text-center"
+                v-for="profissional in filteredProfissionais(
+                  item.equipe.profissional
+                )"
+                :key="profissional.id"
+              >
                 <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
             </div>
           </td>
           <td class="text-center">{{ item.frota }}</td>
-          <td class="text-center">(21) 96425-8009</td>
+          <td class="text-center" v-if="item.equipe">
+            {{ formatPhoneNumber(item.equipe.telefone) }}
+          </td>
+          <td class="text-center" v-else>-</td>
           <td class="text-center">{{ item.tipo }}</td>
           <td class="text-center">Status?</td>
         </tr>
       </tbody>
-
     </table>
   </div>
 </template>
@@ -58,6 +77,16 @@ const cadastroAmbulanciaStore = useCadastroAmbulanciaStore();
 
 // const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroAmbulanciaStore.selects);
+
+const filteredProfissionais = computed(
+  () => (profissionais) => profissionais.filter((e) => e.idOpcaoCargo != 1)
+);
+
+const formatPhoneNumber = (phoneNumber) => {
+  return phoneNumber
+    .replace(/\D/g, "")
+    .replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+};
 
 onMounted(() => {
   cadastroAmbulanciaStore.getLista("Lista");

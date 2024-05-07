@@ -1,5 +1,8 @@
 <template>
-  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+  <div
+    class="my-4 p-2"
+    :class="{ 'table-responsive': true, 'table-hover': true }"
+  >
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -24,8 +27,12 @@
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td class="text-center" v-if="item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
-    ">
+          <td
+            class="text-center"
+            v-if="
+              item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
+            "
+          >
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
@@ -37,7 +44,10 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
+              <i
+                class="bi bi-pencil-square"
+                @click="openModalEditar(item.id)"
+              ></i>
 
               <i class="bi bi-x"></i>
             </div>
@@ -46,7 +56,15 @@
       </tbody>
     </table>
 
-    <vue-modality class="editar" ref="editar" title="" centered width="25%" hide-footer>
+    <vue-modality
+      class="editar"
+      ref="editar"
+      title=""
+      centered
+      width="25%"
+      hide-footer
+      no-close-on-backdrop
+    >
       <EditarProfissisonal :item="itemSelecionado" @close="closeModaleditar" />
     </vue-modality>
   </div>

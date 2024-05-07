@@ -9,7 +9,7 @@ import {
 import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
 
-import municipios from '@/components/shared/municipios.json'
+// import municipios from '@/components/shared/municipios.json'
 
 export const useNotificacaoStore = defineStore('notificacao', {
     state: () => {

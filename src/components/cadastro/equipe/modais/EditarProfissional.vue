@@ -103,6 +103,7 @@ const enviar = async () => {
     const resp = await axios.post("equipe/editProfissional", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
+      emit("close");
       baseStore.error = {
         status: true,
         msg: `Profissional Editado com sucesso!`,
@@ -117,8 +118,6 @@ const enviar = async () => {
       msg: `Ocorreu um erro ao realizar a edição (${e.message})`,
     };
   }
-  // fechar modal após dar ok no success, não funfou
-  //   emit("close");
 };
 </script>
 
