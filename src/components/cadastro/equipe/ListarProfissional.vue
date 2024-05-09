@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -27,12 +24,9 @@
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td
-            class="text-center"
-            v-if="
-              item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
-            "
-          >
+          <td class="text-center" v-if="
+            item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
+          ">
             {{ item.conselho }}
           </td>
           <td class="text-center" v-else>-</td>
@@ -44,28 +38,28 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
-              <i class="bi bi-x"></i>
+              <i class="bi bi-x" @click="openModalDesativar(item.id)">
+              </i>
             </div>
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality
-      class="editar"
-      ref="editar"
-      title=""
-      centered
-      width="25%"
-      hide-footer
-      no-close-on-backdrop
-    >
-      <EditarProfissisonal :item="itemSelecionado" @close="closeModaleditar" />
+    <vue-modality class="editar" ref="editar" title="" centered width="25%" hide-footer no-close-on-backdrop>
+      <EditarProfissisonal :item="itemSelecionado" @close="closeModalEditar" />
+    </vue-modality>
+
+    <vue-modality class="" ref="desativar" title="" centered @ok="enviar()" @cancel="desativar.hide()"
+      no-close-on-backdrop ok-title="Sim" cancel-title="Não">
+      <div class="text-center mb-3">
+        <span>Tem certeza que deseja desativar este profissional?</span>
+      </div>
+      <div class="text-center">
+        <i class="bi bi-exclamation-triangle"></i>
+      </div>
     </vue-modality>
   </div>
 </template>
@@ -74,12 +68,17 @@
 import { ref, onMounted, computed } from "vue";
 import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
 import EditarProfissisonal from "./modais/EditarProfissional.vue";
+import { useBaseStore } from "@/stores/base";
+import axios from "@/axios/axios-api";
+
+const baseStore = useBaseStore();
 
 const cadastroProfissionalStore = useCadastroProfissionalStore();
 
 // const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroProfissionalStore.selects);
 const editar = ref(null);
+const desativar = ref(null);
 
 const itemSelecionado = ref(null);
 
@@ -98,10 +97,64 @@ const openModalEditar = (id) => {
   }
 };
 
-const closeModaleditar = () => {
-  console.log("teste");
+const openModalDesativar = (id) => {
+  if (dados.value && dados.value.Lista.content) {
+    itemSelecionado.value = null;
+    const item = dados.value.Lista.content.find((item) => item.id === id);
+    if (item) {
+      itemSelecionado.value = { ...item };
+      desativar.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
+};
+
+const enviar = async (id) => {
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+
+  const dados = {
+    id: itemSelecionado.value.id,
+    ativo: itemSelecionado.value.ativo = 0,
+  };
+
+  try {
+    const resp = await axios.post("equipe/editProfissional", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      closeModalDesativar();
+      baseStore.error = {
+        status: true,
+        msg: `Profissional Editado com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a edição (${e.message})`,
+    };
+  }
+};
+
+const closeModalEditar = () => {
   cadastroProfissionalStore.getLista("Lista");
   editar.value.hide();
+};
+
+const closeModalDesativar = () => {
+  cadastroProfissionalStore.getLista("Lista");
+  desativar.value.hide();
 };
 
 onMounted(() => {
@@ -159,6 +212,11 @@ td {
 
 .bi-pencil-square {
   font-size: 27px;
+}
+
+.bi-exclamation-triangle {
+  color: #013a80;
+  font-size: 47px;
 }
 
 .bi-x {

@@ -29,7 +29,7 @@
         <div class="col-sm-9 mb-3">
           <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionada"
             :options="selects.Unidades" trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
-            " :minlength="3" clear-btn list-max-height="190" />
+              " :minlength="3" clear-btn list-max-height="190" />
           <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
         </div>
       </div>
@@ -68,9 +68,9 @@
           <label class="form-label">CPF do Paciente: </label>
           <div class="input-group">
             <input type="text" v-model="store.paciente.cpfPaciente" v-maska data-maska="###.###.###-##" :class="v.cpfPaciente.$error
-            ? 'form-control is-invalid'
-            : 'form-control'
-            " :disabled="cpf == 0" />
+              ? 'form-control is-invalid'
+              : 'form-control'
+              " :disabled="cpf == 0" />
             <div class="input-group-append">
               <button type="button" class="btn btn-primary" @click="store.consultarCadweb">
                 <i class="bi bi-search"></i> Buscar
@@ -139,7 +139,7 @@
         <div v-if="menorUmAno == 1" class="col">
           <input type="text" class="form-control" style="width: 70px;" v-model="store.paciente.iddMeses" v-maska
             data-maska="##" :class="v.iddMeses.$error ? 'form-select is-invalid' : 'form-select'
-            " :disabled="cpf == 1" />
+              " :disabled="cpf == 1" />
         </div>
         <div v-if="menorUmAno == 1" class="col">
           <span>meses</span>
@@ -241,7 +241,7 @@
           <label class="form-label">CID / Diagnóstico</label>
           <vue3-basic-autocomplete v-model="cidSelecionado" :options="selects.Cid" trackby="cid"
             none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
-            " :minlength="3" clear-btn list-max-height="190" />
+              " :minlength="3" clear-btn list-max-height="190" />
         </div>
       </div>
 
@@ -497,7 +497,7 @@ watch(
 watch(
   () => store.paciente.iddMeses,
   (newVal) => {
-    if (newVal > 12) {
+    if (newVal > 11) {
       store.paciente.iddMeses = "";
     }
   },

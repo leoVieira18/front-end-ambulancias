@@ -6,8 +6,7 @@
   <div class="row">
     <div class="col-sm-12 text-center mb-3">
       <h5>
-        <strong>Unidade Solicitante: </strong
-        >{{ props.item.unidade_solicitante.NOME_FANTA }}
+        <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
       </h5>
     </div>
   </div>
@@ -158,37 +157,16 @@
   <div class="row">
     <div class="col">
       Unidade de Destino: 
-      <span
-        v-if="
-          props.item.regulacao.length > 0 &&
-          props.item.regulacao[0].unidade_executante &&
-          props.item.regulacao[0].unidade_executante.NOME_FANTA
-        "
-      >
-        {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}
-      </span>
-      <span v-else> A definir </span>
     </div>
   </div>
   <div class="row mt-3">
     <div class="col-8 text-end">
-      <vue3-basic-autocomplete
-        input-class="form-control"
-        v-model="unidadeSelecionada"
-        :options="selects.UnidadesExecutantes"
-        trackby="NOME_FANTA"
-        none-find="sem resultados"
-        :minlength="3"
-        clear-btn
-        list-max-height="190"
-      />
+      <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
+        :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3" clear-btn
+        list-max-height="190" />
     </div>
     <div class="col-1">
-      <button
-        class="btn btn-primary"
-        @click="changeUnidadeExecutante"
-        :disabled="!unidadeSelecionada"
-      >
+      <button class="btn btn-primary" @click="changeUnidadeExecutante" :disabled="!unidadeSelecionada">
         Alterar
       </button>
     </div>
@@ -209,8 +187,7 @@
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
-      <span
-        ><strong>Tipo de Ambulância: </strong>
+      <span><strong>Tipo de Ambulância: </strong>
         {{ props.item.tipo_ambulancia.tipo }}
       </span>
     </div>
@@ -226,17 +203,9 @@
       <span><strong>Tipo de Urgência:</strong></span>
     </div>
     <div class="col-md-4">
-      <select
-        class="form-select"
-        v-model="tipoUrgenciaSelecionada"
-        @change="changeTipoUrgencia"
-      >
+      <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
         <option value="0" disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          :value="item.id"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
           {{ item.descricao }}
         </option>
       </select>
@@ -377,9 +346,7 @@
       Alterar
     </button>
     <div class="mb-2">
-      <small style="color: red"
-        ><strong>(Somente preencher se houver segunda unidade.)</strong></small
-      >
+      <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
     </div>
     <div class="alert alert-warning py-2">
       <div class="row text-center mb-1">
@@ -394,9 +361,7 @@
   </div>
   <div class="row">
     <div class="col-md-2">
-      <span
-        ><strong>Definição da Regulação pelo médico regulador:</strong></span
-      >
+      <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
     </div>
 
     <div class="col-md-10 mb-3">
@@ -411,11 +376,7 @@
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" selected disabled>Selecione</option>
-        <option
-          v-for="item in selects.TipoUrgencia"
-          :key="item.id"
-          value="item.descricao"
-        >
+        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
           {{ item.descricao }}
         </option>
       </select>
@@ -430,49 +391,39 @@
 
   <div class="row">
     <div class="col-4">
-      <button
-        class="btn btn-warning"
-        @click="setEmRegulacao"
-        style="color: #fff !important"
-      >
+      <button class="btn btn-warning" @click="setEmRegulacao" style="color: #fff !important">
         Em Regulação
       </button>
     </div>
     <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
-      <button class="btn btn-danger me-md-1" @click="setCancelar">
+      <button class="btn btn-danger me-md-1" @click="openModalCancelar">
         Cancelar Solicitação
       </button>
-      <button class="btn btn-primary" @click="autorizarLiberacao">
+      <button class="btn btn-primary" @click="autorizarLiberacao"
+        :disabled="!props.item.regulacao[0]?.unidade_executante">
         Autorizar Liberação
       </button>
     </div>
   </div>
 
-  <vue-modality
-    class="tpAmb"
-    ref="tipoAmbulancia"
-    title="Novo tipo de Ambulância"
-    centered
-    width="28%"
-    ok-title="Salvar"
-    hide-cancel
-    @ok="changeAmbulanceType"
-  >
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
-      <div
-        v-for="option in selects.TipoAmbulancia"
-        :key="option.id"
-        class="form-check form-check-inline"
-      >
-        <input
-          class="form-check-input"
-          type="radio"
-          name="tpAmbulaNew"
-          :value="option"
-          v-model="tipoAmbulanciaSelecionada"
-        />
+      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+          v-model="tipoAmbulanciaSelecionada" />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
+    </div>
+  </vue-modality>
+
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
+    <div class="mb-2">
+      <span>Motivo</span>
+    </div>
+    <div class="text-center">
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
 </template>
@@ -502,7 +453,13 @@ const openModal = () => {
   tipoAmbulancia.value.open();
 };
 
+const openModalCancelar = () => {
+  cancelarSol.value.open();
+};
+
+const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
+const cancelarSol = ref(null);
 
 const changeAmbulanceType = async (payload) => {
   baseStore.loading = true;
@@ -568,6 +525,7 @@ const changeUnidadeExecutante = async () => {
 
     baseStore.loading = false;
     if (resp.data.success) {
+
       baseStore.error = {
         status: true,
         msg: `Solicitação registrada com sucesso!`,
@@ -703,10 +661,12 @@ const setCancelar = async () => {
   };
   const dados = {
     idSolicitacao: props.item.id,
+    justificativa: motivoCancelamento.value
   };
   try {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
+    emit("close");
     if (resp.data.success) {
       baseStore.error = {
         status: true,
@@ -722,14 +682,16 @@ const setCancelar = async () => {
       msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
     };
   }
-  emit("close");
 };
 </script>
 
 <style>
 .tpAmb .vue-modality-dialog {
   max-height: 20vh;
-  /* text-align: center; */
+}
+
+.cancelarSolicitacao .vue-modality-dialog {
+  max-height: 30vh;
 }
 
 .box-sol {

@@ -53,21 +53,21 @@
 
       <tbody>
         <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-        trCancelado: item.status_sol.cod == '0',
-        trAguardando:
-          item.status_sol.cod == '1',
-        trNormal:
-          item.status_sol.cod == '2' ||
-          item.status_sol.cod == '3' ||
-          item.status_sol.cod == '4' ||
-          item.status_sol.cod == '5' ||
-          item.status_sol.cod == '6',
-        trFinalizado:
-          item.status_sol.cod == '7' ||
-          item.status_sol.cod == '9' ||
-          item.status_sol.cod == '10',
-        trEmRegula: item.status_sol.cod == '8',
-      }">
+          trCancelado: item.status_sol.cod == '0',
+          trAguardando:
+            item.status_sol.cod == '1',
+          trNormal:
+            item.status_sol.cod == '2' ||
+            item.status_sol.cod == '3' ||
+            item.status_sol.cod == '4' ||
+            item.status_sol.cod == '5' ||
+            item.status_sol.cod == '6',
+          trFinalizado:
+            item.status_sol.cod == '7' ||
+            item.status_sol.cod == '9' ||
+            item.status_sol.cod == '10',
+          trEmRegula: item.status_sol.cod == '8',
+        }">
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -86,9 +86,9 @@
             </template>
           </td>
           <td v-if="item.status_sol.cod == 1 ||
-        item.status_sol.cod == 2 ||
-        item.status_sol.cod == 7
-        " class="text-center">
+            item.status_sol.cod == 2 ||
+            item.status_sol.cod == 7
+          " class="text-center">
             <img class="iconeLiberar" @click="openModalRegular(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
@@ -124,7 +124,7 @@
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
-    <vue-modality ref="myRef" title="" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
+    <vue-modality ref="myRef" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
       <DadosClinicos />
     </vue-modality>
   </div>
@@ -298,6 +298,7 @@ const toggleFilterFinalizados = () => {
 const toggleFilterStatus = (status) => {
   filterStatus.value = filterStatus.value === status ? null : status;
 
+  filterFinalizados.value = false
   emRegulacaoActive.value = false;
   canceladoActive.value = false;
   finalizadoActive.value = false;

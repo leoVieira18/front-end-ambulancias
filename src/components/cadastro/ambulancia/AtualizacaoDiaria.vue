@@ -21,7 +21,8 @@
                 <tbody>
                     <tr>
                         <td class="text-center">TUISE</td>
-                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"></i></td>
+                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"
+                                style="margin-left: 10px;"></i></td>
                         <i class="fa fa-clock"></i>
                         <td class="text-center"></td>
                         <td class="text-center"></td>
@@ -45,7 +46,8 @@
                     </tr>
                     <tr>
                         <td class="text-center">VIDA</td>
-                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"></i></td>
+                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"
+                                style="margin-left: 10px;"></i></td>
                         <i class="fa fa-clock"></i>
                         <td class="text-center"></td>
                         <td class="text-center"></td>
@@ -69,8 +71,9 @@
                         <td class="text-center"><i class="bi bi-pencil-square"></i></td>
                     </tr>
                     <tr>
-                        <td class="text-center"></td>
-                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"></i></td>
+                        <td class="text-center">LEFE</td>
+                        <td class="text-center" style="width: 8%;">Básica <i class="bi bi-pencil-square"
+                                style="margin-left: 10px;"></i></td>
                         <i class="fa fa-clock"></i>
                         <td class="text-center"></td>
                         <td class="text-center"></td>
@@ -104,6 +107,14 @@
 </script>
 
 <style>
+.bi {
+    cursor: pointer;
+}
+
+.bi-pencil-square {
+    font-size: 23px;
+}
+
 .table-vaga-zero {
     border-collapse: separate;
     border-spacing: 4px;
