@@ -61,6 +61,7 @@
         <i class="bi bi-exclamation-triangle"></i>
       </div>
     </vue-modality>
+    {{ dados }}
   </div>
 </template>
 
@@ -75,7 +76,6 @@ const baseStore = useBaseStore();
 
 const cadastroProfissionalStore = useCadastroProfissionalStore();
 
-// const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroProfissionalStore.selects);
 const editar = ref(null);
 const desativar = ref(null);

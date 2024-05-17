@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -29,10 +26,7 @@
             {{ item.equipe.turno }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td
-            class="text-center"
-            v-if="item.equipe && item.equipe.profissional"
-          >
+          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
             {{
               (item.equipe &&
                 item.equipe.profissional &&
@@ -44,13 +38,9 @@
           <td class="text-center" v-else>-</td>
           <td>
             <div v-if="item.equipe">
-              <div
-                class="text-center"
-                v-for="profissional in filteredProfissionais(
-                  item.equipe.profissional
-                )"
-                :key="profissional.id"
-              >
+              <div class="text-center" v-for="profissional in filteredProfissionais(
+                item.equipe.profissional
+              )" :key="profissional.id">
                 <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
@@ -73,9 +63,9 @@
 import { onMounted, computed } from "vue";
 
 import { useCadastroAmbulanciaStore } from "@/stores/cadastroAmbulancia";
+
 const cadastroAmbulanciaStore = useCadastroAmbulanciaStore();
 
-// const emits = defineEmits(['mudaAba']);
 const dados = computed(() => cadastroAmbulanciaStore.selects);
 
 const filteredProfissionais = computed(
@@ -91,6 +81,7 @@ const formatPhoneNumber = (phoneNumber) => {
 onMounted(() => {
   cadastroAmbulanciaStore.getLista("Lista");
 });
+
 </script>
 
 <style>

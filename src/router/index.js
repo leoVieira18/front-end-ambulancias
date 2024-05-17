@@ -37,7 +37,7 @@ const router = createRouter({
     {
       path: '/solicitarAgendamento',
       name: 'solicitarAgendamento',
-      component: () => import('@/components/solicitarAmbulancia/SolicitarAmbulancia.vue'),
+      component: () => import('@/components/solicitarAmbulancia/SolicitarAgendamento.vue'),
     },
     {
       path: '/cadastro/equipe',

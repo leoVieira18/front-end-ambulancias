@@ -461,7 +461,7 @@ const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
 
-const changeAmbulanceType = async (payload) => {
+const changeAmbulanceType = async () => {
   baseStore.loading = true;
   baseStore.error = null;
 
