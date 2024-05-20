@@ -1,59 +1,210 @@
 <template>
-  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+  <div
+    class="my-4 p-2"
+    :class="{ 'table-responsive': true, 'table-hover': true }"
+  >
     <table class="table table-vaga-zero">
       <thead>
         <tr>
-          <th scope="col" class="text-center">Nome</th>
+          <th style="width: 45%" scope="col" class="text-center">Nome</th>
           <th scope="col" class="text-center">CPF</th>
-          <th scope="col" class="text-center">CRM</th>
           <th scope="col" class="text-center">COREN</th>
-          <th scope="col" class="text-center">CNH</th>
           <th style="width: 15%" scope="col" class="text-center">
             Telefone Celular
           </th>
           <th style="width: 15%" scope="col" class="text-center">Cargo</th>
-          <th scope="col" class="text-center">Ações</th>
+          <th style="width: 8%" scope="col" class="text-center">Ações</th>
         </tr>
       </thead>
 
-      <tbody>
-        <tr v-for="(item, index) in dados.Lista.content" :key="index">
+      <tbody
+        v-if="
+          dados &&
+          dados.Lista &&
+          dados.Lista.content &&
+          dados.Lista.content.tecnico
+        "
+      >
+        <tr v-for="(item, index) in dados.Lista.content.tecnico" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
-          <td class="text-center" v-if="item.cargo == 'MEDICO'">
+          <td class="text-center">
             {{ item.conselho }}
           </td>
-          <td class="text-center" v-else>-</td>
-          <td class="text-center" v-if="
-            item.cargo == 'ENFERMEIRO' || item.cargo == 'TECNICO ENFERMAGEM'
-          ">
-            {{ item.conselho }}
-          </td>
-          <td class="text-center" v-else>-</td>
-          <td class="text-center" v-if="item.cargo == 'MOTORISTA'">
-            {{ item.conselho }}
-          </td>
-          <td class="text-center" v-else>-</td>
           <td class="text-center">{{ item.telefone }}</td>
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
+              <i
+                class="bi bi-pencil-square"
+                @click="openModalEditar(item.id)"
+              ></i>
 
-              <i class="bi bi-x" @click="openModalDesativar(item.id)">
-              </i>
+              <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
             </div>
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="editar" ref="editar" title="" centered width="25%" hide-footer no-close-on-backdrop>
+    <table class="table table-vaga-zero">
+      <thead>
+        <tr>
+          <th style="width: 45%" scope="col" class="text-center">Nome</th>
+          <th scope="col" class="text-center">CPF</th>
+          <th scope="col" class="text-center">CRM</th>
+          <th style="width: 15%" scope="col" class="text-center">
+            Telefone Celular
+          </th>
+          <th style="width: 15%" scope="col" class="text-center">Cargo</th>
+          <th style="width: 8%" scope="col" class="text-center">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody
+        v-if="
+          dados &&
+          dados.Lista &&
+          dados.Lista.content &&
+          dados.Lista.content.medico
+        "
+      >
+        <tr v-for="(item, index) in dados.Lista.content.medico" :key="index">
+          <td class="text-center">{{ item.nome }}</td>
+          <td class="text-center">{{ item.cpfProfissional }}</td>
+          <td class="text-center">
+            {{ item.conselho }}
+          </td>
+          <td class="text-center">{{ item.telefone }}</td>
+          <td class="text-center">{{ item.cargo }}</td>
+          <td class="text-center">
+            <div class="icon-container">
+              <i
+                class="bi bi-pencil-square"
+                @click="openModalEditar(item.id)"
+              ></i>
+
+              <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="table table-vaga-zero">
+      <thead>
+        <tr>
+          <th style="width: 45%" scope="col" class="text-center">Nome</th>
+          <th scope="col" class="text-center">CPF</th>
+          <th scope="col" class="text-center">COREN</th>
+          <th style="width: 15%" scope="col" class="text-center">
+            Telefone Celular
+          </th>
+          <th style="width: 15%" scope="col" class="text-center">Cargo</th>
+          <th style="width: 8%" scope="col" class="text-center">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody
+        v-if="
+          dados &&
+          dados.Lista &&
+          dados.Lista.content &&
+          dados.Lista.content.enfermeiro
+        "
+      >
+        <tr
+          v-for="(item, index) in dados.Lista.content.enfermeiro"
+          :key="index"
+        >
+          <td class="text-center">{{ item.nome }}</td>
+          <td class="text-center">{{ item.cpfProfissional }}</td>
+          <td class="text-center">
+            {{ item.conselho }}
+          </td>
+          <td class="text-center">{{ item.telefone }}</td>
+          <td class="text-center">{{ item.cargo }}</td>
+          <td class="text-center">
+            <div class="icon-container">
+              <i
+                class="bi bi-pencil-square"
+                @click="openModalEditar(item.id)"
+              ></i>
+
+              <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="table table-vaga-zero">
+      <thead>
+        <tr>
+          <th style="width: 45%" scope="col" class="text-center">Nome</th>
+          <th scope="col" class="text-center">CPF</th>
+          <th scope="col" class="text-center">CNH</th>
+          <th style="width: 15%" scope="col" class="text-center">
+            Telefone Celular
+          </th>
+          <th style="width: 15%" scope="col" class="text-center">Cargo</th>
+          <th style="width: 8%" scope="col" class="text-center">Ações</th>
+        </tr>
+      </thead>
+
+      <tbody
+        v-if="
+          dados &&
+          dados.Lista &&
+          dados.Lista.content &&
+          dados.Lista.content.motorista
+        "
+      >
+        <tr v-for="(item, index) in dados.Lista.content.motorista" :key="index">
+          <td class="text-center">{{ item.nome }}</td>
+          <td class="text-center">{{ item.cpfProfissional }}</td>
+          <td class="text-center">
+            {{ item.conselho }}
+          </td>
+          <td class="text-center">{{ item.telefone }}</td>
+          <td class="text-center">{{ item.cargo }}</td>
+          <td class="text-center">
+            <div class="icon-container">
+              <i
+                class="bi bi-pencil-square"
+                @click="openModalEditar(item.id)"
+              ></i>
+
+              <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <vue-modality
+      class="editar"
+      ref="editar"
+      title=""
+      centered
+      width="25%"
+      hide-footer
+      no-close-on-backdrop
+    >
       <EditarProfissisonal :item="itemSelecionado" @close="closeModalEditar" />
     </vue-modality>
 
-    <vue-modality class="" ref="desativar" title="" centered @ok="enviar()" @cancel="desativar.hide()"
-      no-close-on-backdrop ok-title="Sim" cancel-title="Não">
+    <vue-modality
+      class=""
+      ref="desativar"
+      title=""
+      centered
+      @ok="enviar()"
+      @cancel="desativar.hide()"
+      no-close-on-backdrop
+      ok-title="Sim"
+      cancel-title="Não"
+    >
       <div class="text-center mb-3">
         <span>Tem certeza que deseja desativar este profissional?</span>
       </div>
@@ -61,7 +212,6 @@
         <i class="bi bi-exclamation-triangle"></i>
       </div>
     </vue-modality>
-    {{ dados }}
   </div>
 </template>
 
@@ -71,6 +221,10 @@ import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
 import EditarProfissisonal from "./modais/EditarProfissional.vue";
 import { useBaseStore } from "@/stores/base";
 import axios from "@/axios/axios-api";
+
+onMounted(() => {
+  cadastroProfissionalStore.getLista("Lista");
+});
 
 const baseStore = useBaseStore();
 
@@ -83,9 +237,16 @@ const desativar = ref(null);
 const itemSelecionado = ref(null);
 
 const openModalEditar = (id) => {
-  if (dados.value && dados.value.Lista.content) {
+  if (dados.value && dados.value.Lista && dados.value.Lista.content) {
     itemSelecionado.value = null;
-    const item = dados.value.Lista.content.find((item) => item.id === id);
+    let item = null;
+
+    for (const arrayKey in dados.value.Lista.content) {
+      const array = dados.value.Lista.content[arrayKey];
+
+      item = array.find((item) => item.id === id);
+      if (item) break;
+    }
     if (item) {
       itemSelecionado.value = { ...item };
       editar.value.open();
@@ -93,14 +254,21 @@ const openModalEditar = (id) => {
       console.error(`Item with id ${id} not found`);
     }
   } else {
-    console.error("dados or dados.Lista is undefined");
+    console.error("dados, dados.Lista, or dados.Lista.content is undefined");
   }
 };
 
 const openModalDesativar = (id) => {
-  if (dados.value && dados.value.Lista.content) {
+  if (dados.value && dados.value.Lista && dados.value.Lista.content) {
     itemSelecionado.value = null;
-    const item = dados.value.Lista.content.find((item) => item.id === id);
+    let item = null;
+
+    for (const arrayKey in dados.value.Lista.content) {
+      const array = dados.value.Lista.content[arrayKey];
+
+      item = array.find((item) => item.id === id);
+      if (item) break;
+    }
     if (item) {
       itemSelecionado.value = { ...item };
       desativar.value.open();
@@ -108,7 +276,7 @@ const openModalDesativar = (id) => {
       console.error(`Item with id ${id} not found`);
     }
   } else {
-    console.error("dados or dados.Lista is undefined");
+    console.error("dados, dados.Lista, or dados.Lista.content is undefined");
   }
 };
 
@@ -123,7 +291,7 @@ const enviar = async (id) => {
 
   const dados = {
     id: itemSelecionado.value.id,
-    ativo: itemSelecionado.value.ativo = 0,
+    ativo: (itemSelecionado.value.ativo = 0),
   };
 
   try {
@@ -156,10 +324,6 @@ const closeModalDesativar = () => {
   cadastroProfissionalStore.getLista("Lista");
   desativar.value.hide();
 };
-
-onMounted(() => {
-  cadastroProfissionalStore.getLista("Lista");
-});
 </script>
 
 <style>
