@@ -32,6 +32,7 @@ export const useBaseStore = defineStore('base', {
         UnidadesExecutantes: [],
         EmpresaAmbulancia: [],
         Cid: [],
+        base: [],
       }
     }
   },

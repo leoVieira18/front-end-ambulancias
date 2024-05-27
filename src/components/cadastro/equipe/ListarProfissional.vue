@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -17,14 +14,12 @@
         </tr>
       </thead>
 
-      <tbody
-        v-if="
-          dados &&
-          dados.Lista &&
-          dados.Lista.content &&
-          dados.Lista.content.tecnico
-        "
-      >
+      <tbody v-if="
+        dados &&
+        dados.Lista &&
+        dados.Lista.content &&
+        dados.Lista.content.tecnico
+      ">
         <tr v-for="(item, index) in dados.Lista.content.tecnico" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
@@ -35,10 +30,7 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
               <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
             </div>
@@ -61,14 +53,12 @@
         </tr>
       </thead>
 
-      <tbody
-        v-if="
-          dados &&
-          dados.Lista &&
-          dados.Lista.content &&
-          dados.Lista.content.medico
-        "
-      >
+      <tbody v-if="
+        dados &&
+        dados.Lista &&
+        dados.Lista.content &&
+        dados.Lista.content.medico
+      ">
         <tr v-for="(item, index) in dados.Lista.content.medico" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
@@ -79,10 +69,7 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
               <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
             </div>
@@ -105,18 +92,13 @@
         </tr>
       </thead>
 
-      <tbody
-        v-if="
-          dados &&
-          dados.Lista &&
-          dados.Lista.content &&
-          dados.Lista.content.enfermeiro
-        "
-      >
-        <tr
-          v-for="(item, index) in dados.Lista.content.enfermeiro"
-          :key="index"
-        >
+      <tbody v-if="
+        dados &&
+        dados.Lista &&
+        dados.Lista.content &&
+        dados.Lista.content.enfermeiro
+      ">
+        <tr v-for="(item, index) in dados.Lista.content.enfermeiro" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center">
@@ -126,10 +108,7 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
               <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
             </div>
@@ -152,14 +131,12 @@
         </tr>
       </thead>
 
-      <tbody
-        v-if="
-          dados &&
-          dados.Lista &&
-          dados.Lista.content &&
-          dados.Lista.content.motorista
-        "
-      >
+      <tbody v-if="
+        dados &&
+        dados.Lista &&
+        dados.Lista.content &&
+        dados.Lista.content.motorista
+      ">
         <tr v-for="(item, index) in dados.Lista.content.motorista" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
@@ -170,10 +147,7 @@
           <td class="text-center">{{ item.cargo }}</td>
           <td class="text-center">
             <div class="icon-container">
-              <i
-                class="bi bi-pencil-square"
-                @click="openModalEditar(item.id)"
-              ></i>
+              <i class="bi bi-pencil-square" @click="openModalEditar(item.id)"></i>
 
               <i class="bi bi-x" @click="openModalDesativar(item.id)"> </i>
             </div>
@@ -182,29 +156,12 @@
       </tbody>
     </table>
 
-    <vue-modality
-      class="editar"
-      ref="editar"
-      title=""
-      centered
-      width="25%"
-      hide-footer
-      no-close-on-backdrop
-    >
+    <vue-modality class="editar" ref="editar" title="" centered width="25%" hide-footer no-close-on-backdrop>
       <EditarProfissisonal :item="itemSelecionado" @close="closeModalEditar" />
     </vue-modality>
 
-    <vue-modality
-      class=""
-      ref="desativar"
-      title=""
-      centered
-      @ok="enviar()"
-      @cancel="desativar.hide()"
-      no-close-on-backdrop
-      ok-title="Sim"
-      cancel-title="Não"
-    >
+    <vue-modality class="" ref="desativar" title="" centered @ok="enviar()" @cancel="desativar.hide()"
+      no-close-on-backdrop ok-title="Sim" cancel-title="Não">
       <div class="text-center mb-3">
         <span>Tem certeza que deseja desativar este profissional?</span>
       </div>
@@ -244,7 +201,9 @@ const openModalEditar = (id) => {
     for (const arrayKey in dados.value.Lista.content) {
       const array = dados.value.Lista.content[arrayKey];
 
+
       item = array.find((item) => item.id === id);
+      console.log(item);
       if (item) break;
     }
     if (item) {
