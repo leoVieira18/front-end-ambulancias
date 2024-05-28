@@ -1,5 +1,8 @@
 <template>
-  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+  <div
+    class="my-4 p-2"
+    :class="{ 'table-responsive': true, 'table-hover': true }"
+  >
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -26,7 +29,10 @@
             {{ item.equipe.turno }}
           </td>
           <td class="text-center" v-else>-</td>
-          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
+          <td
+            class="text-center"
+            v-if="item.equipe && item.equipe.profissional"
+          >
             {{
               (item.equipe &&
                 item.equipe.profissional &&
@@ -38,16 +44,20 @@
           <td class="text-center" v-else>-</td>
           <td>
             <div v-if="item.equipe">
-              <div class="text-center" v-for="profissional in filteredProfissionais(
-                item.equipe.profissional
-              )" :key="profissional.id">
+              <div
+                class="text-center"
+                v-for="profissional in filteredProfissionais(
+                  item.equipe.profissional
+                )"
+                :key="profissional.id"
+              >
                 <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
             </div>
           </td>
           <td class="text-center">{{ item.frota }}</td>
-          <td class="text-center" v-if="item.equipe">
+          <td class="text-center" v-if="item.equipe && item.equipe.telefone">
             {{ formatPhoneNumber(item.equipe.telefone) }}
           </td>
           <td class="text-center" v-else>-</td>
@@ -81,7 +91,6 @@ const formatPhoneNumber = (phoneNumber) => {
 onMounted(() => {
   cadastroAmbulanciaStore.getLista("Lista");
 });
-
 </script>
 
 <style>
