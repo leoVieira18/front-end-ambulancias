@@ -119,8 +119,8 @@
 
             <td v-else-if="!isNotEditing(index) && item.ativo" class="text-center">
               <template v-if="item.idTipoAmbulancia == 1">
-                <span><strong>Técnico (a)</strong></span>
                 <select class="form-select" v-model="tecnicoSelecionado">
+                  <option value="0" disabled>Técnico (a)</option>
                   <option v-for="(option, i) in dadosProfissional.Lista.content
                     .tecnico" :value="option.id" :key="i">
                     {{ option.nome }}
@@ -131,14 +131,14 @@
                 item.idTipoAmbulancia == 2 || item.idTipoAmbulancia == 3
               ">
                 <select class="form-select mb-2" v-model="enfermeiroSelecionado">
-                  <option value="0">Enfermeiro (a)</option>
+                  <option value="0" disabled>Enfermeiro (a)</option>
                   <option v-for="(option, i) in dadosProfissional.Lista.content
                     .enfermeiro" :value="option.id" :key="i">
                     {{ option.nome }}
                   </option>
                 </select>
                 <select class="form-select" v-model="medicoSelecionado">
-                  <option value="0">Médico (a)</option>
+                  <option value="0" disabled>Médico (a)</option>
                   <option v-for="(option, i) in dadosProfissional.Lista.content
                     .medico" :value="option.id" :key="i">
                     {{ option.nome }}
@@ -146,9 +146,8 @@
                 </select>
               </template>
               <template v-else-if="item.idTipoAmbulancia == 4">
-                <span><strong>Enfermeiro (a)</strong></span>
                 <select class="form-select" v-model="enfermeiroSelecionado">
-                  <option value="0">Enfermeiro (a)</option>
+                  <option value="0" disabled>Enfermeiro (a)</option>
                   <option v-for="(option, i) in dadosProfissional.Lista.content
                     .enfermeiro" :value="option.id" :key="i">
                     {{ option.nome }}
@@ -156,7 +155,12 @@
                 </select>
               </template>
             </td>
-            <td v-else class="text-center">-</td>
+
+            <td v-else class="text-center">
+              <select class="form-select" disabled>
+              </select>
+            </td>
+
 
             <td v-if="!isEditing" class="text-center">
               <i class="bi bi-pencil-square" title="Editar" @click="toggleEditing(index)"></i>
@@ -203,7 +207,7 @@ const dados = computed(() => cadastroAmbulanciaStore.selects);
 const selects = computed(() => baseStore.selects);
 
 onMounted(() => {
-  cadastroAmbulanciaStore.getLista("Lista");
+  // cadastroAmbulanciaStore.getLista("Lista");
   cadastroProfissionalStore.getLista("Lista");
 });
 
@@ -388,22 +392,38 @@ const editarEquipe = async (id) => {
   }
 
   // Prepare data for the request
-  const data = {
-    idAmbulancia: itemSelecionado.value.id,
-    idBase: idBaseSelecionado.value,
-    turno: idTurnoSelecionado.value,
-    telefone: telefoneFrota.value,
-    profissionais: [
-      { idProfissional: motoristaSelecionado.value },
-      { idProfissional: tecnicoSelecionado.value },
-      { idProfissional: enfermeiroSelecionado.value },
-      { idProfissional: medicoSelecionado.value },
-    ],
-  };
+
+  let data;
+
+  if (itemSelecionado.value.ativo) {
+    data = {
+      idAmbulancia: itemSelecionado.value.id,
+      idBase: idBaseSelecionado.value,
+      turno: idTurnoSelecionado.value,
+      telefone: telefoneFrota.value,
+      profissionais: [
+        { idProfissional: motoristaSelecionado.value },
+        { idProfissional: tecnicoSelecionado.value },
+        { idProfissional: enfermeiroSelecionado.value },
+        { idProfissional: medicoSelecionado.value },
+      ],
+    };
+  } else {
+    data = {
+      id: itemSelecionado.value.id,
+      flAtiva: 0
+    }
+  }
 
   try {
     // Send the request to update the team
-    const resp = await axios.post("equipe/setEquipe", data, config);
+    let resp;
+
+    if (itemSelecionado.value.ativo) {
+      resp = await axios.post("equipe/setEquipe", data, config);
+    } else {
+      resp = await axios.post("equipe/updateEquipe", data, config);
+    }
 
     baseStore.loading = false;
 

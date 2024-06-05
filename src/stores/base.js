@@ -33,6 +33,7 @@ export const useBaseStore = defineStore('base', {
         EmpresaAmbulancia: [],
         Cid: [],
         base: [],
+        ListaProfissionais: [],
       }
     }
   },

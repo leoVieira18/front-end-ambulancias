@@ -16,11 +16,11 @@
 
       <tbody v-if="
         dados &&
-        dados.Lista &&
-        dados.Lista.content &&
-        dados.Lista.content.tecnico
+        dados.ListaProfissionais &&
+        dados.ListaProfissionais.content &&
+        dados.ListaProfissionais.content.tecnico
       ">
-        <tr v-for="(item, index) in dados.Lista.content.tecnico" :key="index">
+        <tr v-for="(item, index) in dados.ListaProfissionais.content.tecnico" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center">
@@ -55,11 +55,11 @@
 
       <tbody v-if="
         dados &&
-        dados.Lista &&
-        dados.Lista.content &&
-        dados.Lista.content.medico
+        dados.ListaProfissionais &&
+        dados.ListaProfissionais.content &&
+        dados.ListaProfissionais.content.medico
       ">
-        <tr v-for="(item, index) in dados.Lista.content.medico" :key="index">
+        <tr v-for="(item, index) in dados.ListaProfissionais.content.medico" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center">
@@ -94,11 +94,11 @@
 
       <tbody v-if="
         dados &&
-        dados.Lista &&
-        dados.Lista.content &&
-        dados.Lista.content.enfermeiro
+        dados.ListaProfissionais &&
+        dados.ListaProfissionais.content &&
+        dados.ListaProfissionais.content.enfermeiro
       ">
-        <tr v-for="(item, index) in dados.Lista.content.enfermeiro" :key="index">
+        <tr v-for="(item, index) in dados.ListaProfissionais.content.enfermeiro" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center">
@@ -133,11 +133,11 @@
 
       <tbody v-if="
         dados &&
-        dados.Lista &&
-        dados.Lista.content &&
-        dados.Lista.content.motorista
+        dados.ListaProfissionais &&
+        dados.ListaProfissionais.content &&
+        dados.ListaProfissionais.content.motorista
       ">
-        <tr v-for="(item, index) in dados.Lista.content.motorista" :key="index">
+        <tr v-for="(item, index) in dados.ListaProfissionais.content.motorista" :key="index">
           <td class="text-center">{{ item.nome }}</td>
           <td class="text-center">{{ item.cpfProfissional }}</td>
           <td class="text-center">
@@ -180,7 +180,7 @@ import { useBaseStore } from "@/stores/base";
 import axios from "@/axios/axios-api";
 
 onMounted(() => {
-  cadastroProfissionalStore.getLista("Lista");
+  cadastroProfissionalStore.getLista("ListaProfissionais");
 });
 
 const baseStore = useBaseStore();
@@ -194,12 +194,12 @@ const desativar = ref(null);
 const itemSelecionado = ref(null);
 
 const openModalEditar = (id) => {
-  if (dados.value && dados.value.Lista && dados.value.Lista.content) {
+  if (dados.value && dados.value.ListaProfissionais && dados.value.ListaProfissionais.content) {
     itemSelecionado.value = null;
     let item = null;
 
-    for (const arrayKey in dados.value.Lista.content) {
-      const array = dados.value.Lista.content[arrayKey];
+    for (const arrayKey in dados.value.ListaProfissionais.content) {
+      const array = dados.value.ListaProfissionais.content[arrayKey];
 
 
       item = array.find((item) => item.id === id);
@@ -213,17 +213,17 @@ const openModalEditar = (id) => {
       console.error(`Item with id ${id} not found`);
     }
   } else {
-    console.error("dados, dados.Lista, or dados.Lista.content is undefined");
+    console.error("dados, dados.ListaProfissionais, or dados.ListaProfissionais.content is undefined");
   }
 };
 
 const openModalDesativar = (id) => {
-  if (dados.value && dados.value.Lista && dados.value.Lista.content) {
+  if (dados.value && dados.value.ListaProfissionais && dados.value.ListaProfissionais.content) {
     itemSelecionado.value = null;
     let item = null;
 
-    for (const arrayKey in dados.value.Lista.content) {
-      const array = dados.value.Lista.content[arrayKey];
+    for (const arrayKey in dados.value.ListaProfissionais.content) {
+      const array = dados.value.ListaProfissionais.content[arrayKey];
 
       item = array.find((item) => item.id === id);
       if (item) break;
@@ -235,7 +235,7 @@ const openModalDesativar = (id) => {
       console.error(`Item with id ${id} not found`);
     }
   } else {
-    console.error("dados, dados.Lista, or dados.Lista.content is undefined");
+    console.error("dados, dados.ListaProfissionais, or dados.ListaProfissionais.content is undefined");
   }
 };
 
@@ -275,12 +275,12 @@ const enviar = async (id) => {
 };
 
 const closeModalEditar = () => {
-  cadastroProfissionalStore.getLista("Lista");
+  cadastroProfissionalStore.getLista("ListaProfissionais");
   editar.value.hide();
 };
 
 const closeModalDesativar = () => {
-  cadastroProfissionalStore.getLista("Lista");
+  cadastroProfissionalStore.getLista("ListaProfissionais");
   desativar.value.hide();
 };
 </script>

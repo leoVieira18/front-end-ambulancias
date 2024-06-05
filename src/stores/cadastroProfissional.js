@@ -20,11 +20,12 @@ export const useCadastroProfissionalStore = defineStore('cadastroProfissional', 
             telefone: '',
             conselho: '',
             cpfCadastro: '',
-            ativo: '',
+            // ativo: '',
             cargo: ''
         },
         selects: {
-            Lista: []
+            Lista: [],
+            ListaProfissionais: []
         }
     }),
     actions: {
