@@ -52,22 +52,7 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-          trCancelado: item.status_sol.cod == '0',
-          trAguardando:
-            item.status_sol.cod == '1',
-          trNormal:
-            item.status_sol.cod == '2' ||
-            item.status_sol.cod == '3' ||
-            item.status_sol.cod == '4' ||
-            item.status_sol.cod == '5' ||
-            item.status_sol.cod == '6',
-          trFinalizado:
-            item.status_sol.cod == '7' ||
-            item.status_sol.cod == '9' ||
-            item.status_sol.cod == '10',
-          trEmRegula: item.status_sol.cod == '8',
-        }">
+        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.status_sol.cod)">
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -160,6 +145,16 @@ const openModalRegular = (id) => {
   }
 };
 
+const getStatusClass = (statusCode) => {
+  return {
+    trCancelado: statusCode == '0',
+    trAguardando: statusCode == '1',
+    trNormal: ['2', '3', '4', '5', '6'].includes(statusCode),
+    trFinalizado: ['7', '9', '10'].includes(statusCode),
+    trEmRegula: statusCode == '8',
+  };
+};
+
 const closeModalRegular = () => {
   regulacaoStore.getLista("Lista");
   regular.value.hide();
@@ -247,9 +242,9 @@ const filteredDados = computed(() => {
     filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
   } else if (filterStatus.value === 0) {
     filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
-  } else if (filterFinalizados.value) {
+  } else if (filterFinalizados.value === true) {
     filteredData = filteredData.filter((item) =>
-      ["7", "9", "10"].includes(item.status_sol.cod)
+      [7, 9, 10].includes(item.status_sol.cod)
     );
   } else {
     filteredData = filteredData.filter(

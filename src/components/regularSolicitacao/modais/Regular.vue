@@ -400,7 +400,7 @@
         Cancelar Solicitação
       </button>
       <button class="btn btn-primary" @click="autorizarLiberacao"
-        :disabled="!props.item.regulacao[0]?.unidade_executante">
+        :disabled="!props.item.regulacao[0]?.unidade_executante && !unidadeSelecionada">
         Autorizar Liberação
       </button>
     </div>
@@ -634,9 +634,10 @@ const setEmRegulacao = async () => {
     const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
+      emit("close");
       baseStore.error = {
         status: true,
-        msg: `Solicitação cancelada com sucesso!`,
+        msg: `Solicitação regulada com sucesso!`,
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -645,10 +646,10 @@ const setEmRegulacao = async () => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a regulação (${e.message})`,
     };
   }
-  emit("close");
+  // emit("close");
 };
 
 const setCancelar = async () => {
@@ -720,23 +721,5 @@ const setCancelar = async () => {
 .label-clinico {
   color: #000;
   font-weight: 600;
-}
-
-.linha-azul-1 {
-  position: absolute;
-  top: 125px;
-  left: 53px;
-  width: 39px;
-  height: 20px;
-  background-color: #004980;
-}
-
-.linha-azul-2 {
-  position: absolute;
-  top: 202px;
-  left: 58px;
-  width: 35px;
-  height: 20px;
-  background-color: #004980;
 }
 </style>

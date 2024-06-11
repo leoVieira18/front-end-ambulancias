@@ -13,11 +13,11 @@
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td class="text-center">598419</td>
-                        <td class="text-center">ANDRESSA CRISTINA OLIVEIRA DE LIMA</td>
-                        <td class="text-center">MAURICIO RAMOS PEREIRA</td>
-                        <td class="text-center">AMBULÂNCIA LIBERADA PELO DESTINO</td>
+                    <tr v-for="(item, index) in dados.ListaBloqueio.content" :key="index">
+                        <td class="text-center">{{ item.idSolicitacao }}</td>
+                        <td class="text-center">{{ item.solicitacao.paciente.nome }}</td>
+                        <td class="text-center">{{ item.nomeProfissional }}</td>
+                        <td class="text-center">{{ getStatusLabel(item.solicitacao.statusSolicitacao) }}</td>
                         <td class="text-center"><button type="button" class="btn btn-danger">Desbloquear</button>
                         </td>
                     </tr>
@@ -28,6 +28,44 @@
 </template>
 
 <script setup>
+import { onMounted, computed } from "vue";
+
+import { useCadastroAmbulanciaStore } from "@/stores/cadastroAmbulancia";
+
+const cadastroAmbulanciaStore = useCadastroAmbulanciaStore();
+
+const dados = computed(() => cadastroAmbulanciaStore.selects);
+
+onMounted(() => {
+    cadastroAmbulanciaStore.getListaBloqueio("ListaBloqueio");
+});
+
+const getStatusLabel = (cod) => {
+    switch (cod) {
+        case 0:
+            return "Cancelado";
+        case 1:
+            return "Aguardando Liberação";
+        case 2:
+            return "Aguardando disparo";
+        case 3:
+            return "Caminho da Solicitante";
+        case 4:
+            return "Parada na solicitante";
+        case 5:
+            return "Caminho da Executante";
+        case 6:
+            return "Parada na Executante";
+        case 7:
+            return "Finalizado";
+        case 8:
+            return "Em Regulação";
+        case 9:
+            return "Ambulância própria";
+        default:
+            return "Unknown";
+    }
+};
 
 </script>
 

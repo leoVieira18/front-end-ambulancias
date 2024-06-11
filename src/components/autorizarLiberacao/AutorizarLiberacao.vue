@@ -30,7 +30,6 @@ import Hoje from "./Hoje.vue";
 const aba = ref(1);
 
 const mudaAba = (v) => {
-  console.log("ok");
   data.aba = v;
 };
 </script>

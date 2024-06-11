@@ -7,25 +7,25 @@
 
             <div class="row mb-4">
                 <div class="col-md-3">
-                    <strong>Hora da Solicitação:</strong> 15:33:26
+                    <strong>Hora da Solicitação:</strong> {{ formatTime }}
                 </div>
                 <div class="col-md-8">
-                    <strong>Unidade:</strong> SMS CF OTTO ALVES DE CARVALHO - AP 40
+                    <strong>Unidade:</strong> {{ props.item.unidade_solicitante.NOME_FANTA }}
                 </div>
+                <!-- Formatar CAP -->
                 <div class="col-md-1">
-                    <strong>AP:</strong> 4.0
+                    <strong>AP:</strong> {{ formatCAP(props.item.unidade_solicitante.DIST_SANIT) }}
                 </div>
             </div>
             <div class="row mb-4">
                 <div class="col-md-7">
-                    <strong>Profissional Solicitante:</strong> MEDICO - JOAO PEDRO MACIEL
+                    <strong>Profissional Solicitante:</strong> {{ props.item.nomeProfissional }}
                 </div>
                 <div class="col-md-3">
-                    <strong>Código do Conselho:</strong> 5201107437
-                    <!-- Avaliar o uso de condicionais para CRM, COREN, CRO -->
+                    <strong>Código do Conselho:</strong> {{ props.item.conselhoProfissional }}
                 </div>
                 <div class="col-md-2">
-                    <strong>Tel:</strong> (21) 9800-75618
+                    <strong>Tel:</strong> {{ formatPhoneNumber(props.item.telefoneProfissional) }}
                 </div>
             </div>
 
@@ -34,13 +34,19 @@
             <h5 class="mb-4"><strong>Dados do Paciente</strong></h5>
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <strong>Nome do Paciente:</strong> MARIA DA SILVA VIEIRA
+                    <strong>Nome do Paciente:</strong> {{ props.item.paciente.nome }}
                 </div>
                 <div class="col">
-                    <strong>CPF:</strong> 07845883336
+                    <strong>CPF:</strong> {{ formatCPF(props.item.paciente.cpfPaciente) }}
                 </div>
-                <div class="col">
-                    <strong>Idade:</strong> 24 Anos
+                <div v-if="props.item.paciente.idade" class="col">
+                    <strong>Idade:</strong> {{ props.item.paciente.idade }} Anos
+                </div>
+                <div v-else-if="props.item.paciente.iddMeses == '0'" class="col">
+                    <strong>Idade:</strong> Menos de 1 Mês
+                </div>
+                <div v-else class="col">
+                    <strong>Idade:</strong> {{ props.item.paciente.idade }} Meses
                 </div>
             </div>
             <div class="row mb-3">
@@ -48,29 +54,23 @@
                     <strong>Idade Gestacional:</strong> > 35 semanas
                 </div>
                 <div class="col">
-                    <strong>Classificação de risco:</strong> Urgencia
+                    <strong>Classificação de risco:</strong> {{ props.item.classificacaoRisco }}
                 </div>
                 <div class="col">
-                    <strong>Tipo de Urgência:</strong> Obstetrica
+                    <strong>Tipo de Urgência:</strong> {{ props.item.tipoUrgencia }}
                 </div>
             </div>
             <div class="row mb-3">
                 <div class="col-md-12">
-                    <strong>CID Diagnostico:</strong> O13 - HIPERTENSAO GESTACIONAL [INDUZIDA PELA GRAVIDEZ] SEM
-                    PROTEINURIA SIGNIFICATIVA
+                    <strong>CID Diagnostico:</strong> {{ props.item.cid10 }}
                 </div>
             </div>
 
             <hr>
 
-            <!-- considerar componentizar up and down -->
-
             <div class="row mb-3">
                 <div class="col-md-3">
-                    <span><strong>Tipo de Ambulância: </strong>
-                        <!-- {{ props.item.tipo_ambulancia.tipo }} -->
-                        BASICA
-                    </span>
+                    <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
                 </div>
                 <div class="col-md-3">
                     <button class="btn btn-primary me-md-1" @click="openModal">
@@ -81,13 +81,10 @@
 
             <div class="row mb-3">
                 <div class="col-md-3">
-                    <span><strong>Frota: </strong>
-                        <!-- {{ props.item.tipo_ambulancia.tipo }} -->
-                        CEGONHA CARIOCA
-                    </span>
+                    <strong>Número da Frota: </strong>
                 </div>
                 <div class="col-md-3">
-
+                    <!-- getListaAmbulancia/Equipe -->
                     <select class="form-select" id="slcFrota">
                         <option value="0" disabled selected>Selecione a ambulância</option>
                         <option value="FLA2648">601</option>
@@ -130,16 +127,18 @@
                         <option value="SRI0D15">639</option>
                         <option value="sri0d16">640</option>
                         <option value="RKS0D88">643</option>
-                        <option value=" LTU6J5">644</option>
+                        <option value="LTU6J5">644</option>
                         <option value="0000001">645</option>
                     </select>
 
                 </div>
             </div>
 
+            <!-- v-if com table equipe ? -->
+
             <div class="row mb-3">
                 <div class="col">
-                    <strong>Unidade de Destino: </strong> SMS HOSPITAL MUNICIPAL MIGUEL COUTO AP 21
+                    <strong>Unidade de Destino: </strong> {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}
                 </div>
             </div>
 
@@ -149,9 +148,9 @@
                 </div>
                 <div class="col-2">
                     <div class="input-tempo-estimado input-group">
-                        <input type="text" class="form-control" id="fc" />
+                        <input type="text" class="form-control" id="etaSolicitante" />
                         <div class="input-group-append">
-                            <span class="input-group-text" id="basic-addon2">min</span>
+                            <span class="input-group-text" id="minEtaSolicitante">min</span>
                         </div>
                     </div>
                 </div>
@@ -159,7 +158,7 @@
                     <strong>Alterar DATA e HORA de Liberação?</strong>
                 </div>
                 <div class="col-md-1">
-                    <button class="btn btn-primary me-md-1" @click="openModal">
+                    <button class="btn btn-primary" @click="openModal">
                         Alterar
                     </button>
                 </div>
@@ -168,14 +167,131 @@
             <hr>
 
             <div class="d-flex justify-content-between">
-                <button class="btn btn-danger">Cancelar Solicitação</button>
-                <button class="btn btn-primary">Autorizar Liberação</button>
+                <button class="btn btn-danger" @click="openModalCancelar">Cancelar Solicitação</button>
+                <button class="btn btn-primary" @click="setDisparo">Autorizar Liberação</button>
             </div>
         </div>
+
+        <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+            width="38%" ok-title="Confirmar" @ok="setCancelar">
+            <div class="mb-2">
+                <span>Motivo</span>
+            </div>
+            <div class="text-center">
+                <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
+            </div>
+        </vue-modality>
+
     </div>
 </template>
 
 <script setup>
+import { ref, computed } from 'vue';
+import { useBaseStore } from "@/stores/base";
+import axios from "@/axios/axios-api";
+
+const baseStore = useBaseStore();
+
+const props = defineProps(["item"]);
+const emit = defineEmits(["close"]);
+
+const motivoCancelamento = ref(null);
+const cancelarSol = ref(null);
+
+const formatTime = computed(() => {
+    const time = new Date(props.item.dhSolicitacao);
+    return time.toLocaleTimeString()
+
+})
+
+const setDisparo = async () => {
+    baseStore.loading = true;
+    baseStore.error = null;
+    const config = {
+        headers: {
+            Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+        },
+    };
+
+    const dados = {
+        idRegulacao: props.item.regulacao[0].id,
+        idEquipe: 5
+    };
+    try {
+        const resp = await axios.post("disparo/setDisparo", dados, config);
+        baseStore.loading = false;
+        if (resp.data.success) {
+            emit("close");
+            baseStore.error = {
+                status: true,
+                msg: `Solicitação Disparada com sucesso!`,
+            };
+        } else {
+            baseStore.error = { status: false, msg: resp.data.content };
+        }
+    } catch (e) {
+        baseStore.loading = false;
+        baseStore.error = {
+            status: false,
+            msg: `Ocorreu um erro ao realizar o disparo (${e.message})`,
+        };
+    }
+};
+
+const setCancelar = async () => {
+    baseStore.loading = true;
+    baseStore.error = null;
+    const config = {
+        headers: {
+            Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+        },
+    };
+    const dados = {
+        idSolicitacao: props.item.id,
+        justificativa: motivoCancelamento.value
+    };
+    try {
+        const resp = await axios.post("solicitacao/setCancelar", dados, config);
+        baseStore.loading = false;
+        emit("close");
+        if (resp.data.success) {
+            baseStore.error = {
+                status: true,
+                msg: `Solicitação cancelada com sucesso!`,
+            };
+        } else {
+            baseStore.error = { status: false, msg: resp.data.content };
+        }
+    } catch (e) {
+        baseStore.loading = false;
+        baseStore.error = {
+            status: false,
+            msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+        };
+    }
+};
+
+const openModalCancelar = () => {
+    cancelarSol.value.open();
+};
+
+const formatPhoneNumber = (phoneNumber) => {
+    return phoneNumber
+        .replace(/\D/g, "")
+        .replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+};
+
+const formatCAP = (cap) => {
+    return cap
+        .replace(/\D/g, "")
+        .replace(/^(\d{1})(\d{1})$/, "$1.$2");
+};
+
+const formatCPF = (cpf) => {
+    return cpf
+        .replace(/\D/g, "")
+        .replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
+};
 
 </script>
 
@@ -188,5 +304,9 @@ h2 {
 .input-tempo-estimado {
     width: 67%;
     left: -37px;
+}
+
+.cancelarSolicitacao .vue-modality-dialog {
+    max-height: 30vh;
 }
 </style>

@@ -90,7 +90,6 @@ export const useDisparoStore = defineStore('disparo', {
             baseStore.error = null
             try {
                 const resp = await axios.get(`/disparo/get${param}`)
-                console.log('MAaa Oiii!');
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }

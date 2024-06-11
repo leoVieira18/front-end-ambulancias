@@ -334,7 +334,7 @@ const dadosAmbulancia = [
 
 .linha-azul-1 {
     position: absolute;
-    top: 125px;
+    top: 150px;
     left: 53px;
     width: 39px;
     height: 20px;
@@ -343,7 +343,7 @@ const dadosAmbulancia = [
 
 .linha-azul-2 {
     position: absolute;
-    top: 202px;
+    top: 225px;
     left: 58px;
     width: 35px;
     height: 20px;

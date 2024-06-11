@@ -47,21 +47,21 @@
 
       <tbody>
         <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-        trCancelado: item.status_sol.cod == '0',
-        trAguardando:
-          item.status_sol.cod == '2',
-        trNormal:
-          item.status_sol.cod == '1' ||
-          item.status_sol.cod == '3' ||
-          item.status_sol.cod == '4' ||
-          item.status_sol.cod == '5' ||
-          item.status_sol.cod == '6',
-        trFinalizado:
-          item.status_sol.cod == '7' ||
-          item.status_sol.cod == '9' ||
-          item.status_sol.cod == '10',
-        trEmRegula: item.status_sol.cod == '8',
-      }">
+          trCancelado: item.status_sol.cod == '0',
+          trAguardando:
+            item.status_sol.cod == '2',
+          trNormal:
+            item.status_sol.cod == '1' ||
+            item.status_sol.cod == '3' ||
+            item.status_sol.cod == '4' ||
+            item.status_sol.cod == '5' ||
+            item.status_sol.cod == '6',
+          trFinalizado:
+            item.status_sol.cod == '7' ||
+            item.status_sol.cod == '9' ||
+            item.status_sol.cod == '10',
+          trEmRegula: item.status_sol.cod == '8',
+        }">
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -79,9 +79,9 @@
             </template>
           </td>
           <td v-if="item.status_sol.cod == 1 ||
-        item.status_sol.cod == 2 ||
-        item.status_sol.cod == 7
-        " class="text-center">
+            item.status_sol.cod == 2 ||
+            item.status_sol.cod == 7
+          " class="text-center">
             <img class="iconeLiberar" @click="openModalDisparar(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
@@ -152,6 +152,11 @@ const countFinalizados = computed(
       (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
     ).length
 );
+
+const closeModalDisparar = () => {
+  disparoStore.getLista("Lista");
+  disparar.value.hide();
+};
 
 
 onMounted(() => {
@@ -282,7 +287,6 @@ const openModalDisparar = (id) => {
     const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
-      console.log(itemSelecionado);
       disparar.value.open();
     } else {
       console.error(`Item with id ${id} not found`);

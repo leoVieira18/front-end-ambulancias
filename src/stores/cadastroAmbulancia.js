@@ -20,7 +20,8 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             idEmpresaAmbulancia: '',
         },
         selects: {
-            Lista: []
+            Lista: [],
+            ListaBloqueio: []
         }
     }),
     actions: {
@@ -30,6 +31,20 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             baseStore.error = null
             try {
                 const resp = await axios.get(`/cadambulancia/get${param}`)
+                baseStore.loading = false
+                this.selects[param] = resp.data
+            }
+            catch (e) {
+                baseStore.loading = false
+                console.error(e.message)
+            }
+        },
+        async getListaBloqueio(param) {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            try {
+                const resp = await axios.get(`/solicitacao/get${param}`)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }
