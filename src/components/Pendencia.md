@@ -4,5 +4,4 @@
 # Cancelar Sol --- FEITO
 # Autorizar --- FEITO
 
-
-# DESBLOQUEAR SOLICITAÇÃO
+## Adcionar Titulos REGULAR E AUTORIZAR

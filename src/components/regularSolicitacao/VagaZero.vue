@@ -117,10 +117,12 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed } from "vue";
+import axios from '@/axios/axios-api'
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import Regular from "./modais/Regular.vue";
 
 import { useRegulacaoStore } from "@/stores/regulacao";
+import { useBaseStore } from "@/stores/base";
 const regulacaoStore = useRegulacaoStore();
 
 const myRef = ref(null);
@@ -135,8 +137,41 @@ const openModalRegular = (id) => {
     const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
-      console.log(itemSelecionado);
+      console.log(id);
       regular.value.open();
+
+      // const baseStore = useBaseStore()
+      // baseStore.loading = true
+      // baseStore.error = null
+
+      // const config = {
+      //   headers: {
+      //     Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+      //   },
+      // }
+
+      // const dados = {
+      //   idSolicitacao: itemSelecionado.value.id
+      // };
+
+      // console.log(itemSelecionado.value);
+
+      // try {
+      //   const resp = await axios.post('api/solicitacao/setBloqueio', dados, config)
+      //   baseStore.loading = false
+      //   if (resp.data.success) {
+      //     baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
+      //   }
+      //   else if (!resp.data.success) {
+      //     baseStore.error = { status: false, msg: resp.data.content }
+      //   }
+      // }
+      // catch (e) {
+      //   baseStore.loading = false
+      //   baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` }
+      // }
+
+
     } else {
       console.error(`Item with id ${id} not found`);
     }
@@ -146,12 +181,13 @@ const openModalRegular = (id) => {
 };
 
 const getStatusClass = (statusCode) => {
+  const statusStr = String(statusCode);
   return {
-    trCancelado: statusCode == '0',
-    trAguardando: statusCode == '1',
-    trNormal: ['2', '3', '4', '5', '6'].includes(statusCode),
-    trFinalizado: ['7', '9', '10'].includes(statusCode),
-    trEmRegula: statusCode == '8',
+    trCancelado: statusStr === '0',
+    trAguardando: statusStr === '1',
+    trNormal: ['2', '3', '4', '5', '6'].includes(statusStr),
+    trFinalizado: ['7', '9', '10'].includes(statusStr),
+    trEmRegula: statusStr === '8',
   };
 };
 

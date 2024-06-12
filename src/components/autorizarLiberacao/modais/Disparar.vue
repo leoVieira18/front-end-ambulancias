@@ -12,7 +12,6 @@
                 <div class="col-md-8">
                     <strong>Unidade:</strong> {{ props.item.unidade_solicitante.NOME_FANTA }}
                 </div>
-                <!-- Formatar CAP -->
                 <div class="col-md-1">
                     <strong>AP:</strong> {{ formatCAP(props.item.unidade_solicitante.DIST_SANIT) }}
                 </div>
@@ -158,7 +157,7 @@
                     <strong>Alterar DATA e HORA de Liberação?</strong>
                 </div>
                 <div class="col-md-1">
-                    <button class="btn btn-primary" @click="openModal">
+                    <button class="btn btn-primary" @click="openModalAlterarDataHora">
                         Alterar
                     </button>
                 </div>
@@ -171,6 +170,24 @@
                 <button class="btn btn-primary" @click="setDisparo">Autorizar Liberação</button>
             </div>
         </div>
+
+        <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+            ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+            <div class="text-center">
+                <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+                        v-model="tipoAmbulanciaSelecionada" />
+                    <label class="form-check-label">{{ option.tipo }}</label>
+                </div>
+            </div>
+        </vue-modality>
+
+        <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%"
+            ok-title="Salvar" hide-cancel @ok="">
+            <div class="text-center">
+                <h3>Implementar isso</h3>
+            </div>
+        </vue-modality>
 
         <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
             width="38%" ok-title="Confirmar" @ok="setCancelar">
@@ -192,11 +209,16 @@ import axios from "@/axios/axios-api";
 
 const baseStore = useBaseStore();
 
+const selects = computed(() => baseStore.selects);
+
 const props = defineProps(["item"]);
 const emit = defineEmits(["close"]);
 
 const motivoCancelamento = ref(null);
 const cancelarSol = ref(null);
+const tipoAmbulancia = ref(null);
+const alterarDataHora = ref(null);
+const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTime = computed(() => {
     const time = new Date(props.item.dhSolicitacao);
@@ -269,6 +291,54 @@ const setCancelar = async () => {
             msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
         };
     }
+};
+
+const changeAmbulanceType = async () => {
+    baseStore.loading = true;
+    baseStore.error = null;
+
+    const config = {
+        headers: {
+            Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+        },
+    };
+
+    const dados = {
+        idSolicitacao: props.item.id,
+        tipoAmbulancia: tipoAmbulanciaSelecionada.value.id,
+    };
+
+    try {
+        const resp = await axios.post("regulacao/setTipoAmbulancia", dados, config);
+        baseStore.loading = false;
+        if (resp.data.success) {
+            baseStore.error = {
+                status: true,
+                msg: `Tipo de Ambulância alterado com sucesso!`,
+            };
+            props.item.tipo_ambulancia = {
+                id: tipoAmbulanciaSelecionada.value.id,
+                tipo: tipoAmbulanciaSelecionada.value.tipo,
+            };
+        } else {
+            baseStore.error = { status: false, msg: resp.data.content };
+        }
+    } catch (e) {
+        baseStore.loading = false;
+        baseStore.error = {
+            status: false,
+            msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+        };
+    }
+    tipoAmbulancia.value.hide();
+};
+
+const openModal = () => {
+    tipoAmbulancia.value.open();
+};
+
+const openModalAlterarDataHora = () => {
+    alterarDataHora.value.open();
 };
 
 const openModalCancelar = () => {

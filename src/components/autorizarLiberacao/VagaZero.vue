@@ -220,7 +220,7 @@ const filteredDados = computed(() => {
     filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
   } else if (filterFinalizados.value) {
     filteredData = filteredData.filter((item) =>
-      ["7", "9", "10"].includes(item.status_sol.cod)
+      [7, 9, 10].includes(item.status_sol.cod)
     );
   } else {
     filteredData = filteredData.filter(
@@ -262,14 +262,14 @@ const toggleFilterFinalizados = () => {
   emRegulacaoActive.value = false;
   canceladoActive.value = false;
   filterFinalizados.value = !filterFinalizados.value;
-  finalizadoActive.value = !finalizadoActive.value
+  finalizadoActive.value = !finalizadoActive.value;
   filterStatus.value = null;
 };
 
 const toggleFilterStatus = (status) => {
   filterStatus.value = filterStatus.value === status ? null : status;
 
-
+  filterFinalizados.value = false
   emRegulacaoActive.value = false;
   canceladoActive.value = false;
   finalizadoActive.value = false;
@@ -279,6 +279,17 @@ const toggleFilterStatus = (status) => {
   } else if (filterStatus.value === 0) {
     canceladoActive.value = true;
   }
+};
+
+const getStatusClass = (statusCode) => {
+  const statusStr = String(statusCode);
+  return {
+    trCancelado: statusStr === '0',
+    trAguardando: statusStr === '1',
+    trNormal: ['2', '3', '4', '5', '6'].includes(statusStr),
+    trFinalizado: ['7', '9', '10'].includes(statusStr),
+    trEmRegula: statusStr === '8',
+  };
 };
 
 const openModalDisparar = (id) => {
