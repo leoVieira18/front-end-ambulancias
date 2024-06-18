@@ -180,10 +180,10 @@
   </div>
 
   <div>
-    <textarea class="form-control" name="" id="" rows="4"></textarea>
+    <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
-    <button class="btn btn-primary">Salvar</button>
+    <button class="btn btn-primary" @click="salvaDefinicaoRegulador">Salvar</button>
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
@@ -234,108 +234,13 @@
           <span><strong>Há até 30m</strong></span>
         </td>
       </tr>
-      <tr>
-        <td colspan="3">SMS HOSPITAL MUNICIPAL SOUZA AGUIAR AP 10</td>
-        <td colspan="1">6</td>
-        <td colspan="1">0</td>
-        <td colspan="1">0</td>
+      <tr v-for="(item, index) in baseStore.QtdRegulacaoUnidExec" :key="index">
+        <td colspan="3">{{item.unidade}}</td>
+        <td colspan="1">{{item.hoje}}</td>
+        <td colspan="1">{{item.twoHours}}</td>
+        <td colspan="1">{{item.thirtyMinutes}}</td>
       </tr>
-      <tr>
-        <td colspan="3">SMS COORD DE EMERG REGIONAL CER ILHA DO GOV-AP 31</td>
-        <td colspan="1">14</td>
-        <td colspan="1">0</td>
-        <td colspan="1">0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS COORD DE EMERGENCIA REGIONAL CER CENTRO - AP 10</td>
-        <td>9</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SES RJ UPA 24H SANTA CRUZ</td>
-        <td>6</td>
-        <td>2</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">
-          SMS COORD DE EMERGENCIA REGIONAL CER CAMPO GRANDE - AP 52
-        </td>
-        <td>5</td>
-        <td>2</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS UPA 24H ROCHA MIRANDA - AP 33</td>
-        <td>5</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">
-          SMS COORD DE EMERGENCIA REGIONAL CER SANTA CRUZ - AP 53
-        </td>
-        <td>5</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS UPA 24H MADUREIRA - AP 33</td>
-        <td>4</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS COORD DE EMERGENCIA REGIONAL CER LEBLON - AP 21</td>
-        <td>3</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SES UPA 24H MARE AP 31</td>
-        <td>3</td>
-        <td>1</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">
-          SMS HOSPITAL MUNICIPAL FRANCISCO DA SILVA TELLES AP 33
-        </td>
-        <td>3</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS UPA 24H CIDADE DE DEUS - AP 40</td>
-        <td>3</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS UPA 24H ROCINHA - AP 21</td>
-        <td>3</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SES RJ UPA 24H MARECHAL HERMES</td>
-        <td>2</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS UPA 24H COMPLEXO DO ALEMAO - AP 31</td>
-        <td>2</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
-      <tr>
-        <td colspan="3">SMS COORD DE EMERGENCIA REGIONAL CER BARRA - AP 40</td>
-        <td>2</td>
-        <td>0</td>
-        <td>0</td>
-      </tr>
+      
     </tbody>
   </table>
 
@@ -437,6 +342,7 @@ import axios from "@/axios/axios-api";
 const baseStore = useBaseStore();
 
 onMounted(() => {
+  baseStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
   baseStore.getOpcao("UnidadesExecutantes");
 });
 
@@ -460,20 +366,43 @@ const openModalCancelar = () => {
 const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
+const justDefRegulador = ref(null);
 
+const salvaDefinicaoRegulador = async () => {
+  let config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
+  };
+
+  let dados = {
+    "justificativa": justDefRegulador.value,
+    "cnesExecutante": unidadeSelecionada.value.COD_UB,
+    "idSolicitacao": props.item.id
+  };
+
+  try {
+    let resp = axios.post('regulacao/setDefinicaoRegulacao',dados, config)
+    //CONTINUAR AQUI - LEONARDO
+
+  } catch (e) {
+    console.log(e.menssage)
+  }
+  console.log(props.item);
+};
 const changeAmbulanceType = async () => {
   baseStore.loading = true;
   baseStore.error = null;
 
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
 
   const dados = {
     idSolicitacao: props.item.id,
-    tipoAmbulancia: tipoAmbulanciaSelecionada.value.id,
+    tipoAmbulancia: tipoAmbulanciaSelecionada.value.id
   };
 
   try {
@@ -482,11 +411,11 @@ const changeAmbulanceType = async () => {
     if (resp.data.success) {
       baseStore.error = {
         status: true,
-        msg: `Tipo de Ambulância alterado com sucesso!`,
+        msg: `Tipo de Ambulância alterado com sucesso!`
       };
       props.item.tipo_ambulancia = {
         id: tipoAmbulanciaSelecionada.value.id,
-        tipo: tipoAmbulanciaSelecionada.value.tipo,
+        tipo: tipoAmbulanciaSelecionada.value.tipo
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -495,7 +424,7 @@ const changeAmbulanceType = async () => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
   tipoAmbulancia.value.hide();
@@ -507,13 +436,13 @@ const changeUnidadeExecutante = async () => {
 
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
 
   const dados = {
     idSolicitacao: props.item.id,
-    cnesExecutante: unidadeSelecionada.value.COD_UB,
+    cnesExecutante: unidadeSelecionada.value.COD_UB
   };
 
   try {
@@ -525,10 +454,9 @@ const changeUnidadeExecutante = async () => {
 
     baseStore.loading = false;
     if (resp.data.success) {
-
       baseStore.error = {
         status: true,
-        msg: `Solicitação registrada com sucesso!`,
+        msg: `Solicitação registrada com sucesso!`
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -537,30 +465,30 @@ const changeUnidadeExecutante = async () => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
 
   if (props.item.regulacao && props.item.regulacao[0]) {
     props.item.regulacao[0].unidade_executante = {
-      NOME_FANTA: unidadeSelecionada.value.NOME_FANTA,
+      NOME_FANTA: unidadeSelecionada.value.NOME_FANTA
     };
   }
 };
 
-const changeTipoUrgencia = async (payload) => {
+const changeTipoUrgencia = async payload => {
   baseStore.loading = true;
   baseStore.error = null;
 
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
 
   const dados = {
     idSolicitacao: props.item.id,
-    tipoUrgencia: tipoUrgenciaSelecionada.value,
+    tipoUrgencia: tipoUrgenciaSelecionada.value
   };
 
   try {
@@ -569,11 +497,13 @@ const changeTipoUrgencia = async (payload) => {
     if (resp.data.success) {
       baseStore.error = {
         status: true,
-        msg: `Tipo de Urgência alterado com sucesso!`,
+        msg: `Tipo de Urgência alterado com sucesso!`
       };
       props.item.tipo_urgencia = {
-        id: tipoUrgenciaSelecionada.value.id,
+        id: tipoUrgenciaSelecionada.value.id
       };
+      console.log(tipoUrgenciaSelecionada.value.id);
+      baseStore.getQtdRegulacaoUnidExec(tipoUrgenciaSelecionada.value);
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
@@ -581,21 +511,21 @@ const changeTipoUrgencia = async (payload) => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
 };
 
-const autorizarLiberacao = async (payload) => {
+const autorizarLiberacao = async payload => {
   baseStore.loading = true;
   baseStore.error = null;
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
   const dados = {
-    idSolicitacao: props.item.id,
+    idSolicitacao: props.item.id
   };
   try {
     const resp = await axios.post("regulacao/setRegulacao", dados, config);
@@ -603,7 +533,7 @@ const autorizarLiberacao = async (payload) => {
     if (resp.data.success) {
       baseStore.error = {
         status: true,
-        msg: `Solicitação registrada com sucesso!`,
+        msg: `Solicitação registrada com sucesso!`
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -612,7 +542,7 @@ const autorizarLiberacao = async (payload) => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
   emit("close");
@@ -624,11 +554,11 @@ const setEmRegulacao = async () => {
   baseStore.error = null;
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
   const dados = {
-    idSolicitacao: props.item.id,
+    idSolicitacao: props.item.id
   };
   try {
     const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
@@ -637,7 +567,7 @@ const setEmRegulacao = async () => {
       emit("close");
       baseStore.error = {
         status: true,
-        msg: `Solicitação regulada com sucesso!`,
+        msg: `Solicitação regulada com sucesso!`
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -646,7 +576,7 @@ const setEmRegulacao = async () => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar a regulação (${e.message})`,
+      msg: `Ocorreu um erro ao realizar a regulação (${e.message})`
     };
   }
   // emit("close");
@@ -657,8 +587,8 @@ const setCancelar = async () => {
   baseStore.error = null;
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
   };
   const dados = {
     idSolicitacao: props.item.id,
@@ -671,7 +601,7 @@ const setCancelar = async () => {
     if (resp.data.success) {
       baseStore.error = {
         status: true,
-        msg: `Solicitação cancelada com sucesso!`,
+        msg: `Solicitação cancelada com sucesso!`
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -680,7 +610,7 @@ const setCancelar = async () => {
     baseStore.loading = false;
     baseStore.error = {
       status: false,
-      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`
     };
   }
 };
