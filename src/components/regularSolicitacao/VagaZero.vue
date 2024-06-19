@@ -66,8 +66,8 @@
           </td>
           <td class="text-center">
             <template
-              v-if="item.regulacao.length > 0 && item.regulacao[0].unidade_executante && item.regulacao[0].unidade_executante.NOME_FANTA">
-              {{ item.regulacao[0].unidade_executante.NOME_FANTA }}
+              v-if="item.regulacao != null && item.regulacao.unidade_executante && item.regulacao.unidade_executante.NOME_FANTA">
+              {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
           <td v-if="item.status_sol.cod == 1 ||

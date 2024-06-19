@@ -305,7 +305,7 @@
         Cancelar Solicitação
       </button>
       <button class="btn btn-primary" @click="autorizarLiberacao"
-        :disabled="!props.item.regulacao[0]?.unidade_executante && !unidadeSelecionada">
+        :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada">
         Autorizar Liberação
       </button>
     </div>
@@ -347,7 +347,7 @@ onMounted(() => {
 });
 
 const unidadeSelecionada = ref(
-  props.item.regulacao[0]?.unidade_executante || null
+  props.item.regulacao?.unidade_executante || null
 );
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
@@ -469,8 +469,8 @@ const changeUnidadeExecutante = async () => {
     };
   }
 
-  if (props.item.regulacao && props.item.regulacao[0]) {
-    props.item.regulacao[0].unidade_executante = {
+  if (props.item.regulacao && props.item.regulacao) {
+    props.item.regulacao.unidade_executante = {
       NOME_FANTA: unidadeSelecionada.value.NOME_FANTA
     };
   }
