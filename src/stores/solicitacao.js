@@ -50,15 +50,15 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         glasgow: [
             {
                 tipo: 'motora',
-                idGlasgow: 6,
+                idGlasgow: "0",
             },
             {
                 tipo: 'verbal',
-                idGlasgow: 5,
+                idGlasgow: "0",
             },
             {
                 tipo: 'ocular',
-                idGlasgow: 4,
+                idGlasgow: "0",
             },
         ],
         cpf: '',
