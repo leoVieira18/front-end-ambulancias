@@ -180,10 +180,12 @@
   </div>
 
   <div>
-    <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"></textarea>
+    <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
-    <button class="btn btn-primary" @click="salvaDefinicaoRegulador">Salvar</button>
+    <button class="btn btn-primary" @click="salvaDefinicaoRegulador"
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada">Salvar</button>
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
@@ -546,6 +548,7 @@ const autorizarLiberacao = async payload => {
       msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
+  baseStore.desbloquearSolicitacao(props.item.id)
   emit("close");
 };
 
@@ -565,6 +568,7 @@ const setEmRegulacao = async () => {
     const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
+      baseStore.desbloquearSolicitacao(props.item.id)
       emit("close");
       baseStore.error = {
         status: true,
@@ -598,6 +602,7 @@ const setCancelar = async () => {
   try {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
+    baseStore.desbloquearSolicitacao(props.item.id)
     emit("close");
     if (resp.data.success) {
       baseStore.error = {
