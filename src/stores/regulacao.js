@@ -97,7 +97,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 console.error(e.message)
             }
         },
-        async desbloquearSolicitacoa(id){
+        async desbloquearSolicitacao(id){
             // baseStore.loading = true
             baseStore.error = null
 
