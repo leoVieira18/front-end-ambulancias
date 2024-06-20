@@ -153,8 +153,6 @@
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Dados Clínicos</strong></h4>
 
-      {{ selects.TipoAmbulancia }}
-
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
