@@ -79,7 +79,8 @@ export const useRegulacaoStore = defineStore('regulacao', {
         ],
         selects: {
             Lista: [],
-        }
+        },
+        bloqueioSol: null
     }),
     actions: {
         async getLista(param) {
@@ -96,6 +97,77 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 console.error(e.message)
             }
         },
+        async desbloquearSolicitacoa(id){
+            // baseStore.loading = true
+            baseStore.error = null
+
+            let dados = {
+                'idSolicitacao': id
+            }
+
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            try {
+                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados)
+
+
+                if (respBloqueio.data.success) {
+                    //VALIDAR USUARIO LOFADO!!!!
+                 
+                    return true
+                } else {
+
+                    console.log(respBloqueio.data)
+                    return false
+                }
+
+            } catch (e) {
+                console.log(e.menssage)
+            }
+        },
+        async bloquearSolicitacao(id) {
+
+
+            // baseStore.loading = true
+            baseStore.error = null
+
+            let dados = {
+                'idSolicitacao': id
+            }
+
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            try {
+                let respBloqueio = await axios.post('solicitacao/setBloqueio', dados)
+
+
+                if (!respBloqueio.data.success) {
+                    //VALIDAR USUARIO LOFADO!!!!
+                    baseStore.loading = false
+                    baseStore.error = {
+                        status: false,
+                        msg: "Solicitação aberta por: " + respBloqueio.data.content.nomeProfissional
+                    }
+                    return false
+                } else {
+
+                    baseStore.loading = false
+                    return true
+                }
+
+            } catch (e) {
+                console.log(e.menssage)
+            }
+
+
+        },
+
         async salvar(payload) {
             const baseStore = useBaseStore()
             baseStore.loading = true

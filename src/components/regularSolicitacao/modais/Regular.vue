@@ -344,6 +344,7 @@ const baseStore = useBaseStore();
 onMounted(() => {
   baseStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
   baseStore.getOpcao("UnidadesExecutantes");
+
 });
 
 const unidadeSelecionada = ref(

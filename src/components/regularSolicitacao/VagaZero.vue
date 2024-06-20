@@ -128,49 +128,23 @@ const regulacaoStore = useRegulacaoStore();
 const myRef = ref(null);
 const regular = ref(null);
 const itemSelecionado = ref(null);
-
+const baseStore = useBaseStore()
 const dados = computed(() => regulacaoStore.selects);
 
-const openModalRegular = (id) => {
+
+const openModalRegular = async (id) => {
+  
+  let retBloquear = await regulacaoStore.bloquearSolicitacao(id)
+
+  if (!retBloquear) return;
+
   if (dados.value && dados.value.Lista) {
     itemSelecionado.value = null;
     const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
-      console.log(id);
+      
       regular.value.open();
-
-      // const baseStore = useBaseStore()
-      // baseStore.loading = true
-      // baseStore.error = null
-
-      // const config = {
-      //   headers: {
-      //     Authorization: "Bearer " + baseStore.usuario.tokenAcesso
-      //   },
-      // }
-
-      // const dados = {
-      //   idSolicitacao: itemSelecionado.value.id
-      // };
-
-      // console.log(itemSelecionado.value);
-
-      // try {
-      //   const resp = await axios.post('api/solicitacao/setBloqueio', dados, config)
-      //   baseStore.loading = false
-      //   if (resp.data.success) {
-      //     baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
-      //   }
-      //   else if (!resp.data.success) {
-      //     baseStore.error = { status: false, msg: resp.data.content }
-      //   }
-      // }
-      // catch (e) {
-      //   baseStore.loading = false
-      //   baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` }
-      // }
-
 
     } else {
       console.error(`Item with id ${id} not found`);
