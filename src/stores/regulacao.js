@@ -144,7 +144,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 },
             }
             try {
-                let respBloqueio = await axios.post('solicitacao/setBloqueio', dados)
+                let respBloqueio = await axios.post('solicitacao/setBloqueio', dados,config)
 
 
                 if (!respBloqueio.data.success) {
