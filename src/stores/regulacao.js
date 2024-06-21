@@ -87,8 +87,13 @@ export const useRegulacaoStore = defineStore('regulacao', {
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
             try {
-                const resp = await axios.get(`/regulacao/get${param}`)
+                const resp = await axios.get(`/regulacao/get${param}`,config)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }
@@ -96,6 +101,9 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 baseStore.loading = false
                 console.error(e.message)
             }
+        },
+        async definicaoRegulador(id){
+            
         },
         async desbloquearSolicitacao(id){
             // baseStore.loading = true
@@ -111,7 +119,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 },
             }
             try {
-                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados)
+                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados,config)
 
 
                 if (respBloqueio.data.success) {

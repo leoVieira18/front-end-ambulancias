@@ -385,8 +385,8 @@ const salvaDefinicaoRegulador = async () => {
   };
 
   try {
-    let resp = axios.post('regulacao/setDefinicaoRegulacao',dados, config)
-    //CONTINUAR AQUI - LEONARDO
+    let resp = await axios.post('regulacao/setDefinicaoRegulacao',dados, config)
+    console.log(resp.dados.content)//CONTINUAR AQUI - LEONARDO
 
   } catch (e) {
     console.log(e.menssage)
