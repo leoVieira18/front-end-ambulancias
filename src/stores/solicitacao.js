@@ -14,7 +14,16 @@ const baseStore = useBaseStore();
 
 export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
-        paciente: {
+        // paciente: {
+        //     nome: '',
+        //     cpfPaciente: '',
+        //     sexo: '',
+        //     idade: '',
+        //     iddMeses: '',
+        //     justificativa: '',
+        //     idSMS: '',
+        // },
+        solicitacao: {
             nome: '',
             cpfPaciente: '',
             sexo: '',
@@ -22,8 +31,6 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             iddMeses: '',
             justificativa: '',
             idSMS: '',
-        },
-        solicitacao: {
             cnesSolicitante: baseStore.usuario.cnes,
             pa: '',
             fr: '',
@@ -75,7 +82,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
                 params: {
                     tipoDocumento: 'cpf_cns',
-                    numeroDocumento: this.paciente.cpfPaciente,
+                    numeroDocumento: this.solicitacao.cpfPaciente,
                     'g-recaptcha-response': baseStore.recaptcha
                 }
             }
@@ -99,10 +106,10 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             baseStore.atualizaToken()
         },
         preencheDadosCadsus() {
-            this.paciente.idSMS = this.dadosCadsus.idPaciente
-            this.paciente.nome = this.dadosCadsus.dados.nomeCompleto
-            this.paciente.sexo = this.dadosCadsus.dados.sexo
-            this.paciente.idade = this.dadosCadsus.dados.idade
+            this.solicitacao.idSMS = this.dadosCadsus.idPaciente
+            this.solicitacao.nome = this.dadosCadsus.dados.nomeCompleto
+            this.solicitacao.sexo = this.dadosCadsus.dados.sexo
+            this.solicitacao.idade = this.dadosCadsus.dados.idade
         },
         async salvar(payload) {
             const baseStore = useBaseStore()
@@ -143,6 +150,13 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idSMS: '',
             },
                 this.solicitacao = {
+                    nome: '',
+                    sexo: '',
+                    idade: '',
+                    justificativa: '',
+                    cpfPaciente: '',
+                    iddMeses: '',
+                    idSMS: '',
                     cnesSolicitante: baseStore.usuario.cnes,
                     pa: '',
                     fr: '',
