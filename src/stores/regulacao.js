@@ -80,7 +80,9 @@ export const useRegulacaoStore = defineStore('regulacao', {
         selects: {
             Lista: [],
         },
-        bloqueioSol: null
+        bloqueioSol: null,
+        QtdRegulacaoUnidExec: [],
+        historicoRecusa: []
     }),
     actions: {
         async getLista(param) {
@@ -93,7 +95,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 },
             }
             try {
-                const resp = await axios.get(`/regulacao/get${param}`,config)
+                const resp = await axios.get(`/regulacao/get${param}`, config)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }
@@ -102,10 +104,10 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 console.error(e.message)
             }
         },
-        async definicaoRegulador(id){
-            
+        async definicaoRegulador(id) {
+
         },
-        async desbloquearSolicitacao(id){
+        async desbloquearSolicitacao(id) {
             // baseStore.loading = true
             baseStore.error = null
 
@@ -119,12 +121,12 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 },
             }
             try {
-                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados,config)
+                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados, config)
 
 
                 if (respBloqueio.data.success) {
                     //VALIDAR USUARIO LOFADO!!!!
-                 
+
                     return true
                 } else {
 
@@ -152,7 +154,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 },
             }
             try {
-                let respBloqueio = await axios.post('solicitacao/setBloqueio', dados,config)
+                let respBloqueio = await axios.post('solicitacao/setBloqueio', dados, config)
 
 
                 if (!respBloqueio.data.success) {
@@ -174,6 +176,36 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
 
 
+        },
+        async getQtdRegulacaoUnidExec(param) {
+            try {
+
+                let dados = { 'idOpcaoTipoUrgencia': param }
+                let config = {
+                    headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
+                }
+                let resp = await axios.post('regulacao/getRegulacaoTipoUrgencia', dados, config)
+                this.QtdRegulacaoUnidExec = resp.data.content
+            } catch (e) {
+                console.log(e.message)
+            }
+        },
+        async getHistoricoAlteracao(id) {
+            
+            try {
+
+                let dados = { 'idSolicitacao': id }
+                let config = {
+                    headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
+                }
+             
+                let resp = await axios.post('regulacao/getRegulacaoAlterada', dados, config)
+                this.historicoRecusa = resp.data.content
+                
+            } catch (e) {
+              
+                console.log(e)
+            }
         },
 
         async salvar(payload) {

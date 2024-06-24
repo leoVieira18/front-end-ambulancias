@@ -145,47 +145,52 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
+      <tr v-for="item in regulacaoStore.historicoRecusa" :key="item.id">
+        <td>{{ item.unidadeAlterada }}</td>
+        <td>{{ item.medicoRegulador }}</td>
+        <td>{{ item.dhAlteracao }}</td>
+        <td>{{ item.outrosMotivos }}</td>
       </tr>
     </tbody>
   </table>
 
   <div class="row">
     <div class="col">
-      Unidade de Destino: 
+      <strong>Unidade de Destino: </strong>
+      <span>
+        <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
+        <span v-else>{{props.item.regulacao?.unidade_executante.NOME_FANTA}}</span>
+      </span>
+      <button style="margin: 0 0 0 20px;" class="btn btn-primary" @click="openModalAterarExec">Alterar</button>
     </div>
   </div>
-  <div class="row mt-3">
+  <!-- <div class="row mt-3">
     <div class="col-8 text-end">
-      <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
-        :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3" clear-btn
-        list-max-height="190" />
-    </div>
+      <span>{{props.item.regulacao.unidade_executante.NOME_FANTA}}</span></div>
     <div class="col-1">
-      <button class="btn btn-primary" @click="changeUnidadeExecutante" :disabled="!unidadeSelecionada">
+      <button class="btn btn-primary" @click="changeUnidadeExecutante" :disabled="!unidadeSelecionada"> 
+      <button class="btn btn-primary" @click="openModalAterarExec" :disabled="!unidadeSelecionada">
         Alterar
       </button>
     </div>
-  </div>
+  </div> -->
 
   <div class="alert alert-warning mt-4">
     <div class="text-center mb-2">
       <span><strong> Definição da Regulação </strong></span>
     </div>
-    <div>Não há definição da regulação</div>
+    <div><span v-if="props.item.regulacao?.definicaoRegulador">
+      <strong>{{ props.item.regulacao.medicoRegulador }} - {{ props.item.regulacao.dhDefinicao }}</strong><br>{{ props.item.regulacao.definicaoRegulador }}
+    </span></div>
   </div>
 
   <div>
     <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada"></textarea>
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao.definicaoRegulador"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
     <button class="btn btn-primary" @click="salvaDefinicaoRegulador"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada">Salvar</button>
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao.definicaoRegulador">Salvar</button>
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
@@ -236,7 +241,7 @@
           <span><strong>Há até 30m</strong></span>
         </td>
       </tr>
-      <tr v-for="(item, index) in baseStore.QtdRegulacaoUnidExec" :key="index">
+      <tr v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec" :key="index">
         <td colspan="3">{{item.unidade}}</td>
         <td colspan="1">{{item.hoje}}</td>
         <td colspan="1">{{item.twoHours}}</td>
@@ -283,7 +288,7 @@
     <div class="col-md-4">
       <select class="form-select">
         <option value="0" selected disabled>Selecione</option>
-        <option v-for="item in selects.TipoUrgencia" :key="item.id" value="item.descricao">
+        <option v-for="(item) in selects.TipoUrgencia" :key="item.id" value="item.descricao">
           {{ item.descricao }}
         </option>
       </select>
@@ -333,6 +338,66 @@
       <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
+  <vue-modality class="AlterarUnidadeExecutante" ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
+  
+    <div class="row">
+      <div class="col-2">
+        <strong>Unidade Executante: </strong>
+      </div>
+      <div class="col">
+        
+          
+          <vue3-basic-autocomplete 
+            input-class="form-control" 
+            v-model="unidadeSelecionada" 
+            placeholder="A definir"
+            :options="selects.UnidadesExecutantes" 
+            trackby="NOME_FANTA" 
+            none-find="sem resultados" 
+            :minlength="3" 
+            clear-btn
+            list-max-height="190" 
+            
+          />
+       
+      </div>
+    </div>
+    <div style="margin-top:20px" class="row">
+      <div class="col">
+        <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }} 
+      </div>
+      <div class="col">
+        <strong>CNES: </strong> {{ unidadeSelecionada?.COD_UB }}
+      </div>
+      <div class="col">
+        <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <div class="col-4">
+        <strong>Motivo da Recusa / Alteração: </strong>
+      </div>
+      <div class="col-4">
+        <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
+          <option value="0" selected >Selecione</option>
+          <option v-for="(item) in selects.OpcaoRecusa" :key="item.id" :value="item.id">{{ item.descricao }}</option>
+         
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <strong>Outros Motivos:</strong>
+      <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa" :disabled="!unidadeSelecionada"></textarea>
+    </div>
+    <footer>
+      <div class="row">
+        <button class="btn btn-primary" @click="changeUnidadeExecutante">Salvar</button>
+      </div>
+    </footer>
+   
+
+
+  </vue-modality>
 </template>
 
 <script setup>
@@ -340,23 +405,36 @@ import { onMounted, computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from "@/axios/axios-api";
+import { useRegulacaoStore } from "@/stores/regulacao";
 
+const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
 
-onMounted(() => {
-  baseStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
-  baseStore.getOpcao("UnidadesExecutantes");
-
-});
-
-const unidadeSelecionada = ref(
-  props.item.regulacao?.unidade_executante || null
-);
+const motivoCancelamento = ref(null);
+const tipoAmbulancia = ref(null);
+const cancelarSol = ref(null);
+const justDefRegulador = ref(null);
+const AlterarUnidadeExec = ref(null);
+const idMotivo = ref(null);
+const outrosMotivosRecusa = ref(null);
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
 const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
 const emit = defineEmits(["close"]);
+
+onMounted(() => {
+  baseStore.getOpcao("OpcaoRecusa");
+  regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
+  baseStore.getOpcao("UnidadesExecutantes");
+  regulacaoStore.getHistoricoAlteracao(props.item.id);
+  
+});
+
+const unidadeSelecionada = ref(
+  props.item.regulacao?.unidade_executante || null
+);
+
 
 const openModal = () => {
   tipoAmbulancia.value.open();
@@ -366,10 +444,12 @@ const openModalCancelar = () => {
   cancelarSol.value.open();
 };
 
-const motivoCancelamento = ref(null);
-const tipoAmbulancia = ref(null);
-const cancelarSol = ref(null);
-const justDefRegulador = ref(null);
+const openModalAterarExec = () => {
+  
+  AlterarUnidadeExec.value.open()
+}
+
+
 
 const salvaDefinicaoRegulador = async () => {
   let config = {
@@ -380,18 +460,20 @@ const salvaDefinicaoRegulador = async () => {
 
   let dados = {
     "justificativa": justDefRegulador.value,
-    "cnesExecutante": unidadeSelecionada.value.COD_UB,
     "idSolicitacao": props.item.id
   };
 
   try {
     let resp = await axios.post('regulacao/setDefinicaoRegulacao',dados, config)
-    console.log(resp.dados.content)//CONTINUAR AQUI - LEONARDO
+    // console.log(resp.data.content.regulacao)
+    props.item.regulacao = resp.data.content.regulacao
+    // console.log("entrei")//CONTINUAR AQUI - LEONARDO
 
   } catch (e) {
-    console.log(e.menssage)
+
+    console.log(e)
   }
-  console.log(props.item);
+  
 };
 const changeAmbulanceType = async () => {
   baseStore.loading = true;
@@ -445,7 +527,10 @@ const changeUnidadeExecutante = async () => {
 
   const dados = {
     idSolicitacao: props.item.id,
-    cnesExecutante: unidadeSelecionada.value.COD_UB
+    cnesExecutante: unidadeSelecionada.value.COD_UB,
+    idMotivo: idMotivo.value,
+    outrosMotivos: outrosMotivosRecusa.value
+
   };
 
   try {
@@ -457,10 +542,14 @@ const changeUnidadeExecutante = async () => {
 
     baseStore.loading = false;
     if (resp.data.success) {
+      props.item.regulacao = resp.data.content
+
       baseStore.error = {
         status: true,
         msg: `Solicitação registrada com sucesso!`
       };
+      regulacaoStore.getHistoricoAlteracao(props.item.id)
+      AlterarUnidadeExec.value.hide();
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
@@ -506,7 +595,7 @@ const changeTipoUrgencia = async payload => {
         id: tipoUrgenciaSelecionada.value.id
       };
       console.log(tipoUrgenciaSelecionada.value.id);
-      baseStore.getQtdRegulacaoUnidExec(tipoUrgenciaSelecionada.value);
+      regulacaoStore.getQtdRegulacaoUnidExec(tipoUrgenciaSelecionada.value);
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
@@ -629,6 +718,15 @@ const setCancelar = async () => {
 
 .cancelarSolicitacao .vue-modality-dialog {
   max-height: 30vh;
+}
+.AlterarUnidadeExecutante .vue-modality-dialog{
+  max-height: 50vh;
+}
+.AlterarUnidadeExecutante .vue-modality-dialog footer{
+  bottom: 0;
+    position: absolute;
+    padding: 10px 0 10px;
+    right: 2%;
 }
 
 .box-sol {

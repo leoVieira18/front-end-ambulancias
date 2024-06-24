@@ -108,7 +108,7 @@
     <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer>
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
-
+ 
     <vue-modality ref="myRef" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
       <DadosClinicos />
     </vue-modality>
@@ -121,12 +121,14 @@ import axios from '@/axios/axios-api'
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import Regular from "./modais/Regular.vue";
 
+
 import { useRegulacaoStore } from "@/stores/regulacao";
 import { useBaseStore } from "@/stores/base";
 const regulacaoStore = useRegulacaoStore();
 
 const myRef = ref(null);
 const regular = ref(null);
+
 const itemSelecionado = ref(null);
 const baseStore = useBaseStore()
 const dados = computed(() => regulacaoStore.selects);

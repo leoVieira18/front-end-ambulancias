@@ -20,7 +20,7 @@ export const useBaseStore = defineStore('base', {
       error: null,
 
       listaUnidades: [],
-      QtdRegulacaoUnidExec: [],
+      
       selects: {
         TipoAmbulancia: [],
         Cargo: [],
@@ -47,16 +47,7 @@ export const useBaseStore = defineStore('base', {
         console.error(e.message)
       }
     },
-    async getQtdRegulacaoUnidExec(param){
-      try {
-        
-        let dados = {'idOpcaoTipoUrgencia': param}
-        let resp = await axios.post('regulacao/getRegulacaoTipoUrgencia',dados)  
-        this.QtdRegulacaoUnidExec = resp.data.content
-      }catch(e) {
-        console.log(e.message)
-      }
-    },
+
     async listaUnidades() {
       this.loading = true
       this.error = null
