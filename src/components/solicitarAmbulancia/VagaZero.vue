@@ -59,7 +59,9 @@
             trackby="NOME_FANTA"
             none-find="sem resultados"
             :input-class="
-              v.nome.$error ? 'form-control is-invalid' : 'form-control'
+              vUnidade.unidadeSelecionada.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
             "
             :minlength="3"
             clear-btn
@@ -177,11 +179,11 @@
           <input
             type="text"
             :class="
-              v.justificativa.$error
+              vPaciente.justificativa.$error
                 ? 'form-control is-invalid'
                 : 'form-control'
             "
-            v-model="store.solicitacao.justificativa"
+            v-model="store.paciente.justificativa"
             :disabled="cpf == 1"
           />
         </div>
@@ -196,8 +198,10 @@
             type="text"
             id="nome"
             class="text-uppercase"
-            v-model="store.solicitacao.nome"
-            :class="v.nome.$error ? 'form-control is-invalid' : 'form-control'"
+            v-model="store.paciente.nome"
+            :class="
+              vPaciente.nome.$error ? 'form-control is-invalid' : 'form-control'
+            "
             :disabled="cpf == 1"
           />
         </div>
@@ -207,13 +211,15 @@
         <div class="col-sm-3">
           <label class="form-label">Sexo</label>
           <select
-            v-model="store.solicitacao.sexo"
-            :class="v.sexo.$error ? 'form-select is-invalid' : 'form-select'"
+            v-model="store.paciente.sexo"
+            :class="
+              vPaciente.sexo.$error ? 'form-select is-invalid' : 'form-select'
+            "
             :disabled="cpf == 1"
           >
             <option selected disabled>Selecione</option>
-            <option value="F">Feminino</option>
-            <option value="M">Masculino</option>
+            <option value="1">Masculino</option>
+            <option value="2">Feminino</option>
           </select>
         </div>
 
@@ -222,11 +228,15 @@
           <input
             type="text"
             class="form-control"
-            v-model="store.solicitacao.idade"
-            :class="v.idade.$error ? 'form-control is-invalid' : 'form-control'"
+            v-model="store.paciente.idade"
+            :class="
+              vPaciente.idade.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
+            "
             :disabled="
               cpf == 1 ||
-              (store.solicitacao.idade == 0 && store.solicitacao.idade != '')
+              (store.paciente.idade == 0 && store.paciente.idade != '')
             "
           />
         </div>
@@ -251,11 +261,13 @@
             type="text"
             class="form-control"
             style="width: 70px"
-            v-model="store.solicitacao.iddMeses"
+            v-model="store.paciente.iddMeses"
             v-maska
             data-maska="##"
             :class="
-              v.iddMeses.$error ? 'form-control is-invalid' : 'form-control'
+              vPaciente.iddMeses.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
             "
             :disabled="cpf == 1"
           />
@@ -336,6 +348,66 @@
         </div>
       </div>
 
+      <!-- {{ tipoUrgenciaFiltrado }} -->
+
+      <div
+        v-if="store.solicitacao.idTipoAmbulanciaSolicitacao == '4'"
+        class="row align-items-end mb-3"
+      >
+        <div class="col-sm-12">
+          <label class="form-label">Unidade de Referência: </label>
+          <input
+            type="text"
+            class="form-control"
+            v-model="store.solicitacao.unidadeCegonhaCarioca"
+            :class="
+              v.unidadeCegonhaCarioca.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
+            "
+            :disabled="store.solicitacao.unidadeCegonhaCariocaCheckbox"
+          />
+        </div>
+      </div>
+
+      <div
+        v-if="store.solicitacao.idTipoAmbulanciaSolicitacao == '4'"
+        class="row align-items-end mb-3"
+      >
+        <div
+          class="form-check col-sm-6"
+          style="padding-left: 2.5rem !important"
+        >
+          <input
+            class="form-check-input"
+            type="checkbox"
+            v-model="store.solicitacao.unidadeCegonhaCariocaCheckbox"
+            value="1"
+            id="flexCheckDefault"
+          />
+          <label class="form-check-label" for="flexCheckDefault">
+            Não é cadastrada no Cegonha Carioca
+          </label>
+        </div>
+      </div>
+      <div
+        v-if="store.solicitacao.idOpcaoTipoUrgencia == '14'"
+        class="row align-items-end mb-3"
+      >
+        <div class="col-sm-4">
+          <label class="form-label">Idade Gestacional</label>
+          <select
+            name="iddGestacao"
+            class="form-select"
+            v-model="store.solicitacao.iddGestacao"
+          >
+            <option value="" disabled>Selecione</option>
+            <option value="1">&lt; 20 semanas</option>
+            <option value="2">Entre 20 e 35 semanas</option>
+            <option value="3">&gt; 35 semanas</option>
+          </select>
+        </div>
+      </div>
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <div>
@@ -412,8 +484,8 @@
             v-model="store.solicitacao.nomeProfissional"
             :class="
               v.nomeProfissional.$error
-                ? 'form-select is-invalid'
-                : 'form-select'
+                ? 'form-control is-invalid'
+                : 'form-control'
             "
             type="text"
             name="nome_profissional"
@@ -551,7 +623,9 @@
               class="form-select"
               v-model="store.glasgow[2].idGlasgow"
               :class="
-                v.glasgow.$error ? 'form-select is-invalid' : 'form-select'
+                vGlasgow.glasgow.$error
+                  ? 'form-select is-invalid'
+                  : 'form-select'
               "
             >
               <option disabled value="0">Selecione</option>
@@ -573,7 +647,9 @@
               class="form-select"
               v-model="store.glasgow[1].idGlasgow"
               :class="
-                v.glasgow.$error ? 'form-select is-invalid' : 'form-select'
+                vGlasgow.glasgow.$error
+                  ? 'form-select is-invalid'
+                  : 'form-select'
               "
             >
               <option disabled value="0">Selecione</option>
@@ -594,7 +670,9 @@
               class="form-select"
               v-model="store.glasgow[0].idGlasgow"
               :class="
-                v.glasgow.$error ? 'form-select is-invalid' : 'form-select'
+                vGlasgow.glasgow.$error
+                  ? 'form-select is-invalid'
+                  : 'form-select'
               "
             >
               <option disabled value="0">Selecione</option>
@@ -737,19 +815,21 @@ import { required, minLength, requiredIf } from "@vuelidate/validators";
 const baseStore = useBaseStore();
 const store = useSolicitacaoStore();
 
+const paciente = computed(() => store.paciente);
 const solicitacao = computed(() => store.solicitacao);
+const glasgow = computed(() => store.glasgow);
 const selects = computed(() => baseStore.selects);
 
 const tipoAmbulanciaFiltrado = computed(() => {
   let lista = selects.value.TipoAmbulancia;
 
-  if (solicitacao.value.sexo == "M") {
+  if (solicitacao.value.sexo == "1") {
     if (solicitacao.value.idade >= 15) {
       lista = lista.slice(0, 2);
     } else if (solicitacao.value.idade < 15) {
       lista = lista.slice(0, 3);
     }
-  } else if (solicitacao.value.sexo == "F") {
+  } else if (solicitacao.value.sexo == "2") {
     if (solicitacao.value.idade >= 15) {
       lista = lista.filter((item, index) => [0, 1, 3].includes(index));
     } else if (solicitacao.value.idade < 15 && solicitacao.value.idade >= 12) {
@@ -760,6 +840,15 @@ const tipoAmbulanciaFiltrado = computed(() => {
   }
 
   return lista;
+});
+// CONTINUAR AQUI THOMAZ
+const tipoUrgenciaFiltrado = computed(() => {
+  return selects.value.TipoUrgencia.filter(
+    (item) =>
+      // store.solicitacao.idade <= item.idadeMin &&
+      store.solicitacao.idade >= item.idadeMin &&
+      (item.sexo === "3" || item.sexo === store.solicitacao.sexo)
+  ).sort((a, b) => a.descricao.localeCompare(b.descricao));
 });
 
 const hoje = computed(() => {
@@ -810,13 +899,15 @@ const apUnidadeSelecionada = ref(baseStore.usuario.ap);
 const medicoUnidade = ref(null);
 const cpf = ref("1");
 const menorUmAno = ref("");
+const unidadeCegonhaCariocaCheckbox = ref("");
 
-store.solicitacao.glasgowValor = computed(
-  () =>
-    parseInt(store.glasgow[2].idGlasgow) +
-    parseInt(store.glasgow[1].idGlasgow) +
-    parseInt(store.glasgow[0].idGlasgow)
-);
+store.solicitacao.glasgowValor = computed(() => {
+  const value1 = parseInt(store.glasgow[2].idGlasgow) || "";
+  const value2 = parseInt(store.glasgow[1].idGlasgow) || "";
+  const value3 = parseInt(store.glasgow[0].idGlasgow) || "";
+
+  return value1 + value2 + value3;
+});
 
 watch(
   () => unidadeSelecionada.value,
@@ -873,6 +964,7 @@ const rules = {
   nome: { required },
   sexo: { required },
   idade: { required },
+  unidadeSelecionada: { required },
   classificacaoRisco: { required },
   idTipoAmbulanciaSolicitacao: { required },
   idOpcaoTipoUrgencia: { required },
@@ -895,6 +987,7 @@ const rules = {
   },
   testeAntigeno: { required },
   idOpcaoVentilacao: { required },
+  unidadeCegonhaCarioca: { required },
   historico: { required, minLength: minLength(10) },
   hipoteseDiagnostica: { required, minLength: minLength(10) },
   cpfPaciente: { required: requiredIf(() => possuiCPF.value) },
@@ -905,15 +998,18 @@ const rules = {
 };
 
 const v = useVuelidate(rules, solicitacao);
+const vUnidade = useVuelidate(rules, unidadeSelecionada);
+const vPaciente = useVuelidate(rules, paciente);
+const vGlasgow = useVuelidate(rules, glasgow);
 
 const limparDadosPaciente = () => {
-  store.solicitacao.idSMS = "";
-  store.solicitacao.cpfPaciente = "";
-  store.solicitacao.nome = "";
-  store.solicitacao.sexo = "";
-  store.solicitacao.idade = "";
-  store.solicitacao.iddMeses = "";
-  store.solicitacao.justificativa = "";
+  store.paciente.idSMS = "";
+  store.paciente.cpfPaciente = "";
+  store.paciente.nome = "";
+  store.paciente.sexo = "";
+  store.paciente.idade = "";
+  store.paciente.iddMeses = "";
+  store.paciente.justificativa = "";
 };
 
 const scrollToLabel = () => {
@@ -932,7 +1028,7 @@ const enviar = () => {
   } else {
     let dados = {
       paciente: {
-        ...store.solicitacao,
+        ...store.paciente,
       },
       solicitacao: {
         ...store.solicitacao,
@@ -946,7 +1042,8 @@ const enviar = () => {
       .replaceAll("-", "");
     dados.solicitacao.dhSolicitacao = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
 
-    store.salvar(dados);
+    console.log(dados);
+    // store.salvar(dados);
   }
 };
 </script>

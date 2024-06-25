@@ -14,16 +14,7 @@ const baseStore = useBaseStore();
 
 export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
-        // paciente: {
-        //     nome: '',
-        //     cpfPaciente: '',
-        //     sexo: '',
-        //     idade: '',
-        //     iddMeses: '',
-        //     justificativa: '',
-        //     idSMS: '',
-        // },
-        solicitacao: {
+        paciente: {
             nome: '',
             cpfPaciente: '',
             sexo: '',
@@ -31,6 +22,9 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             iddMeses: '',
             justificativa: '',
             idSMS: '',
+        },
+        solicitacao: {
+            iddGestacao: '',
             cnesSolicitante: baseStore.usuario.cnes,
             pa: '',
             fr: '',
@@ -52,7 +46,8 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             cid10: '',
             nomeProfissional: '',
             conselhoProfissional: '',
-            telefoneProfissional: ''
+            telefoneProfissional: '',
+            unidadeCegonhaCarioca: ''
         },
         glasgow: [
             {
@@ -150,13 +145,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idSMS: '',
             },
                 this.solicitacao = {
-                    nome: '',
-                    sexo: '',
-                    idade: '',
-                    justificativa: '',
-                    cpfPaciente: '',
-                    iddMeses: '',
-                    idSMS: '',
+                    iddGestacao: '',
                     cnesSolicitante: baseStore.usuario.cnes,
                     pa: '',
                     fr: '',
@@ -175,19 +164,20 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                     idOpcaoVentilacao: '',
                     idOpcaoTipoUrgencia: '',
                     idOpcaoIdadeGestacional: '',
+                    unidadeCegonhaCarioca: ''
                 },
                 this.glasgow = [
                     {
                         tipo: 'motora',
-                        idGlasgow: 6,
+                        idGlasgow: '0',
                     },
                     {
                         tipo: 'verbal',
-                        idGlasgow: 5,
+                        idGlasgow: '0',
                     },
                     {
                         tipo: 'ocular',
-                        idGlasgow: 4,
+                        idGlasgow: '0',
                     },
                 ],
                 this.cpf = ''
