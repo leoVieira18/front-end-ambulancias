@@ -84,60 +84,29 @@
                 </div>
                 <div class="col-md-3">
                     <!-- getListaAmbulancia/Equipe -->
-                    <select class="form-select" id="slcFrota">
+                    <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
                         <option value="0" disabled selected>Selecione a ambulância</option>
-                        <option value="FLA2648">601</option>
-                        <option value="LQR8052">600</option>
-                        <option value="RJG7J99">303</option>
-                        <option value="RJY8E23">602</option>
-                        <option value="RJY8E19">604</option>
-                        <option value="RJY8E18">605</option>
-                        <option value="RJY8E17">607</option>
-                        <option value="rj8e34">608</option>
-                        <option value="RJY8E40">609</option>
-                        <option value="RJY 8E3">610</option>
-                        <option value="SQW5A27">631</option>
-                        <option value="LOU8A44">611</option>
-                        <option value="LOU8A49">612</option>
-                        <option value="LOU8A17">613</option>
-                        <option value="LOU8A19">615</option>
-                        <option value="SRH0D03">616</option>
-                        <option value="SRH0D05">618</option>
-                        <option value="rkc5b48">t619</option>
-                        <option value="rkc7e24">t620</option>
-                        <option value="rkc6b04">t621</option>
-                        <option value="rkd3f10">t622</option>
-                        <option value="rkd4e47">t623</option>
-                        <option value="SRG1H62">T625</option>
-                        <option value="SQW5A29">T624</option>
-                        <option value="SRM1G51">T626</option>
-                        <option value="SRU1F50">T628</option>
-                        <option value="SRG1H61">T629</option>
-                        <option value="SRL1G59">T627</option>
-                        <option value="SRL1G85">T632</option>
-                        <option value="SRK1H03">T633</option>
-                        <option value="SRO1F74">T634</option>
-                        <option value="SRI1G53">T635</option>
-                        <option value="SRGH81">T636</option>
-                        <option value="lou8417">t-614</option>
-                        <option value="SRI0D20">641</option>
-                        <option value="SRI0D17">637</option>
-                        <option value="SRI0D18">638</option>
-                        <option value="SRI0D15">639</option>
-                        <option value="sri0d16">640</option>
-                        <option value="RKS0D88">643</option>
-                        <option value="LTU6J5">644</option>
-                        <option value="0000001">645</option>
+                        <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
+                            {{ item.frota }}
+                        </option>
                     </select>
 
                 </div>
             </div>
 
             <!-- v-if com table equipe ? -->
-
+            <div class="row">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Motorista</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
             <div class="row mb-3">
                 <div class="col">
-                    <strong>Unidade de Destino: </strong> {{ props.item.regulacao[0].unidade_executante.NOME_FANTA }}
+                    <strong>Unidade de Destino: </strong> {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
                 </div>
             </div>
 
@@ -205,10 +174,12 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useBaseStore } from "@/stores/base";
+import { useDisparoStore } from "@/stores/disparo"
 import axios from "@/axios/axios-api";
+import { onMounted } from 'vue';
 
 const baseStore = useBaseStore();
-
+const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
 
 const props = defineProps(["item"]);
@@ -218,6 +189,7 @@ const motivoCancelamento = ref(null);
 const cancelarSol = ref(null);
 const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
+const frotaAmbulancia = ref(null);
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTime = computed(() => {
@@ -226,6 +198,14 @@ const formatTime = computed(() => {
 
 })
 
+onMounted(() => {
+
+    disparoStore.getFrota(props.item.tipo_ambulancia.id)
+    frotaAmbulancia.value = 0
+})
+const buscaEquipe = async () => {
+    disparoStore.getEquipe(frotaAmbulancia.value.id)
+}
 const setDisparo = async () => {
     baseStore.loading = true;
     baseStore.error = null;
@@ -320,6 +300,8 @@ const changeAmbulanceType = async () => {
                 id: tipoAmbulanciaSelecionada.value.id,
                 tipo: tipoAmbulanciaSelecionada.value.tipo,
             };
+            disparoStore.getFrota(tipoAmbulanciaSelecionada.value.id)
+            frotaAmbulancia.value = 0
         } else {
             baseStore.error = { status: false, msg: resp.data.content };
         }

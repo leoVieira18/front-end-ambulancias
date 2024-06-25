@@ -81,9 +81,55 @@ export const useDisparoStore = defineStore('disparo', {
         ],
         selects: {
             Lista: [],
-        }
+        },
+        equipe: []
+        
     }),
     actions: {
+        async getEquipe(idAmbulancia){
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            let dados ={
+                'idAmbulancia': idAmbulancia
+            }
+            try {
+                let resp = await axios.post('/equipe/getEquipe',dados,config)
+                
+                this.equipe = resp.data.content
+                baseStore.loading = false
+                
+            }catch(e){
+                console.log(e)
+            }
+        },
+        async getFrota(idTipoAmbulancia){
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            let dados ={
+                'idTipoAmbulancia': idTipoAmbulancia
+            }
+            try {
+                let resp = await axios.post('/cadambulancia/getFrota',dados,config)
+                
+                this.selects['frota'] = resp.data.content
+                baseStore.loading = false
+                
+            }catch(e){
+                console.log(e)
+            }
+        },
         async getLista(param) {
             const baseStore = useBaseStore()
             baseStore.loading = true
