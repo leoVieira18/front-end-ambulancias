@@ -186,11 +186,11 @@
 
   <div>
     <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao.definicaoRegulador"></textarea>
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao?.definicaoRegulador"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
     <button class="btn btn-primary" @click="salvaDefinicaoRegulador"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao.definicaoRegulador">Salvar</button>
+    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao?.definicaoRegulador">Salvar</button>
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
@@ -468,7 +468,7 @@ const salvaDefinicaoRegulador = async () => {
     // console.log(resp.data.content.regulacao)
     props.item.regulacao = resp.data.content.regulacao
     // console.log("entrei")//CONTINUAR AQUI - LEONARDO
-
+    justDefRegulador.value = ""
   } catch (e) {
 
     console.log(e)

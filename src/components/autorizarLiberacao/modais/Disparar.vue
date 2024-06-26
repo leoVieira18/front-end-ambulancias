@@ -13,7 +13,10 @@
                     <strong>Unidade:</strong> {{ props.item.unidade_solicitante.NOME_FANTA }}
                 </div>
                 <div class="col-md-1">
-                    <strong>AP:</strong> {{ formatCAP(props.item.unidade_solicitante.DIST_SANIT) }}
+                    <strong>AP:</strong> 
+                    
+                        {{ props.item.unidade_solicitante.DIST_SANIT }}
+                    
                 </div>
             </div>
             <div class="row mb-4">
@@ -36,7 +39,13 @@
                     <strong>Nome do Paciente:</strong> {{ props.item.paciente.nome }}
                 </div>
                 <div class="col">
-                    <strong>CPF:</strong> {{ formatCPF(props.item.paciente.cpfPaciente) }}
+                    <strong>CPF:</strong> 
+                    <span v-if="props.item.paciente.cpfPaciente != null">
+                        {{ formatCPF(props.item.paciente.cpfPaciente) }}
+                    </span>
+                    <span v-else>
+                        {{ props.item.paciente.justificativa }}
+                    </span>
                 </div>
                 <div v-if="props.item.paciente.idade" class="col">
                     <strong>Idade:</strong> {{ props.item.paciente.idade }} Anos
