@@ -6,6 +6,8 @@ import {
     useBaseStore
 } from '@/stores/base'
 
+import { ref } from "vue";
+
 import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
 
@@ -24,6 +26,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             idSMS: '',
         },
         solicitacao: {
+            unidadeSelecionada: ref(baseStore.usuario.unidade),
             iddGestacao: '',
             cnesSolicitante: baseStore.usuario.cnes,
             pa: '',
@@ -63,6 +66,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idGlasgow: "0",
             },
         ],
+        unidade: '',
         cpf: '',
         dadosCadsus: ''
     }),
@@ -101,10 +105,13 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             baseStore.atualizaToken()
         },
         preencheDadosCadsus() {
-            this.solicitacao.idSMS = this.dadosCadsus.idPaciente
-            this.solicitacao.nome = this.dadosCadsus.dados.nomeCompleto
-            this.solicitacao.sexo = this.dadosCadsus.dados.sexo
-            this.solicitacao.idade = this.dadosCadsus.dados.idade
+            this.paciente.idSMS = this.dadosCadsus.idPaciente
+            this.paciente.nome = this.dadosCadsus.dados.nomeCompleto
+            if (this.dadosCadsus.dados.sexo === 'M')
+                this.paciente.sexo = '1'
+            else
+                this.paciente.sexo = '2'
+            this.paciente.idade = this.dadosCadsus.dados.idade
         },
         async salvar(payload) {
             const baseStore = useBaseStore()
@@ -145,6 +152,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idSMS: '',
             },
                 this.solicitacao = {
+                    unidade: '',
                     iddGestacao: '',
                     cnesSolicitante: baseStore.usuario.cnes,
                     pa: '',
