@@ -82,13 +82,15 @@ export const useDisparoStore = defineStore('disparo', {
         selects: {
             Lista: [],
         },
-        equipe: []
+        equipe: [],
+        loadingFrota: false,
+        statusPermitido: ['3','4','5','6','7']
         
     }),
     actions: {
         async getEquipe(idAmbulancia){
             const baseStore = useBaseStore()
-            baseStore.loading = true
+            baseStore.loadingFrota = true
             baseStore.error = null
             let config = {
                 headers: {
@@ -98,11 +100,12 @@ export const useDisparoStore = defineStore('disparo', {
             let dados ={
                 'idAmbulancia': idAmbulancia
             }
+           
             try {
                 let resp = await axios.post('/equipe/getEquipe',dados,config)
                 
                 this.equipe = resp.data.content
-                baseStore.loading = false
+                baseStore.loadingFrota = false
                 
             }catch(e){
                 console.log(e)
@@ -134,8 +137,13 @@ export const useDisparoStore = defineStore('disparo', {
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
             try {
-                const resp = await axios.get(`/disparo/get${param}`)
+                const resp = await axios.get(`/disparo/get${param}`,config)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }
