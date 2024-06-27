@@ -29,7 +29,7 @@
 
         <div class="col-sm-9 mb-3">
           <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="store.solicitacao.unidadeSelecionada"
-            :options="selects.Unidades" trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.unidadeSelecionada.$error
+            :options="selects.Unidades" trackby="NOME_FANTA" none-find="sem resultados" :input-class="vForm.solicitacao.unidadeSelecionada.$error
               ? 'form-control is-invalid'
               : 'form-control'
               " :minlength="3" clear-btn list-max-height="190" />
@@ -70,12 +70,13 @@
         <div class="col-sm-4">
           <label class="form-label">CPF do Paciente: </label>
           <div class="input-group">
-            <input type="text" v-model="store.paciente.cpfPaciente" v-maska data-maska="###.###.###-##" :class="v.cpfPaciente.$error
+            <input type="text" v-model="store.paciente.cpfPaciente" v-maska data-maska="###.###.###-##" :class="vForm.paciente.cpfPaciente.$error
               ? 'form-control is-invalid'
               : 'form-control'
               " :disabled="cpf == 0" />
             <div class="input-group-append">
-              <button type="button" class="btn btn-primary" @click="store.consultarCadweb">
+              <button type="button" class="btn btn-primary" @click="store.consultarCadweb"
+                :disabled="store.paciente.cpfPaciente.length < 14">
                 <i class="bi bi-search"></i> Buscar
               </button>
             </div>
@@ -98,7 +99,7 @@
         </div>
         <div v-if="cpf == 0" class="col-sm-5">
           <label class="form-label">Justifique o não preenchimento </label>
-          <input type="text" :class="vPaciente.justificativa.$error
+          <input type="text" :class="vForm.paciente.justificativa.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " v-model="store.paciente.justificativa" :disabled="cpf == 1" />
@@ -108,7 +109,7 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-12">
           <label for="nome" id="labelNome" class="form-label">Nome do Paciente:</label>
-          <input type="text" id="nome" class="text-uppercase" v-model="store.paciente.nome" :class="vPaciente.nome.$error ? 'form-control is-invalid' : 'form-control'
+          <input type="text" id="nome" class="text-uppercase" v-model="store.paciente.nome" :class="vForm.paciente.nome.$error ? 'form-control is-invalid' : 'form-control'
             " :disabled="cpf == 1" />
         </div>
       </div>
@@ -116,28 +117,22 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-3">
           <label class="form-label">Sexo</label>
-          <select v-model="store.paciente.sexo" :class="vPaciente.sexo.$error ? 'form-select is-invalid' : 'form-select'
+          <select v-model="store.paciente.sexo" :class="vForm.paciente.sexo.$error ? 'form-select is-invalid' : 'form-select'
             " :disabled="cpf == 1">
             <option selected disabled>Selecione</option>
             <option value="1">Masculino</option>
             <option value="2">Feminino</option>
           </select>
         </div>
-        <!-- <pre>
-          <code>
-            {{ v.nome }}
-          </code>
-        </pre> -->
-
 
         <div class="col-sm-1">
           <label class="form-label">Idade: </label>
-          <input type="text" class="form-control" v-model="store.paciente.idade" :class="vPaciente.idade.$error
+          <input type="text" class="form-control" v-model="store.paciente.idade" :class="vForm.paciente.idade.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " :disabled="cpf == 1 ||
               (store.paciente.idade == 0 && store.paciente.idade != '')
-              " />
+              " v-maska data-maska="##" />
         </div>
         <div class="col-sm-1">
           <span>anos</span>
@@ -149,9 +144,10 @@
             Paciente menor de 1 ano?
           </label>
         </div>
+
         <div v-if="menorUmAno == 1" class="col">
           <input type="text" class="form-control" style="width: 70px" v-model="store.paciente.iddMeses" v-maska
-            data-maska="##" :class="vPaciente.iddMeses.$error
+            data-maska="##" :class="vForm.paciente.iddMeses.$error
               ? 'form-control is-invalid'
               : 'form-control'
               " :disabled="cpf == 1" />
@@ -168,7 +164,7 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Classificação de Risco</label>
-          <select v-model="store.solicitacao.classificacaoRisco" :class="v.classificacaoRisco.$error
+          <select v-model="store.solicitacao.classificacaoRisco" :class="vForm.solicitacao.classificacaoRisco.$error
             ? 'form-select is-invalid'
             : 'form-select'
             ">
@@ -180,10 +176,10 @@
 
         <div class="col-sm-4">
           <label class="form-label">Tipo de Ambulância</label>
-          <select v-model="store.solicitacao.idTipoAmbulanciaSolicitacao" :class="v.idTipoAmbulanciaSolicitacao.$error
+          <select v-model="store.solicitacao.idTipoAmbulanciaSolicitacao" :class="vForm.solicitacao.idTipoAmbulanciaSolicitacao.$error
             ? 'form-select is-invalid'
             : 'form-select'
-            ">
+            " :disabled="!store.paciente.sexo || !store.paciente.idade">
             <option disabled value="">Selecione</option>
             <option v-for="(option, index) in tipoAmbulanciaFiltrado" :value="option.id" :key="index">
               {{ option.tipo }}
@@ -193,10 +189,10 @@
 
         <div class="col-sm-4">
           <label class="form-label">Tipo de Urgência</label>
-          <select class="form-select" v-model="store.solicitacao.idOpcaoTipoUrgencia" :class="v.idOpcaoTipoUrgencia.$error
+          <select class="form-select" v-model="store.solicitacao.idOpcaoTipoUrgencia" :class="vForm.solicitacao.idOpcaoTipoUrgencia.$error
             ? 'form-select is-invalid'
             : 'form-select'
-            ">
+            " :disabled="!store.paciente.sexo || !store.paciente.idade">
             <option v-if="!store.solicitacao.idOpcaoTipoUrgencia" disabled value="">
               Selecione
             </option>
@@ -212,10 +208,10 @@
       <div v-if="store.solicitacao.idTipoAmbulanciaSolicitacao == '4'" class="row align-items-end mb-3">
         <div class="col-sm-12">
           <label class="form-label">Unidade de Referência: </label>
-          <input type="text" class="form-control" v-model="store.solicitacao.unidadeCegonhaCarioca" :class="v.unidadeCegonhaCarioca.$error
+          <input type="text" class="form-control" v-model="store.solicitacao.unidadeCegonhaCarioca" :class="vForm.solicitacao.unidadeCegonhaCarioca.$error
             ? 'form-control is-invalid'
             : 'form-control'
-            " :disabled="store.solicitacao.unidadeCegonhaCariocaCheckbox" />
+            " />
         </div>
       </div>
 
@@ -260,7 +256,7 @@
 
         <div class="col-sm-4">
           <label class="form-label">Profissional Solicitante</label>
-          <select class="form-select" v-model="store.solicitacao.idOpcaoProfSolicitacao" :class="v.idOpcaoProfSolicitacao.$error
+          <select class="form-select" v-model="store.solicitacao.idOpcaoProfSolicitacao" :class="vForm.solicitacao.idOpcaoProfSolicitacao.$error
             ? 'form-select is-invalid'
             : 'form-select'
             ">
@@ -277,7 +273,7 @@
         </div>
         <div class="col-sm-4">
           <label class="form-label">Número do Conselho do Profissional</label>
-          <input class="form-control" v-model="store.solicitacao.conselhoProfissional" :class="v.conselhoProfissional.$error
+          <input class="form-control" v-model="store.solicitacao.conselhoProfissional" :class="vForm.solicitacao.conselhoProfissional.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " type="text" name="numero_conselho" />
@@ -286,25 +282,25 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-8">
           <label class="form-label">Nome do Profissional</label>
-          <input class="form-control" v-model="store.solicitacao.nomeProfissional" :class="v.nomeProfissional.$error
+          <input class="form-control" v-model="store.solicitacao.nomeProfissional" :class="vForm.solicitacao.nomeProfissional.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " type="text" name="nome_profissional" />
         </div>
         <div class="col-sm-4">
           <label class="form-label">Telefone do Profissional</label>
-          <input class="form-control" v-model="store.solicitacao.telefoneProfissional" :class="v.telefoneProfissional.$error
+          <input class="form-control" v-model="store.solicitacao.telefoneProfissional" :class="vForm.solicitacao.telefoneProfissional.$error
             ? 'form-control is-invalid'
             : 'form-control'
-            " />
+            " v-maska data-maska="['(##) #####-####', '(##) ####-####']" />
         </div>
       </div>
 
-      <div class="row align-items-end mb-3">
+      <div class=" row align-items-end mb-3">
         <div class="col-sm-12">
           <label class="form-label">CID / Diagnóstico</label>
           <vue3-basic-autocomplete v-model="store.solicitacao.cid10" :options="selects.Cid" trackby="cid"
-            none-find="sem resultados" :input-class="v.cid10.$error ? 'form-control is-invalid' : 'form-control'
+            none-find="sem resultados" :input-class="vForm.solicitacao.cid10.$error ? 'form-control is-invalid' : 'form-control'
               " :minlength="3" clear-btn list-max-height="190" />
         </div>
       </div>
@@ -314,7 +310,8 @@
           <label for="pa">PA:</label>
           <div class="input-group mb-3">
             <input type="text" class="form-control" id="pa" v-model="store.solicitacao.pa"
-              :class="v.pa.$error ? 'form-control is-invalid' : 'form-control'" v-maska data-maska="###/###" />
+              :class="vForm.solicitacao.pa.$error ? 'form-control is-invalid' : 'form-control'" v-maska
+              data-maska="###/###" />
             <div class="input-group-append">
               <span class="input-group-text">mmHg</span>
             </div>
@@ -324,7 +321,7 @@
           <label for="fc">FC:</label>
           <div class="input-group mb-3">
             <input type="text" class="form-control" id="fc" v-maska data-maska="###" v-model="store.solicitacao.fc"
-              :class="v.fc.$error ? 'form-control is-invalid' : 'form-control'" />
+              :class="vForm.solicitacao.fc.$error ? 'form-control is-invalid' : 'form-control'" />
             <div class="input-group-append">
               <span class="input-group-text">bpm</span>
             </div>
@@ -334,7 +331,7 @@
           <label for="fr">FR:</label>
           <div class="input-group mb-3">
             <input type="text" class="form-control" id="fr" v-maska data-maska="##" v-model="store.solicitacao.fr"
-              :class="v.fr.$error ? 'form-control is-invalid' : 'form-control'" />
+              :class="vForm.solicitacao.fr.$error ? 'form-control is-invalid' : 'form-control'" />
             <div class="input-group-append">
               <span class="input-group-text">Irpm</span>
             </div>
@@ -344,7 +341,7 @@
           <label for="temperatura">Temp:</label>
           <div class="input-group mb-3">
             <input type="text" class="form-control" id="temperatura" v-maska data-maska="##,#"
-              v-model="store.solicitacao.temp" :class="v.temp.$error ? 'form-control is-invalid' : 'form-control'
+              v-model="store.solicitacao.temp" :class="vForm.solicitacao.temp.$error ? 'form-control is-invalid' : 'form-control'
                 " />
             <div class="input-group-append">
               <span class="input-group-text">ºC</span>
@@ -355,7 +352,7 @@
           <label for="peso">Peso:</label>
           <div class="input-group mb-3">
             <input type="text" class="form-control" id="peso" v-maska data-maska="['##,#', '###,#']"
-              v-model="store.solicitacao.peso" :class="v.peso.$error ? 'form-control is-invalid' : 'form-control'
+              v-model="store.solicitacao.peso" :class="vForm.solicitacao.peso.$error ? 'form-control is-invalid' : 'form-control'
                 " />
             <div class="input-group-append">
               <span class="input-group-text" id="peso">Kg</span>
@@ -368,11 +365,11 @@
         <div class="col-sm-3">
           <label for="pa">Resposta Ocular</label>
           <div class="mb-3">
-            <select class="form-select" v-model="store.glasgow[2].idGlasgow" :class="vGlasgow.glasgow.$error
+            <select class="form-select" v-model="store.glasgow[2].idGlasgow" :class="vForm.glasgow.ocular.$error
               ? 'form-select is-invalid'
               : 'form-select'
               ">
-              <option disabled value="0">Selecione</option>
+              <option disabled value="">Selecione</option>
               <option v-for="(option, index) in selects.Glasgow.ocular" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
@@ -383,11 +380,11 @@
         <div class="col-sm-3">
           <label for="pa">Resposta Verbal</label>
           <div class="mb-3">
-            <select class="form-select" v-model="store.glasgow[1].idGlasgow" :class="vGlasgow.glasgow.$error
+            <select class="form-select" v-model="store.glasgow[1].idGlasgow" :class="vForm.glasgow.verbal.$error
               ? 'form-select is-invalid'
               : 'form-select'
               ">
-              <option disabled value="0">Selecione</option>
+              <option disabled value="">Selecione</option>
               <option v-for="(option, index) in selects.Glasgow.verbal" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
@@ -397,17 +394,18 @@
         <div class="col-sm-3">
           <label for="pa">Resposta Motora</label>
           <div class="mb-3">
-            <select class="form-select" v-model="store.glasgow[0].idGlasgow" :class="vGlasgow.glasgow.$error
+            <select class="form-select" v-model="store.glasgow[0].idGlasgow" :class="vForm.glasgow.motora.$error
               ? 'form-select is-invalid'
               : 'form-select'
               ">
-              <option disabled value="0">Selecione</option>
+              <option disabled value="">Selecione</option>
               <option v-for="(option, index) in selects.Glasgow.motora" :value="option.valor" :key="index">
                 {{ option.descricao }}
               </option>
             </select>
           </div>
         </div>
+
         <div class="col-sm-2">
           <label for="glasgow">Glasgow:</label>
           <div class="mb-3">
@@ -425,7 +423,7 @@
         <div class="col-sm-5">
           <label for="pa">Teste de antígeno para COVID na data de hoje?</label>
           <div class="mb-3">
-            <select class="form-select" v-model="store.solicitacao.testeAntigeno" :class="v.testeAntigeno.$error
+            <select class="form-select" v-model="store.solicitacao.testeAntigeno" :class="vForm.solicitacao.testeAntigeno.$error
               ? 'form-select is-invalid'
               : 'form-select'
               ">
@@ -439,7 +437,7 @@
         <div class="col-sm-3">
           <label for="pa">Ventilação:</label>
           <div class="mb-3">
-            <select class="form-select" v-model="store.solicitacao.idOpcaoVentilacao" :class="v.idOpcaoVentilacao.$error
+            <select class="form-select" v-model="store.solicitacao.idOpcaoVentilacao" :class="vForm.solicitacao.idOpcaoVentilacao.$error
               ? 'form-select is-invalid'
               : 'form-select'
               ">
@@ -458,11 +456,11 @@
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
       <textarea class="form-control" v-model="store.solicitacao.historico" rows="10"
-        :class="v.historico.$error ? 'form-control is-invalid' : 'form-control'"></textarea>
+        :class="vForm.solicitacao.historico.$error ? 'form-control is-invalid' : 'form-control'"></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Hipótese Diagnóstica </strong></h4>
-      <textarea class="form-control" v-model="store.solicitacao.hipoteseDiagnostica" rows="5" :class="v.hipoteseDiagnostica.$error
+      <textarea class="form-control" v-model="store.solicitacao.hipoteseDiagnostica" rows="5" :class="vForm.solicitacao.hipoteseDiagnostica.$error
         ? 'form-control is-invalid'
         : 'form-control'
         "></textarea>
@@ -492,10 +490,18 @@ import { required, minLength, requiredIf } from "@vuelidate/validators";
 const baseStore = useBaseStore();
 const store = useSolicitacaoStore();
 
-const paciente = computed(() => store.solicitacao.paciente);
+const paciente = computed(() => store.paciente);
 const solicitacao = computed(() => store.solicitacao);
-const glasgow = computed(() => store.solicitacao.glasgow);
+const glasgow = computed(() => store.glasgow);
 const selects = computed(() => baseStore.selects);
+
+const glasgowParams = computed(() => {
+  return {
+    motora: glasgow.value[0].idGlasgow,
+    verbal: glasgow.value[1].idGlasgow,
+    ocular: glasgow.value[2].idGlasgow,
+  }
+});
 
 const dataSolicitacao = ref("");
 const horaSolicitacao = ref("");
@@ -536,6 +542,12 @@ const tipoUrgenciaFiltrado = computed(() => {
       (item.sexo === "3" || item.sexo === store.solicitacao.sexo)
   ).sort((a, b) => a.descricao.localeCompare(b.descricao));
 });
+
+const form = computed(() => ({
+  solicitacao: solicitacao.value,
+  paciente: paciente.value,
+  glasgow: glasgowParams.value
+}));
 
 const hoje = computed(() => {
   return new Date().toISOString().split("T")[0];
@@ -608,10 +620,10 @@ watch(
 );
 
 watch(
-  () => store.solicitacao.iddMeses,
+  () => store.paciente.iddMeses,
   (newVal) => {
     if (newVal > 11) {
-      store.solicitacao.iddMeses = "";
+      store.paciente.iddMeses = "";
     }
   },
   { immediate: true }
@@ -621,9 +633,20 @@ watch(
   () => menorUmAno.value,
   (newVal) => {
     if (newVal == "1") {
-      store.solicitacao.idade = "0";
+      store.paciente.idade = "0";
     } else {
-      store.solicitacao.idade = "";
+      store.paciente.idade = "";
+    }
+  }
+);
+
+watch(
+  () => store.paciente.idade,
+  (newVal) => {
+    if (newVal == "0") {
+      menorUmAno.value = true;
+    } else {
+      menorUmAno.value = "";
     }
   }
 );
@@ -636,19 +659,17 @@ watch(medicoUnidade, (newVal) => {
   }
 });
 
+
 const rulesPaciente = {
   nome: { required },
   sexo: { required },
   idade: { required },
-  cpfPaciente: { required: requiredIf(() => possuiCPF.value) },
+  cpfPaciente: {},
   justificativa: { required: requiredIf(() => !possuiCPF.value) },
   iddMeses: { required: requiredIf(() => menorUmAno.value == 1) },
 }
 
 const rules = {
-  nome: { required },
-  sexo: { required },
-  idade: { required },
   unidadeSelecionada: { required },
   classificacaoRisco: { required },
   idTipoAmbulanciaSolicitacao: { required },
@@ -663,28 +684,30 @@ const rules = {
   fr: { required },
   temp: { required },
   peso: { required },
-  glasgow: {
-    $each: {
-      idGlasgow: {
-        required,
-      },
-    },
-  },
   testeAntigeno: { required },
   idOpcaoVentilacao: { required },
-  unidadeCegonhaCarioca: { required },
+  unidadeCegonhaCarioca: { required: requiredIf(() => store.solicitacao.idTipoAmbulanciaSolicitacao.value == '4') },
   historico: { required, minLength: minLength(10) },
   hipoteseDiagnostica: { required, minLength: minLength(10) },
-  cpfPaciente: { required: requiredIf(() => possuiCPF.value) },
-  justificativa: { required: requiredIf(() => !possuiCPF.value) },
-  iddMeses: { required: requiredIf(() => menorUmAno.value == 1) },
+
+  // Deixei como exemplo do projeto de Victor Pereira
   // data_procedimento: { required, minLength: minLength(10, limiteData) },
   // data_ocorrencia: { validaDataOcorrencia },
 };
 
-const v = useVuelidate(rules, solicitacao);
-const vPaciente = useVuelidate(rulesPaciente, paciente);
-const vGlasgow = useVuelidate(rules, glasgow);
+const rulesGlasgow = {
+  motora: { required },
+  ocular: { required },
+  verbal: { required }
+}
+
+const rulesForm = {
+  solicitacao: rules,
+  paciente: rulesPaciente,
+  glasgow: rulesGlasgow
+};
+
+const vForm = useVuelidate(rulesForm, form);
 
 const limparDadosPaciente = () => {
   store.paciente.idSMS = "";
@@ -704,10 +727,10 @@ const scrollToLabel = () => {
 };
 
 const enviar = () => {
-  // v.value.$touch();
-  vPaciente.value.$touch();
+  vForm.value.$touch();
   console.log("chegou");
-  if (vPaciente.value.$invalid) {
+  console.log(vForm.value);
+  if (vForm.value.$invalid) {
     console.log("inválido");
     scrollToLabel();
   } else {
@@ -723,13 +746,13 @@ const enviar = () => {
       },
     };
     dados.solicitacao.cid10 = store.solicitacao.cid10.cid
-    dados.solicitacao.cpfsolicitacao = dados.paciente.cpfPaciente
+    dados.paciente.cpfPaciente = store.paciente.cpfPaciente
       .replaceAll(".", "")
       .replaceAll("-", "");
     dados.solicitacao.dhSolicitacao = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
 
     console.log(dados);
-    // store.salvar(dados);
+    store.salvar(dados);
   }
 };
 </script>
