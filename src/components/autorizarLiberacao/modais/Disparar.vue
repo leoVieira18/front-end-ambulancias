@@ -13,10 +13,10 @@
                     <strong>Unidade:</strong> {{ props.item.unidade_solicitante.NOME_FANTA }}
                 </div>
                 <div class="col-md-1">
-                    <strong>AP:</strong> 
-                    
-                        {{ props.item.unidade_solicitante.DIST_SANIT }}
-                    
+                    <strong>AP:</strong>
+
+                    {{ props.item.unidade_solicitante.DIST_SANIT }}
+
                 </div>
             </div>
             <div class="row mb-4">
@@ -39,7 +39,7 @@
                     <strong>Nome do Paciente:</strong> {{ props.item.paciente.nome }}
                 </div>
                 <div class="col">
-                    <strong>CPF:</strong> 
+                    <strong>CPF:</strong>
                     <span v-if="props.item.paciente.cpfPaciente != null">
                         {{ formatCPF(props.item.paciente.cpfPaciente) }}
                     </span>
@@ -88,31 +88,83 @@
             </div>
 
             <div class="row mb-3">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <strong>Número da Frota: </strong>
                 </div>
                 <div class="col-md-3">
                     <!-- getListaAmbulancia/Equipe -->
                     <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
-                        <option value="0" disabled selected>Selecione a ambulância</option>
+                        <option value="0" disabled selected>Selecione a Frota</option>
                         <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
                             {{ item.frota }}
                         </option>
                     </select>
 
+
+                </div>
+                <div class="col-md-1" v-if="disparoStore.loadingFrota">
+                    <div class="spinner-border text-secondary" role="status">
+                    </div>
                 </div>
             </div>
 
             <!-- v-if com table equipe ? -->
-            <div class="row">
-                <table border="1">
-                    <thead>
-                        <tr>
-                            <th>Motorista</th>
-                        </tr>
-                    </thead>
-                </table>
+
+            <div class="row"
+                v-if="disparoStore.equipe.lenght > 0 || disparoStore.equipe.equipe?.profissional.length > 0">
+                <div class="col">
+                    <table class="table stacked">
+                        <thead>
+                            <tr>
+                                <th olspan="2" style="text-align: center;">
+                                    <h3>Dados da Ambulancia</h3>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Telefone</strong>
+                                </td>
+                                <td>{{ disparoStore.equipe.equipe?.telefone }}</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Empresa</strong>
+                                </td>
+                                <td>{{ disparoStore.equipe.empresa }}</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Base</strong>
+                                </td>
+                                <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col">
+                    <table class="table stacked">
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="text-align: center;">
+                                    <h3>Dados da Equipe</h3>
+                                </th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in disparoStore.equipe.equipe?.profissional">
+                                <td>
+                                    <strong>{{ item.cargo }}</strong>
+                                </td>
+                                <td>{{ item.nome }}<br><small>Telefone: {{ item.telefone }}</small></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+
             <div class="row mb-3">
                 <div class="col">
                     <strong>Unidade de Destino: </strong> {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
@@ -125,7 +177,7 @@
                 </div>
                 <div class="col-2">
                     <div class="input-tempo-estimado input-group">
-                        <input type="text" class="form-control" id="etaSolicitante" />
+                        <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" />
                         <div class="input-group-append">
                             <span class="input-group-text" id="minEtaSolicitante">min</span>
                         </div>
@@ -161,9 +213,23 @@
         </vue-modality>
 
         <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%"
-            ok-title="Salvar" hide-cancel @ok="">
+            ok-title="Salvar" @ok="" @hide="closeModalAltDhLiberacao()">
+            <div class="row">
+                <div class="col-auto">
+                    <strong>Data:</strong>
+                </div>
+                <div class="col-3">
+                    <input type="text" class="form-control" v-model="dataLiberacao">
+                </div>
+                <div class="col-auto">
+                    <strong>Hora:</strong>
+                </div>
+                <div class="col-3">
+                    <input type="text" class="form-control" v-model="horaLiberacao">
+                </div>
+            </div>
             <div class="text-center">
-                <h3>Implementar isso</h3>
+
             </div>
         </vue-modality>
 
@@ -186,6 +252,8 @@ import { useBaseStore } from "@/stores/base";
 import { useDisparoStore } from "@/stores/disparo"
 import axios from "@/axios/axios-api";
 import { onMounted } from 'vue';
+import moment from 'moment/moment'
+
 
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
@@ -199,6 +267,9 @@ const cancelarSol = ref(null);
 const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
 const frotaAmbulancia = ref(null);
+const tempoEstimado = ref(null);
+const dataLiberacao = ref(null);
+const horaLiberacao = ref(null);
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTime = computed(() => {
@@ -210,23 +281,48 @@ const formatTime = computed(() => {
 onMounted(() => {
 
     disparoStore.getFrota(props.item.tipo_ambulancia.id)
-    frotaAmbulancia.value = 0
+    let permitido = disparoStore.statusPermitido.filter(
+        (item) => {
+            return (item == props.item.statusSolicitacao)
+            
+        }
+    )
+    if(permitido){
+        disparoStore.equipe = {'equipe':props.item.regulacao.disparo.equipe}
+        frotaAmbulancia.value = disparoStore.equipe.equipe.ambulancia.id
+        disparoStore.equipe.empresa = disparoStore.equipe.equipe.ambulancia.empresa
+        
+        
+    } else{
+        frotaAmbulancia.value = 0
+    }    
+    
+    
 })
 const buscaEquipe = async () => {
-    disparoStore.getEquipe(frotaAmbulancia.value.id)
+
+    disparoStore.getEquipe(frotaAmbulancia.value)
+
 }
 const setDisparo = async () => {
     baseStore.loading = true;
     baseStore.error = null;
+    let dhLiberacao
     const config = {
         headers: {
             Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
         },
     };
-
+    if (dataLiberacao.value == null && horaLiberacao.value == null) {
+        dhLiberacao = 0
+    } else {
+        dhLiberacao = dataLiberacao.value + " " + horaLiberacao.value
+    }
     const dados = {
-        idRegulacao: props.item.regulacao[0].id,
-        idEquipe: 5
+        idRegulacao: props.item.regulacao.id,
+        idEquipe: frotaAmbulancia.value,
+        tempoEstimado: tempoEstimado.value,
+        dhLiberacao: dhLiberacao
     };
     try {
         const resp = await axios.post("disparo/setDisparo", dados, config);
@@ -327,8 +423,15 @@ const changeAmbulanceType = async () => {
 const openModal = () => {
     tipoAmbulancia.value.open();
 };
-
+const closeModalAltDhLiberacao = () => {
+    dataLiberacao.value = ""
+    horaLiberacao.value = ""
+    // alterarDataHora.value.hide()
+}
 const openModalAlterarDataHora = () => {
+    moment().locale('pt-br')
+    dataLiberacao.value = moment().format("DD/MM/YYYY")
+    horaLiberacao.value = moment().format("HH:mm:ss")
     alterarDataHora.value.open();
 };
 
