@@ -96,8 +96,13 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
             try {
                 const resp = await axios.get(`/regulacao/get${param}`, config)
+                if (resp.data.success == 'false'){
+                    baseStore.loading = false
+                    baseStore.error = { status: false, msg: resp.data.content }
+                    return
+                }
                 baseStore.loading = false
-                this.selects[param] = resp.data
+                this.selects[param] = resp.data.content
             }
             catch (e) {
                 baseStore.loading = false

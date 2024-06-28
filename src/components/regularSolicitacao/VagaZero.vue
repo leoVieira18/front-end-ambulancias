@@ -228,8 +228,10 @@ const openMyModal = () => {
 onMounted(() => {
   regulacaoStore.getLista("Lista");
   moment().locale('pt-br');
+  console.log(moment().format("X"))
   // updateElapsedTimes();
 });
+
 
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
