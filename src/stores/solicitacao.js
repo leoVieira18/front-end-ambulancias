@@ -55,15 +55,15 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         glasgow: [
             {
                 tipo: 'motora',
-                idGlasgow: "0",
+                idGlasgow: "",
             },
             {
                 tipo: 'verbal',
-                idGlasgow: "0",
+                idGlasgow: "",
             },
             {
                 tipo: 'ocular',
-                idGlasgow: "0",
+                idGlasgow: "",
             },
         ],
         unidade: '',
@@ -81,7 +81,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
                 params: {
                     tipoDocumento: 'cpf_cns',
-                    numeroDocumento: this.solicitacao.cpfPaciente,
+                    numeroDocumento: this.paciente.cpfPaciente,
                     'g-recaptcha-response': baseStore.recaptcha
                 }
             }
