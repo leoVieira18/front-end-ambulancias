@@ -691,7 +691,7 @@ const setCancelar = async () => {
   try {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
-    baseStore.desbloquearSolicitacao(props.item.id)
+    regulacaoStore.desbloquearSolicitacao(props.item.id)
     emit("close");
     if (resp.data.success) {
       baseStore.error = {
