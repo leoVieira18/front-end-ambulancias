@@ -93,14 +93,15 @@
           </td>
           <td class="text-center">
             {{ elapsedTime[index] }}
-            
+
           </td>
           <td class="text-center">
             <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
+            <img class="iconeLiberar" @click="openModalCancelarTb(item)"
+              src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
           </td>
         </tr>
       </tbody>
@@ -109,25 +110,26 @@
     <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer>
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
- 
+
     <vue-modality ref="myRef" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
       <DadosClinicos />
     </vue-modality>
 
     <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-    width="38%" ok-title="Confirmar" @ok="setCancelarTb" >
-    <div class="mb-2">
-      <span>Motivo</span>
-    </div>
-    <div class="text-center">
-      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
-    </div>
-  </vue-modality>
+      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
+      <div class="mb-2">
+        <span>Motivo</span>
+      </div>
+      <div class="text-center">
+        <textarea name="motivo" ref="motivoTextarea" class="form-control text-uppercase" v-model="motivoCancelamento"
+          rows="5"></textarea>
+      </div>
+    </vue-modality>
   </div>
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, computed } from "vue";
+import { onMounted, onBeforeUnmount, ref, computed, nextTick } from "vue";
 import axios from '@/axios/axios-api'
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import Regular from "./modais/Regular.vue";
@@ -141,50 +143,62 @@ const regulacaoStore = useRegulacaoStore();
 const myRef = ref(null);
 const regular = ref(null);
 const cancelarSol = ref(null);
+const motivoCancelamento = ref(null);
 
 const itemSelecionado = ref(null);
 const baseStore = useBaseStore()
 const dados = computed(() => regulacaoStore.selects);
 
 const openModalCancelarTb = (item) => {
-  console.log(item.id)
-  cancelarSol.value.open()
-}
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  cancelarSol.value.open();
+  focusTextarea();
+};
+
+const focusTextarea = () => {
+  nextTick(() => {
+    const textarea = document.querySelector('.cancelarSolicitacao textarea');
+    if (textarea) {
+      textarea.focus();
+    }
+  });
+};
 
 const setCancelarTb = async () => {
-    // baseStore.loading = true;
-    // baseStore.error = null;
-    // const config = {
-    //     headers: {
-    //         Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    //     },
-    // };
-    // const dados = {
-    //     idSolicitacao: props.item.id,
-    //     justificativa: motivoCancelamento.value
-    // };
-    // try {
-    //     const resp = await axios.post("solicitacao/setCancelar", dados, config);
-    //     baseStore.loading = false;
-    //     emit("close");
-    //     if (resp.data.success) {
-    //         baseStore.error = {
-    //             status: true,
-    //             msg: `Solicitação cancelada com sucesso!`,
-    //         };
-    //     } else {
-    //         baseStore.error = { status: false, msg: resp.data.content };
-    //     }
-    // } catch (e) {
-    //     baseStore.loading = false;
-    //     baseStore.error = {
-    //         status: false,
-    //         msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
-    //     };
-    // }
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+  const dados = {
+    idSolicitacao: itemSelecionado.value.id,
+    justificativa: motivoCancelamento.value
+  };
+  try {
+    const resp = await axios.post("solicitacao/setCancelar", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação cancelada com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+    };
+  }
+  closeModalCancelarSol();
 };
 const openModalRegular = async (id) => {
-  
+
   let retBloquear = await regulacaoStore.bloquearSolicitacao(id)
 
   if (!retBloquear) return;
@@ -194,7 +208,7 @@ const openModalRegular = async (id) => {
     const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
-      
+
       regular.value.open();
 
     } else {
@@ -219,6 +233,11 @@ const getStatusClass = (statusCode) => {
 const closeModalRegular = () => {
   regulacaoStore.getLista("Lista");
   regular.value.hide();
+};
+
+const closeModalCancelarSol = () => {
+  regulacaoStore.getLista("Lista");
+  cancelarSol.value.hide();
 };
 
 const openMyModal = () => {
@@ -246,8 +265,8 @@ const updateElapsedTimes = () => {
   moment.locale('pt-br');
   elapsedTime.value = dados.value.Lista.map((item) => {
     if (item.dhSolicitacao) {
-     
-      
+
+
       const targetTime = new Date(item.dhSolicitacao);
 
       const diffInSeconds = Math.floor((currentTime - targetTime) / 1000);
