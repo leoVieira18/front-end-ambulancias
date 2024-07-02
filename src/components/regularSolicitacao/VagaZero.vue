@@ -1,25 +1,44 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: emRegulacaoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(8)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: emRegulacaoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(8)"
+      >
         Em Regulação ({{ countEmRegulacao }})
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
         Cancelados ({{ countCancelados }} )
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterFinalizados">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: finalizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterFinalizados"
+      >
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
   </div>
@@ -52,7 +71,11 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.status_sol.cod)">
+        <tr
+          v-for="(item, index) in filteredDados"
+          :key="index"
+          :class="getStatusClass(item.status_sol.cod)"
+        >
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -66,26 +89,46 @@
           </td>
           <td class="text-center">
             <template
-              v-if="item.regulacao != null && item.regulacao.unidade_executante && item.regulacao.unidade_executante.NOME_FANTA">
+              v-if="
+                item.regulacao != null &&
+                item.regulacao.unidade_executante &&
+                item.regulacao.unidade_executante.NOME_FANTA
+              "
+            >
               {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="item.status_sol.cod == 1 ||
-            item.status_sol.cod == 2 ||
-            item.status_sol.cod == 7
-          " class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+          <td
+            v-if="
+              item.status_sol.cod == 1 ||
+              item.status_sol.cod == 2 ||
+              item.status_sol.cod == 7
+            "
+            class="text-center"
+          >
+            <img
+              class="iconeLiberar"
+              @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg"
+              alt=""
+            />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone02.svg"
+              alt=""
+            />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone04.svg"
+            />
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod == 1">Aguarda</span>
@@ -93,36 +136,83 @@
           </td>
           <td class="text-center">
             {{ elapsedTime[index] }}
-
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img class="iconeLiberar" @click="openModalCancelarTb(item)"
-              src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
+            <img
+              class="iconeLiberar"
+              @click="openMyModal"
+              src="/img/SistemaAmbulancias-Icones_icone06.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone07.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone09.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              @click="openModalCancelarTb(item)"
+              src="/img/SistemaAmbulancias-Icones_icone03.svg"
+              alt="Cancelar Solicitação"
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer>
+    <vue-modality
+      class="regular"
+      ref="regular"
+      title=""
+      centered
+      width="55%"
+      hide-footer
+    >
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
-    <vue-modality ref="myRef" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
+    <vue-modality
+      ref="myRef"
+      centered
+      width="890px"
+      hide-cancel
+      ok-title="Fechar"
+      @ok="myRef.hide()"
+    >
       <DadosClinicos />
     </vue-modality>
 
-    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
+    <vue-modality
+      class="cancelarSolicitacao"
+      ref="cancelarSol"
+      title="Cancelar Solicitação"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Confirmar"
+      @ok="setCancelarTb()"
+    >
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea name="motivo" ref="motivoTextarea" class="form-control text-uppercase" v-model="motivoCancelamento"
-          rows="5"></textarea>
+        <textarea
+          name="motivo"
+          ref="motivoTextarea"
+          class="form-control text-uppercase"
+          v-model="motivoCancelamento"
+          rows="5"
+        ></textarea>
       </div>
     </vue-modality>
   </div>
@@ -130,10 +220,9 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed, nextTick } from "vue";
-import axios from '@/axios/axios-api'
+import axios from "@/axios/axios-api";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import Regular from "./modais/Regular.vue";
-
 
 import { useRegulacaoStore } from "@/stores/regulacao";
 import { useBaseStore } from "@/stores/base";
@@ -146,7 +235,7 @@ const cancelarSol = ref(null);
 const motivoCancelamento = ref(null);
 
 const itemSelecionado = ref(null);
-const baseStore = useBaseStore()
+const baseStore = useBaseStore();
 const dados = computed(() => regulacaoStore.selects);
 
 const openModalCancelarTb = (item) => {
@@ -158,7 +247,7 @@ const openModalCancelarTb = (item) => {
 
 const focusTextarea = () => {
   nextTick(() => {
-    const textarea = document.querySelector('.cancelarSolicitacao textarea');
+    const textarea = document.querySelector(".cancelarSolicitacao textarea");
     if (textarea) {
       textarea.focus();
     }
@@ -175,7 +264,7 @@ const setCancelarTb = async () => {
   };
   const dados = {
     idSolicitacao: itemSelecionado.value.id,
-    justificativa: motivoCancelamento.value
+    justificativa: motivoCancelamento.value,
   };
   try {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
@@ -198,8 +287,7 @@ const setCancelarTb = async () => {
   }
 };
 const openModalRegular = async (id) => {
-
-  let retBloquear = await regulacaoStore.bloquearSolicitacao(id)
+  let retBloquear = await regulacaoStore.bloquearSolicitacao(id);
 
   if (!retBloquear) return;
 
@@ -210,7 +298,6 @@ const openModalRegular = async (id) => {
       itemSelecionado.value = item;
 
       regular.value.open();
-
     } else {
       console.error(`Item with id ${id} not found`);
     }
@@ -222,11 +309,11 @@ const openModalRegular = async (id) => {
 const getStatusClass = (statusCode) => {
   const statusStr = String(statusCode);
   return {
-    trCancelado: statusStr === '0',
-    trAguardando: statusStr === '1',
-    trNormal: ['2', '3', '4', '5', '6'].includes(statusStr),
-    trFinalizado: ['7', '9', '10'].includes(statusStr),
-    trEmRegula: statusStr === '8',
+    trCancelado: statusStr === "0",
+    trAguardando: statusStr === "1",
+    trNormal: ["2", "3", "4", "5", "6"].includes(statusStr),
+    trFinalizado: ["7", "9", "10"].includes(statusStr),
+    trEmRegula: statusStr === "8",
   };
 };
 
@@ -246,11 +333,10 @@ const openMyModal = () => {
 
 onMounted(() => {
   regulacaoStore.getLista("Lista");
-  moment().locale('pt-br');
-  console.log(moment().format("X"))
+  moment().locale("pt-br");
+  console.log(moment().format("X"));
   // updateElapsedTimes();
 });
-
 
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
@@ -262,11 +348,9 @@ const elapsedTime = ref([]);
 
 const updateElapsedTimes = () => {
   const currentTime = new Date();
-  moment.locale('pt-br');
+  moment.locale("pt-br");
   elapsedTime.value = dados.value.Lista.map((item) => {
     if (item.dhSolicitacao) {
-
-
       const targetTime = new Date(item.dhSolicitacao);
 
       const diffInSeconds = Math.floor((currentTime - targetTime) / 1000);
@@ -345,21 +429,21 @@ const getStatusLabel = (cod) => {
     case 0:
       return "Cancelado";
     case 1:
-      return "Aguardando Liberação";
+      return "Aguardando regulação";
     case 2:
-      return "Aguardando disparo";
+      return "Aguardando disparo de ambulância";
     case 3:
-      return "Caminho da Solicitante";
+      return "A caminho da solicitante";
     case 4:
       return "Parada na solicitante";
     case 5:
-      return "Caminho da Executante";
+      return "A caminho da executante";
     case 6:
-      return "Parada na Executante";
+      return "Parada na executante";
     case 7:
       return "Finalizado";
     case 8:
-      return "Em Regulação";
+      return "Em regulação";
     case 9:
       return "Ambulância própria";
     default:
@@ -378,7 +462,7 @@ const toggleFilterFinalizados = () => {
 const toggleFilterStatus = (status) => {
   filterStatus.value = filterStatus.value === status ? null : status;
 
-  filterFinalizados.value = false
+  filterFinalizados.value = false;
   emRegulacaoActive.value = false;
   canceladoActive.value = false;
   finalizadoActive.value = false;

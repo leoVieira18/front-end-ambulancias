@@ -1,21 +1,44 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ 'active': emRegulacaoActive }" style="margin-right: 5px;"
-        @click="toggleFilterStatus(8)">Em Regulação ({{ countEmRegulacao }})
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: emRegulacaoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(8)"
+      >
+        Em Regulação ({{ countEmRegulacao }})
       </button>
-      <button class="btn btn-outline-secondary" :class="{ 'active': canceladoActive }" style="margin-right: 5px;"
-        @click="toggleFilterStatus(0)">Cancelados ({{ countCancelados }}
-        )</button>
-      <button class="btn btn-outline-secondary" :class="{ 'active': finalizadoActive }" style="margin-right: 5px;"
-        @click="toggleFilterFinalizados">Finalizados ({{ countFinalizados }})</button>
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
+        Cancelados ({{ countCancelados }} )
+      </button>
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: finalizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterFinalizados"
+      >
+        Finalizados ({{ countFinalizados }})
+      </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2">
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
 
@@ -46,22 +69,25 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-          trCancelado: item.status_sol.cod == '0',
-          trAguardando:
-            item.status_sol.cod == '2',
-          trNormal:
-            item.status_sol.cod == '1' ||
-            item.status_sol.cod == '3' ||
-            item.status_sol.cod == '4' ||
-            item.status_sol.cod == '5' ||
-            item.status_sol.cod == '6',
-          trFinalizado:
-            item.status_sol.cod == '7' ||
-            item.status_sol.cod == '9' ||
-            item.status_sol.cod == '10',
-          trEmRegula: item.status_sol.cod == '8',
-        }">
+        <tr
+          v-for="(item, index) in filteredDados"
+          :key="index"
+          :class="{
+            trCancelado: item.status_sol.cod == '0',
+            trAguardando: item.status_sol.cod == '2',
+            trNormal:
+              item.status_sol.cod == '1' ||
+              item.status_sol.cod == '3' ||
+              item.status_sol.cod == '4' ||
+              item.status_sol.cod == '5' ||
+              item.status_sol.cod == '6',
+            trFinalizado:
+              item.status_sol.cod == '7' ||
+              item.status_sol.cod == '9' ||
+              item.status_sol.cod == '10',
+            trEmRegula: item.status_sol.cod == '8',
+          }"
+        >
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -75,25 +101,44 @@
           </td>
           <td class="text-center">
             <template
-              v-if="item.regulacao != null && item.regulacao.unidade_executante && item.regulacao.unidade_executante.NOME_FANTA">
+              v-if="
+                item.regulacao != null &&
+                item.regulacao.unidade_executante &&
+                item.regulacao.unidade_executante.NOME_FANTA
+              "
+            >
               {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="item.status_sol.cod == 1 ||
-            (item.status_sol.cod >= 2 &&
-              item.status_sol.cod <= 7)
-          " class="text-center">
-            <img class="iconeLiberar" @click="openModalDisparar(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+          <td
+            v-if="
+              item.status_sol.cod == 1 ||
+              (item.status_sol.cod >= 2 && item.status_sol.cod <= 7)
+            "
+            class="text-center"
+          >
+            <img
+              class="iconeLiberar"
+              @click="openModalDisparar(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg"
+              alt=""
+            />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone02.svg"
+              alt=""
+            />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone04.svg"
+            />
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod == 1">Aguarda</span>
@@ -103,22 +148,48 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              @click="openMyModal"
+              src="/img/SistemaAmbulancias-Icones_icone06.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone07.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone09.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone03.svg"
+              alt=""
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="disparar" ref="disparar" title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered
-      width="55%" hide-footer @hide="closeModalDisparar()">
+    <vue-modality
+      class="disparar"
+      ref="disparar"
+      title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE"
+      centered
+      width="55%"
+      hide-footer
+      @hide="closeModalDisparar()"
+    >
       <Disparar :item="itemSelecionado" />
     </vue-modality>
-
-
   </div>
 </template>
 
@@ -128,7 +199,7 @@ import Disparar from "./modais/Disparar.vue";
 import { useDisparoStore } from "@/stores/disparo";
 const disparoStore = useDisparoStore();
 
-const emits = defineEmits(['mudaAba']);
+const emits = defineEmits(["mudaAba"]);
 
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
@@ -137,7 +208,6 @@ const canceladoActive = ref(false);
 const finalizadoActive = ref(false);
 const itemSelecionado = ref(null);
 const disparar = ref(null);
-
 
 const dados = computed(() => disparoStore.selects);
 
@@ -155,12 +225,10 @@ const countFinalizados = computed(
 );
 
 const closeModalDisparar = () => {
-
   disparoStore.getLista("Lista");
-  disparoStore.equipe = []
+  disparoStore.equipe = [];
   // disparar.value.hide();
 };
-
 
 onMounted(() => {
   disparoStore.getLista("Lista");
@@ -212,8 +280,6 @@ const formattedDate = (dateString) => {
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
 
-
-
 const filteredDados = computed(() => {
   let filteredData = dados.value.Lista;
 
@@ -239,21 +305,21 @@ const getStatusLabel = (cod) => {
     case 0:
       return "Cancelado";
     case 1:
-      return "Aguardando Liberação";
+      return "Aguardando regulação";
     case 2:
-      return "Aguardando disparo";
+      return "Aguardando disparo de ambulância";
     case 3:
-      return "Caminho da Solicitante";
+      return "A caminho da solicitante";
     case 4:
       return "Parada na solicitante";
     case 5:
-      return "Caminho da Executante";
+      return "A caminho da executante";
     case 6:
-      return "Parada na Executante";
+      return "Parada na executante";
     case 7:
       return "Finalizado";
     case 8:
-      return "Em Regulação";
+      return "Em regulação";
     case 9:
       return "Ambulância própria";
     default:
@@ -272,7 +338,7 @@ const toggleFilterFinalizados = () => {
 const toggleFilterStatus = (status) => {
   filterStatus.value = filterStatus.value === status ? null : status;
 
-  filterFinalizados.value = false
+  filterFinalizados.value = false;
   emRegulacaoActive.value = false;
   canceladoActive.value = false;
   finalizadoActive.value = false;
@@ -287,11 +353,11 @@ const toggleFilterStatus = (status) => {
 const getStatusClass = (statusCode) => {
   const statusStr = String(statusCode);
   return {
-    trCancelado: statusStr === '0',
-    trAguardando: statusStr === '1',
-    trNormal: ['2', '3', '4', '5', '6'].includes(statusStr),
-    trFinalizado: ['7', '9', '10'].includes(statusStr),
-    trEmRegula: statusStr === '8',
+    trCancelado: statusStr === "0",
+    trAguardando: statusStr === "1",
+    trNormal: ["2", "3", "4", "5", "6"].includes(statusStr),
+    trFinalizado: ["7", "9", "10"].includes(statusStr),
+    trEmRegula: statusStr === "8",
   };
 };
 
@@ -309,8 +375,6 @@ const openModalDisparar = (id) => {
     console.error("dados or dados.Lista is undefined");
   }
 };
-
-
 </script>
 
 <style>
@@ -319,23 +383,23 @@ const openModalDisparar = (id) => {
 }
 
 .trFinalizado {
-  --bs-table-bg: #99FF99 !important;
+  --bs-table-bg: #99ff99 !important;
 }
 
 .trLiberar {
-  --bs-table-bg: #A9D3FF !important;
+  --bs-table-bg: #a9d3ff !important;
 }
 
 .trEmRegula {
-  --bs-table-bg: #FDFD9F !important;
+  --bs-table-bg: #fdfd9f !important;
 }
 
 .trAguardando {
-  --bs-table-bg: #A9D3FF !important;
+  --bs-table-bg: #a9d3ff !important;
 }
 
 .trAguardandoLiberacao {
-  --bs-table-bg: #A9D3FF !important;
+  --bs-table-bg: #a9d3ff !important;
 }
 
 .trNormal {
