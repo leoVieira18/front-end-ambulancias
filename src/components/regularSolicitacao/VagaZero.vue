@@ -181,6 +181,7 @@ const setCancelarTb = async () => {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
+      closeModalCancelarSol();
       baseStore.error = {
         status: true,
         msg: `Solicitação cancelada com sucesso!`,
@@ -195,7 +196,6 @@ const setCancelarTb = async () => {
       msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
     };
   }
-  closeModalCancelarSol();
 };
 const openModalRegular = async (id) => {
 

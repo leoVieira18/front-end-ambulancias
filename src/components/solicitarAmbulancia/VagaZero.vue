@@ -99,7 +99,7 @@
         </div>
         <div v-if="cpf == 0" class="col-sm-5">
           <label class="form-label">Justifique o não preenchimento </label>
-          <input type="text" :class="vForm.paciente.justificativa.$error
+          <input type="text" class="text-uppercase" :class="vForm.paciente.justificativa.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " v-model="store.paciente.justificativa" :disabled="cpf == 1" />
@@ -211,14 +211,14 @@
           <input type="text" class="form-control" v-model="store.solicitacao.unidadeCegonhaCarioca" :class="vForm.solicitacao.unidadeCegonhaCarioca.$error
             ? 'form-control is-invalid'
             : 'form-control'
-            " />
+            " :disabled="store.solicitacao.unidadeCegonhaCariocaCheckbox" />
         </div>
       </div>
 
       <div v-if="store.solicitacao.idTipoAmbulanciaSolicitacao == '4'" class="row align-items-end mb-3">
         <div class="form-check col-sm-6" style="padding-left: 2.5rem !important">
           <input class="form-check-input" type="checkbox" v-model="store.solicitacao.unidadeCegonhaCariocaCheckbox"
-            value="1" id="flexCheckDefault" />
+            value="true" id="flexCheckDefault" />
           <label class="form-check-label" for="flexCheckDefault">
             Não é cadastrada no Cegonha Carioca
           </label>
@@ -227,7 +227,8 @@
       <div v-if="store.solicitacao.idOpcaoTipoUrgencia == '14'" class="row align-items-end mb-3">
         <div class="col-sm-4">
           <label class="form-label">Idade Gestacional</label>
-          <select name="iddGestacao" class="form-select" v-model="store.solicitacao.iddGestacao">
+          <select name="iddGestacao" class="form-select" v-model="store.solicitacao.idOpcaoIdadeGestacional"
+            :class="vForm.solicitacao.idOpcaoIdadeGestacional.$error ? 'form-select is-invalid' : 'form-select'">
             <option value="" disabled>Selecione</option>
             <option value="1">&lt; 20 semanas</option>
             <option value="2">Entre 20 e 35 semanas</option>
@@ -455,19 +456,19 @@
 
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Histórico</strong></h4>
-      <textarea class="form-control" v-model="store.solicitacao.historico" rows="10"
+      <textarea class="form-control text-uppercase" v-model="store.solicitacao.historico" rows="10"
         :class="vForm.solicitacao.historico.$error ? 'form-control is-invalid' : 'form-control'"></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Hipótese Diagnóstica </strong></h4>
-      <textarea class="form-control" v-model="store.solicitacao.hipoteseDiagnostica" rows="5" :class="vForm.solicitacao.hipoteseDiagnostica.$error
+      <textarea class="form-control text-uppercase" v-model="store.solicitacao.hipoteseDiagnostica" rows="5" :class="vForm.solicitacao.hipoteseDiagnostica.$error
         ? 'form-control is-invalid'
         : 'form-control'
         "></textarea>
     </div>
     <div class="box-branco sombra borda">
       <h4 class="mb-3"><strong>Observações da solicitação</strong></h4>
-      <textarea class="form-control" v-model="store.solicitacao.observacao" rows="5"></textarea>
+      <textarea class="form-control text-uppercase" v-model="store.solicitacao.observacao" rows="5"></textarea>
     </div>
 
     <div class="clearfix mb-5">
@@ -510,7 +511,6 @@ const apUnidadeSelecionada = ref(baseStore.usuario.ap);
 const medicoUnidade = ref(null);
 const cpf = ref("1");
 const menorUmAno = ref("");
-const unidadeCegonhaCariocaCheckbox = ref("");
 
 const tipoAmbulanciaFiltrado = computed(() => {
   let lista = selects.value.TipoAmbulancia;
@@ -641,6 +641,15 @@ watch(
 );
 
 watch(
+  () => store.solicitacao.unidadeCegonhaCariocaCheckbox,
+  (newVal) => {
+    if (newVal === true) {
+      store.solicitacao.unidadeCegonhaCarioca = "";
+    }
+  }
+);
+
+watch(
   () => store.paciente.idade,
   (newVal) => {
     if (newVal == "0") {
@@ -686,7 +695,8 @@ const rules = {
   peso: { required },
   testeAntigeno: { required },
   idOpcaoVentilacao: { required },
-  unidadeCegonhaCarioca: { required: requiredIf(() => store.solicitacao.idTipoAmbulanciaSolicitacao.value == '4') },
+  unidadeCegonhaCarioca: { required: requiredIf(() => store.solicitacao.idTipoAmbulanciaSolicitacao == '4' && !store.solicitacao.unidadeCegonhaCariocaCheckbox) },
+  idOpcaoIdadeGestacional: { required: requiredIf(() => store.solicitacao.idOpcaoTipoUrgencia == '14') },
   historico: { required, minLength: minLength(10) },
   hipoteseDiagnostica: { required, minLength: minLength(10) },
 
@@ -751,7 +761,6 @@ const enviar = () => {
       .replaceAll("-", "");
     dados.solicitacao.dhSolicitacao = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
 
-    console.log(dados);
     store.salvar(dados);
   }
 };

@@ -284,20 +284,21 @@ onMounted(() => {
     let permitido = disparoStore.statusPermitido.filter(
         (item) => {
             return (item == props.item.statusSolicitacao)
-            
+
         }
     )
-    if(permitido){
-        disparoStore.equipe = {'equipe':props.item.regulacao.disparo.equipe}
+    if (permitido) {
+        // console.log(props.item.regulacao.disparo);
+        disparoStore.equipe = { 'equipe': props.item.regulacao.disparo.equipe }
         frotaAmbulancia.value = disparoStore.equipe.equipe.ambulancia.id
         disparoStore.equipe.empresa = disparoStore.equipe.equipe.ambulancia.empresa
-        
-        
-    } else{
+
+
+    } else {
         frotaAmbulancia.value = 0
-    }    
-    
-    
+    }
+
+
 })
 const buscaEquipe = async () => {
 

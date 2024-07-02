@@ -27,7 +27,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         },
         solicitacao: {
             unidadeSelecionada: ref(baseStore.usuario.unidade),
-            iddGestacao: '',
+            idOpcaoIdadeGestacional: '',
             cnesSolicitante: baseStore.usuario.cnes,
             pa: '',
             fr: '',
@@ -50,7 +50,8 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             nomeProfissional: '',
             conselhoProfissional: '',
             telefoneProfissional: '',
-            unidadeCegonhaCarioca: ''
+            unidadeCegonhaCarioca: '',
+            unidadeCegonhaCariocaCheckbox: false,
         },
         glasgow: [
             {
@@ -153,7 +154,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             },
                 this.solicitacao = {
                     unidade: '',
-                    iddGestacao: '',
+                    idOpcaoIdadeGestacional: '',
                     cnesSolicitante: baseStore.usuario.cnes,
                     pa: '',
                     fr: '',

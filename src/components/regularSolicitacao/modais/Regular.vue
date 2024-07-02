@@ -159,7 +159,7 @@
       <strong>Unidade de Destino: </strong>
       <span>
         <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
-        <span v-else>{{props.item.regulacao?.unidade_executante.NOME_FANTA}}</span>
+        <span v-else>{{ props.item.regulacao?.unidade_executante.NOME_FANTA }}</span>
       </span>
       <button style="margin: 0 0 0 20px;" class="btn btn-primary" @click="openModalAterarExec">Alterar</button>
     </div>
@@ -180,17 +180,18 @@
       <span><strong> Definição da Regulação </strong></span>
     </div>
     <div><span v-if="props.item.regulacao?.definicaoRegulador">
-      <strong>{{ props.item.regulacao.medicoRegulador }} - {{ props.item.regulacao.dhDefinicao }}</strong><br>{{ props.item.regulacao.definicaoRegulador }}
-    </span></div>
+        <strong>{{ props.item.regulacao.medicoRegulador }} - {{ props.item.regulacao.dhDefinicao }}</strong><br>{{
+          props.item.regulacao.definicaoRegulador }}
+      </span></div>
   </div>
 
   <div>
     <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao?.definicaoRegulador"></textarea>
+      :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada || props.item.regulacao?.definicaoRegulador"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
     <button class="btn btn-primary" @click="salvaDefinicaoRegulador"
-    :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada ||  props.item.regulacao?.definicaoRegulador">Salvar</button>
+      :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada || props.item.regulacao?.definicaoRegulador">Salvar</button>
   </div>
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
@@ -242,12 +243,12 @@
         </td>
       </tr>
       <tr v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec" :key="index">
-        <td colspan="3">{{item.unidade}}</td>
-        <td colspan="1">{{item.hoje}}</td>
-        <td colspan="1">{{item.twoHours}}</td>
-        <td colspan="1">{{item.thirtyMinutes}}</td>
+        <td colspan="3">{{ item.unidade }}</td>
+        <td colspan="1">{{ item.hoje }}</td>
+        <td colspan="1">{{ item.twoHours }}</td>
+        <td colspan="1">{{ item.thirtyMinutes }}</td>
       </tr>
-      
+
     </tbody>
   </table>
 
@@ -338,33 +339,25 @@
       <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
-  <vue-modality class="AlterarUnidadeExecutante" ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
-  
+  <vue-modality class="AlterarUnidadeExecutante" ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered
+    width="40%" hide-footer>
+
     <div class="row">
       <div class="col-2">
         <strong>Unidade Executante: </strong>
       </div>
       <div class="col">
-        
-          
-          <vue3-basic-autocomplete 
-            input-class="form-control" 
-            v-model="unidadeSelecionada" 
-            placeholder="A definir"
-            :options="selects.UnidadesExecutantes" 
-            trackby="NOME_FANTA" 
-            none-find="sem resultados" 
-            :minlength="3" 
-            clear-btn
-            list-max-height="190" 
-            
-          />
-       
+
+
+        <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
+          :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
+          clear-btn list-max-height="190" />
+
       </div>
     </div>
     <div style="margin-top:20px" class="row">
       <div class="col">
-        <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }} 
+        <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
       </div>
       <div class="col">
         <strong>CNES: </strong> {{ unidadeSelecionada?.COD_UB }}
@@ -379,9 +372,9 @@
       </div>
       <div class="col-4">
         <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
-          <option value="0" selected >Selecione</option>
+          <option value="0" selected>Selecione</option>
           <option v-for="(item) in selects.OpcaoRecusa" :key="item.id" :value="item.id">{{ item.descricao }}</option>
-         
+
         </select>
       </div>
     </div>
@@ -394,7 +387,7 @@
         <button class="btn btn-primary" @click="changeUnidadeExecutante">Salvar</button>
       </div>
     </footer>
-   
+
 
 
   </vue-modality>
@@ -428,7 +421,7 @@ onMounted(() => {
   regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
   baseStore.getOpcao("UnidadesExecutantes");
   regulacaoStore.getHistoricoAlteracao(props.item.id);
-  
+
 });
 
 const unidadeSelecionada = ref(
@@ -445,7 +438,7 @@ const openModalCancelar = () => {
 };
 
 const openModalAterarExec = () => {
-  
+
   AlterarUnidadeExec.value.open()
 }
 
@@ -464,7 +457,7 @@ const salvaDefinicaoRegulador = async () => {
   };
 
   try {
-    let resp = await axios.post('regulacao/setDefinicaoRegulacao',dados, config)
+    let resp = await axios.post('regulacao/setDefinicaoRegulacao', dados, config)
     // console.log(resp.data.content.regulacao)
     props.item.regulacao = resp.data.content.regulacao
     // console.log("entrei")//CONTINUAR AQUI - LEONARDO
@@ -473,7 +466,7 @@ const salvaDefinicaoRegulador = async () => {
 
     console.log(e)
   }
-  
+
 };
 const changeAmbulanceType = async () => {
   baseStore.loading = true;
@@ -623,6 +616,7 @@ const autorizarLiberacao = async payload => {
     const resp = await axios.post("regulacao/setRegulacao", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
+      emit("close");
       baseStore.error = {
         status: true,
         msg: `Solicitação registrada com sucesso!`
@@ -638,7 +632,6 @@ const autorizarLiberacao = async payload => {
     };
   }
   baseStore.desbloquearSolicitacao(props.item.id)
-  emit("close");
 };
 
 // adicionar confirmação
@@ -657,8 +650,8 @@ const setEmRegulacao = async () => {
     const resp = await axios.post("regulacao/setEmRegulacao", dados, config);
     baseStore.loading = false;
     if (resp.data.success) {
-      baseStore.desbloquearSolicitacao(props.item.id)
       emit("close");
+      baseStore.desbloquearSolicitacao(props.item.id)
       baseStore.error = {
         status: true,
         msg: `Solicitação regulada com sucesso!`
@@ -692,8 +685,8 @@ const setCancelar = async () => {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
     regulacaoStore.desbloquearSolicitacao(props.item.id)
-    emit("close");
     if (resp.data.success) {
+      emit("close");
       baseStore.error = {
         status: true,
         msg: `Solicitação cancelada com sucesso!`
@@ -719,14 +712,16 @@ const setCancelar = async () => {
 .cancelarSolicitacao .vue-modality-dialog {
   max-height: 30vh;
 }
-.AlterarUnidadeExecutante .vue-modality-dialog{
+
+.AlterarUnidadeExecutante .vue-modality-dialog {
   max-height: 50vh;
 }
-.AlterarUnidadeExecutante .vue-modality-dialog footer{
+
+.AlterarUnidadeExecutante .vue-modality-dialog footer {
   bottom: 0;
-    position: absolute;
-    padding: 10px 0 10px;
-    right: 2%;
+  position: absolute;
+  padding: 10px 0 10px;
+  right: 2%;
 }
 
 .box-sol {

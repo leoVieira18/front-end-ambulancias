@@ -79,9 +79,9 @@
               {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="
+          <td v-if="item.status_sol.cod == 1 ||
             (item.status_sol.cod >= 2 &&
-            item.status_sol.cod <= 7)
+              item.status_sol.cod <= 7)
           " class="text-center">
             <img class="iconeLiberar" @click="openModalDisparar(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
@@ -115,7 +115,7 @@
 
     <vue-modality class="disparar" ref="disparar" title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered
       width="55%" hide-footer @hide="closeModalDisparar()">
-      <Disparar :item="itemSelecionado"   />
+      <Disparar :item="itemSelecionado" />
     </vue-modality>
 
 
@@ -155,7 +155,7 @@ const countFinalizados = computed(
 );
 
 const closeModalDisparar = () => {
-  
+
   disparoStore.getLista("Lista");
   disparoStore.equipe = []
   // disparar.value.hide();
@@ -387,5 +387,6 @@ const openModalDisparar = (id) => {
 
 .iconeLiberar {
   height: 40px;
+  cursor: pointer;
 }
 </style>
