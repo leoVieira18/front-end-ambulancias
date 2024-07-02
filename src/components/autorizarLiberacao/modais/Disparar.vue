@@ -349,10 +349,10 @@ onMounted(() => {
     return item == props.item.statusSolicitacao;
   });
   if (permitido) {
-    // console.log(props.item.regulacao.disparo);
-    disparoStore.equipe = { equipe: props.item.regulacao.disparo.equipe };
-    frotaAmbulancia.value = disparoStore.equipe.equipe.ambulancia.id;
-    disparoStore.equipe.empresa = disparoStore.equipe.equipe.ambulancia.empresa;
+    console.log(props.item);
+    disparoStore.equipe = { equipe: props.item.regulacao.disparo?.equipe };
+    frotaAmbulancia.value = disparoStore.equipe.equipe?.ambulancia.id;
+    disparoStore.equipe.empresa = disparoStore.equipe.equipe?.ambulancia.empresa;
   } else {
     frotaAmbulancia.value = 0;
   }
