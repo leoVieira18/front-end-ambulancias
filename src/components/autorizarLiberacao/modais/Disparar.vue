@@ -251,7 +251,7 @@
       <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
-  
+
 </template>
 
 <script setup>
@@ -261,7 +261,7 @@ import { useDisparoStore } from "@/stores/disparo";
 import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
-
+import temposDisparo from "@/components/autorizarLiberacao/Tempos.vue"
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
@@ -277,6 +277,7 @@ const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
 const dataLiberacao = ref(null);
 const horaLiberacao = ref(null);
+
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTime = computed(() => {
