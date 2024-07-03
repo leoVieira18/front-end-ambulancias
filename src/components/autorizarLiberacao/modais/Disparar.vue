@@ -81,8 +81,7 @@
 
       <div class="row mb-3">
         <div class="col-md-3">
-          <strong>Tipo de Ambulância: </strong
-          >{{ props.item.tipo_ambulancia.tipo }}
+          <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
         </div>
         <div class="col-md-3">
           <button class="btn btn-primary me-md-1" @click="openModal">
@@ -97,20 +96,11 @@
         </div>
         <div class="col-md-3">
           <!-- getListaAmbulancia/Equipe -->
-          <select
-            class="form-select"
-            id="slcFrota"
-            v-model="frotaAmbulancia"
-            @change="buscaEquipe"
-          >
+          <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
             <option value="0" disabled selected>
               Selecione o número da Frota
             </option>
-            <option
-              v-for="item in disparoStore.selects['frota']"
-              :key="item.id"
-              :value="item.id"
-            >
+            <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
               {{ item.frota }}
             </option>
           </select>
@@ -122,13 +112,10 @@
 
       <!-- v-if com table equipe ? -->
 
-      <div
-        class="row"
-        v-if="
-          disparoStore.equipe.lenght > 0 ||
-          disparoStore.equipe.equipe?.profissional.length > 0
-        "
-      >
+      <div class="row" v-if="
+        disparoStore.equipe.lenght > 0 ||
+        disparoStore.equipe.equipe?.profissional.length > 0
+      ">
         <div class="col">
           <table class="table stacked">
             <thead>
@@ -170,18 +157,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="(item, index) in disparoStore.equipe.equipe
-                  ?.profissional"
-                :key="index"
-              >
+              <tr v-for="(item, index) in disparoStore.equipe.equipe
+                ?.profissional" :key="index">
                 <td>
                   <strong>{{ item.cargo }}</strong>
                 </td>
                 <td>
-                  {{ item.nome }}<br /><small
-                    >Telefone: {{ item.telefone }}</small
-                  >
+                  {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
                 </td>
               </tr>
             </tbody>
@@ -202,12 +184,7 @@
         </div>
         <div class="col-2">
           <div class="input-tempo-estimado input-group">
-            <input
-              type="text"
-              class="form-control"
-              id="etaSolicitante"
-              v-model="tempoEstimado"
-            />
+            <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" />
             <div class="input-group-append">
               <span class="input-group-text" id="minEtaSolicitante">min</span>
             </div>
@@ -234,83 +211,47 @@
         </button>
       </div>
     </div>
-
-    <vue-modality
-      class="tpAmb"
-      ref="tipoAmbulancia"
-      title="Novo tipo de Ambulância"
-      centered
-      width="28%"
-      ok-title="Salvar"
-      hide-cancel
-      @ok="changeAmbulanceType"
-    >
-      <div class="text-center">
-        <div
-          v-for="option in selects.TipoAmbulancia"
-          :key="option.id"
-          class="form-check form-check-inline"
-        >
-          <input
-            class="form-check-input"
-            type="radio"
-            name="tpAmbulaNew"
-            :value="option"
-            v-model="tipoAmbulanciaSelecionada"
-          />
-          <label class="form-check-label">{{ option.tipo }}</label>
-        </div>
-      </div>
-    </vue-modality>
-
-    <vue-modality
-      ref="alterarDataHora"
-      title="Alterar Data e Hora de liberação?"
-      centered
-      width="28%"
-      ok-title="Salvar"
-      @ok="closeModalAltDhLiberacao()"
-    >
-      <div class="row">
-        <div class="col-auto">
-          <strong>Data:</strong>
-        </div>
-        <div class="col-3">
-          <input type="text" class="form-control" v-model="dataLiberacao" />
-        </div>
-        <div class="col-auto">
-          <strong>Hora:</strong>
-        </div>
-        <div class="col-3">
-          <input type="text" class="form-control" v-model="horaLiberacao" />
-        </div>
-      </div>
-      <div class="text-center"></div>
-    </vue-modality>
-
-    <vue-modality
-      class="cancelarSolicitacao"
-      ref="cancelarSol"
-      title="Cancelar Solicitação"
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Confirmar"
-      @ok="setCancelar"
-    >
-      <div class="mb-2">
-        <span>Motivo</span>
-      </div>
-      <div class="text-center">
-        <textarea
-          name="motivo"
-          class="form-control"
-          v-model="motivoCancelamento"
-          rows="5"
-        ></textarea>
-      </div>
-    </vue-modality>
   </div>
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+    <div class="text-center">
+      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+          v-model="tipoAmbulanciaSelecionada" />
+        <label class="form-check-label">{{ option.tipo }}</label>
+      </div>
+    </div>
+  </vue-modality>
+
+  <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%" ok-title="Salvar"
+    @ok="closeModalAltDhLiberacao()">
+    <div class="row">
+      <div class="col-auto">
+        <strong>Data:</strong>
+      </div>
+      <div class="col-3">
+        <input type="text" class="form-control" v-model="dataLiberacao" />
+      </div>
+      <div class="col-auto">
+        <strong>Hora:</strong>
+      </div>
+      <div class="col-3">
+        <input type="text" class="form-control" v-model="horaLiberacao" />
+      </div>
+    </div>
+    <div class="text-center"></div>
+  </vue-modality>
+
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
+    <div class="mb-2">
+      <span>Motivo</span>
+    </div>
+    <div class="text-center">
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
+    </div>
+  </vue-modality>
+  
 </template>
 
 <script setup>

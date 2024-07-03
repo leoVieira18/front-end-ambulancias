@@ -112,7 +112,7 @@
           </td>
           <td
             v-if="
-              item.status_sol.cod == 1 ||
+              
               (item.status_sol.cod >= 2 && item.status_sol.cod <= 7)
             "
             class="text-center"
