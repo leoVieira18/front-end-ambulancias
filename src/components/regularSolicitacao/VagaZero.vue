@@ -110,7 +110,7 @@
       </tbody>
     </table>
 
-    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer @hide="closeModalRegular()">
+    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer @hide="delBloqueio()">
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
@@ -230,9 +230,15 @@ const getStatusClass = (statusCode) => {
   };
 };
 
-const closeModalRegular = () => {
+const delBloqueio = () => {
   regulacaoStore.getLista("Lista");
   regulacaoStore.desbloquearSolicitacao(itemSelecionado.value.id)
+};
+
+const closeModalRegular = () => {
+  regulacaoStore.getLista("Lista");
+  regular.value.hide()
+
 };
 
 const closeModalCancelarSol = () => {
