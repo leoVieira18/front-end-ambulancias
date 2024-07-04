@@ -631,7 +631,7 @@ const autorizarLiberacao = async payload => {
       msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
     };
   }
-  baseStore.desbloquearSolicitacao(props.item.id)
+  // baseStore.desbloquearSolicitacao(props.item.id)
 };
 
 // adicionar confirmação
@@ -651,7 +651,7 @@ const setEmRegulacao = async () => {
     baseStore.loading = false;
     if (resp.data.success) {
       emit("close");
-      baseStore.desbloquearSolicitacao(props.item.id)
+      // baseStore.desbloquearSolicitacao(props.item.id)
       baseStore.error = {
         status: true,
         msg: `Solicitação regulada com sucesso!`

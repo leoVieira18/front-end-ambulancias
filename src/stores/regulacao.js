@@ -96,7 +96,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
             try {
                 const resp = await axios.get(`/regulacao/get${param}`, config)
-                if (resp.data.success == 'false'){
+                if (resp.data.success == 'false') {
                     baseStore.loading = false
                     baseStore.error = { status: false, msg: resp.data.content }
                     return
@@ -114,7 +114,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
         },
         async desbloquearSolicitacao(id) {
             // baseStore.loading = true
-            baseStore.error = null
+            // baseStore.error = null
 
             let dados = {
                 'idSolicitacao': id
@@ -129,7 +129,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 let respBloqueio = await axios.post('solicitacao/delBloqueio', dados, config)
 
 
-                if (respBloqueio.data.success) {
+                if (!respBloqueio.data.success) {
                     //VALIDAR USUARIO LOFADO!!!!
 
                     return true
@@ -196,19 +196,19 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
         },
         async getHistoricoAlteracao(id) {
-            
+
             try {
 
                 let dados = { 'idSolicitacao': id }
                 let config = {
                     headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
                 }
-             
+
                 let resp = await axios.post('regulacao/getRegulacaoAlterada', dados, config)
                 this.historicoRecusa = resp.data.content
-                
+
             } catch (e) {
-              
+
                 console.log(e)
             }
         },

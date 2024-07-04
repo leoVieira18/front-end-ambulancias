@@ -236,9 +236,9 @@ const delBloqueio = () => {
 };
 
 const closeModalRegular = () => {
-  regulacaoStore.getLista("Lista");
+  console.log('cheguei aqui');
+  // regulacaoStore.getLista("Lista");
   regular.value.hide()
-
 };
 
 const closeModalCancelarSol = () => {

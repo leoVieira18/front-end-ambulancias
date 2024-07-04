@@ -4,11 +4,16 @@
       <!-- Alterar depois color h5 -->
       <h5 class="mb-4"><strong>Dados da Solicitação</strong></h5>
 
-      <div class="row mb-4">
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <strong>Data da Solicitação:</strong> {{ formatDate }}
+        </div>
         <div class="col-md-3">
           <strong>Hora da Solicitação:</strong> {{ formatTime }}
         </div>
-        <div class="col-md-8">
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-11">
           <strong>Unidade:</strong>
           {{ props.item.unidade_solicitante.NOME_FANTA }}
         </div>
@@ -18,6 +23,13 @@
           {{ props.item.unidade_solicitante.DIST_SANIT }}
         </div>
       </div>
+      <div v-if="props.item.statusSolicitacao != 2" class="row mb-3">
+        <div class="col">
+          <strong>Unidade de Destino: </strong>
+          {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
+        </div>
+      </div>
+
       <div class="row mb-4">
         <div class="col-md-7">
           <strong>Profissional Solicitante:</strong>
@@ -79,134 +91,268 @@
 
       <hr />
 
-      <div class="row mb-3">
-        <div class="col-md-3">
-          <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
-        </div>
-        <div class="col-md-3">
-          <button class="btn btn-primary me-md-1" @click="openModal">
-            Alterar
-          </button>
-        </div>
-      </div>
 
-      <div class="row mb-3">
-        <div class="col-md-2">
-          <strong>Número da Frota: </strong>
-        </div>
-        <div class="col-md-3">
-          <!-- getListaAmbulancia/Equipe -->
-          <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
-            <option value="0" disabled selected>
-              Selecione o número da Frota
-            </option>
-            <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
-              {{ item.frota }}
-            </option>
-          </select>
-        </div>
-        <div class="col-md-1" v-if="disparoStore.loadingFrota">
-          <div class="spinner-border text-secondary" role="status"></div>
-        </div>
-      </div>
-
-      <!-- v-if com table equipe ? -->
-
-      <div class="row" v-if="
-        disparoStore.equipe.lenght > 0 ||
-        disparoStore.equipe.equipe?.profissional.length > 0
-      ">
-        <div class="col">
-          <table class="table stacked">
-            <thead>
-              <tr>
-                <th olspan="2" style="text-align: center">
-                  <h3>Dados da Ambulancia</h3>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong>Telefone</strong>
-                </td>
-                <td>{{ disparoStore.equipe.equipe?.telefone }}</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Empresa</strong>
-                </td>
-                <td>{{ disparoStore.equipe.empresa }}</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Base</strong>
-                </td>
-                <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="col">
-          <table class="table stacked">
-            <thead>
-              <tr>
-                <th colspan="2" style="text-align: center">
-                  <h3>Dados da Equipe</h3>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(item, index) in disparoStore.equipe.equipe
-                ?.profissional" :key="index">
-                <td>
-                  <strong>{{ item.cargo }}</strong>
-                </td>
-                <td>
-                  {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <div class="col">
-          <strong>Unidade de Destino: </strong>
-          {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <div class="col-md-5">
-          <strong>Tempo estimado para a chegada à unidade solicitante: </strong>
-        </div>
-        <div class="col-2">
-          <div class="input-tempo-estimado input-group">
-            <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" />
-            <div class="input-group-append">
-              <span class="input-group-text" id="minEtaSolicitante">min</span>
-            </div>
+      <template v-if="props.item.statusSolicitacao == 2">
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-primary me-md-1" @click="openModal">
+              Alterar
+            </button>
           </div>
         </div>
-        <div class="col-md-4">
-          <strong>Alterar DATA e HORA de Liberação?</strong>
+
+        <div class="row mb-3">
+          <div class="col-md-2">
+            <strong>Número da Frota: </strong>
+          </div>
+          <div class="col-md-3">
+            <!-- getListaAmbulancia/Equipe -->
+            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
+              <option value="0" disabled selected>
+                Selecione o número da Frota
+              </option>
+              <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
+                {{ item.frota }}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-1" v-if="disparoStore.loadingFrota">
+            <div class="spinner-border text-secondary" role="status"></div>
+          </div>
         </div>
-        <div class="col-md-1">
-          <button class="btn btn-primary" @click="openModalAlterarDataHora">
-            Alterar
-          </button>
+
+        <!-- v-if com table equipe ? -->
+
+        <div class="row" v-if="
+          (disparoStore.equipe.lenght > 0 ||
+            disparoStore.equipe.equipe?.profissional.length > 0)
+        ">
+          <div class="col">
+            <table class="table stacked">
+              <thead>
+                <tr>
+                  <th olspan="2" style="text-align: center">
+                    <h3>Dados da Ambulancia</h3>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Telefone</strong>
+                  </td>
+                  <td>{{ disparoStore.equipe.equipe?.telefone }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Empresa</strong>
+                  </td>
+                  <td>{{ disparoStore.equipe.empresa }}</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Base</strong>
+                  </td>
+                  <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col">
+            <table class="table stacked">
+              <thead>
+                <tr>
+                  <th colspan="2" style="text-align: center">
+                    <h3>Dados da Equipe</h3>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in disparoStore.equipe.equipe
+                  ?.profissional" :key="index">
+                  <td>
+                    <strong>{{ item.cargo }}</strong>
+                  </td>
+                  <td>
+                    {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <strong>Unidade de Destino: </strong>
+            {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-5">
+            <strong>Tempo estimado para a chegada à unidade solicitante: </strong>
+          </div>
+          <div class="col-2">
+            <div class="input-tempo-estimado input-group">
+              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" />
+              <div class="input-group-append">
+                <span class="input-group-text" id="minEtaSolicitante">min</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <strong>Alterar DATA e HORA de Liberação?</strong>
+          </div>
+          <div class="col-md-1">
+            <button class="btn btn-primary" @click="openModalAlterarDataHora">
+              Alterar
+            </button>
+          </div>
+        </div>
+      </template>
+      <template v-else>
+        <h5 class="mb-4"><strong>Dados da Liberação</strong></h5>
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <strong>Data da Liberação:</strong> {{ formatDate }}
+          </div>
+          <div class="col-md-3">
+            <strong>Hora da Liberação:</strong> {{ formatTime }}
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <strong>Ambulância:</strong>{{ props.item.regulacao.disparo.equipe.ambulancia.tipo }}
+          </div>
+          <div class="col-md-3">
+            <strong>Motorista:</strong> {{ formatTime }}
+          </div>
+          <div class="col-md-3">
+            <strong>Telefone Motorista:</strong> {{ formatTime }}
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <strong>Disparador:</strong>
+            <!-- {{ props.item.regulacao.disparo }} -->
+          </div>
+        </div>
+      </template>
+
+
+
+      <hr />
+
+      <div class="box-hora confirmado">
+        <h5 class="mb-3"><strong>Chegada a Solicitante</strong></h5>
+        <div class="row mb-3">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Data da Chegada:</label>
+            <input type="date" id="dtChdSol" class="form-control" value="04/07/2024">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Hora da Chegada:</label>
+            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="form-label">Confirma chegada à Solicitante? </label>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success">Confirmar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-hora nao-confirmado">
+        <h5 class="mb-3"><strong>Saída da Solicitante</strong></h5>
+        <div class="row mb-3">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Data da Chegada:</label>
+            <input type="date" id="dtChdSol" class="form-control" value="04/07/2024">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Hora da Chegada:</label>
+            <input type="time" id="hrChdSol" class="form-control">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="form-label">Confirma chegada à solicitante? </label>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success">Confirmar</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="form-label">Distância Estimada: </label>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Hora estimada de chegada: </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-hora nao-confirmado">
+        <h5 class="mb-3"><strong>Chegada ao Destino</strong></h5>
+        <div class="row mb-3">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Data da Saída:</label>
+            <input type="text" id="dtChdSol" class="form-control" value="04/07/2024">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Hora da Saída:</label>
+            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="form-label">Confirma saída da solicitante? </label>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success">Confirmar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-hora nao-confirmado">
+        <h5 class="mb-3"><strong>Saída ao Destino</strong></h5>
+        <div class="row mb-3">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Data da Saída:</label>
+            <input type="text" id="dtChdSol" class="form-control" value="04/07/2024">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Hora da Saída:</label>
+            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3">
+            <label class="form-label">Confirma saída do destino? </label>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success">Confirmar</button>
+          </div>
         </div>
       </div>
 
       <hr />
 
+
+
       <div class="d-flex justify-content-between">
         <button class="btn btn-danger" @click="openModalCancelar">
           Cancelar Solicitação
         </button>
-        <button class="btn btn-primary" @click="setDisparo">
+        <button v-if="props.item.statusSolicitacao == 1 || props.item.statusSolicitacao == 8" class="btn btn-primary"
+          @click="setDisparo">
           Autorizar Liberação
         </button>
       </div>
@@ -283,6 +429,11 @@ const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 const formatTime = computed(() => {
   const time = new Date(props.item.dhSolicitacao);
   return time.toLocaleTimeString();
+});
+
+const formatDate = computed(() => {
+  const date = new Date(props.item.dhSolicitacao);
+  return date.toLocaleDateString();
 });
 
 onMounted(() => {
@@ -460,6 +611,24 @@ const formatCPF = (cpf) => {
 h2 {
   text-align: left;
   margin-bottom: 20px;
+}
+
+.box-hora {
+  padding: 10px 0px 10px 15px;
+  margin: 15px 0 25px 6px;
+  border-radius: 5px;
+}
+
+.confirmado {
+  -webkit-box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
+  -moz-box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
+  box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
+}
+
+.nao-confirmado {
+  -webkit-box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
+  -moz-box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
+  box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
 }
 
 .input-tempo-estimado {
