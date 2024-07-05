@@ -6,10 +6,10 @@
 
       <div class="row mb-3">
         <div class="col-md-3">
-          <strong>Data da Solicitação:</strong> {{ formatDate }}
+          <strong>Data da Solicitação:</strong> {{ formatDateSol }}
         </div>
         <div class="col-md-3">
-          <strong>Hora da Solicitação:</strong> {{ formatTime }}
+          <strong>Hora da Solicitação:</strong> {{ formatTimeSol }}
         </div>
       </div>
       <div class="row mb-3">
@@ -72,8 +72,8 @@
         </div>
       </div>
       <div class="row mb-3">
-        <div class="col-md-6">
-          <strong>Idade Gestacional:</strong> > 35 semanas
+        <div v-if="props.item.paciente.iddMeses" class="col-md-6">
+          <strong>Idade Gestacional:</strong>
         </div>
         <div class="col">
           <strong>Classificação de risco:</strong>
@@ -218,10 +218,10 @@
         <h5 class="mb-4"><strong>Dados da Liberação</strong></h5>
         <div class="row mb-3">
           <div class="col-md-3">
-            <strong>Data da Liberação:</strong> {{ formatDate }}
+            <strong>Data da Liberação:</strong> {{ formatDateSol }}
           </div>
           <div class="col-md-3">
-            <strong>Hora da Liberação:</strong> {{ formatTime }}
+            <strong>Hora da Liberação:</strong> {{ formatTimeSol }}
           </div>
         </div>
         <div class="row mb-3">
@@ -229,119 +229,20 @@
             <strong>Ambulância:</strong>{{ props.item.regulacao.disparo.equipe.ambulancia.tipo }}
           </div>
           <div class="col-md-3">
-            <strong>Motorista:</strong> {{ formatTime }}
+            <strong>Motorista:</strong>
+            <!-- {{ formatTime }} --> FAZER COMPUTED
           </div>
           <div class="col-md-3">
-            <strong>Telefone Motorista:</strong> {{ formatTime }}
+            <strong>Telefone Motorista:</strong>
+            <!-- {{ formatTime }}  --> FAZER COMPUTED
           </div>
         </div>
-        <div class="row mb-3">
-          <div class="col-md-3">
-            <strong>Disparador:</strong>
-            <!-- {{ props.item.regulacao.disparo }} -->
-          </div>
-        </div>
+
+        <!-- <hr /> -->
+
+        <Tempos :itemTempos="item" />
+
       </template>
-
-
-
-      <hr />
-
-      <div class="box-hora confirmado">
-        <h5 class="mb-3"><strong>Chegada a Solicitante</strong></h5>
-        <div class="row mb-3">
-          <div class="col-md-3 mb-3">
-            <label class="form-label">Data da Chegada:</label>
-            <input type="date" id="dtChdSol" class="form-control" value="04/07/2024">
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Hora da Chegada:</label>
-            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Confirma chegada à Solicitante? </label>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-success">Confirmar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="box-hora nao-confirmado">
-        <h5 class="mb-3"><strong>Saída da Solicitante</strong></h5>
-        <div class="row mb-3">
-          <div class="col-md-3 mb-3">
-            <label class="form-label">Data da Chegada:</label>
-            <input type="date" id="dtChdSol" class="form-control" value="04/07/2024">
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Hora da Chegada:</label>
-            <input type="time" id="hrChdSol" class="form-control">
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Confirma chegada à solicitante? </label>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-success">Confirmar</button>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Distância Estimada: </label>
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Hora estimada de chegada: </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="box-hora nao-confirmado">
-        <h5 class="mb-3"><strong>Chegada ao Destino</strong></h5>
-        <div class="row mb-3">
-          <div class="col-md-3 mb-3">
-            <label class="form-label">Data da Saída:</label>
-            <input type="text" id="dtChdSol" class="form-control" value="04/07/2024">
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Hora da Saída:</label>
-            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Confirma saída da solicitante? </label>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-success">Confirmar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="box-hora nao-confirmado">
-        <h5 class="mb-3"><strong>Saída ao Destino</strong></h5>
-        <div class="row mb-3">
-          <div class="col-md-3 mb-3">
-            <label class="form-label">Data da Saída:</label>
-            <input type="text" id="dtChdSol" class="form-control" value="04/07/2024">
-          </div>
-          <div class="col-md-3">
-            <label class="form-label">Hora da Saída:</label>
-            <input type="time" id="hrChdSol" class="form-control" value="14:47:17">
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3">
-            <label class="form-label">Confirma saída do destino? </label>
-          </div>
-          <div class="col-md-3">
-            <button class="btn btn-success">Confirmar</button>
-          </div>
-        </div>
-      </div>
 
       <hr />
 
@@ -351,8 +252,7 @@
         <button class="btn btn-danger" @click="openModalCancelar">
           Cancelar Solicitação
         </button>
-        <button v-if="props.item.statusSolicitacao == 1 || props.item.statusSolicitacao == 8" class="btn btn-primary"
-          @click="setDisparo">
+        <button v-if="props.item.statusSolicitacao == 2" class="btn btn-primary" @click="setDisparo">
           Autorizar Liberação
         </button>
       </div>
@@ -407,7 +307,7 @@ import { useDisparoStore } from "@/stores/disparo";
 import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
-import temposDisparo from "@/components/autorizarLiberacao/Tempos.vue"
+import Tempos from "@/components/autorizarLiberacao/Tempos.vue"
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
@@ -423,15 +323,16 @@ const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
 const dataLiberacao = ref(null);
 const horaLiberacao = ref(null);
+const itemSelecionado = ref(null);
 
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
-const formatTime = computed(() => {
+const formatTimeSol = computed(() => {
   const time = new Date(props.item.dhSolicitacao);
   return time.toLocaleTimeString();
 });
 
-const formatDate = computed(() => {
+const formatDateSol = computed(() => {
   const date = new Date(props.item.dhSolicitacao);
   return date.toLocaleDateString();
 });
@@ -611,24 +512,6 @@ const formatCPF = (cpf) => {
 h2 {
   text-align: left;
   margin-bottom: 20px;
-}
-
-.box-hora {
-  padding: 10px 0px 10px 15px;
-  margin: 15px 0 25px 6px;
-  border-radius: 5px;
-}
-
-.confirmado {
-  -webkit-box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
-  -moz-box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
-  box-shadow: 0px 0px 10px 1px rgba(60, 134, 83, 1);
-}
-
-.nao-confirmado {
-  -webkit-box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
-  -moz-box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
-  box-shadow: 0px 0px 10px 1px rgba(255, 0, 0, 1);
 }
 
 .input-tempo-estimado {
