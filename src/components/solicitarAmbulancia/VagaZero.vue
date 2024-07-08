@@ -283,7 +283,7 @@
       <div class="row align-items-end mb-3">
         <div class="col-sm-8">
           <label class="form-label">Nome do Profissional</label>
-          <input class="form-control" v-model="store.solicitacao.nomeProfissional" :class="vForm.solicitacao.nomeProfissional.$error
+          <input class="form-control text-uppercase" v-model="store.solicitacao.nomeProfissional" :class="vForm.solicitacao.nomeProfissional.$error
             ? 'form-control is-invalid'
             : 'form-control'
             " type="text" name="nome_profissional" />

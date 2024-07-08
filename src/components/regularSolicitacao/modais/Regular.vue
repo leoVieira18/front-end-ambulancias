@@ -340,7 +340,7 @@
     </div>
   </vue-modality>
   <vue-modality class="AlterarUnidadeExecutante" ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered
-    width="40%" hide-footer>
+    width="40%" @hide="clearUnidadeSelecionada()" hide-footer>
 
     <div class="row">
       <div class="col-2">
@@ -508,6 +508,14 @@ const changeAmbulanceType = async () => {
   tipoAmbulancia.value.hide();
 };
 
+const clearUnidadeSelecionada = () => {
+  if (!unidadeSelecionada)
+    unidadeSelecionada.value = ""
+  idMotivo.value = ""
+  outrosMotivosRecusa.value = ""
+}
+
+// melhorar isso
 const changeUnidadeExecutante = async () => {
   baseStore.loading = true;
   baseStore.error = null;
@@ -518,35 +526,44 @@ const changeUnidadeExecutante = async () => {
     }
   };
 
-  const dados = {
-    idSolicitacao: props.item.id,
-    cnesExecutante: unidadeSelecionada.value.COD_UB,
-    idMotivo: idMotivo.value,
-    outrosMotivos: outrosMotivosRecusa.value
+  if (unidadeSelecionada) {
+    const dados = {
+      idSolicitacao: props.item.id,
+      cnesExecutante: unidadeSelecionada.value.COD_UB,
+      idMotivo: idMotivo.value,
+      outrosMotivos: outrosMotivosRecusa.value
 
-  };
+    };
 
-  try {
-    const resp = await axios.post(
-      "regulacao/setUnidadeExecutante",
-      dados,
-      config
-    );
+    try {
+      const resp = await axios.post(
+        "regulacao/setUnidadeExecutante",
+        dados,
+        config
+      );
 
-    baseStore.loading = false;
-    if (resp.data.success) {
-      props.item.regulacao = resp.data.content
+      baseStore.loading = false;
+      if (resp.data.success && unidadeSelecionada.value.COD_UB) {
+        props.item.regulacao = resp.data.content
 
+        baseStore.error = {
+          status: true,
+          msg: `Solicitação registrada com sucesso!`
+        };
+        regulacaoStore.getHistoricoAlteracao(props.item.id)
+        AlterarUnidadeExec.value.hide();
+      } else {
+        baseStore.error = { status: false, msg: resp.data.content };
+      }
+    } catch (e) {
+      baseStore.loading = false;
       baseStore.error = {
-        status: true,
-        msg: `Solicitação registrada com sucesso!`
+        status: false,
+        msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
       };
-      regulacaoStore.getHistoricoAlteracao(props.item.id)
-      AlterarUnidadeExec.value.hide();
-    } else {
-      baseStore.error = { status: false, msg: resp.data.content };
     }
-  } catch (e) {
+  } else {
+    console.log('teste');
     baseStore.loading = false;
     baseStore.error = {
       status: false,
