@@ -323,7 +323,6 @@ const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
 const dataLiberacao = ref(null);
 const horaLiberacao = ref(null);
-const itemSelecionado = ref(null);
 
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
@@ -412,8 +411,8 @@ const setCancelar = async () => {
   try {
     const resp = await axios.post("solicitacao/setCancelar", dados, config);
     baseStore.loading = false;
-    emit("close");
     if (resp.data.success) {
+      emit("close");
       baseStore.error = {
         status: true,
         msg: `Solicitação cancelada com sucesso!`,

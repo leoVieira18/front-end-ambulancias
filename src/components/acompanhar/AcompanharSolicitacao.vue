@@ -1,5 +1,26 @@
 <template>
-    <div class="row my-4 p-2 conteudo-maior-extra">
+    <div class="conteudo-maior-extra">
+        <div class="row my-4 p-2">
+            <div class="col-md-12">
+                <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+                    @click="toggleFilterStatus(0)">
+                    Cancelados ({{ countCancelados }} )
+                </button>
+                <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }"
+                    style="margin-right: 5px" @click="toggleFilterFinalizados">
+                    Finalizados ({{ countFinalizados }})
+                </button>
+            </div>
+
+            <!-- <div class="col-md-2">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
+                        aria-describedby="basic-addon2" />
+                    <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+                </div>
+            </div> -->
+        </div>
+
         <table class="table table-vaga-zero">
             <thead>
                 <tr>
@@ -9,45 +30,60 @@
                     </th>
                     <th scope="col" class="text-center">Prioridade</th>
                     <th scope="col" class="text-center">Dados Clínicos</th>
+                    <th style="width: 5%" scope="col" class="text-center">Data/hora</th>
                     <th style="width: 15%" scope="col" class="text-center">
-                        Unidade de solicitação
+                        Unidade solicitante
                     </th>
                     <th style="width: 15%" scope="col" class="text-center">
                         Unidade de destino
                     </th>
-                    <th scope="col" class="text-center">info</th>
                     <th scope="col" class="text-center">Status</th>
-                    <th scope="col" class="text-center">Mensagem</th>
-                    <th scope="col" class="text-center">Hora Liberação</th>
-                    <th scope="col" class="text-center">Hora Estimada</th>
+                    <th scope="col" class="text-center">Chat</th>
+                    <th scope="col" class="text-center">Hora de Liberação</th>
+                    <th scope="col" class="text-center">Hora Prevista Chegar</th>
+                    <th scope="col" class="text-center">Tempo decorrido</th>
+                    <th scope="col" class="text-center">Hora Cehgada Solicitante</th>
                     <th style="width: 14%" scope="col" class="text-center">
-                        Tempo Decorrido
-                    </th>
-                    <th style="width: 14%" scope="col" class="text-center">
-                        Hora Chegada Solc
-                    </th>
-                    <th style="width: 14%" scope="col" class="text-center">
-                        Cancelar Ambulância
+                        Informações
                     </th>
                 </tr>
             </thead>
 
-            <!-- <tr v-for="(item, index) in filteredDados" :key="index" :class="{
-                trCancelado: item.status_sol.cod == '0',
-                trAguardando:
-                item.status_sol.cod == '2',
-                trNormal:
-                item.status_sol.cod == '1' ||
-                item.status_sol.cod == '3' ||
-                item.status_sol.cod == '4' ||
-                item.status_sol.cod == '5' ||
-                item.status_sol.cod == '6',
-                trFinalizado:
-                item.status_sol.cod == '7' ||
-                item.status_sol.cod == '9' ||
-                item.status_sol.cod == '10',
-                trEmRegula: item.status_sol.cod == '8',
-            }"> -->
+            <!-- <tr v-for="(item, index) in filteredDados" :key="index"
+                        :class="getStatusClass(item.status_sol.cod)"> -->
+            <!-- <td v-if="
+                            item.status_sol.cod == 1 ||
+                            item.status_sol.cod == 2 ||
+                            item.status_sol.cod == 7
+                        " class="text-center">
+                            <img class="iconeLiberar" @click="openModalRegular(item.id)"
+                                src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+                        </td>
+                        <td v-else class="text-center">
+                            <img class="iconeLiberar" @click="openModalRegular(item.id)"
+                                src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+                        </td>
+                        <td class="text-center">
+                            {{ getStatusLabel(item.status_sol.cod) }}
+                        </td> -->
+            <!-- <td class="text-center">
+                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+                        </td>
+                        <td class="text-center">
+                            {{ elapsedTime[index] }}
+                        </td>
+                        <td class="text-center">
+                            <img class="iconeLiberar" @click="openMyModal"
+                                src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
+                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
+                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
+                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
+                            <img class="iconeLiberar" @click="openModalCancelarTb(item)"
+                                src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
+                        </td>
+                    </tr>
+                </tbody> -->
+
             <tbody>
                 <tr>
                     <td class="text-center"></td>
@@ -64,11 +100,10 @@
                     <td class="text-center"></td>
                     <td class="text-center"></td>
                     <td class="text-center"></td>
-
+                    <td class="text-center"></td>
                 </tr>
             </tbody>
         </table>
-
     </div>
 </template>
 

@@ -1,18 +1,22 @@
 <template>
     <div>
         <hr />
+
         <div class="box-hora" :class="temposStatus(1)">
             <h5 class="mb-3"><strong>Chegada a Solicitante</strong></h5>
             <div class="row mb-3">
                 <div class="col-md-3 mb-3">
                     <label class="form-label">Data da Chegada:</label>
-                    <input type="date" id="dtChdSol" class="form-control" :min="hoje" :max="amanha" v-model="dtChdSol"
-                        onkeydown="return false" :disabled="temposStatus(1) != 'confirmado'">
+                    <input v-if="temposStatus(1) == 'confirmado'" type="date" id="dtChdSol" class="form-control"
+                        :min="hoje" :max="amanha" v-model="dtChdSol" onkeydown="return false">
+                    <input v-else type="date" id="dtChdSol" class="form-control" :min="hoje" :max="amanha"
+                        v-model="dtChdSolConfirmado" onkeydown="return false" disabled>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Hora da Chegada:</label>
-                    <input type="time" id="hrChdSol" class="form-control" v-model="hrChdSol"
-                        :disabled="temposStatus(1) != 'confirmado'">
+                    <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
+                        v-model="hrChdSol" :disabled="temposStatus(1) != 'confirmado'">
+                    <input type="time" id="hrChdSol" class="form-control" v-model="hrChdSolConfirmado" disabled>
                 </div>
             </div>
             <div class="row">
@@ -31,13 +35,17 @@
             <div class="row mb-3">
                 <div class="col-md-3 mb-3">
                     <label class="form-label">Data da Chegada:</label>
-                    <input type="date" id="dtSaidaSol" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtSaidaSol" onkeydown="return false" :disabled="temposStatus(2) != 'confirmado'">
+                    <input v-if="temposStatus(2) == 'confirmado'" type="date" id="dtSaidaSol" class="form-control"
+                        :min="hoje" :max="amanha" v-model="dtSaidaSol" onkeydown="return false">
+                    <input v-else type="date" id="dtSaidaSol" class="form-control" :min="hoje" :max="amanha"
+                        v-model="dtSaidaSolConfirmado" onkeydown="return false" disabled>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Hora da Chegada:</label>
-                    <input type="time" id="hrSaidaSol" class="form-control" :disabled="temposStatus(2) != 'confirmado'"
+                    <input v-if="temposStatus(2) == 'confirmado'" type="time" id="hrSaidaSol" class="form-control"
                         v-model="hrSaidaSol">
+                    <input v-else type="time" id="hrSaidaSol" class="form-control" v-model="hrSaidaSolConfirmado"
+                        disabled>
                 </div>
             </div>
             <div class="row">
@@ -64,13 +72,18 @@
             <div class="row mb-3">
                 <div class="col-md-3 mb-3">
                     <label class="form-label">Data da Saída:</label>
-                    <input type="text" id="dtChdExec" class="form-control" :min="hoje" :max="amanha" v-model="dtChdExec"
-                        onkeydown="return false" :disabled="temposStatus(3) != 'confirmado'">
+                    <input v-if="temposStatus(3) == 'confirmado'" type="date" id="dtChdExec" class="form-control"
+                        :min="hoje" :max="amanha" v-model="dtChdExec" onkeydown="return false">
+                    <input v-else type="date" id="dtChdExec" class="form-control" :min="hoje" :max="amanha"
+                        v-model="dtChdExecConfirmado" onkeydown="return false" disabled>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Hora da Saída:</label>
-                    <input type="time" id="hrChdExec" class="form-control" v-model="hrChdExec"
-                        :disabled="temposStatus(3) != 'confirmado'">
+                    <input v-if="temposStatus(3) == 'confirmado'" type="time" id="hrChdExec" class="form-control"
+                        v-model="hrChdExec">
+                    <input v-else type="time" id="hrChdExec" class="form-control" v-model="hrChdExecConfirmado"
+                        disabled>
+
                 </div>
             </div>
             <div class="row">
@@ -89,21 +102,26 @@
             <div class="row mb-3">
                 <div class="col-md-3 mb-3">
                     <label class="form-label">Data da Saída:</label>
-                    <input type="text" id="dtSaidaExec" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtSaidaExec" onkeydown="return false" :disabled="temposStatus(4) != 'confirmado'">
+                    <input v-if="temposStatus(4) == 'confirmado'" type="date" id="dtSaidaExec" class="form-control"
+                        :min="hoje" :max="amanha" v-model="dtSaidaExec" onkeydown="return false">
+                    <input v-else type="date" id="dtSaidaExec" class="form-control" :min="hoje" :max="amanha"
+                        v-model="dtSaidaExecConfirmado" onkeydown=" return false disabled">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Hora da Saída:</label>
-                    <input type="time" id="hrSaidaExec" class="form-control" v-model="hrSaidaExec"
-                        :disabled="temposStatus(4) != 'confirmado'">
+                    <input v-if="temposStatus(4) == 'confirmado'" type="time" id="hrSaidaExec" class="form-control"
+                        v-model="hrSaidaExec">
+                    <input v-else type="time" id="hrChdExec" class="form-control" v-model="hrSaidaExecConfirmado"
+                        disabled>
                 </div>
             </div>
+
             <div class="row">
                 <div class="col-md-3">
                     <label class="form-label">Confirma saída do destino? </label>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-success" :disabled="temposStatus(3) != 'confirmado'"
+                    <button class="btn btn-success" :disabled="temposStatus(4) != 'confirmado'"
                         @click="setTempo">Confirmar</button>
                 </div>
             </div>
@@ -116,11 +134,9 @@ import { useDisparoStore } from "@/stores/disparo";
 import { useBaseStore } from "@/stores/base";
 import axios from "@/axios/axios-api";
 
-
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const props = defineProps(["itemTempos"]);
-const dados = computed(() => disparoStore.selects);
 
 const hoje = computed(() => {
     return new Date().toISOString().split("T")[0];
@@ -163,8 +179,56 @@ const temposStatus = (divNumber) => {
         if (divNumber < 4) return 'done'; // Parada na executante
         return 'confirmado'; // Parada na executante
     }
-    return '';
+    return 'done';
 };
+
+const dtChdSolConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[0]
+    }
+})
+
+const hrChdSolConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1]
+    }
+})
+
+const dtSaidaSolConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[2].dataHora.split(" ")[0]
+    }
+})
+
+const hrSaidaSolConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[2].dataHora.split(" ")[1]
+    }
+})
+
+const dtChdExecConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[3].dataHora.split(" ")[0]
+    }
+})
+
+const hrChdExecConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[3].dataHora.split(" ")[1]
+    }
+})
+
+const dtSaidaExecConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[4].dataHora.split(" ")[0]
+    }
+})
+
+const hrSaidaExecConfirmado = computed(() => {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
+        return props.itemTempos.regulacao.disparo.tempos_disparo[4].dataHora.split(" ")[1]
+    }
+})
 
 const setTempo = async () => {
     baseStore.loading = true;
@@ -176,20 +240,35 @@ const setTempo = async () => {
         },
     };
     let data = "";
-    if (dtChdSol) {
-        data = dtChdSol
+    let time = "";
+    if (dtChdSol && hrChdSol) {
+        data = dtChdSol.value
+        time = hrChdSol.value
+    }
+    if (dtSaidaSol && hrSaidaSol) {
+        data = dtChdSol.value
+        time = hrSaidaSol.value
+    }
+    if (dtChdExec && hrChdExec) {
+        data = dtChdSol.value
+        time = hrSaidaExec.value
+    }
+    if (dtSaidaExec && hrSaidaExec) {
+        data = dtChdSol.value
+        time = hrSaidaExec.value
+
     }
 
     const dados = {
-        idSolicitacao: props.itemTempos.regulacao.id,
-        time: "20:20:20",
-        data: dtChdSol
+        idSolicitacao: props.itemTempos.regulacao.idSolicitacao,
+        time: time,
+        data: data
     };
     try {
         const resp = await axios.post("disparo/setTempo", dados, config);
         baseStore.loading = false;
         if (resp.data.success) {
-            emit("close");
+            disparoStore.getLista("Lista");
             baseStore.error = {
                 status: true,
                 msg: `Solicitação Disparada com sucesso!`,

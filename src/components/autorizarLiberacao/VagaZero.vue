@@ -119,9 +119,10 @@
       </tbody>
     </table>
 
+
     <vue-modality class="disparar" ref="disparar" title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered
       width="55%" hide-footer @hide="refresh()">
-      <Disparar :item="itemSelecionado" @close="closeModalDisparar" />
+      <Disparar :item="dados.Lista.find((item) => item.id === itemSelecionadoId)" @close="closeModalDisparar" />
     </vue-modality>
   </div>
 </template>
@@ -139,10 +140,11 @@ const filterFinalizados = ref(false);
 const emRegulacaoActive = ref(false);
 const canceladoActive = ref(false);
 const finalizadoActive = ref(false);
-const itemSelecionado = ref(null);
+const itemSelecionadoId = ref(null);
 const disparar = ref(null);
 
 const dados = computed(() => disparoStore.selects);
+
 
 const countCancelados = computed(
   () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
@@ -298,18 +300,8 @@ const getStatusClass = (statusCode) => {
 };
 
 const openModalDisparar = (id) => {
-  if (dados.value && dados.value.Lista) {
-    itemSelecionado.value = null;
-    const item = dados.value.Lista.find((item) => item.id === id);
-    if (item) {
-      itemSelecionado.value = item;
-      disparar.value.open();
-    } else {
-      console.error(`Item with id ${id} not found`);
-    }
-  } else {
-    console.error("dados or dados.Lista is undefined");
-  }
+  itemSelecionadoId.value = id;
+  disparar.value.open();
 };
 </script>
 
