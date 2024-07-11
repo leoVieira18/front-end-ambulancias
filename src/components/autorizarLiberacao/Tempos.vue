@@ -24,7 +24,7 @@
                     <label class="form-label">Confirma chegada à Solicitante? </label>
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-success" @click="setTempo"
+                    <button class="btn btn-success" @click="setTempo(dtChdSol, hrChdSol)"
                         :disabled="temposStatus(1) != 'confirmado'">Confirmar</button>
                 </div>
             </div>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="col-md-3">
                     <button class="btn btn-success" :disabled="temposStatus(2) != 'confirmado'"
-                        @click="setTempo">Confirmar</button>
+                        @click="setTempo(dtSaidaSol, hrSaidaSol)">Confirmar</button>
                 </div>
             </div>
             <!-- <div class="row">
@@ -92,7 +92,7 @@
                 </div>
                 <div class="col-md-3">
                     <button class="btn btn-success" :disabled="temposStatus(3) != 'confirmado'"
-                        @click="setTempo">Confirmar</button>
+                        @click="setTempo(dtChdExec, hrChdExec)">Confirmar</button>
                 </div>
             </div>
         </div>
@@ -122,7 +122,7 @@
                 </div>
                 <div class="col-md-3">
                     <button class="btn btn-success" :disabled="temposStatus(4) != 'confirmado'"
-                        @click="setTempo">Confirmar</button>
+                        @click="setTempo(dtSaidaExec, hrSaidaExec)">Confirmar</button>
                 </div>
             </div>
         </div>
@@ -130,7 +130,7 @@
     </div>
 </template>
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { useDisparoStore } from "@/stores/disparo";
 import { useBaseStore } from "@/stores/base";
 import axios from "@/axios/axios-api";
@@ -148,15 +148,28 @@ const agora = computed(() => {
     return now.toLocaleTimeString();
 })
 
-const dtChdSol = ref(hoje);
-const dtSaidaSol = ref(hoje);
-const dtChdExec = ref(hoje);
-const dtSaidaExec = ref(hoje);
+const dtChdSol = ref("");
+const dtSaidaSol = ref("");
+const dtChdExec = ref("");
+const dtSaidaExec = ref("");
 
-const hrChdSol = ref(agora);
-const hrSaidaSol = ref(agora);
-const hrChdExec = ref(agora);
-const hrSaidaExec = ref(agora);
+const hrChdSol = ref("");
+const hrSaidaSol = ref("");
+const hrChdExec = ref("");
+const hrSaidaExec = ref("");
+
+onMounted(() => {
+
+    dtChdSol.value = hoje.value
+    dtSaidaSol.value = hoje.value
+    dtChdExec.value = hoje.value
+    dtSaidaExec.value = hoje.value
+    hrChdSol.value = agora.value
+    hrSaidaSol.value = agora.value
+    hrChdExec.value = agora.value
+    hrSaidaExec.value = agora.value
+})
+
 
 const amanha = computed(() => {
     const amanha = new Date();
@@ -231,7 +244,7 @@ const hrSaidaExecConfirmado = computed(() => {
     }
 })
 
-const setTempo = async () => {
+const setTempo = async (data, time) => {
     baseStore.loading = true;
     baseStore.error = null;
 
@@ -240,25 +253,24 @@ const setTempo = async () => {
             Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
         },
     };
-    let data = "";
-    let time = "";
-    if (dtChdSol && hrChdSol) {
-        data = dtChdSol.value
-        time = hrChdSol.value
-    }
-    if (dtSaidaSol && hrSaidaSol) {
-        data = dtChdSol.value
-        time = hrSaidaSol.value
-    }
-    if (dtChdExec && hrChdExec) {
-        data = dtChdSol.value
-        time = hrSaidaExec.value
-    }
-    if (dtSaidaExec && hrSaidaExec) {
-        data = dtChdSol.value
-        time = hrSaidaExec.value
-
-    }
+    // let data = "";
+    // let time = "";
+    // if (dtChdSol && hrChdSol) {
+    //     data = dtChdSol.value
+    //     time = hrChdSol.value
+    // }
+    // if (dtSaidaSol && hrSaidaSol) {
+    //     data = dtSaidaSol.value
+    //     time = hrSaidaSol.value
+    // }
+    // if (dtChdExec && hrChdExec) {
+    //     data = dtChdExec.value
+    //     time = hrChdExec.value
+    // }
+    // if (dtSaidaExec && hrSaidaExec) {
+    //     data = dtSaidaExec.value
+    //     time = hrSaidaExec.value
+    // }
 
     const dados = {
         idSolicitacao: props.itemTempos.regulacao.idSolicitacao,
