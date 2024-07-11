@@ -16,7 +16,7 @@
                     <label class="form-label">Hora da Chegada:</label>
                     <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
                         v-model="hrChdSol" :disabled="temposStatus(1) != 'confirmado'">
-                    <input type="time" id="hrChdSol" class="form-control" v-model="hrChdSolConfirmado" disabled>
+                    <input v-else type="time" id="hrChdSol" class="form-control" v-model="hrChdSolConfirmado" disabled>
                 </div>
             </div>
             <div class="row">
@@ -105,7 +105,7 @@
                     <input v-if="temposStatus(4) == 'confirmado'" type="date" id="dtSaidaExec" class="form-control"
                         :min="hoje" :max="amanha" v-model="dtSaidaExec" onkeydown="return false">
                     <input v-else type="date" id="dtSaidaExec" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtSaidaExecConfirmado" onkeydown=" return false disabled">
+                        v-model="dtSaidaExecConfirmado" onkeydown="return false" disabled>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Hora da Saída:</label>
@@ -126,6 +126,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </template>
 <script setup>
@@ -175,7 +176,7 @@ const temposStatus = (divNumber) => {
         if (divNumber === 1 || divNumber === 2) return 'done'; // A caminho da executante
         if (divNumber === 3) return 'confirmado'; // A caminho da executante
         return 'nao-confirmado'; // A caminho da executante
-    } else if (props.itemTempos.statusSolicitacao === 6) {
+    } else if (props.itemTempos.statusSolicitacao === 6 && props.itemTempos.statusSolicitacao != 7) {
         if (divNumber < 4) return 'done'; // Parada na executante
         return 'confirmado'; // Parada na executante
     }
@@ -183,49 +184,49 @@ const temposStatus = (divNumber) => {
 };
 
 const dtChdSolConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 && props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[0]
     }
 })
 
 const hrChdSolConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 && props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1]
     }
 })
 
 const dtSaidaSolConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 && props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[2].dataHora.split(" ")[0]
     }
 })
 
 const hrSaidaSolConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 && props.itemTempos.regulacao.disparo.tempos_disparo[2].statusSolicitacao == '5') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[2].dataHora.split(" ")[1]
     }
 })
 
 const dtChdExecConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 2 && props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[3].dataHora.split(" ")[0]
     }
 })
 
 const hrChdExecConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 2 && props.itemTempos.regulacao.disparo.tempos_disparo[3].statusSolicitacao == '6') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[3].dataHora.split(" ")[1]
     }
 })
 
 const dtSaidaExecConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 3 && props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[4].dataHora.split(" ")[0]
     }
 })
 
 const hrSaidaExecConfirmado = computed(() => {
-    if (props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
+    if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 3 && props.itemTempos.regulacao.disparo.tempos_disparo[4].statusSolicitacao == '7') {
         return props.itemTempos.regulacao.disparo.tempos_disparo[4].dataHora.split(" ")[1]
     }
 })

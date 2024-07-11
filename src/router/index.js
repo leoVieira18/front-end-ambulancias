@@ -62,13 +62,13 @@ const router = createRouter({
     {
       path: '/acompanhar/acompanharSolicitacao',
       name: 'acompanharSolicitacao',
-      component: () => import('@/components/acompanhar/AcompanharSolicitacao.vue'),
+      component: () => import('@/components/acompanhar/Acompanhar.vue'),
     },
-    {
-      path: '/acompanhar/acompanharRemocoes',
-      name: 'acompanharRemocoes',
-      component: () => import('@/components/acompanhar/AcompanharRemocao.vue'),
-    },
+    // {
+    //   path: '/acompanhar/acompanharRemocoes',
+    //   name: 'acompanharRemocoes',
+    //   component: () => import('@/components/acompanhar/AcompanharRemocao.vue'),
+    // },
     {
       path: '/naoautorizado',
       name: 'naoautorizado',

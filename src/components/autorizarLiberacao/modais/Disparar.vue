@@ -255,8 +255,13 @@
         <button v-if="props.item.statusSolicitacao == 2" class="btn btn-primary" @click="setDisparo">
           Autorizar Liberação
         </button>
+        <button v-else class="btn btn-primary" @click="closeModalDisparar">
+          Fechar
+        </button>
       </div>
     </div>
+    <pre>
+</pre>
   </div>
   <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
     ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
@@ -371,7 +376,7 @@ const setDisparo = async () => {
   }
   const dados = {
     idRegulacao: props.item.regulacao.id,
-    idEquipe: frotaAmbulancia.value,
+    idEquipe: disparoStore.equipe.equipe.id,
     tempoEstimado: tempoEstimado.value,
     dhLiberacao: dhLiberacao,
   };
@@ -474,6 +479,11 @@ const changeAmbulanceType = async () => {
 const openModal = () => {
   tipoAmbulancia.value.open();
 };
+
+const closeModalDisparar = () => {
+  emit('close');
+}
+
 const closeModalAltDhLiberacao = () => {
   dataLiberacao.value = "";
   horaLiberacao.value = "";

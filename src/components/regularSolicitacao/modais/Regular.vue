@@ -13,23 +13,21 @@
   <div class="box-sol text-center">
     <div class="row mb-4">
       <div class="col">
-        <strong>Data Solicitação: </strong>{{ props.item.dhSolicitacao }}
+        <strong>Data Solicitação: </strong>{{ formattedDate(props.item.dhSolicitacao) }}
       </div>
 
-      <div class="col">
-        Telefone de Contato da Unidade: {{
-          props.item.unidade_solicitante.TELEFONE
-        }}
+      <div class="col"><span><strong>Telefone de Contato da
+            Unidade: </strong>{{ formattedTel(props.item.unidade_solicitante.TELEFONE) }}</span>
+
       </div>
     </div>
     <div class="row">
-      <!-- <div class="col">Profissional Solicitante:  {{ props.item }}</div> -->
-      <div class="col">
-        Profissional Solicitante: {{ props.item.nomeProfissional }}
+      <div class="col"><span><strong>Profissional Solicitante: </strong>{{ props.item.nomeProfissional }}</span>
       </div>
 
       <div class="col">
-        Telefone de Contato: {{ props.item.telefoneProfissional }}
+        <span><strong>Telefone de Contato: </strong>{{ props.item.telefoneProfissional }}</span>
+
       </div>
     </div>
   </div>
@@ -44,14 +42,15 @@
     </div>
   </div>
   <div class="box-sol">
-    <div class="row mb-4">
-      <div class="col-5">Nome do Paciente:  {{ props.item.paciente.nome }}</div>
-      <div class="col-2">Idade: {{ props.item.paciente.idade }}</div>
-      <div class="col-3">CPF: {{ props.item.paciente.cpfPaciente }}</div>
-      <div class="col-2">
-        Sexo: 
-        <span v-if="props.item.paciente.sexo === 'M'">Masculino</span>
-        <span v-else-if="props.item.paciente.sexo === 'F'">Feminino</span>
+    <div class="row mb-3">
+      <div class="col-6"><span><strong>Nome do Paciente: </strong>{{ props.item.paciente.nome }}</span>
+      </div>
+      <div class="col-1"><span><strong>Idade: </strong>{{ props.item.paciente.idade }}</span></div>
+      <div class="col-2"><span><strong>CPF: </strong>{{ props.item.paciente.cpfPaciente }}</span></div>
+      <div class="col-3">
+        <span><strong>Sexo: </strong></span>
+        <span v-if="props.item.paciente.sexo == '1'">Masculino</span>
+        <span v-else-if="props.item.paciente.sexo == '2'">Feminino</span>
         <span v-else>Outros</span>
       </div>
     </div>
@@ -124,7 +123,7 @@
   </div>
   <hr />
   {{ props.item.observacao }}
-  <div>
+  <div class="mt-5">
     <Titulo nome="Informações do Destino/Executante" />
   </div>
   <div class="row mt-4">
@@ -416,6 +415,7 @@ const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
 const emit = defineEmits(["close"]);
 
+
 onMounted(() => {
   baseStore.getOpcao("OpcaoRecusa");
   regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
@@ -423,6 +423,27 @@ onMounted(() => {
   regulacaoStore.getHistoricoAlteracao(props.item.id);
 
 });
+
+const formattedTel = (num) => {
+  if (num.length === 9) {
+    return num.slice(0, 5) + '-' + num.slice(5);
+  } else if (num.length === 8) {
+    return num.slice(0, 4) + '-' + num.slice(4);
+  }
+  return num; // Return as is if it doesn't match expected lengths
+};
+
+const formattedDate = (dateString) => {
+  const date = new Date(dateString.replace(/-/g, "/"));
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
+
+  return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+};
 
 const unidadeSelecionada = ref(
   props.item.regulacao?.unidade_executante || null
@@ -742,7 +763,7 @@ const setCancelar = async () => {
 }
 
 .box-sol {
-  max-width: 80%;
+  max-width: 89%;
   margin: auto;
   /* border: 0.05rem solid #004980; */
   padding: 10px;

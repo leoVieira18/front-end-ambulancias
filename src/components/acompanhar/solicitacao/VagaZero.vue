@@ -1,57 +1,56 @@
 <template>
-    <div class="conteudo-maior-extra">
-        <div class="row my-4 p-2">
-            <div class="col-md-12">
-                <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-                    @click="toggleFilterStatus(0)">
-                    Cancelados ({{ countCancelados }} )
-                </button>
-                <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }"
-                    style="margin-right: 5px" @click="toggleFilterFinalizados">
-                    Finalizados ({{ countFinalizados }})
-                </button>
-            </div>
+    <div class="row my-4 p-2">
+        <div class="col-md-12">
+            <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+                @click="toggleFilterStatus(0)">
+                Cancelados ({{ countCancelados }} )
+            </button>
+            <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
+                @click="toggleFilterFinalizados">
+                Finalizados ({{ countFinalizados }})
+            </button>
+        </div>
 
-            <!-- <div class="col-md-2">
+        <!-- <div class="col-md-2">
                 <div class="input-group mb-3">
                     <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
                         aria-describedby="basic-addon2" />
                     <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
                 </div>
             </div> -->
-        </div>
+    </div>
 
-        <table class="table table-vaga-zero">
-            <thead>
-                <tr>
-                    <th style="width: 5%" scope="col" class="text-center">Ordem</th>
-                    <th style="width: 25%" scope="col" class="text-center">
-                        Nome paciente
-                    </th>
-                    <th scope="col" class="text-center">Prioridade</th>
-                    <th scope="col" class="text-center">Dados Clínicos</th>
-                    <th style="width: 5%" scope="col" class="text-center">Data/hora</th>
-                    <th style="width: 15%" scope="col" class="text-center">
-                        Unidade solicitante
-                    </th>
-                    <th style="width: 15%" scope="col" class="text-center">
-                        Unidade de destino
-                    </th>
-                    <th scope="col" class="text-center">Status</th>
-                    <th scope="col" class="text-center">Chat</th>
-                    <th scope="col" class="text-center">Hora de Liberação</th>
-                    <th scope="col" class="text-center">Hora Prevista Chegar</th>
-                    <th scope="col" class="text-center">Tempo decorrido</th>
-                    <th scope="col" class="text-center">Hora Cehgada Solicitante</th>
-                    <th style="width: 14%" scope="col" class="text-center">
-                        Informações
-                    </th>
-                </tr>
-            </thead>
+    <table class="table table-vaga-zero">
+        <thead>
+            <tr>
+                <th style="width: 5%" scope="col" class="text-center">Ordem</th>
+                <th style="width: 25%" scope="col" class="text-center">
+                    Nome paciente
+                </th>
+                <th scope="col" class="text-center">Prioridade</th>
+                <th scope="col" class="text-center">Dados Clínicos</th>
+                <th style="width: 5%" scope="col" class="text-center">Data/hora</th>
+                <th style="width: 15%" scope="col" class="text-center">
+                    Unidade solicitante
+                </th>
+                <th style="width: 15%" scope="col" class="text-center">
+                    Unidade de destino
+                </th>
+                <th scope="col" class="text-center">Status</th>
+                <th scope="col" class="text-center">Chat</th>
+                <th scope="col" class="text-center">Hora de Liberação</th>
+                <th scope="col" class="text-center">Hora Prevista Chegar</th>
+                <th scope="col" class="text-center">Tempo decorrido</th>
+                <th scope="col" class="text-center">Hora Cehgada Solicitante</th>
+                <th style="width: 14%" scope="col" class="text-center">
+                    Informações
+                </th>
+            </tr>
+        </thead>
 
-            <!-- <tr v-for="(item, index) in filteredDados" :key="index"
+        <!-- <tr v-for="(item, index) in filteredDados" :key="index"
                         :class="getStatusClass(item.status_sol.cod)"> -->
-            <!-- <td v-if="
+        <!-- <td v-if="
                             item.status_sol.cod == 1 ||
                             item.status_sol.cod == 2 ||
                             item.status_sol.cod == 7
@@ -66,7 +65,7 @@
                         <td class="text-center">
                             {{ getStatusLabel(item.status_sol.cod) }}
                         </td> -->
-            <!-- <td class="text-center">
+        <!-- <td class="text-center">
                             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
                         </td>
                         <td class="text-center">
@@ -84,32 +83,37 @@
                     </tr>
                 </tbody> -->
 
-            <tbody>
-                <tr>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                    <td class="text-center"></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+        <tbody>
+            <tr>
+                <td class="text-center"></td>
+                <td class="text-center">AGURADANDO API</td>
+                <td class="text-center"></td>
+                <td class="text-center"><button class="btn btn-primary" @click="openModalInfo">TESTE</button>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+                <td class="text-center"></td>
+            </tr>
+        </tbody>
+    </table>
+    <vue-modality class="info" ref="info" title="" centered width="55%" hide-footer>
+        <DadosClinicos />
+    </vue-modality>
+
 </template>
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed } from "vue";
 import { useDisparoStore } from "@/stores/disparo";
+import DadosClinicos from "./modais/DadosClinicos.vue";
 const disparoStore = useDisparoStore();
 
 const emits = defineEmits(['mudaAba']);
@@ -120,7 +124,7 @@ const emRegulacaoActive = ref(false);
 const canceladoActive = ref(false);
 const finalizadoActive = ref(false);
 const itemSelecionado = ref(null);
-const disparar = ref(null);
+const info = ref(null);
 
 
 const dados = computed(() => disparoStore.selects);
@@ -234,7 +238,7 @@ const getStatusLabel = (cod) => {
         case 9:
             return "Ambulância própria";
         default:
-            return "Unknown";
+            return "";
     }
 };
 
@@ -261,20 +265,23 @@ const toggleFilterStatus = (status) => {
     }
 };
 
-const openModalDisparar = (id) => {
-    if (dados.value && dados.value.Lista) {
-        itemSelecionado.value = null;
-        const item = dados.value.Lista.find((item) => item.id === id);
-        if (item) {
-            itemSelecionado.value = item;
-            console.log(itemSelecionado);
-            disparar.value.open();
-        } else {
-            console.error(`Item with id ${id} not found`);
-        }
-    } else {
-        console.error("dados or dados.Lista is undefined");
-    }
+// const openModalDisparar = (id) => {
+//     if (dados.value && dados.value.Lista) {
+//         itemSelecionado.value = null;
+//         const item = dados.value.Lista.find((item) => item.id === id);
+//         if (item) {
+//             itemSelecionado.value = item;
+//             console.log(itemSelecionado);
+//             disparar.value.open();
+//         } else {
+//             console.error(`Item with id ${id} not found`);
+//         }
+//     } else {
+//         console.error("dados or dados.Lista is undefined");
+//     }
+// };
+const openModalInfo = () => {
+    info.value.open();
 };
 
 
@@ -311,6 +318,10 @@ const openModalDisparar = (id) => {
 
 .repetido {
     color: red;
+}
+
+.info .vue-modality-dialog {
+    height: 85vh;
 }
 
 .table-vaga-zero {
