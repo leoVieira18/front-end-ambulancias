@@ -18,9 +18,9 @@ export const useBaseStore = defineStore('base', {
       },
       usuarioGestao: false,
       error: null,
-
       listaUnidades: [],
-      
+      listaAcompanhar: [],
+
       selects: {
         TipoAmbulancia: [],
         Cargo: [],
@@ -44,6 +44,25 @@ export const useBaseStore = defineStore('base', {
         this.selects[param] = resp.data
       }
       catch (e) {
+        console.error(e.message)
+      }
+    },
+    async getListaAcompanhar() {
+      this.loading = true
+      this.error = null
+
+      let config = {
+        headers: { Authorization: "Bearer " + this.usuario.tokenAcesso },
+      }
+
+      try {
+        const resp = await axios.get(`/acompanhar/getLista`, config)
+        this.loading = false
+        this.listaAcompanhar = resp.data
+      }
+      catch (e) {
+        this.loading = false
+        this.error = e.message
         console.error(e.message)
       }
     },

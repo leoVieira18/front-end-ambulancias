@@ -3,11 +3,11 @@
         <div class="col-md-12">
             <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
                 @click="toggleFilterStatus(0)">
-                Cancelados ({{ countCancelados }} )
+                <!-- Cancelados ({{ countCancelados }} ) -->
             </button>
             <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
                 @click="toggleFilterFinalizados">
-                Finalizados ({{ countFinalizados }})
+                <!-- Finalizados ({{ countFinalizados }}) -->
             </button>
         </div>
 
@@ -47,43 +47,44 @@
                 </th>
             </tr>
         </thead>
-
-        <!-- <tr v-for="(item, index) in filteredDados" :key="index"
-                        :class="getStatusClass(item.status_sol.cod)"> -->
-        <!-- <td v-if="
-                            item.status_sol.cod == 1 ||
-                            item.status_sol.cod == 2 ||
-                            item.status_sol.cod == 7
-                        " class="text-center">
-                            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-                                src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
-                        </td>
-                        <td v-else class="text-center">
-                            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-                                src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
-                        </td>
-                        <td class="text-center">
-                            {{ getStatusLabel(item.status_sol.cod) }}
-                        </td> -->
-        <!-- <td class="text-center">
-                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
-                        </td>
-                        <td class="text-center">
-                            {{ elapsedTime[index] }}
-                        </td>
-                        <td class="text-center">
-                            <img class="iconeLiberar" @click="openMyModal"
-                                src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
-                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
-                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
-                            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-                            <img class="iconeLiberar" @click="openModalCancelarTb(item)"
-                                src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
-                        </td>
-                    </tr>
-                </tbody> -->
-
         <tbody>
+
+            <!-- <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.statusSolicitacao)"> -->
+            <tr v-for="(item, index) in filteredDados" :key="index">
+                <td v-if="
+                    item.statusSolicitacao == 1 ||
+                    item.statusSolicitacao == 2 ||
+                    item.statusSolicitacao == 7
+                " class="text-center">
+                    <img class="iconeLiberar" @click="openModalRegular(item.id)"
+                        src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+                </td>
+                <td v-else class="text-center">
+                    <img class="iconeLiberar" @click="openModalRegular(item.id)"
+                        src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+                </td>
+                <td class="text-center">
+                    {{ getStatusLabel(item.statusSolicitacao) }}
+                </td>
+                <td class="text-center">
+                    <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+                </td>
+                <td class="text-center">
+                    <!-- {{ elapsedTime[index] }} -->
+                </td>
+                <td class="text-center">
+                    <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg"
+                        alt="" />
+                    <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
+                    <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
+                    <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
+                    <img class="iconeLiberar" @click="openModalCancelarTb(item)"
+                        src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
+                </td>
+            </tr>
+        </tbody>
+
+        <!-- <tbody>
             <tr>
                 <td class="text-center"></td>
                 <td class="text-center">AGURADANDO API</td>
@@ -102,8 +103,14 @@
                 <td class="text-center"></td>
                 <td class="text-center"></td>
             </tr>
-        </tbody>
+        </tbody> -->
     </table>
+
+    <pre>
+        {{ filteredDados }}
+    </pre>
+
+
     <vue-modality class="info" ref="info" title="" centered width="55%" hide-footer>
         <DadosClinicos />
     </vue-modality>
@@ -113,8 +120,12 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed } from "vue";
 import { useDisparoStore } from "@/stores/disparo";
+import { useBaseStore } from "../../../stores/base";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 const disparoStore = useDisparoStore();
+const baseStore = useBaseStore();
+
+const dados = computed(() => baseStore.listaAcompanhar);
 
 const emits = defineEmits(['mudaAba']);
 
@@ -126,56 +137,48 @@ const finalizadoActive = ref(false);
 const itemSelecionado = ref(null);
 const info = ref(null);
 
-
-const dados = computed(() => disparoStore.selects);
+onMounted(() => {
+    baseStore.getListaAcompanhar()
+})
 
 const countCancelados = computed(
-    () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
-);
-const countEmRegulacao = computed(
-    () => dados.value.Lista.filter((item) => item.status_sol.cod == "8").length
+    () => dados.content.filter((item) => item.statusSolicitacao == "0").length
 );
 const countFinalizados = computed(
     () =>
-        dados.value.Lista.filter(
-            (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
+        dados.content.filter(
+            (item) => item.statusSolicitacao == "7" || item.statusSolicitacao == "9"
         ).length
 );
 
-
-// onMounted(() => {
-//     disparoStore.getLista("Lista");
-//     updateElapsedTimes();
-// });
-
 const elapsedTime = ref([]);
 
-const updateElapsedTimes = () => {
-    const currentTime = new Date();
+// const updateElapsedTimes = () => {
+//     const currentTime = new Date();
 
-    elapsedTime.value = dados.value.Lista.map((item) => {
-        if (item.dhSolicitacao) {
-            const targetTime = new Date(item.dhSolicitacao);
+//     elapsedTime.value = dados.value.content.map((item) => {
+//         if (item.dhSolicitacao) {
+//             const targetTime = new Date(item.dhSolicitacao);
 
-            const diffInSeconds = Math.floor((currentTime - targetTime) / 1000);
-            const hoursDiff = Math.floor(diffInSeconds / 3600);
-            const minutesDiff = Math.floor((diffInSeconds % 3600) / 60);
-            const secondsDiff = diffInSeconds % 60;
+//             const diffInSeconds = Math.floor((currentTime - targetTime) / 1000);
+//             const hoursDiff = Math.floor(diffInSeconds / 3600);
+//             const minutesDiff = Math.floor((diffInSeconds % 3600) / 60);
+//             const secondsDiff = diffInSeconds % 60;
 
-            return `${pad(hoursDiff)}:${pad(minutesDiff)}:${pad(secondsDiff)}`;
-        } else {
-            return "-";
-        }
-    });
-};
+//             return `${pad(hoursDiff)}:${pad(minutesDiff)}:${pad(secondsDiff)}`;
+//         } else {
+//             return "-";
+//         }
+//     });
+// };
 
 const pad = (num) => {
     return num < 10 ? `0${num}` : num;
 };
 
-const intervalId = setInterval(() => {
-    updateElapsedTimes();
-}, 1000);
+// const intervalId = setInterval(() => {
+//     updateElapsedTimes();
+// }, 1000);
 
 onBeforeUnmount(() => {
     clearInterval(intervalId);
@@ -196,20 +199,21 @@ const formattedDate = (dateString) => {
 
 
 const filteredDados = computed(() => {
-    let filteredData = dados.value.Lista;
+    let filteredData = dados.value.content;
 
     if (filterStatus.value == "8") {
-        filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
+        filteredData = filteredData.filter((item) => item.statusSolicitacao == "8");
     } else if (filterStatus.value === 0) {
-        filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
+        filteredData = filteredData.filter((item) => item.statusSolicitacao == "0");
     } else if (filterFinalizados.value) {
         filteredData = filteredData.filter((item) =>
-            ["7", "9", "10"].includes(item.status_sol.cod)
+            ["7", "9", "10"].includes(item.statusSolicitacao)
         );
     } else {
-        filteredData = filteredData.filter(
-            (item) => ![0, 7, 8, 9, 10].includes(item.status_sol.cod)
-        );
+        // filteredData = filteredData.filter(
+        //     (item) => ![0, 7, 8, 9, 10].includes(item.statusSolicitacao)
+        // );
+        return filteredData;
     }
 
     return filteredData;
