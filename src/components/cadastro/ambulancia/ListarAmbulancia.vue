@@ -62,7 +62,8 @@
           </td>
           <td class="text-center" v-else>-</td>
           <td class="text-center">{{ item.tipo }}</td>
-          <td class="text-center">Status?</td>
+          <td class="text-center">{{ item.ativo == 0 ? "INDISPONIVEL" : "DISPONIVEL" }}
+          </td>
         </tr>
       </tbody>
     </table>
