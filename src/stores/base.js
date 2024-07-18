@@ -59,6 +59,7 @@ export const useBaseStore = defineStore('base', {
         const resp = await axios.get(`/acompanhar/getLista`, config)
         this.loading = false
         this.listaAcompanhar = resp.data
+        console.log('Data fetched:', this.listaAcompanhar); // Debugging step
       }
       catch (e) {
         this.loading = false
