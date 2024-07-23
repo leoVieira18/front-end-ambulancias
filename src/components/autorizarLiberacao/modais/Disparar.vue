@@ -71,9 +71,10 @@
           <strong>Idade:</strong> {{ props.item.paciente.idade }} Meses
         </div>
       </div>
+
       <div class="row mb-3">
-        <div v-if="props.item.paciente.iddMeses" class="col-md-6">
-          <strong>Idade Gestacional:</strong>
+        <div v-if="props.item.idOpcaoTipoUrgencia == 12" class="col-md-6">
+          <strong>Idade Gestacional: </strong> Falta no backend
         </div>
         <div class="col">
           <strong>Classificação de risco:</strong>

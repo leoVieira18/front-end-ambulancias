@@ -40,7 +40,7 @@
           <th style="width: 15%" scope="col" class="text-center">
             Unidade de destino
           </th>
-          <th scope="col" class="text-center">Liberar / Cancelar</th>
+          <th scope="col" class="text-center">Regular</th>
           <th scope="col" class="text-center">Status</th>
           <th scope="col" class="text-center">Chat</th>
           <th scope="col" class="text-center">Hora Prevista Chegar</th>
@@ -76,7 +76,7 @@
           <td v-if="
             item.status_sol.cod == 1 ||
             item.status_sol.cod == 2 ||
-            item.status_sol.cod == 7
+            item.status_sol.cod == 7 || item.status_sol.cod == 8
           " class="text-center">
             <img class="iconeLiberar" @click="openModalRegular(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
@@ -99,7 +99,8 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal" src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
+            <img class="iconeLiberar" @click="openMyModal(item.id)" src="/img/SistemaAmbulancias-Icones_icone06.svg"
+              alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
@@ -114,8 +115,9 @@
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
-    <vue-modality ref="myRef" centered width="890px" hide-cancel ok-title="Fechar" @ok="myRef.hide()">
-      <DadosClinicos />
+    <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
+      @ok="myRef.hide()">
+      <DadosClinicos :item="itemSelecionado" />
     </vue-modality>
 
     <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
@@ -246,8 +248,20 @@ const closeModalCancelarSol = () => {
   cancelarSol.value.hide();
 };
 
-const openMyModal = () => {
-  myRef.value.open();
+const openMyModal = (id) => {
+  if (dados.value && dados.value.Lista) {
+    itemSelecionado.value = null;
+    const item = dados.value.Lista.find((item) => item.id === id);
+    if (item) {
+      itemSelecionado.value = item;
+
+      myRef.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
 };
 
 onMounted(() => {
@@ -398,6 +412,10 @@ const toggleFilterStatus = (status) => {
 <style>
 .regular .vue-modality-dialog {
   height: 85vh;
+}
+
+.dadosClinicos .vue-modality-dialog {
+  max-height: 85vh;
 }
 
 .trCancelado {

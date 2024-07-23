@@ -41,13 +41,16 @@
       </h5>
     </div>
   </div>
-  <div class="box-sol">
+  <div class="box-dadosSol">
     <div class="row mb-3">
       <div class="col-6"><span><strong>Nome do Paciente: </strong>{{ props.item.paciente.nome }}</span>
       </div>
-      <div class="col-1"><span><strong>Idade: </strong>{{ props.item.paciente.idade }}</span></div>
+      <div v-if="!props.item.paciente.iddMeses" class="col-2"><span><strong>Idade: </strong>{{ props.item.paciente.idade
+          }} anos</span></div>
+      <div v-else class="col-2"><span><strong>Idade: </strong>{{ props.item.paciente.iddMeses
+          }} meses</span></div>
       <div class="col-2"><span><strong>CPF: </strong>{{ props.item.paciente.cpfPaciente }}</span></div>
-      <div class="col-3">
+      <div class="col-2">
         <span><strong>Sexo: </strong></span>
         <span v-if="props.item.paciente.sexo == '1'">Masculino</span>
         <span v-else-if="props.item.paciente.sexo == '2'">Feminino</span>
@@ -88,10 +91,12 @@
       </tbody>
     </table>
   </div>
-  <div>Classificação de Risco:  {{ props.item.classificacaoRisco }}</div>
-  <div>CID Diagnóstico: {{ props.item.cid10 }}</div>
+  <div><strong>Classificação de Risco:</strong>  {{ props.item.classificacaoRisco }}</div>
+  <div><strong>CID Diagnóstico:</strong> {{ props.item.cid10 }}</div>
   <div>
-    Teste de antígeno para COVID: 
+    <strong>
+      Teste de antígeno para COVID:
+    </strong>
     <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
     <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
     <span v-else>Negativo</span>
@@ -122,7 +127,12 @@
     </div>
   </div>
   <hr />
-  {{ props.item.observacao }}
+  <template v-if="props.item.observacao">
+    {{ props.item.observacao }}
+  </template>
+  <template v-else>
+    SEM OBSERVAÇÕES
+  </template>
   <div class="mt-5">
     <Titulo nome="Informações do Destino/Executante" />
   </div>
@@ -318,7 +328,7 @@
     </div>
   </div>
 
-  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="48%"
     ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
       <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
@@ -338,8 +348,8 @@
       <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
-  <vue-modality class="AlterarUnidadeExecutante" ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered
-    width="40%" @hide="clearUnidadeSelecionada()" hide-footer>
+  <vue-modality class="AlterarUnidadeExecutante" :class="{ 'regulacao': props.item.regulacao }" ref="AlterarUnidadeExec"
+    title="Dados Unidade Executante" centered width="40%" @hide="clearUnidadeSelecionada()" hide-footer>
 
     <div class="row">
       <div class="col-2">
@@ -365,30 +375,30 @@
         <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
       </div>
     </div>
-    <div class="row" style="margin-top:20px">
-      <div class="col-4">
-        <strong>Motivo da Recusa / Alteração: </strong>
-      </div>
-      <div class="col-4">
-        <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
-          <option value="0" selected>Selecione</option>
-          <option v-for="(item) in selects.OpcaoRecusa" :key="item.id" :value="item.id">{{ item.descricao }}</option>
+    <template v-if="props.item.regulacao">
+      <div class="row" style="margin-top:20px">
+        <div class="col-4">
+          <strong>Motivo da Recusa / Alteração: </strong>
+        </div>
+        <div class="col-4">
+          <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
+            <option value="0" selected>Selecione</option>
+            <option v-for="(item) in selects.OpcaoRecusa" :key="item.id" :value="item.id">{{ item.descricao }}</option>
 
-        </select>
+          </select>
+        </div>
       </div>
-    </div>
-    <div class="row" style="margin-top:20px">
-      <strong>Outros Motivos:</strong>
-      <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa" :disabled="!unidadeSelecionada"></textarea>
-    </div>
+      <div class="row" style="margin-top:20px">
+        <strong>Outros Motivos:</strong>
+        <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
+          :disabled="!unidadeSelecionada"></textarea>
+      </div>
+    </template>
     <footer>
       <div class="row">
         <button class="btn btn-primary" @click="changeUnidadeExecutante">Salvar</button>
       </div>
     </footer>
-
-
-
   </vue-modality>
 </template>
 
@@ -752,14 +762,18 @@ const setCancelar = async () => {
 }
 
 .AlterarUnidadeExecutante .vue-modality-dialog {
-  max-height: 50vh;
+  max-height: 25vh;
+}
+
+.AlterarUnidadeExecutante.regulacao .vue-modality-dialog {
+  max-height: 45vh;
 }
 
 .AlterarUnidadeExecutante .vue-modality-dialog footer {
   bottom: 0;
   position: absolute;
   padding: 10px 0 10px;
-  right: 2%;
+  right: 4%;
 }
 
 .box-sol {
