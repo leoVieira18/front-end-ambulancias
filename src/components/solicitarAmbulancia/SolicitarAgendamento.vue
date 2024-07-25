@@ -1,7 +1,7 @@
 <template>
   <div class="notificacao-container">
     <div class="titulo-externo">
-      <h3><strong>Solicitação Vaga Zero</strong></h3>
+      <h3><strong>Solicitação Agendamento</strong></h3>
     </div>
     <div id="start">
       <div class="box-branco sombra borda">
@@ -9,22 +9,21 @@
         <div class="row align-items-end">
           <div class="col-sm-6 mb-3">
             <label class="form-label">Tipo de Transferência: </label>
-            <select v-model="store.paciente.sexo" :class="v.sexo.$error ? 'form-select is-invalid' : 'form-select'"
-              :disabled="cpf == 1">
+            <select v-model="storeAgendamento.solicitacao.idTipoTransferencia" :class="'form-select'">
               <option selected disabled>Selecione</option>
-              <option value="M">Masculino</option>
-              <option value="F">Feminino</option>
-              <option value="O">Outros</option>
+              <option v-for="(item, index) in storeAgendamento.selects.tipoTransferencia" :value="item.id" :key="index">
+                {{ item.tipo }}
+                </option> 
+              
             </select>
           </div>
           <div class="col-sm-6 mb-3">
             <label class="form-label">Tipo de Ambulância: </label>
-            <select v-model="store.paciente.sexo" :class="v.sexo.$error ? 'form-select is-invalid' : 'form-select'"
-              :disabled="cpf == 1">
+            <select v-model="store.paciente.sexo" :class="'form-select'">
               <option selected disabled>Selecione</option>
-              <option value="M">Masculino</option>
-              <option value="F">Feminino</option>
-              <option value="O">Outros</option>
+              <option v-for="(item, index) in storeAgendamento.selects.tipoAmbulancia" :value="item.id" :key="index">
+                {{ item.tipo }}
+                </option> 
             </select>
           </div>
         </div>
@@ -63,7 +62,17 @@
 
       <div class="box-branco sombra borda">
         <h4 class="mb-3"><strong>Informações do Paciente</strong></h4>
-
+        <div class="row align-items-end mb-3" v-if="storeAgendamento.solicitacao.idTipoTransferencia == 2">
+          <div class="col-sm-4">
+            <label class="form-label">Tipo de Procedimento: </label>
+            <select class="form-select">
+              <option disabled>Selecione</option>
+              <option v-for="(item, index) in  storeAgendamento.selects.tipoProcedimento" :value="item.tipo" :key="index">
+                {{ item.tipo }}
+              </option>
+            </select>
+            </div>
+        </div>
         <div class="row align-items-end mb-3">
           <div class="col-sm-4">
             <label class="form-label">CPF do Paciente: </label>
@@ -170,10 +179,13 @@
             </label>
           </div>
           <div class="form-check form-check-inline mb-3">
-            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+            <input class="form-check-input" type="checkbox" value="1" id="flexCheckDefault" v-model="bombaInfusao">
             <label class="form-check-label" for="flexCheckDefault">
               Bombas de Infusão
             </label>
+          </div>
+          <div v-if="bombaInfusao == 1" style="display: inline-block; width: 50px; margin-right: 10px;">
+            <input class="form-control" type="text" value="" id="flexCheckDefault" placeholder="Qtd">
           </div>
           <div class="form-check form-check-inline mb-3">
             <input class="form-check-input" type="checkbox" value="1" v-model="incubadora" id="flexCheckDefault">
@@ -181,9 +193,7 @@
               Incubadora
             </label>
           </div>
-          <div v-if="incubadora == 1" style="display: inline-block; width: 50px; margin-right: 10px;">
-            <input class="form-control" type="text" value="" id="flexCheckDefault" placeholder="Qtd">
-          </div>
+    
           <div class="form-check form-check-inline mb-3">
             <input class="form-check-input" type="checkbox" value="1" v-model="outros" id="flexCheckDefault">
             <label class="form-check-label" for="flexCheckDefault">
@@ -480,9 +490,11 @@ import { useBaseStore } from "@/stores/base";
 import { useSolicitacaoStore } from "@/stores/solicitacao";
 import { useVuelidate } from "@vuelidate/core";
 import { required, minLength, requiredIf } from "@vuelidate/validators";
+import {useSolicitacaoAgendamentoStore} from "@/stores/agendamento/solicitacao"
 
 const baseStore = useBaseStore();
 const store = useSolicitacaoStore();
+const storeAgendamento = useSolicitacaoAgendamentoStore()
 
 const paciente = computed(() => store.paciente);
 const selects = computed(() => baseStore.selects);
@@ -513,6 +525,7 @@ const tipoUnidade = ref("");
 
 
 onMounted(() => {
+  storeAgendamento.getItensFormulario()
   watchEffect(() => {
     const selectedUnidade = selects.value.Unidades.find(
       (unit) => unit.NOME_FANTA === unidadeSelecionada.value
