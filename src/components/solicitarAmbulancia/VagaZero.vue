@@ -49,8 +49,14 @@
           <label class="form-label">Hora da Solicitação: </label>
         </div>
         <div class="col-sm-3 mb-3">
-          <input type="time" class="form-control" :value="horaSolicitacao" />
+          <input type="time" class="form-control" v-model="horaSolicitacao" :class="vForm.horaSolicitacao.$error
+            ? 'form-control is-invalid'
+            : 'form-control'
+            " />
         </div>
+      </div>
+
+      <div class="row text-end">
 
       </div>
       <div class="row align-items-end">
@@ -60,6 +66,11 @@
         <div class="col-sm-3 mb-3">
           <input type="text" class="form-control" v-maska data-maska="####-####" :value="telefoneUnidadeSelecionada"
             disabled />
+        </div>
+        <div class="col-sm-6 mb-3 text-end">
+          <span v-if="vForm.horaSolicitacao.$error" style="color: red;">
+            A hora inserida não pode ser maior que 10 minutos.
+          </span>
         </div>
       </div>
     </div>
@@ -571,6 +582,7 @@ const form = computed(() => ({
   solicitacao: solicitacao.value,
   paciente: paciente.value,
   glasgow: glasgowParams.value,
+  horaSolicitacao: horaSolicitacao.value
 }));
 
 const hoje = computed(() => {
@@ -694,6 +706,15 @@ watch(medicoUnidade, (newVal) => {
   }
 });
 
+const checkHour = () => {
+  const now = moment();
+  const futureTime = moment().add(10, 'minutes');
+  const inputTime = moment(horaSolicitacao.value, 'HH:mm');
+
+  return inputTime.isBetween(now, futureTime, 'minute', '[]');
+};
+
+
 const rulesPaciente = {
   nome: { required },
   sexo: { required },
@@ -744,11 +765,15 @@ const rulesGlasgow = {
   verbal: { required },
 };
 
+
 const rulesForm = {
   solicitacao: rules,
   paciente: rulesPaciente,
   glasgow: rulesGlasgow,
+  horaSolicitacao: { required, checkHour },
 };
+
+
 
 const vForm = useVuelidate(rulesForm, form);
 
@@ -771,10 +796,7 @@ const scrollToLabel = () => {
 
 const enviar = () => {
   vForm.value.$touch();
-  console.log("chegou");
-  console.log(vForm.value);
   if (vForm.value.$invalid) {
-    console.log("inválido");
     scrollToLabel();
   } else {
     let dados = {

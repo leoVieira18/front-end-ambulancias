@@ -188,20 +188,23 @@
     <div class="text-center mb-2">
       <span><strong> Definição da Regulação </strong></span>
     </div>
+
     <div><span v-if="props.item.regulacao?.definicaoRegulador">
         <strong>{{ props.item.regulacao.medicoRegulador }} - {{ props.item.regulacao.dhDefinicao }}</strong><br>{{
           props.item.regulacao.definicaoRegulador }}
       </span></div>
   </div>
 
-  <div>
-    <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
-      :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada || props.item.regulacao?.definicaoRegulador"></textarea>
+
+  <!-- Essa textarea vai pra dentro do modal Alterar Unidade Destino -->
+  <!-- <div>
+    <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"></textarea>
   </div>
   <div class="d-grid d-md-flex justify-content-md-end my-2">
-    <button class="btn btn-primary" @click="salvaDefinicaoRegulador"
-      :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada || props.item.regulacao?.definicaoRegulador">Salvar</button>
-  </div>
+    <button class="btn btn-primary" @click="salvaDefinicaoRegulador">Salvar</button>
+  </div> -->
+
+
   <div class="d-grid gap-2 d-md-flex mb-3">
     <div class="col-md-3">
       <span><strong>Tipo de Ambulância: </strong>
@@ -229,7 +232,7 @@
     </div>
   </div>
 
-  <table class="table table-bordered text-center">
+  <table class="table table-bordered text-center mb-4">
     <thead>
       <tr class="table-secondary">
         <th colspan="3">Clínica</th>
@@ -261,55 +264,59 @@
     </tbody>
   </table>
 
-  <div>
-    <span><strong>Unidade de Destino Final: </strong></span>
-    <span>Não há destino final cadastrado</span>
-    <button class="btn btn-primary" style="margin-left: 16px !important">
-      Alterar
-    </button>
-    <div class="mb-2">
-      <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
-    </div>
-    <div class="alert alert-warning py-2">
-      <div class="row text-center mb-1">
-        <div class="col-md-6">
-          <span><strong> Definição da Regulação </strong></span>
-        </div>
-        <div class="col-md-6">
-          <span>Não há definição da reguação</span>
+  <template v-if="props.item.regulacao?.unidade_executante.NOME_FANTA">
+
+    <div>
+      <span><strong>Unidade de Destino Final: </strong></span>
+      <span>Não há destino final cadastrado</span>
+      <button class="btn btn-primary" style="margin-left: 16px !important">
+        Alterar
+      </button>
+      <div class="mb-2">
+        <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
+      </div>
+      <div class="alert alert-warning py-2">
+        <div class="row text-center mb-1">
+          <div class="col-md-6">
+            <span><strong> Definição da Regulação </strong></span>
+          </div>
+          <div class="col-md-6">
+            <span>Não há definição da regulação</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="row">
-    <div class="col-md-2">
-      <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
-    </div>
-
-    <div class="col-md-10 mb-3">
-      <textarea class="form-control" rows="4"></textarea>
-    </div>
-  </div>
-  <div class="row mb-5">
-    <div class="col-md-2">
-      <span><strong>Tipo de Urgência: (Destino Final)</strong></span>
-    </div>
-
-    <div class="col-md-4">
-      <select class="form-select">
-        <option value="0" selected disabled>Selecione</option>
-        <option v-for="(item) in selects.TipoUrgencia" :key="item.id" value="item.descricao">
-          {{ item.descricao }}
-        </option>
-      </select>
-    </div>
-    <!-- <div class="col-md-6">
-      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-        <span><strong>Alterar DATA e HORA da regulação:</strong></span>
-        <button class="btn btn-primary me-md-1">Alterar</button>
+    <div class="row">
+      <div class="col-md-2">
+        <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
       </div>
-    </div> -->
-  </div>
+
+      <div class="col-md-10 mb-3">
+        <textarea class="form-control" rows="4"></textarea>
+      </div>
+    </div>
+    <div class="row mb-5">
+      <div class="col-md-2">
+        <span><strong>Tipo de Urgência: (Destino Final)</strong></span>
+      </div>
+
+      <div class="col-md-4">
+        <select class="form-select">
+          <option value="0" selected disabled>Selecione</option>
+          <option v-for="(item) in selects.TipoUrgencia" :key="item.id" value="item.descricao">
+            {{ item.descricao }}
+          </option>
+        </select>
+      </div>
+      <!-- <div class="col-md-6">
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <span><strong>Alterar DATA e HORA da regulação:</strong></span>
+          <button class="btn btn-primary me-md-1">Alterar</button>
+        </div>
+      </div> -->
+    </div>
+  </template>
+
 
   <div class="row">
     <div class="col-4">
@@ -364,7 +371,7 @@
 
       </div>
     </div>
-    <div style="margin-top:20px" class="row">
+    <div class="row mt-4 mb-4">
       <div class="col">
         <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
       </div>
@@ -374,6 +381,10 @@
       <div class="col">
         <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
       </div>
+    </div>
+    <div>
+      <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
+        :disabled="!unidadeSelecionada"></textarea>
     </div>
     <template v-if="props.item.regulacao">
       <div class="row" style="margin-top:20px">
@@ -561,6 +572,7 @@ const changeUnidadeExecutante = async () => {
     const dados = {
       idSolicitacao: props.item.id,
       cnesExecutante: unidadeSelecionada.value.COD_UB,
+      justificativa: justDefRegulador.value,
       idMotivo: idMotivo.value,
       outrosMotivos: outrosMotivosRecusa.value
 
@@ -762,11 +774,11 @@ const setCancelar = async () => {
 }
 
 .AlterarUnidadeExecutante .vue-modality-dialog {
-  max-height: 25vh;
+  max-height: 35vh;
 }
 
 .AlterarUnidadeExecutante.regulacao .vue-modality-dialog {
-  max-height: 45vh;
+  max-height: 58vh;
 }
 
 .AlterarUnidadeExecutante .vue-modality-dialog footer {

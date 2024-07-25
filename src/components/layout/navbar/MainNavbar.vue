@@ -23,13 +23,15 @@
       <li>
         <router-link to="/autorizar">Autorizar Liberação</router-link>
       </li>
-      <li class="dropdown">
+      <li>
+        <router-link to="/acompanhar/acompanharSolicitacao">Acompanhar Solicitação</router-link>
+      </li>
+      <!-- <li class="dropdown">
         <a class="dropbtn">Acompanhamento</a>
         <div class="dropdown-content">
-          <router-link to="/acompanhar/acompanharSolicitacao">Acompanhar Solicitação</router-link>
           <router-link to="/acompanhar/acompanharRemocoes">Acompanhar Remoções</router-link>
         </div>
-      </li>
+      </li> -->
       <li class="dropdown">
         <a class="dropbtn">Cadastro</a>
         <div class="dropdown-content">

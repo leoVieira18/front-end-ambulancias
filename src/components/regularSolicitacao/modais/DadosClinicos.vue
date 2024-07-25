@@ -10,11 +10,11 @@
                     @click="iconeSelect = 1">
                 <div v-if="iconeSelect == 1" class="linha-azul-1"></div>
             </div>
-            <div v-if="dadosAmbulancia" style="cursor: pointer;"><img src="/img/SistemaAmbulancias-Icones_icone08.svg"
-                    alt="" @click="iconeSelect = 2">
+            <div v-if="props.item.regulacao?.disparo" style="cursor: pointer;"><img
+                    src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" @click="iconeSelect = 2">
                 <div v-if="iconeSelect == 2" class="linha-azul-2"></div>
             </div>
-            <div v-else><img src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="">
+            <div v-else><img src="/img/icone_ambulancia_cinza.svg" alt="">
             </div>
         </div>
         <template v-if="iconeSelect == 1">

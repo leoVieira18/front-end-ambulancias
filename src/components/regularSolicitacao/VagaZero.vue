@@ -82,8 +82,7 @@
               src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone02.svg" alt="" />
+            <img class="iconeLiberar" @click="openModalRegular(item.id)" src="/img/icone_ambulancia_cinza.svg" alt="" />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
@@ -102,7 +101,11 @@
             <img class="iconeLiberar" @click="openMyModal(item.id)" src="/img/SistemaAmbulancias-Icones_icone06.svg"
               alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
+
+            <img v-if="item.regulacao?.disparo" class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              alt="" />
+            <img v-else class="iconeLiberar" src="/img/icone_ambulancia_cinza.svg" alt="" />
+
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
             <img class="iconeLiberar" @click="openModalCancelarTb(item)"
               src="/img/SistemaAmbulancias-Icones_icone03.svg" alt="Cancelar Solicitação" />
@@ -238,7 +241,6 @@ const delBloqueio = () => {
 };
 
 const closeModalRegular = () => {
-  console.log('cheguei aqui');
   // regulacaoStore.getLista("Lista");
   regular.value.hide()
 };
@@ -267,7 +269,6 @@ const openMyModal = (id) => {
 onMounted(() => {
   regulacaoStore.getLista("Lista");
   moment().locale("pt-br");
-  console.log(moment().format("X"));
   // updateElapsedTimes();
 });
 
