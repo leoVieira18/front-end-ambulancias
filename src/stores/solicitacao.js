@@ -10,6 +10,7 @@ import { ref } from "vue";
 
 import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
+import moment from 'moment';
 
 const baseStore = useBaseStore();
 
@@ -78,11 +79,13 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             baseStore.error = null
             this.dadosCadsus = null
 
+
+
             let config = {
                 headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
                 params: {
                     tipoDocumento: 'cpf_cns',
-                    numeroDocumento: this.paciente.cpfPaciente,
+                    numeroDocumento: this.paciente.cpfPaciente.replace(/[.\-]/g, ''),
                     'g-recaptcha-response': baseStore.recaptcha
                 }
             }
@@ -108,6 +111,9 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         preencheDadosCadsus() {
             this.paciente.idSMS = this.dadosCadsus.idPaciente
             this.paciente.nome = this.dadosCadsus.dados.nomeCompleto
+            var now = moment()
+            var birth = moment(this.dadosCadsus.dados.dataNascimento)
+            this.paciente.iddMeses = now.diff(birth, 'months')
             if (this.dadosCadsus.dados.sexo === 'M')
                 this.paciente.sexo = '1'
             else

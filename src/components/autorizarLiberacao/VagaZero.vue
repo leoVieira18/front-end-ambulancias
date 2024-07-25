@@ -38,7 +38,7 @@
           <th style="width: 15%" scope="col" class="text-center">
             Unidade de destino
           </th>
-          <th scope="col" class="text-center">Liberar / Cancelar</th>
+          <th scope="col" class="text-center">Liberar</th>
           <th scope="col" class="text-center">Status</th>
           <th scope="col" class="text-center">Chat</th>
           <th scope="col" class="text-center">Hora Prevista Chegar</th>
