@@ -212,10 +212,15 @@
 
         <template v-if="iconeSelect == 2">
 
+
             <div class="col-sm-11">
                 <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
-                    <template v-for="(item, index) in dadosAmbulancia" :key="index" style="background-color: #d9d9d9;">
-                        <tr>
+                    <!-- <template v-for="(item, index) in props.item.regulacao.disparo" :key="index" -->
+                    <template v-for="(item, index) in props" :key="index" style="background-color: #d9d9d9;">
+                        <pre>
+                            {{ item }}
+                        </pre>
+                        <!-- <tr>
                             <td class="text-start label">Frota</td>
                             <td>{{ item.frota }}</td>
                         </tr>
@@ -270,7 +275,7 @@
                         <tr>
                             <td class="text-start label">Técnico de Enfermagem</td>
                             <td>{{ item.tecnicoEnfermagem }}</td>
-                        </tr>
+                        </tr> -->
                     </template>
                 </table>
 
