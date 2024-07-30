@@ -292,7 +292,7 @@
       </div>
 
       <div class="col-md-10 mb-3">
-        <textarea class="form-control" rows="4"></textarea>
+        <textarea class="form-control" rows="4" v-model="justDefRegulador"></textarea>
       </div>
     </div>
     <div class="row mb-5">
@@ -301,12 +301,18 @@
       </div>
 
       <div class="col-md-4">
-        <select class="form-select">
+        <select class="form-select" v-model="tipoUrgenciaFinalSelecionada">
           <option value="0" selected disabled>Selecione</option>
-          <option v-for="(item) in selects.TipoUrgencia" :key="item.id" value="item.descricao">
+          <option v-for="(item) in selects.TipoUrgencia" :key="item.id" :value="item.id">
             {{ item.descricao }}
           </option>
         </select>
+      </div>
+      <div class="col-md-6">
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <span><strong>Salvar regulação final:</strong></span>
+          <button class="btn btn-primary me-md-1" @click="salvaDefinicaoRegulador">Salvar</button>
+        </div>
       </div>
       <!-- <div class="col-md-6">
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
@@ -355,6 +361,7 @@
       <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
+
   <vue-modality class="AlterarUnidadeExecutante" :class="{ 'regulacao': props.item.regulacao }" ref="AlterarUnidadeExec"
     title="Dados Unidade Executante" centered width="40%" @hide="clearUnidadeSelecionada()" hide-footer>
 
@@ -432,8 +439,10 @@ const idMotivo = ref(null);
 const outrosMotivosRecusa = ref(null);
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
+const tipoUrgenciaFinalSelecionada = ref('');
 const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
+const store = computed(() => regulacaoStore);
 const emit = defineEmits(["close"]);
 
 
@@ -494,8 +503,10 @@ const salvaDefinicaoRegulador = async () => {
   };
 
   let dados = {
-    "justificativa": justDefRegulador.value,
-    "idSolicitacao": props.item.id
+    definicaoReguladorFinal: justDefRegulador.value,
+    cnesExecutanteFinal: "2280183",
+    idSolicitacao: props.item.id,
+    tipoUrgenciaFinal: tipoUrgenciaFinalSelecionada.value
   };
 
   try {

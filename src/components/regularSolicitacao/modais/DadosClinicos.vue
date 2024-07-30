@@ -1,23 +1,23 @@
 <template>
     <div>
-        <Titulo v-if="iconeSelect == 1" nome="Dados da Solicitação" />
-        <Titulo v-if="iconeSelect == 2" nome="Dados da Ambulância" />
+        <Titulo v-if="item.iconeSelect == 1" nome="Dados da Solicitação" />
+        <Titulo v-if="item.iconeSelect == 2" nome="Dados da Ambulância" />
 
     </div>
     <div class="row">
         <div class="col-sm-1 p-0">
             <div style="cursor: pointer;"><img src="/img/SistemaAmbulancias-Icones_icone06.svg" alt=""
-                    @click="iconeSelect = 1">
-                <div v-if="iconeSelect == 1" class="linha-azul-1"></div>
+                    @click="item.iconeSelect = 1">
+                <div v-if="item.iconeSelect == 1" class="linha-azul-1"></div>
             </div>
             <div v-if="props.item.regulacao?.disparo" style="cursor: pointer;"><img
-                    src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" @click="iconeSelect = 2">
-                <div v-if="iconeSelect == 2" class="linha-azul-2"></div>
+                    src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" @click="item.iconeSelect = 2">
+                <div v-if="item.iconeSelect == 2" class="linha-azul-2"></div>
             </div>
             <div v-else><img src="/img/icone_ambulancia_cinza.svg" alt="">
             </div>
         </div>
-        <template v-if="iconeSelect == 1">
+        <template v-if="item.iconeSelect == 1">
 
             <div class="col-sm-11">
                 <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
@@ -210,7 +210,9 @@
             </div>
         </template>
 
-        <template v-if="iconeSelect == 2">
+        <template v-if="item.iconeSelect == 2">
+
+            <!-- {{ item }} -->
 
 
             <div class="col-sm-11">
@@ -218,70 +220,72 @@
                     <!-- <template v-for="(item, index) in props.item.regulacao.disparo" :key="index" -->
                     <template v-for="(item, index) in props" :key="index" style="background-color: #d9d9d9;">
                         <pre>
-                            {{ item }}
+                            <!-- {{ item.regulacao.disparo.equipe.ambulancia.equipe.profissional }} -->
+                              <!-- {{ item }} -->
                         </pre>
-                        <!-- <tr>
+                        <tr>
                             <td class="text-start label">Frota</td>
-                            <td>{{ item.frota }}</td>
+                            <td>{{ item.regulacao.disparo.equipe.ambulancia.frota }}</td>
                         </tr>
                         <tr>
                             <td class="text-start label">
                                 Placa
                             </td>
                             <td>
-                                {{ item.placa }}
+                                {{ item.regulacao.disparo.equipe.ambulancia.placa }}
                             </td>
                         </tr>
                         <tr>
                             <td class="text-start label">Tipo de Ambulância</td>
-                            <td>{{ item.tipoAmbulancia }}</td>
+                            <td>{{ item.regulacao.disparo.equipe.ambulancia.tipo }}</td>
                         </tr>
                         <tr>
                             <td class="text-start label">
                                 Hora da Liberação
                             </td>
                             <td>
-                                {{ item.horaLiberacao }}
+                                {{ item.regulacao.disparo.tempos_disparo[0].dataHora }}
                             </td>
                         </tr>
                         <tr>
                             <td class="text-start label">Classificação de Risco</td>
-                            <td>{{ item.classificação }}</td>
+                            <td>{{ item.classificacaoRisco }}</td>
                         </tr>
                         <tr>
                             <td class="text-start label">
                                 Motorista
                             </td>
                             <td>
-                                {{ item.motorista }}
+                                {{ getDetailsByOpcaoCargo(item, 1)[0].nome }}
                             </td>
                         </tr>
                         <tr>
                             <td class="text-start label">Telefone Motorista</td>
-                            <td>{{ item.telefoneMotorista }}</td>
+                            <td>{{ getDetailsByOpcaoCargo(item, 1)[0].telefone }}</td>
                         </tr>
-                        <tr>
+                        <tr v-if="getDetailsByOpcaoCargo(item, 2)[0]">
                             <td class="text-start label">
                                 Médico
                             </td>
                             <td>
-                                {{ item.medico }}
+                                {{ getDetailsByOpcaoCargo(item, 2)[0].nome }}
                             </td>
                         </tr>
-                        <tr>
+                        <tr v-if="getDetailsByOpcaoCargo(item, 3)[0]">
                             <td class="text-start label">Enfermeiro</td>
-                            <td>{{ item.enfermeiro }}</td>
+                            <td> {{ getDetailsByOpcaoCargo(item, 3)[0].nome }}</td>
+                        </tr>
+                        <tr v-if="getDetailsByOpcaoCargo(item, 4)[0]">
+                            <td class="text-start label">Técnico de Enfermagem</td>
+                            <td> {{ getDetailsByOpcaoCargo(item, 4)[0].nome }}</td>
                         </tr>
                         <tr>
-                            <td class="text-start label">Técnico de Enfermagem</td>
-                            <td>{{ item.tecnicoEnfermagem }}</td>
-                        </tr> -->
+                            <td class="text-start label">Telefone Técnico(a)</td>
+                            <td>{{ getDetailsByOpcaoCargo(item, 4)[0].telefone }}</td>
+                        </tr>
                     </template>
                 </table>
-
             </div>
-
-
         </template>
 
 
@@ -293,24 +297,14 @@ import { ref } from "vue";
 
 import Titulo from '../../layout/Titulo.vue';
 
-const iconeSelect = ref("1")
+// const iconeSelect = ref("1")
 
 const props = defineProps(["item"]);
 
-// const dadosAmbulancia = [
-//     {
-//         frota: "T-301",
-//         placa: "LRO-8967",
-//         tipoAmbulancia: "BÁSICA",
-//         horaLiberacao: "16:29:35",
-//         classificação: "Urgência",
-//         motorista: "Daniel Gullo",
-//         telefoneMotorista: "(21) 2234-5678",
-//         medico: "CHARLES DE GAULLE",
-//         enfermeiro: "ALBERTO SANTOS DUMONT",
-//         tecnicoEnfermagem: "CHESLEY SULLENBERG"
-//     }
-// ];
+const getDetailsByOpcaoCargo = (props, idOpcaoCargo) => {
+    return props.regulacao.disparo.equipe.profissional.filter(item => item.idOpcaoCargo === idOpcaoCargo)
+        .map(item => ({ nome: item.nome, telefone: item.telefone }));
+};
 
 </script>
 

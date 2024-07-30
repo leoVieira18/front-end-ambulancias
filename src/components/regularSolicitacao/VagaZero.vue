@@ -98,12 +98,12 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal(item.id)" src="/img/SistemaAmbulancias-Icones_icone06.svg"
-              alt="" />
+            <img class="iconeLiberar" @click="openMyModal(item.id, '1')"
+              src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" />
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone07.svg" alt="" />
 
-            <img v-if="item.regulacao?.disparo" class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone08.svg"
-              alt="" />
+            <img v-if="item.regulacao?.disparo" class="iconeLiberar" @click="openMyModal(item.id, '2')"
+              src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
             <img v-else class="iconeLiberar" src="/img/icone_ambulancia_cinza.svg" alt="" />
 
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
@@ -153,6 +153,7 @@ const cancelarSol = ref(null);
 const motivoCancelamento = ref(null);
 
 const itemSelecionado = ref(null);
+const iconeSelect = ref('1');
 const baseStore = useBaseStore();
 const dados = computed(() => regulacaoStore.selects);
 
@@ -250,12 +251,12 @@ const closeModalCancelarSol = () => {
   cancelarSol.value.hide();
 };
 
-const openMyModal = (id) => {
+const openMyModal = (id, iconNumber) => {
   if (dados.value && dados.value.Lista) {
     itemSelecionado.value = null;
     const item = dados.value.Lista.find((item) => item.id === id);
     if (item) {
-      itemSelecionado.value = item;
+      itemSelecionado.value = { ...item, iconeSelect: iconNumber };
 
       myRef.value.open();
     } else {

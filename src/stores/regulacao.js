@@ -74,8 +74,13 @@ export const useRegulacaoStore = defineStore('regulacao', {
                     DIST_SANIT: '',
                     LAT: '',
                     LNG: ''
+                },
+                regulacao_final: {
+                    cnesExecutante: '',
+                    tipoUrgencia: '',
+                    definicaoRegulador: ''
                 }
-            }
+            },
         ],
         selects: {
             Lista: [],
