@@ -186,12 +186,14 @@
 
   <div class="alert alert-warning mt-4">
     <div class="text-center mb-2">
-      <span><strong> Definição da Regulação </strong></span>
+      <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação </strong></span>
+      <span v-else><strong> Não há definição da regulação </strong></span>
     </div>
 
     <div><span v-if="props.item.regulacao?.definicaoRegulador">
-        <strong>{{ props.item.regulacao.medicoRegulador }} - {{ props.item.regulacao.dhDefinicao }}</strong><br>{{
-          props.item.regulacao.definicaoRegulador }}
+        <strong>{{ props.item.regulacao.medicoRegulador }} - {{ formattedDate(props.item.regulacao.dhDefinicao)
+          }}</strong><br>{{
+            props.item.regulacao.definicaoRegulador }}
       </span></div>
   </div>
 
@@ -264,12 +266,22 @@
     </tbody>
   </table>
 
-  <template v-if="props.item.regulacao?.unidade_executante.NOME_FANTA">
+  <div class="col-md-12">
+    <div v-if="props.item.regulacao?.unidade_executante.NOME_FANTA && !props.item.regulacao.regulacao_final"
+      class="d-grid gap-2 d-md-flex justify-content-md-end">
+      <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">Adicionar Destino
+        Final</button>
+    </div>
+    <hr />
+  </div>
 
+  <template
+    v-if="(props.item.regulacao?.unidade_executante.NOME_FANTA && temDestinoFinal) || (props.item.regulacao && props.item.regulacao.regulacao_final)">
     <div>
       <span><strong>Unidade de Destino Final: </strong></span>
-      <span>Não há destino final cadastrado</span>
-      <button class="btn btn-primary" style="margin-left: 16px !important">
+      <span v-if="unidadeSelecionadaFinal">{{ unidadeSelecionadaFinal.NOME_FANTA }}</span>
+      <span v-else>Não há destino final cadastrado</span>
+      <button class="btn btn-primary" style="margin-left: 16px !important" @click="openModalAterarExecFinal">
         Alterar
       </button>
       <div class="mb-2">
@@ -323,7 +335,6 @@
     </div>
   </template>
 
-
   <div class="row">
     <div class="col-4">
       <button class="btn btn-warning" @click="setEmRegulacao" style="color: #fff !important">
@@ -362,6 +373,36 @@
     </div>
   </vue-modality>
 
+  <vue-modality class="AlterarUnidadeExecutanteFinal" :class="{ 'regulacao': props.item.regulacao }"
+    ref="alterarUnidadeExecFinal" title="Dados Unidade Executante" centered width="40%"
+    @hide="clearUnidadeSelecionada()" hide-cancel ok-title="Salvar" @ok="closeModalDestinoFinal"
+    @unidadeExecFinal="unidadeSelecionadaFinal">
+
+    <div class="row">
+      <div class="col-2">
+        <strong>Unidade Executante: </strong>
+      </div>
+      <div class="col">
+
+        <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionadaFinal" placeholder="A definir"
+          :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
+          clear-btn list-max-height="190" />
+
+      </div>
+    </div>
+    <div class="row mt-4 mb-4">
+      <div class="col">
+        <strong>AP: </strong>{{ unidadeSelecionadaFinal?.DIST_SANIT }}
+      </div>
+      <div class="col">
+        <strong>CNES: </strong> {{ unidadeSelecionadaFinal?.COD_UB }}
+      </div>
+      <div class="col">
+        <strong>Telefone: </strong> {{ unidadeSelecionadaFinal?.TELEFONE }}
+      </div>
+    </div>
+  </vue-modality>
+
   <vue-modality class="AlterarUnidadeExecutante" :class="{ 'regulacao': props.item.regulacao }" ref="AlterarUnidadeExec"
     title="Dados Unidade Executante" centered width="40%" @hide="clearUnidadeSelecionada()" hide-footer>
 
@@ -390,8 +431,10 @@
       </div>
     </div>
     <div>
-      <textarea class="form-control" name="" id="" v-model="justDefRegulador" rows="4"
-        :disabled="!unidadeSelecionada"></textarea>
+      <label class="mb-3" for="justDefRegulador"><strong>
+          Justificativa Regulador
+        </strong></label>
+      <textarea class="form-control" v-model="justDefRegulador" rows="4" :disabled="!unidadeSelecionada"></textarea>
     </div>
     <template v-if="props.item.regulacao">
       <div class="row" style="margin-top:20px">
@@ -435,15 +478,17 @@ const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
 const justDefRegulador = ref(null);
 const AlterarUnidadeExec = ref(null);
+const alterarUnidadeExecFinal = ref(null);
 const idMotivo = ref(null);
 const outrosMotivosRecusa = ref(null);
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
-const tipoUrgenciaFinalSelecionada = ref('');
+const tipoUrgenciaFinalSelecionada = ref('0');
 const props = defineProps(["item"]);
 const selects = computed(() => baseStore.selects);
-const store = computed(() => regulacaoStore);
-const emit = defineEmits(["close"]);
+const store = computed(() => regulacaoStore.regulacao);
+const temDestinoFinal = ref(false)
+const emit = defineEmits(["close", "unidadeExecFinal"]);
 
 
 onMounted(() => {
@@ -479,6 +524,10 @@ const unidadeSelecionada = ref(
   props.item.regulacao?.unidade_executante || null
 );
 
+const unidadeSelecionadaFinal = ref(
+  props.item.regulacao?.destino_final || null
+);
+
 
 const openModal = () => {
   tipoAmbulancia.value.open();
@@ -492,6 +541,10 @@ const openModalAterarExec = () => {
 
   AlterarUnidadeExec.value.open()
 }
+const openModalAterarExecFinal = () => {
+
+  alterarUnidadeExecFinal.value.open()
+}
 
 
 
@@ -504,22 +557,71 @@ const salvaDefinicaoRegulador = async () => {
 
   let dados = {
     definicaoReguladorFinal: justDefRegulador.value,
-    cnesExecutanteFinal: "2280183",
+    cnesExecutanteFinal: unidadeSelecionadaFinal.value.COD_UB,
     idSolicitacao: props.item.id,
     tipoUrgenciaFinal: tipoUrgenciaFinalSelecionada.value
   };
 
   try {
     let resp = await axios.post('regulacao/setDefinicaoRegulacao', dados, config)
-    // console.log(resp.data.content.regulacao)
     props.item.regulacao = resp.data.content.regulacao
-    // console.log("entrei")//CONTINUAR AQUI - LEONARDO
     justDefRegulador.value = ""
+
+    if (resp.data.success) {
+      emit("close");
+      regulacaoStore.getLista("Lista");
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação registrada com sucesso!`
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
   } catch (e) {
-
-    console.log(e)
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
+    };
   }
+};
 
+const salvaDefinicaoReguladorFinal = async () => {
+  let config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+    }
+  };
+
+  let dados = {
+    definicaoReguladorFinal: justDefRegulador.value,
+    cnesExecutanteFinal: unidadeSelecionadaFinal.value.COD_UB,
+    idSolicitacao: props.item.id,
+    tipoUrgenciaFinal: tipoUrgenciaFinalSelecionada.value
+  };
+
+  try {
+    let resp = await axios.post('regulacao/setRegulacaoFinal', dados, config)
+    props.item.regulacao = resp.data.content.regulacao
+    justDefRegulador.value = ""
+
+    if (resp.data.success) {
+      emit("close");
+      regulacaoStore.getLista("Lista");
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação registrada com sucesso!`
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`
+    };
+  }
 };
 const changeAmbulanceType = async () => {
   baseStore.loading = true;
@@ -631,6 +733,11 @@ const changeUnidadeExecutante = async () => {
     };
   }
 };
+
+const closeModalDestinoFinal = () => {
+  emit("unidadeExecFinal")
+  alterarUnidadeExecFinal.value.hide();
+}
 
 const changeTipoUrgencia = async payload => {
   baseStore.loading = true;
@@ -784,12 +891,16 @@ const setCancelar = async () => {
   max-height: 30vh;
 }
 
-.AlterarUnidadeExecutante .vue-modality-dialog {
-  max-height: 35vh;
+.AlterarUnidadeExecutanteFinal .vue-modality-dialog {
+  max-height: 30vh;
+}
+
+.alterarUnidadeExecFinal .vue-modality-dialog {
+  max-height: 38vh;
 }
 
 .AlterarUnidadeExecutante.regulacao .vue-modality-dialog {
-  max-height: 58vh;
+  max-height: 61vh;
 }
 
 .AlterarUnidadeExecutante .vue-modality-dialog footer {

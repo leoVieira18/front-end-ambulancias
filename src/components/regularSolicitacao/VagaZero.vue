@@ -104,7 +104,7 @@
 
             <img v-if="item.regulacao?.disparo" class="iconeLiberar" @click="openMyModal(item.id, '2')"
               src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" />
-            <img v-else class="iconeLiberar" src="/img/icone_ambulancia_cinza.svg" alt="" />
+            <img v-else class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
 
             <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
             <img class="iconeLiberar" @click="openModalCancelarTb(item)"
@@ -153,7 +153,6 @@ const cancelarSol = ref(null);
 const motivoCancelamento = ref(null);
 
 const itemSelecionado = ref(null);
-const iconeSelect = ref('1');
 const baseStore = useBaseStore();
 const dados = computed(() => regulacaoStore.selects);
 
@@ -247,7 +246,6 @@ const closeModalRegular = () => {
 };
 
 const closeModalCancelarSol = () => {
-  regulacaoStore.getLista("Lista");
   cancelarSol.value.hide();
 };
 
@@ -494,5 +492,10 @@ td {
 .iconeLiberar {
   height: 40px;
   cursor: pointer;
+}
+
+.iconeInativo {
+  height: 40px;
+  cursor: default;
 }
 </style>
