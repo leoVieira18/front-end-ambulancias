@@ -60,6 +60,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
             cod: '',
             descricao: ''
         },
+
         regulacao: [
             {
                 id: '',

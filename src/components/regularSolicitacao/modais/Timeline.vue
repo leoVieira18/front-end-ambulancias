@@ -6,31 +6,31 @@
       </div>
       <div class="item-timeline">
         <div>
-          <span><strong> Data e Hora: </strong> </span
-          >{{ formattedDate(itemTimeline.dhSolicitacao) }}
+          <span><strong> Data e Hora: </strong></span>{{ formattedDate(itemTimeline.dhSolicitacao) }}
         </div>
         <div>
-          {{ itemTimeline.paciente.nome }}
+          <span><strong> Nome Paciente: </strong></span>{{ itemTimeline.paciente.nome }}
         </div>
         <div>
-          {{ itemTimeline.unidade_solicitante.NOME_FANTA }}
+          <span><strong> Unidade Solicitante: </strong></span>{{ itemTimeline.unidade_solicitante.NOME_FANTA }}
         </div>
         <div v-if="itemTimeline.regulacao">
-          {{ itemTimeline.regulacao.unidade_executante.NOME_FANTA }}
+          <span><strong> Unidade Destino: </strong></span>{{ itemTimeline.regulacao.unidade_executante.NOME_FANTA }}
         </div>
         <div v-else>Sem Unidade de Destino</div>
         <div>
-          {{ itemTimeline.nomeProfissional }} -
+          <span><strong> Médico Solicitante: </strong></span>{{ itemTimeline.nomeProfissional }} - <span><strong> CRM:
+            </strong></span>
           {{ itemTimeline.conselhoProfissional }}
         </div>
         <div>
-          {{ itemTimeline.tipo_urgencia.descricao }}
+          <span><strong> Tipo de urgência: </strong></span>{{ itemTimeline.tipo_urgencia.descricao }}
         </div>
         <div>
-          {{ itemTimeline.classificacaoRisco }}
+          <span><strong> Prioridade: </strong></span>{{ itemTimeline.classificacaoRisco }}
         </div>
         <div>
-          {{ itemTimeline.tipo_ambulancia.tipo }}
+          <span><strong> Tipo de Ambulância: </strong></span>{{ itemTimeline.tipo_ambulancia.tipo }}
         </div>
       </div>
     </div>
@@ -43,16 +43,17 @@
         </div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span
-            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
           </div>
           <div>
-            <span><strong> Médico Regulador: </strong> </span
-            >{{ itemTimeline.regulacao.medicoRegulador }}
+            <span><strong> Médico Regulador: </strong> </span>{{ itemTimeline.regulacao.medicoRegulador }}
           </div>
         </div>
       </div>
     </div>
+
+    <!-- {{ itemTimeline }} -->
+
     <div v-if="itemTimeline.statusSolicitacao > 2">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
@@ -61,41 +62,34 @@
         </div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span
-            >{{
+            <span><strong> Data e Hora: </strong> </span>{{
               formattedDate(
                 itemTimeline.regulacao.disparo.tempos_disparo[0].dataHora
               )
             }}
           </div>
           <div>
-            <span><strong> Tipo da ambulância liberada: </strong> </span
-            >{{ itemTimeline.regulacao.disparo.equipe.ambulancia.tipo }}
+            <span><strong> Tipo da ambulância liberada: </strong> </span>{{
+              itemTimeline.regulacao.disparo.equipe.ambulancia.tipo }}
           </div>
           <div>
             <span><strong> Motorista: </strong> </span>
-            <span
-              v-if="
-                itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
-                  .profissional[0].idOpcaoCargo == '1'
-              "
-            >
-            </span
-            >{{
+            <span v-if="
+              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                .profissional[0].idOpcaoCargo == '1'
+            ">
+            </span>{{
               itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
                 .profissional[0].nome
             }}
           </div>
           <div>
             <span><strong> Telefone: </strong> </span>
-            <span
-              v-if="
-                itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
-                  .profissional[0].idOpcaoCargo == '1'
-              "
-            >
-            </span
-            >{{
+            <span v-if="
+              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                .profissional[0].idOpcaoCargo == '1'
+            ">
+            </span>{{
               itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
                 .profissional[0].telefone
             }}
@@ -127,8 +121,7 @@
         <div class="timeline-title text-center mb-2">Saída da Solicitante</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span
-            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
           </div>
           <div>
             <span><strong> HEC: </strong> </span> FAZER A LÓGICA AMANHÃ
@@ -142,8 +135,7 @@
         <div class="timeline-title text-center mb-2">Chegada ao Destino</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span
-            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
           </div>
           <div>
             <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
@@ -161,8 +153,7 @@
         <div class="timeline-title text-center mb-2">Saída do Destino</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span
-            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
           </div>
           <div>
             <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
@@ -180,6 +171,7 @@
 <script setup>
 import { ref } from "vue";
 import Titulo from "../../layout/Titulo.vue";
+import moment from "moment";
 
 const props = defineProps(["itemTimeline"]);
 
@@ -194,19 +186,27 @@ const formattedDate = (dateString) => {
 
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
+
+const getFormattedTime = (item) => {
+  return moment(item.dhSolicitacao)
+    .add(item.regulacao.disparo.tempoEstimado, "minute")
+    .format("HH:mm");
+};
+
 </script>
 
 <style>
 .box-timeline {
   background-color: whitesmoke;
   border-radius: 20px;
-  max-width: 40%;
+  /* max-width: 80%; */
   min-height: 150px;
   padding: 14px;
   position: relative;
   box-sizing: border-box;
   border: 3px solid #004980;
 }
+
 .timeline-title {
   background-color: #004980;
   border-radius: 20px;

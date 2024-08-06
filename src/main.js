@@ -17,19 +17,37 @@ const app = createApp(App)
 
 const uppercaseDirective = {
     mounted(el) {
-        const updateValue = () => {
+        // Define updateValue as a property on the element
+        el.updateValue = (event) => {
+            const cursorPosition = el.selectionStart; // Save cursor position
             const sourceValue = el.value;
             const newValue = sourceValue.toUpperCase();
+
             if (sourceValue !== newValue) {
+                // Update the value
                 el.value = newValue;
+
+                // Restore cursor position
+                el.selectionStart = el.selectionEnd = cursorPosition;
+
+                // Trigger the input event
                 el.dispatchEvent(new Event('input', { bubbles: true }));
             }
         };
-        el.addEventListener('input', updateValue);
-        updateValue();
+
+        // Attach the event listener
+        el.addEventListener('input', el.updateValue);
+
+        // Initial update
+        el.updateValue();
     },
     unmounted(el) {
-        el.removeEventListener('input', updateValue);
+        // Check if updateValue is defined and remove the event listener
+        if (el.updateValue) {
+            el.removeEventListener('input', el.updateValue);
+            // Clean up the property
+            delete el.updateValue;
+        }
     }
 };
 
