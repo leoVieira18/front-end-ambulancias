@@ -1,73 +1,233 @@
 <template>
-    <div>
+  <div class="col-sm-11">
+    <div class="box-timeline">
+      <div class="timeline-title text-center mb-2">
+        Solicitação de Ambulância
+      </div>
+      <div class="item-timeline">
         <div>
-            <Titulo v-if="item.iconeSelect == 1" nome="Dados da Solicitação" />
-            <Titulo v-if="item.iconeSelect == 2" nome="Dados da Ambulância" />
-            <Titulo v-if="item.iconeSelect == 3" nome="Timeline" />
-
+          <span><strong> Data e Hora: </strong> </span
+          >{{ formattedDate(itemTimeline.dhSolicitacao) }}
         </div>
-
-        <template v-if="item.iconeSelect == 3">
-
-
-
-        </template>
+        <div>
+          {{ itemTimeline.paciente.nome }}
+        </div>
+        <div>
+          {{ itemTimeline.unidade_solicitante.NOME_FANTA }}
+        </div>
+        <div v-if="itemTimeline.regulacao">
+          {{ itemTimeline.regulacao.unidade_executante.NOME_FANTA }}
+        </div>
+        <div v-else>Sem Unidade de Destino</div>
+        <div>
+          {{ itemTimeline.nomeProfissional }} -
+          {{ itemTimeline.conselhoProfissional }}
+        </div>
+        <div>
+          {{ itemTimeline.tipo_urgencia.descricao }}
+        </div>
+        <div>
+          {{ itemTimeline.classificacaoRisco }}
+        </div>
+        <div>
+          {{ itemTimeline.tipo_ambulancia.tipo }}
+        </div>
+      </div>
     </div>
+
+    <div v-if="itemTimeline.statusSolicitacao > 1">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">
+          Regulação da Ambulância
+        </div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span
+            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+          </div>
+          <div>
+            <span><strong> Médico Regulador: </strong> </span
+            >{{ itemTimeline.regulacao.medicoRegulador }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="itemTimeline.statusSolicitacao > 2">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">
+          Liberação pela Central
+        </div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span
+            >{{
+              formattedDate(
+                itemTimeline.regulacao.disparo.tempos_disparo[0].dataHora
+              )
+            }}
+          </div>
+          <div>
+            <span><strong> Tipo da ambulância liberada: </strong> </span
+            >{{ itemTimeline.regulacao.disparo.equipe.ambulancia.tipo }}
+          </div>
+          <div>
+            <span><strong> Motorista: </strong> </span>
+            <span
+              v-if="
+                itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                  .profissional[0].idOpcaoCargo == '1'
+              "
+            >
+            </span
+            >{{
+              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                .profissional[0].nome
+            }}
+          </div>
+          <div>
+            <span><strong> Telefone: </strong> </span>
+            <span
+              v-if="
+                itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                  .profissional[0].idOpcaoCargo == '1'
+              "
+            >
+            </span
+            >{{
+              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+                .profissional[0].telefone
+            }}
+          </div>
+          <div>
+            <span><strong> Frota: </strong> </span>
+            {{ itemTimeline.regulacao.disparo.equipe.ambulancia.frota }}
+          </div>
+          <div>
+            <span><strong> Unidade de Destino liberada: </strong> </span>
+            {{ itemTimeline.regulacao.unidade_executante.NOME_FANTA }}
+          </div>
+          <div>
+            <span><strong> Nome do disparador: </strong> </span>
+            {{
+              itemTimeline.regulacao.disparo.tempos_disparo[0].cpfProfissional
+            }}
+          </div>
+          <div>
+            <span><strong> Previsão de chegada: </strong> </span>
+            FAZER A LÓGICA AMANHÃ
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="itemTimeline.statusSolicitacao > 3">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">Saída da Solicitante</div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span
+            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+          </div>
+          <div>
+            <span><strong> HEC: </strong> </span> FAZER A LÓGICA AMANHÃ
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="itemTimeline.statusSolicitacao > 4">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">Chegada ao Destino</div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span
+            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+          </div>
+          <div>
+            <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
+          </div>
+          <div>
+            <span><strong> Tempo de Permanência no Destino: </strong> </span>
+            FAZER A LÓGICA AMANHÃ
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="itemTimeline.statusSolicitacao > 5">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">Saída do Destino</div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span
+            >{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+          </div>
+          <div>
+            <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
+          </div>
+          <div>
+            <span><strong> Retorno à Central: </strong> </span>
+            FAZER A LÓGICA AMANHÃ
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
+import Titulo from "../../layout/Titulo.vue";
 
-import Titulo from '../../layout/Titulo.vue';
+const props = defineProps(["itemTimeline"]);
 
-// const iconeSelect = ref("1")
+const formattedDate = (dateString) => {
+  const date = new Date(dateString.replace(/-/g, "/"));
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
 
-const props = defineProps(["item"]);
-
-const getDetailsByOpcaoCargo = (props, idOpcaoCargo) => {
-    return props.regulacao.disparo.equipe.profissional.filter(item => item.idOpcaoCargo === idOpcaoCargo)
-        .map(item => ({ nome: item.nome, telefone: item.telefone }));
+  return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
-
 </script>
 
 <style>
-.table-dados-clinicos td {
-    background-color: #d9d9d9;
-    padding: auto;
-    cursor: default !important;
+.box-timeline {
+  background-color: whitesmoke;
+  border-radius: 20px;
+  max-width: 40%;
+  min-height: 150px;
+  padding: 14px;
+  position: relative;
+  box-sizing: border-box;
+  border: 3px solid #004980;
+}
+.timeline-title {
+  background-color: #004980;
+  border-radius: 20px;
+  color: #fff;
+  padding: 7px;
 }
 
-.bg-transparent {
-    background-color: transparent !important;
+.item-timeline {
+  color: #004980;
 }
 
-.label {
-    color: #000;
-    font-weight: 600;
-    width: 170px;
+.item-timeline div {
+  margin-bottom: 7px;
 }
 
-.label-clinico {
-    color: #000;
-    font-weight: 600;
-}
-
-.linha-azul-1 {
-    position: absolute;
-    top: 128px;
-    left: 53px;
-    width: 38px;
-    height: 20px;
-    background-color: #004980;
-}
-
-.linha-azul-2 {
-    position: absolute;
-    top: 200px;
-    left: 58px;
-    width: 35px;
-    height: 20px;
-    background-color: #004980;
+.linha-azul-vertical {
+  position: relative;
+  /* top: 300px; */
+  left: 140px;
+  width: 20px;
+  height: 38px;
+  background-color: #004980;
 }
 </style>

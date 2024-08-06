@@ -42,7 +42,6 @@
         ></span>
       </div>
     </div>
-    {{ searchQuery }}
   </div>
 
   <div :class="{ 'table-responsive': true, 'table-hover': true }">
@@ -64,7 +63,8 @@
           <th scope="col" class="text-center">Regular</th>
           <th scope="col" class="text-center">Status</th>
           <th scope="col" class="text-center">Chat</th>
-          <th scope="col" class="text-center">Hora Prevista Chegar</th>
+          <!-- <th scope="col" class="text-center">Hora Prevista Chegar</th> -->
+          <th scope="col" class="text-center">HEC</th>
           <th scope="col" class="text-center">Tempo decorrido</th>
           <th style="width: 14%" scope="col" class="text-center">
             Informações
@@ -134,8 +134,10 @@
             />
           </td>
           <td class="text-center">
-            <span v-if="item.status_sol.cod == 1">Aguarda</span>
-            <span v-else>18:35:20</span>
+            <span v-if="item.status_sol.cod > 2">{{
+              getFormattedTime(item)
+            }}</span>
+            <span v-else>-</span>
           </td>
           <td class="text-center">
             {{ elapsedTime[index] }}
@@ -147,11 +149,7 @@
               src="/img/SistemaAmbulancias-Icones_icone06.svg"
               alt=""
             />
-            <img
-              class="iconeLiberar"
-              src="/img/SistemaAmbulancias-Icones_icone07.svg"
-              alt=""
-            />
+            <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
 
             <img
               v-if="item.regulacao?.disparo"
@@ -419,6 +417,16 @@ const formattedDate = (dateString) => {
   const seconds = String(date.getSeconds()).padStart(2, "0");
 
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+};
+
+const getFormattedTime = (item) => {
+  if (item.status_sol.cod > 2) {
+    return moment(item.dhSolicitacao)
+      .add(item.regulacao.disparo.tempoEstimado, "minute")
+      .format("HH:mm");
+  } else {
+    return "-";
+  }
 };
 
 const { emit } = defineEmits(["mudaAba"]);

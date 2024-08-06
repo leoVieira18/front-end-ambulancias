@@ -14,6 +14,27 @@ import '@/assets/css/base.css'
 import moment from 'moment/moment'
 const app = createApp(App)
 
+
+const uppercaseDirective = {
+    mounted(el) {
+        const updateValue = () => {
+            const sourceValue = el.value;
+            const newValue = sourceValue.toUpperCase();
+            if (sourceValue !== newValue) {
+                el.value = newValue;
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        };
+        el.addEventListener('input', updateValue);
+        updateValue();
+    },
+    unmounted(el) {
+        el.removeEventListener('input', updateValue);
+    }
+};
+
+app.directive('uppercase', uppercaseDirective)
+
 app.use(moment)
 app.use(createPinia())
 app.use(router)
