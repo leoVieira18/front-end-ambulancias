@@ -52,7 +52,9 @@
       </div>
     </div>
 
-    <!-- {{ itemTimeline }} -->
+    <!-- <code><pre>
+      {{ itemTimeline }}
+    </pre></code> -->
 
     <div v-if="itemTimeline.statusSolicitacao > 2">
       <div class="linha-azul-vertical"></div>
@@ -110,7 +112,7 @@
           </div>
           <div>
             <span><strong> Previsão de chegada: </strong> </span>
-            FAZER A LÓGICA AMANHÃ
+            {{ calculaHoraEstimada(itemTimeline.regulacao.disparo.tempos_disparo[0].dataHora) }}
           </div>
         </div>
       </div>
@@ -121,10 +123,14 @@
         <div class="timeline-title text-center mb-2">Saída da Solicitante</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>
+            <span v-if="itemTimeline.regulacao.disparo.tempos_disparo[1].dataHora">
+              {{ formattedDate(itemTimeline.regulacao.disparo.tempos_disparo[1].dataHora) }}
+            </span>
           </div>
           <div>
-            <span><strong> HEC: </strong> </span> FAZER A LÓGICA AMANHÃ
+            <span><strong> HEC: Como fazer?</strong> </span>
+            <!-- {{calculaHoraEstimada(itemTimeline.regulacao.disparo.tempos_disparo[1].dataHora) }}  -->
           </div>
         </div>
       </div>
@@ -135,14 +141,17 @@
         <div class="timeline-title text-center mb-2">Chegada ao Destino</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>
+            <span v-if="itemTimeline.regulacao.disparo.tempos_disparo[2].dataHora">
+              {{ formattedDate(itemTimeline.regulacao.disparo.tempos_disparo[2].dataHora) }}
+            </span>
           </div>
           <div>
-            <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
+            <span><strong> Atraso: </strong> </span> Como fazer?
           </div>
           <div>
             <span><strong> Tempo de Permanência no Destino: </strong> </span>
-            FAZER A LÓGICA AMANHÃ
+            Como fazer?
           </div>
         </div>
       </div>
@@ -153,14 +162,17 @@
         <div class="timeline-title text-center mb-2">Saída do Destino</div>
         <div class="item-timeline">
           <div>
-            <span><strong> Data e Hora: </strong> </span>{{ formattedDate(itemTimeline.regulacao.dhRegulacao) }}
+            <span><strong> Data e Hora: </strong> </span>
+            <span v-if="itemTimeline.regulacao.disparo.tempos_disparo[3].dataHora">
+              {{ formattedDate(itemTimeline.regulacao.disparo.tempos_disparo[3].dataHora) }}
+            </span>
           </div>
           <div>
-            <span><strong> Atraso: </strong> </span> FAZER A LÓGICA AMANHÃ
+            <span><strong> Atraso: </strong> </span> Como fazer?
           </div>
           <div>
             <span><strong> Retorno à Central: </strong> </span>
-            FAZER A LÓGICA AMANHÃ
+            Como fazer?
           </div>
         </div>
       </div>
@@ -187,9 +199,9 @@ const formattedDate = (dateString) => {
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
 
-const getFormattedTime = (item) => {
-  return moment(item.dhSolicitacao)
-    .add(item.regulacao.disparo.tempoEstimado, "minute")
+const calculaHoraEstimada = (item) => {
+  return moment(item)
+    .add(props.itemTimeline.regulacao.disparo.tempoEstimado, "minute")
     .format("HH:mm");
 };
 
@@ -224,8 +236,7 @@ const getFormattedTime = (item) => {
 
 .linha-azul-vertical {
   position: relative;
-  /* top: 300px; */
-  left: 140px;
+  left: 360px;
   width: 20px;
   height: 38px;
   background-color: #004980;
