@@ -16,6 +16,15 @@ const baseStore = useBaseStore();
 export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendamento', {
     state: () => {
         return {
+            paciente: {
+                nome: '',
+                cpfPaciente: '',
+                sexo: '',
+                idade: '',
+                iddMeses: '',
+                justificativa: '',
+                idSMS: ''
+            },
             solicitacao: {
                 idTipoTransferencia: "",
                 dhDestino: "",
@@ -82,11 +91,11 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 cnesOrigem: ""
 
             },
-            equipamento: {
+            equipamento: [{
                 idOpEquipamento: "",
                 qtdBomba: "",
                 descOutros: ""
-            },
+            }],
             selects: {
                 tipoTransferencia: [],
                 tipoProcedimento: [],
@@ -105,6 +114,25 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
             } catch (e) {
                 console.log(e.menssage)
             }
+        },
+        addEquipamento(equip) {
+            // Remove initial empty object if it exists
+            if (this.equipamento.length === 1 && this.equipamento[0].idOpEquipamento === "") {
+                this.equipamento = [];
+            }
+            // Add new equipment
+            this.equipamento.push(equip);
+        },
+        removeEquipamento(idOpEquipamento) {
+            this.equipamento = this.equipamento.filter(equip => equip.idOpEquipamento !== idOpEquipamento);
+        },
+        updateEquipamento(updatedEquip) {
+            const index = this.equipamento.findIndex(equip => equip.idOpEquipamento === updatedEquip.idOpEquipamento);
+            if (index !== -1) {
+                this.equipamento[index] = updatedEquip;
+            }
         }
+
+
     }
 })
