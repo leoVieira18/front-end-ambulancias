@@ -104,6 +104,111 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
         }
     },
     actions: {
+        async salvar(payload) {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+
+            const config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+
+
+            try {
+                const resp = await axios.post('solicitacao/agendamento/inserir', payload, config)
+                baseStore.loading = false
+                if (resp.data.success) {
+                    baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!`, rota: '/' }
+                    this.limpaDados()
+                }
+                else if (!resp.data.success) {
+                    baseStore.error = { status: false, msg: resp.data.content }
+                }
+            }
+            catch (e) {
+                baseStore.loading = false
+                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` }
+            }
+        },
+        limpaDados() {
+            this.paciente = {
+                nome: '',
+                sexo: '',
+                idade: '',
+                justificativa: '',
+                cpfPaciente: '',
+                iddMeses: '',
+                idSMS: '',
+            },
+                this.solicitacao = {
+                    idTipoTransferencia: '',
+                    dhDestino: '',
+                    idTipoAmbulancia: '',
+                    cnesSolicitante: '',
+                    peso: '',
+                    observacoes: '',
+                    diagnostico: ''
+                },
+                this.origem = {
+                    idTipoUnidade: '',
+                    idtipoContato: '',
+                    cnesUnidadeOrigem: '',
+                    numeroLaudoSisreg: '',
+                    nomeContato: '',
+                    telContato: '',
+                    cnesUnidadeDestino: '',
+                    numeroLaudoSer: '',
+                    enderecoUnidade: {
+                        endereco: '',
+                        bairro: '',
+                        municipio: ''
+                    }
+                },
+                this.destino = {
+                    idTipoUnidade: '',
+                    idtipoContato: '',
+                    cnesUnidadeOrigem: '',
+                    numeroLaudoSisreg: '',
+                    nomeContato: '',
+                    telContato: '',
+                    cnesUnidadeDestino: '',
+                    numeroLaudoSer: '',
+                    enderecoUnidade: {
+                        endereco: '',
+                        bairro: '',
+                        municipio: ''
+                    }
+                },
+                this.transfProcedHospitalar = {
+                    idVentilacao: '',
+                    pa: '',
+                    fc: '',
+                    temp: '',
+                    glasglow: '',
+                    idProcedimento: '',
+                    telContatoDestino: '',
+                    nomeContatoDestino: '',
+                    crmMedicoAsstDestino: '',
+                    medicoAssistemteDestino: '',
+                    leitoDestino: '',
+                    enfermariaDestino: '',
+                    cnesDestino: '',
+                    telContatoOrigem: '',
+                    nomeContatoOrigem: '',
+                    crmMedicoAsstOrigem: '',
+                    medicoAssistenteOrigem: '',
+                    leitoOrigem: '',
+                    enfermariaOrigem: '',
+                    cnesOrigem: ''
+                },
+                this.equipamento = [{
+                    idOpEquipamento: '',
+                    qtdBomba: '',
+                    descOutros: ''
+                }]
+        },
         async getItensFormulario() {
             try {
                 let resp = await axios.get(`/opcao/agendamento/itemFormulario`)
