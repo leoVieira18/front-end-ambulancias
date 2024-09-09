@@ -3,357 +3,366 @@
     <Titulo nome="Liberação ambulância da central para a solicitante" />
   </div>
 
-  <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5>
-        <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
-      </h5>
-    </div>
-  </div>
-  <div class="box-sol text-center">
-    <div class="row mb-4">
-      <div class="col">
-        <strong>Data Solicitação: </strong>{{ formattedDate(props.item.dhSolicitacao) }}
-      </div>
+  <div class="modal-regular-container">
 
-      <div class="col">
-        <span><strong>Telefone de Contato da Unidade: </strong>{{ formattedTel(props.item.unidade_solicitante.TELEFONE)
-          }}</span>
+
+
+    <div class="row">
+      <div class="col-sm-12 text-center mb-3">
+        <h5>
+          <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
+        </h5>
       </div>
+    </div>
+    <div class="box-sol text-center">
+      <div class="row mb-4">
+        <div class="col">
+          <strong>Data Solicitação: </strong>{{ formattedDate(props.item.dhSolicitacao) }}
+        </div>
+
+        <div class="col">
+          <span><strong>Telefone de Contato da Unidade: </strong>{{
+            formattedTel(props.item.unidade_solicitante.TELEFONE)
+          }}</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <span><strong>Profissional Solicitante: </strong>{{ props.item.nomeProfissional }}</span>
+        </div>
+
+        <div class="col">
+          <span><strong>Telefone de Contato: </strong>{{ props.item.telefoneProfissional }}</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <Titulo nome="Informações do Paciente" />
     </div>
     <div class="row">
-      <div class="col">
-        <span><strong>Profissional Solicitante: </strong>{{ props.item.nomeProfissional }}</span>
-      </div>
-
-      <div class="col">
-        <span><strong>Telefone de Contato: </strong>{{ props.item.telefoneProfissional }}</span>
+      <div class="col-sm-12 text-center mb-3">
+        <h5 style="color: #004a80">
+          <strong>Dados do Paciente</strong>
+        </h5>
       </div>
     </div>
-  </div>
-  <div>
-    <Titulo nome="Informações do Paciente" />
-  </div>
-  <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5 style="color: #004a80">
-        <strong>Dados do Paciente</strong>
-      </h5>
-    </div>
-  </div>
-  <div class="box-dadosSol">
-    <div class="row mb-3">
-      <div class="col-6">
-        <span><strong>Nome do Paciente: </strong>{{ props.item.paciente.nome }}</span>
+    <div class="box-dadosSol">
+      <div class="row mb-3">
+        <div class="col-6">
+          <span><strong>Nome do Paciente: </strong>{{ props.item.paciente?.nome }}</span>
+        </div>
+        <div v-if="!props.item.paciente?.iddMeses" class="col-2">
+          <span><strong>Idade: </strong>{{ props.item.paciente?.idade }} anos</span>
+        </div>
+        <div v-else class="col-2">
+          <span><strong>Idade: </strong>{{ props.item.paciente?.iddMeses }} meses</span>
+        </div>
+        <div class="col-2">
+          <span><strong>CPF: </strong></span>
+          <span v-if="props.item.paciente?.cpfPaciente">{{ props.item.paciente?.cpfPaciente }}</span>
+          <span v-else>Não Informado</span>
+        </div>
+        <div class="col-2">
+          <span><strong>Sexo: </strong></span>
+          <span v-if="props.item.paciente?.sexo == '1'">Masculino</span>
+          <span v-else-if="props.item.paciente?.sexo == '2'">Feminino</span>
+          <span v-else>Outros</span>
+        </div>
       </div>
-      <div v-if="!props.item.paciente.iddMeses" class="col-2">
-        <span><strong>Idade: </strong>{{ props.item.paciente.idade }} anos</span>
-      </div>
-      <div v-else class="col-2">
-        <span><strong>Idade: </strong>{{ props.item.paciente.iddMeses }} meses</span>
-      </div>
-      <div class="col-2">
-        <span><strong>CPF: </strong></span>
-        <span v-if="props.item.paciente.cpfPaciente">{{ props.item.paciente.cpfPaciente }}</span>
-        <span v-else>Não Informado</span>
-      </div>
-      <div class="col-2">
-        <span><strong>Sexo: </strong></span>
-        <span v-if="props.item.paciente.sexo == '1'">Masculino</span>
-        <span v-else-if="props.item.paciente.sexo == '2'">Feminino</span>
-        <span v-else>Outros</span>
-      </div>
-    </div>
-    <div class="row mb-3">
-      <div class="col-6">
-        <span><strong>Justificativa da ausência do CPF: </strong></span>
-        <span v-if="props.item.paciente.justificativa">
-          {{ props.item.paciente.justificativa }}</span>
-      </div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5 style="color: #004a80">
-        <strong>Dados Clínicos</strong>
-      </h5>
-    </div>
-  </div>
-  <div>
-    <table class="table table-bordered text-center">
-      <thead>
-        <tr class="table-secondary">
-          <th>PA</th>
-          <th>FC</th>
-          <th>FR</th>
-          <th>TEMP</th>
-          <th>GLASGOW</th>
-          <th>PESO</th>
-          <th>VENTILAÇÃO</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>{{ props.item.pa }} mmHg</td>
-          <td>{{ props.item.fc }} bpm</td>
-          <td>{{ props.item.fr }} irpm</td>
-          <td>{{ props.item.temp }} ºC</td>
-          <td>{{ props.item.glasgowValor }}</td>
-          <td>{{ props.item.peso }} kg</td>
-          <td>{{ props.item.ventilacao }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <strong>Classificação de Risco:</strong>  {{
-      props.item.classificacaoRisco
-    }}
-  </div>
-  <div><strong>CID Diagnóstico:</strong> {{ props.item.cid10 }}</div>
-  <div>
-    <strong> Teste de antígeno para COVID: </strong>
-    <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
-    <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
-    <span v-else>Negativo</span>
-  </div>
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Histórico</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  {{ props.item.historico }}
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Hipótese Diagnóstica</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  {{ props.item.hipoteseDiagnostica }}
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Observações</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  <template v-if="props.item.observacao">
-    {{ props.item.observacao }}
-  </template>
-  <template v-else> SEM OBSERVAÇÕES </template>
-  <div class="mt-5">
-    <Titulo nome="Informações do Destino/Executante" />
-  </div>
-  <div class="row mt-4">
-    <div class="col-sm-12 text-center">
-      <h5 style="color: #004a80">
-        <strong>Histórico de Alteração da Unidade de Destino</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  <table class="table table-bordered text-center">
-    <thead>
-      <tr class="table-secondary">
-        <th>Unidade de Destino Anterior</th>
-        <th>Médico Regulador</th>
-        <th>Data da Alteração</th>
-        <th>Definição do Regulador</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item in regulacaoStore.historicoRecusa" :key="item.id">
-        <td>{{ item.unidadeAlterada }}</td>
-        <td>{{ item.medicoRegulador }}</td>
-        <td>{{ item.dhAlteracao }}</td>
-        <td>{{ item.outrosMotivos }}</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="row">
-    <div class="col">
-      <strong>Unidade de Destino: </strong>
-      <span>
-        <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
-        <span v-else>{{
-          props.item.regulacao?.unidade_executante.NOME_FANTA
-        }}</span>
-      </span>
-      <button style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
-        Alterar
-      </button>
-    </div>
-  </div>
-  <!-- <pre>
-  {{ props.item }}
-</pre> -->
-
-
-  <div class="alert alert-warning mt-4">
-    <div class="text-center mb-2">
-      <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação </strong></span>
-      <span v-else><strong> Não há definição da regulação </strong></span>
-    </div>
-
-    <div>
-      <span v-if="props.item.regulacao?.definicaoRegulador">
-        <strong>{{ props.item.regulacao.medicoRegulador }} -
-          {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong><br />{{
-            props.item.regulacao.definicaoRegulador
-          }}
-      </span>
-    </div>
-  </div>
-
-  <div class="d-grid gap-2 d-md-flex mb-3">
-    <div class="col-md-3">
-      <span><strong>Tipo de Ambulância: </strong>
-        {{ props.item.tipo_ambulancia.tipo }}
-      </span>
-    </div>
-    <div class="col-md-3">
-      <button class="btn btn-primary me-md-1" @click="openModal">
-        Alterar
-      </button>
-    </div>
-  </div>
-
-  <div class="d-grid gap-2 d-md-flex mb-4">
-    <div class="col-md-3">
-      <span><strong>Tipo de Urgência:</strong></span>
-    </div>
-    <div class="col-md-4">
-      <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
-        <option value="0" disabled>Selecione</option>
-        <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
-          {{ item.descricao }}
-        </option>
-      </select>
-    </div>
-  </div>
-
-  <table class="table table-bordered text-center mb-4">
-    <thead>
-      <tr class="table-secondary">
-        <th colspan="3">Clínica</th>
-        <th colspan="3">Regulações</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td colspan="3">
-          <span><strong>Unidades</strong></span>
-        </td>
-        <td colspan="1">
-          <span><strong>Hoje</strong></span>
-        </td>
-        <td colspan="1">
-          <span><strong>Há até 2h</strong></span>
-        </td>
-        <td colspan="1">
-          <span><strong>Há até 30m</strong></span>
-        </td>
-      </tr>
-      <tr v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec" :key="index">
-        <td colspan="3">{{ item.unidade }}</td>
-        <td colspan="1">{{ item.hoje }}</td>
-        <td colspan="1">{{ item.twoHours }}</td>
-        <td colspan="1">{{ item.thirtyMinutes }}</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="col-md-12">
-    <div v-if="
-      props.item.regulacao?.unidade_executante.NOME_FANTA &&
-      !props.item.regulacao.regulacao_final &&
-      props.item.statusSolicitacao > 1
-    " class="d-grid gap-2 d-md-flex justify-content-md-end">
-      <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">
-        Adicionar Destino Final
-      </button>
-    </div>
-    <hr />
-  </div>
-
-  <template v-if="
-    (props.item.regulacao?.unidade_executante.NOME_FANTA &&
-      temDestinoFinal) ||
-    (props.item.regulacao && props.item.regulacao.regulacao_final)
-  ">
-    <div>
-      <span><strong>Unidade de Destino Final: </strong></span>
-      <span v-if="props.item.regulacao?.regulacao_final">{{
-        props.item.regulacao?.regulacao_final.cnesExecutanteFinal
-      }}</span>
-      <span v-else>Não há destino final cadastrado</span>
-      <button class="btn btn-primary mb-3" style="margin-left: 16px !important" @click="openModalAterarExecFinal">
-        Alterar
-      </button>
-      <div class="mb-2">
-        <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
-      </div>
-      <div class="alert alert-warning py-2">
-        <div class="row text-center mb-1">
-          <div class="col-md-6">
-            <span><strong> Definição da Regulação </strong></span>
-          </div>
-          <div class="col-md-6">
-            <span v-if="unidadeSelecionadaFinal.NOME_FANTA">{{
-              unidadeSelecionadaFinal.NOME_FANTA
-            }}</span>
-            <span v-else>Não há definição da regulação</span>
-          </div>
+      <div class="row mb-3">
+        <div class="col-6">
+          <span><strong>Justificativa da ausência do CPF: </strong></span>
+          <span v-if="props.item.paciente?.justificativa">
+            {{ props.item.paciente?.justificativa }}</span>
         </div>
       </div>
     </div>
     <div class="row">
-      <div class="col-md-2">
-        <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
-      </div>
-
-      <div class="col-md-10 mb-3">
-        <textarea class="form-control" rows="4" v-model="justDefReguladorFinal"></textarea>
-        <!-- v-model="props.item.regulacao.regulacao_final.definicaoReguladorFinal" ???? -->
+      <div class="col-sm-12 text-center mb-3">
+        <h5 style="color: #004a80">
+          <strong>Dados Clínicos</strong>
+        </h5>
       </div>
     </div>
-    <div class="row mb-5">
-      <div class="col-md-2">
-        <span><strong>Tipo de Urgência: (Destino Final)</strong></span>
+    <div>
+      <table class="table table-bordered text-center">
+        <thead>
+          <tr class="table-secondary">
+            <th>PA</th>
+            <th>FC</th>
+            <th>FR</th>
+            <th>TEMP</th>
+            <th>GLASGOW</th>
+            <th>PESO</th>
+            <th>VENTILAÇÃO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ props.item.pa }} mmHg</td>
+            <td>{{ props.item.fc }} bpm</td>
+            <td>{{ props.item.fr }} irpm</td>
+            <td>{{ props.item.temp }} ºC</td>
+            <td>{{ props.item.glasgowValor }}</td>
+            <td>{{ props.item.peso }} kg</td>
+            <td>{{ props.item.ventilacao }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <strong>Classificação de Risco:</strong>  {{
+        props.item.classificacaoRisco
+      }}
+    </div>
+    <div><strong>CID Diagnóstico:</strong> {{ props.item.cid10 }}</div>
+    <div>
+      <strong> Teste de antígeno para COVID: </strong>
+      <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
+      <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
+      <span v-else>Negativo</span>
+    </div>
+    <div class="row mt-4">
+      <div class="col-sm-12 text-start">
+        <h5 style="color: #004a80">
+          <strong>Histórico</strong>
+        </h5>
+      </div>
+    </div>
+    <hr />
+    {{ props.item.historico }}
+    <div class="row mt-4">
+      <div class="col-sm-12 text-start">
+        <h5 style="color: #004a80">
+          <strong>Hipótese Diagnóstica</strong>
+        </h5>
+      </div>
+    </div>
+    <hr />
+    {{ props.item.hipoteseDiagnostica }}
+    <div class="row mt-4">
+      <div class="col-sm-12 text-start">
+        <h5 style="color: #004a80">
+          <strong>Observações</strong>
+        </h5>
+      </div>
+    </div>
+    <hr />
+    <template v-if="props.item.observacao">
+      {{ props.item.observacao }}
+    </template>
+    <template v-else> SEM OBSERVAÇÕES </template>
+    <div class="mt-5">
+      <Titulo nome="Informações do Destino/Executante" />
+    </div>
+    <div class="row mt-4">
+      <div class="col-sm-12 text-center">
+        <h5 style="color: #004a80">
+          <strong>Histórico de Alteração da Unidade de Destino</strong>
+        </h5>
+      </div>
+    </div>
+    <hr />
+    <table class="table table-bordered text-center">
+      <thead>
+        <tr class="table-secondary">
+          <th>Unidade de Destino Anterior</th>
+          <th>Médico Regulador</th>
+          <th>Data da Alteração</th>
+          <th>Definição do Regulador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item in regulacaoStore.historicoRecusa" :key="item.id">
+          <td>{{ item.unidadeAlterada }}</td>
+          <td>{{ item.medicoRegulador }}</td>
+          <td>{{ item.dhAlteracao }}</td>
+          <td>{{ item.outrosMotivos }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="row">
+      <div class="col">
+        <strong>Unidade de Destino: </strong>
+        <span>
+          <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
+          <span v-else>{{
+            props.item.regulacao?.unidade_executante.NOME_FANTA
+          }}</span>
+        </span>
+        <button style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
+          Alterar
+        </button>
+      </div>
+    </div>
+    <!-- <pre>
+  {{ props.item }}
+</pre> -->
+
+
+    <div class="alert alert-warning mt-4">
+      <div class="text-center mb-2">
+        <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação </strong></span>
+        <span v-else><strong> Não há definição da regulação </strong></span>
       </div>
 
+      <div>
+        <span v-if="props.item.regulacao?.definicaoRegulador">
+          <strong>{{ props.item.regulacao.medicoRegulador }} -
+            {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong><br />{{
+              props.item.regulacao.definicaoRegulador
+            }}
+        </span>
+      </div>
+    </div>
+
+    <div class="d-grid gap-2 d-md-flex mb-3">
+      <div class="col-md-3">
+        <span><strong>Tipo de Ambulância: </strong>
+          {{ props.item.tipo_ambulancia.tipo }}
+        </span>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-primary me-md-1" @click="openModal">
+          Alterar
+        </button>
+      </div>
+    </div>
+
+    <div class="d-grid gap-2 d-md-flex mb-4">
+      <div class="col-md-3">
+        <span><strong>Tipo de Urgência:</strong></span>
+      </div>
       <div class="col-md-4">
-        <select class="form-select" v-model="tipoUrgenciaFinalSelecionada">
-          <option value="0" selected disabled>Selecione</option>
+        <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
+          <option value="0" disabled>Selecione</option>
           <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
             {{ item.descricao }}
           </option>
         </select>
       </div>
-      <div class="col-md-6">
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-          <!-- <span><strong>Salvar regulação final:</strong></span> -->
-          <button class="btn btn-primary me-md-1" @click="salvaDefinicaoReguladorFinal">
-            Salvar
-          </button>
+    </div>
+
+    <table class="table table-bordered text-center mb-4">
+      <thead>
+        <tr class="table-secondary">
+          <th colspan="3">Clínica</th>
+          <th colspan="3">Regulações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="3">
+            <span><strong>Unidades</strong></span>
+          </td>
+          <td colspan="1">
+            <span><strong>Hoje</strong></span>
+          </td>
+          <td colspan="1">
+            <span><strong>Há até 2h</strong></span>
+          </td>
+          <td colspan="1">
+            <span><strong>Há até 30m</strong></span>
+          </td>
+        </tr>
+        <tr v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec" :key="index">
+          <td colspan="3">{{ item.unidade }}</td>
+          <td colspan="1">{{ item.hoje }}</td>
+          <td colspan="1">{{ item.twoHours }}</td>
+          <td colspan="1">{{ item.thirtyMinutes }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="col-md-12">
+      <div v-if="
+        props.item.regulacao?.unidade_executante.NOME_FANTA &&
+        !props.item.regulacao.regulacao_final &&
+        props.item.statusSolicitacao > 1
+      " class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">
+          Adicionar Destino Final
+        </button>
+      </div>
+      <hr />
+    </div>
+
+    <template v-if="
+      (props.item.regulacao?.unidade_executante.NOME_FANTA &&
+        temDestinoFinal) ||
+      (props.item.regulacao && props.item.regulacao.regulacao_final)
+    ">
+      <div>
+        <span><strong>Unidade de Destino Final: </strong></span>
+        <span v-if="props.item.regulacao?.regulacao_final">{{
+          props.item.regulacao?.regulacao_final.cnesExecutanteFinal
+        }}</span>
+        <span v-else>Não há destino final cadastrado</span>
+        <button class="btn btn-primary mb-3" style="margin-left: 16px !important" @click="openModalAterarExecFinal">
+          Alterar
+        </button>
+        <div class="mb-2">
+          <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
+        </div>
+        <div class="alert alert-warning py-2">
+          <div class="row text-center mb-1">
+            <div class="col-md-6">
+              <span><strong> Definição da Regulação </strong></span>
+            </div>
+            <div class="col-md-6">
+              <span v-if="unidadeSelecionadaFinal.NOME_FANTA">{{
+                unidadeSelecionadaFinal.NOME_FANTA
+              }}</span>
+              <span v-else>Não há definição da regulação</span>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="row">
+        <div class="col-md-2">
+          <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
+        </div>
 
-      <!-- <div class="col-md-6">
+        <div class="col-md-10 mb-3">
+          <textarea class="form-control" rows="4" v-model="justDefReguladorFinal"></textarea>
+          <!-- v-model="props.item.regulacao.regulacao_final.definicaoReguladorFinal" ???? -->
+        </div>
+      </div>
+      <div class="row mb-5">
+        <div class="col-md-2">
+          <span><strong>Tipo de Urgência: (Destino Final)</strong></span>
+        </div>
+
+        <div class="col-md-4">
+          <select class="form-select" v-model="tipoUrgenciaFinalSelecionada">
+            <option value="0" selected disabled>Selecione</option>
+            <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
+              {{ item.descricao }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <!-- <span><strong>Salvar regulação final:</strong></span> -->
+            <button class="btn btn-primary me-md-1" @click="salvaDefinicaoReguladorFinal">
+              Salvar
+            </button>
+          </div>
+        </div>
+
+        <!-- <div class="col-md-6">
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
           <span><strong>Alterar DATA e HORA da regulação:</strong></span>
           <button class="btn btn-primary me-md-1">Alterar</button>
         </div>
       </div> -->
-    </div>
-  </template>
+      </div>
+    </template>
+
+  </div>
+
+
 
   <div class="row">
     <div class="col-4">

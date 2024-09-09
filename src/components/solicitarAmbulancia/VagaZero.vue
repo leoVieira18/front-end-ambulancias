@@ -543,6 +543,40 @@ const medicoUnidade = ref(null);
 const cpf = ref("1");
 const menorUmAno = ref("");
 
+const tipoAmbulanciaFiltrado = computed(() => {
+  let lista = selects.value.TipoAmbulancia;
+
+  if (store.paciente.sexo == "1") {
+    if (store.paciente.idade >= 15) {
+      lista = lista.slice(0, 2);
+    } else if (store.paciente.idade < 15) {
+      lista = lista.slice(0, 3);
+    }
+  } else if (store.paciente.sexo == "2") {
+    if (store.paciente.idade >= 15) {
+      lista = lista.filter((item, index) => [0, 1, 3].includes(index));
+    } else if (store.paciente.idade < 15 && store.paciente.idade >= 12) {
+      lista = lista.filter((item, index) => [0, 1, 2, 3].includes(index));
+    } else if (store.paciente.idade < 12) {
+      lista = lista.filter((item, index) => [0, 1, 2].includes(index));
+    }
+  }
+
+  return lista;
+});
+
+const tipoUrgenciaFiltrado = computed(() => {
+  return selects.value.TipoUrgencia.filter(
+    (item) => {
+      if (item.descricao === 'Pediátrica') {
+        return store.paciente.idade <= item.idadeMin;
+      } else {
+        return store.paciente.idade >= item.idadeMin;
+      }
+    }
+  ).sort((a, b) => a.descricao.localeCompare(b.descricao));
+});
+
 const form = computed(() => ({
   solicitacao: solicitacao.value,
   paciente: paciente.value,

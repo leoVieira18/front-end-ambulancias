@@ -21,7 +21,7 @@
 
           <div class="col-sm-6 mb-3">
             <label class="form-label">Tipo de Ambulância: </label>
-            <select v-model="tipoAmbulanciaSelecionada" :class="'form-select'">
+            <select v-model="storeAgendamento.solicitacao.idTipoAmbulancia" :class="'form-select'">
               <option value="" selected disabled>Selecione</option>
               <option v-for="(item, index) in storeAgendamento.selects.tipoAmbulancia" :value="item.id" :key="index">
                 {{ item.tipo }}
@@ -76,17 +76,20 @@
             </select>
           </div>
         </div>
+
+
         <div class="row align-items-end mb-3">
           <div class="col-sm-4">
             <label class="form-label">CPF do Paciente: </label>
             <div class="input-group">
               <input type="text" v-model="storeAgendamento.paciente.cpfPaciente" v-maska data-maska="###.###.###-##"
-                :class="v.cpfPaciente.$error
+                :class="vForm.paciente.cpfPaciente.$error
                   ? 'form-control is-invalid'
                   : 'form-control'
                   " :disabled="cpf == 0" />
               <div class="input-group-append">
-                <button type="button" class="btn btn-primary" @click="store.consultarCadweb">
+                <button type="button" class="btn btn-primary" @click="storeAgendamento.consultarCadweb"
+                  :disabled="storeAgendamento.paciente.cpfPaciente.length < 14">
                   <i class="bi bi-search"></i> Buscar
                 </button>
               </div>
@@ -109,7 +112,7 @@
           </div>
           <div v-if="cpf == 0" class="col-sm-5">
             <label class="form-label">Justifique o não preenchimento </label>
-            <input type="text" :class="v.justificativa.$error
+            <input type="text" class="text-uppercase" :class="vForm.paciente.justificativa.$error
               ? 'form-control is-invalid'
               : 'form-control'
               " v-model="storeAgendamento.paciente.justificativa" :disabled="cpf == 1" />
@@ -119,26 +122,34 @@
         <div class="row align-items-end mb-3">
           <div class="col-sm-12">
             <label for="nome" id="labelNome" class="form-label">Nome do Paciente:</label>
-            <input type="text" id="nome" class="text-uppercase" v-model="storeAgendamento.paciente.nome"
-              :class="v.nome.$error ? 'form-control is-invalid' : 'form-control'" :disabled="cpf == 1" />
+            <input type="text" id="nome" v-model="storeAgendamento.paciente.nome" :class="vForm.paciente.nome.$error
+              ? 'form-control is-invalid'
+              : 'form-control'
+              " :disabled="cpf == 1" v-uppercase />
           </div>
         </div>
 
         <div class="row align-items-end mb-3">
           <div class="col-sm-3">
             <label class="form-label">Sexo</label>
-            <select v-model="storeAgendamento.paciente.sexo"
-              :class="v.sexo.$error ? 'form-select is-invalid' : 'form-select'" :disabled="cpf == 1">
-              <option selected disabled>Selecione</option>
+            <select v-model="storeAgendamento.paciente.sexo" :class="vForm.paciente.sexo.$error
+              ? 'form-select is-invalid'
+              : 'form-select'
+              " :disabled="cpf == 1">
+              <option disabled>Selecione</option>
               <option value="1">Masculino</option>
-              <option value="0">Feminino</option>
+              <option value="2">Feminino</option>
             </select>
           </div>
+
           <div class="col-sm-1">
             <label class="form-label">Idade: </label>
-            <input type="text" class="form-control" v-model="storeAgendamento.paciente.idade" :disabled="cpf == 1 ||
-              (storeAgendamento.paciente.idade == 0 && storeAgendamento.paciente.idade != '')
-              " v-maska data-maska="##" />
+            <input type="text" class="form-control" v-model="storeAgendamento.paciente.idade" :class="vForm.paciente.idade.$error
+              ? 'form-control is-invalid'
+              : 'form-control'
+              " :disabled="cpf == 1 ||
+                (storeAgendamento.paciente.idade == 0 && storeAgendamento.paciente.idade != '')
+                " v-maska data-maska="##" />
           </div>
           <div class="col-sm-1">
             <span>anos</span>
@@ -150,9 +161,12 @@
               Paciente menor de 1 ano?
             </label>
           </div>
+
           <div v-if="menorUmAno == 1" class="col">
-            <input type="text" class="form-control" style="width: 70px;" v-model="storeAgendamento.paciente.iddMeses"
-              v-maska data-maska="##" :class="v.iddMeses.$error ? 'form-select is-invalid' : 'form-select'
+            <input type="text" class="form-control" style="width: 70px" v-model="storeAgendamento.paciente.iddMeses"
+              v-maska data-maska="##" :class="vForm.paciente.iddMeses.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
                 " :disabled="cpf == 1" />
           </div>
           <div v-if="menorUmAno == 1" class="col">
@@ -254,7 +268,7 @@
               <label for="peso">Peso:</label>
               <div class="input-group mb-3">
                 <input type="text" class="form-control" id="peso" v-maska data-maska="###"
-                  v-model="storeAgendamento.transfProcedHospitalar.peso" />
+                  v-model="storeAgendamento.solicitacao.peso" />
                 <div class="input-group-append">
                   <span class="input-group-text" id="peso">Kg</span>
                 </div>
@@ -330,12 +344,14 @@
         <div class="row align-items-end mb-3">
           <div class="col-sm-12">
             <label class="form-label">CID / Diagnóstico</label>
-            <vue3-basic-autocomplete v-model="cidSelecionado" :options="selects.Cid" trackby="cid"
-              none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
+            <vue3-basic-autocomplete v-model="storeAgendamento.solicitacao.diagnostico" :options="selects.Cid"
+              trackby="cid" none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
                 " :minlength="3" clear-btn list-max-height="190" />
           </div>
         </div>
       </div>
+
+      <!-- {{ storeAgendamento.solicitacao.diagnostico.cid }} -->
 
       <div class="box-branco sombra borda">
         <h4 class="mb-3"><strong>Informações da Origem</strong></h4>
@@ -347,13 +363,16 @@
               <label class="form-label">Unidade Solicitante</label>
             </div>
             <div class="col-sm-9 mb-3">
-              <vue3-basic-autocomplete v-if="baseStore.usuarioGestao" v-model="unidadeSelecionadaOrigem"
-                :options="selects.Unidades" trackby="NOME_FANTA" none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
+              <vue3-basic-autocomplete v-if="baseStore.usuarioGestao"
+                v-model="storeAgendamento.origem.cnesUnidadeOrigem" :options="selects.Unidades" trackby="NOME_FANTA"
+                none-find="sem resultados" :input-class="v.nome.$error ? 'form-control is-invalid' : 'form-control'
                   " :minlength="3" clear-btn list-max-height="190"
                 :disabled="storeAgendamento.solicitacao.idTipoTransferencia == 2" />
               <input v-else type="text" class="form-control" :value="baseStore.usuario.unidade" disabled />
             </div>
           </div>
+
+          <!-- {{ storeAgendamento.origem.cnesUnidadeOrigem }} -->
 
           <div class="row align-items-end mb-3">
             <div class="col-sm-4 mb-3">
@@ -435,24 +454,24 @@
           <div class="row mb-3">
             <div class="col">
               <div class="mr-3 form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="UNISUS"
+                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="1"
                   v-model="tipoUnidadeMandadoOutros" />
                 <label class="form-check-label" for="perguntaMedico1">Unidade SUS</label>
               </div>
               <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="UNIPRIVADAS"
+                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="2"
                   v-model="tipoUnidadeMandadoOutros" />
                 <label class="form-check-label" for="perguntaMedico2">Unidade Privada</label>
               </div>
               <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="DOMICILIO"
+                <input class="form-check-input" type="radio" name="tipoUnidadeMandadoOutros" value="3"
                   v-model="tipoUnidadeMandadoOutros" />
                 <label class="form-check-label" for="perguntaMedico2">Domicílio</label>
               </div>
             </div>
           </div>
 
-          <template v-if="tipoUnidadeMandadoOutros == 'UNISUS'">
+          <template v-if="tipoUnidadeMandadoOutros == '1'">
             <div class="row align-items-end mb-3">
               <div class="col-sm-12 mb-3">
                 <label class="form-label">Unidade de Origem</label>
@@ -695,7 +714,7 @@
 
       <div class="box-branco sombra borda">
         <h4 class="mb-3"><strong>Observações</strong></h4>
-        <textarea class="form-control" v-model="store.solicitacao.observacao" rows="5"></textarea>
+        <textarea class="form-control" v-model="storeAgendamento.solicitacao.observacoes" rows="5"></textarea>
       </div>
 
       <div class="clearfix mb-5">
@@ -766,21 +785,30 @@ const idTpCtt = ref("");
 const tipoUnidade = ref("");
 const tipoUnidadeMandadoOutros = ref("UNISUS");
 const tipoAmbulanciaSelecionada = ref("");
-
-
+const dataSolicitacao = ref("");
+const horaSolicitacao = ref("");
+const cidSelecionado = ref("");
+const unidadeSelecionada = ref({ NOME_FANTA: baseStore.usuario.unidade });
+const unidadeSelecionadaOrigem = ref(baseStore.usuario.unidade)
+const unidadeSelecionadaDestino = ref("")
+const apUnidadeSelecionada = ref(baseStore.usuario.ap);
+const medicoUnidade = ref(null);
+const cpf = ref("1");
+const menorUmAno = ref("");
 
 onMounted(() => {
   storeAgendamento.getItensFormulario()
-  watchEffect(() => {
-    const selectedUnidade = selects.value.Unidades.find(
-      (unit) => unit.NOME_FANTA === unidadeSelecionada.value
+  if (!baseStore.usuarioGestao) {
+    unidadeSelecionada.value.NOME_FANTA = baseStore.usuario.unidade;
+
+    const initialUnidade = selects.value.Unidades.find(
+      (unit) => unit.NOME_FANTA === unidadeSelecionada.value.NOME_FANTA
     );
 
-    if (selectedUnidade) {
-      telefoneUnidadeSelecionada.value = selectedUnidade.TELEFONE;
+    if (initialUnidade) {
+      unidadeSelecionada.value = initialUnidade;
     }
-  });
-
+  }
   dataSolicitacao.value = new Date().toISOString().split("T")[0];
   let hora =
     new Date().getHours() < 10
@@ -795,16 +823,17 @@ onMounted(() => {
   limparDadosPaciente();
 });
 
-const dataSolicitacao = ref("");
-const horaSolicitacao = ref("");
-const cidSelecionado = ref("");
-const unidadeSelecionada = ref(baseStore.usuario.unidade);
-const unidadeSelecionadaOrigem = ref(baseStore.usuario.unidade)
-const unidadeSelecionadaDestino = ref("")
-const apUnidadeSelecionada = ref(baseStore.usuario.ap);
-const medicoUnidade = ref(null);
-const cpf = ref("1");
-const menorUmAno = ref("");
+watchEffect(() => {
+  if (baseStore.usuarioGestao) {
+    const selectedUnidade = selects.value.Unidades.find(
+      (unit) => unit.NOME_FANTA === unidadeSelecionada.value.NOME_FANTA
+    );
+
+    if (selectedUnidade) {
+      unidadeSelecionada.value = selectedUnidade;
+    }
+  }
+});
 
 store.solicitacao.glasgowValor = computed(() => {
   const value1 = parseInt(store.glasgow[2].idGlasgow) || "";
@@ -813,18 +842,6 @@ store.solicitacao.glasgowValor = computed(() => {
 
   return value1 + value2 + value3;
 });
-
-watch(
-  () => unidadeSelecionada.value,
-  (newVal) => {
-    if (newVal && newVal.DIST_SANIT && newVal.COD_UB && newVal.TELEFONE) {
-      apUnidadeSelecionada.value = newVal.DIST_SANIT;
-      store.solicitacao.cnesSolicitante = newVal.COD_UB;
-      telefoneUnidadeSelecionada.value = newVal.TELEFONE;
-    }
-  },
-  { immediate: true }
-);
 
 watch(
   () => store.solicitacao.glasgowValor,
@@ -886,25 +903,33 @@ watch(medicoUnidade, (newVal) => {
   }
 });
 
+const rulesPaciente = {
+  nome: { required },
+  sexo: { required },
+  idade: { required },
+  cpfPaciente: {},
+  justificativa: { required: requiredIf(() => !possuiCPF.value) },
+  iddMeses: { required: requiredIf(() => menorUmAno.value == 1) },
+};
+
 const rules = {
   nome: { required },
   sexo: { required },
   cpfPaciente: { required: requiredIf(() => possuiCPF.value) },
   justificativa: { required: requiredIf(() => !possuiCPF.value) },
   iddMeses: { required: requiredIf(() => menorUmAno.value == 1) },
-  // data_procedimento: { required, minLength: minLength(10, limiteData) },
-  // data_ocorrencia: { validaDataOcorrencia },
+
 };
 
 const v = useVuelidate(rules, paciente);
 
 const limparDadosPaciente = () => {
-  store.paciente.idSMS = "";
-  store.paciente.cpfPaciente = "";
-  store.paciente.nome = "";
-  store.paciente.sexo = "";
-  store.paciente.idade = "";
-  store.paciente.iddMeses = "";
+  storeAgendamento.paciente.idSMS = "";
+  storeAgendamento.paciente.cpfPaciente = "";
+  storeAgendamento.paciente.nome = "";
+  storeAgendamento.paciente.sexo = "";
+  storeAgendamento.paciente.idade = "";
+  storeAgendamento.paciente.iddMeses = "";
 };
 
 const scrollToLabel = () => {
@@ -913,6 +938,22 @@ const scrollToLabel = () => {
     start.scrollIntoView({ behavior: "smooth" });
   }
 };
+
+const form = computed(() => ({
+  solicitacao: solicitacao.value,
+  paciente: paciente.value,
+  // glasgow: glasgowParams.value,
+  // horaSolicitacao: horaSolicitacao.value,
+}));
+
+const rulesForm = {
+  solicitacao: rules,
+  paciente: rulesPaciente,
+  // glasgow: rulesGlasgow,
+  // horaSolicitacao: { required, checkHour },
+};
+
+const vForm = useVuelidate(rulesForm, form);
 
 const enviar = () => {
   // v.value.$touch();
@@ -961,11 +1002,13 @@ const enviar = () => {
   dados.paciente.cpfPaciente = dados.paciente.cpfPaciente
     .replaceAll(".", "")
     .replaceAll("-", "");
-  dados.solicitacao.dhSolicitacao = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
+  dados.solicitacao.dhDestino = `${dataSolicitacao.value} ${horaSolicitacao.value}`;
+  dados.solicitacao.cnesSolicitante = unidadeSelecionada.value.COD_UB
+  dados.origem.cnesUnidadeOrigem = dados.origem.cnesUnidadeOrigem.COD_UB
+  dados.solicitacao.diagnostico = dados.solicitacao.diagnostico.cid
 
-  console.log(dados);
+  // console.log(dados.origem);
 
-  storeAgendamento.salvar(dados);
 };
 
 const selectedEquipamentos = ref([]);

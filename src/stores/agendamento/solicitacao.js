@@ -10,6 +10,7 @@ import { ref } from "vue";
 
 import axiosRoot from '@/axios/axios-root'
 import axios from '@/axios/axios-api'
+import moment from 'moment';
 
 const baseStore = useBaseStore();
 
@@ -41,7 +42,6 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 numeroLaudoSisreg: "",
                 nomeContato: "",
                 telContato: "",
-                cnesUnidadeDestino: "",
                 numeroLaudoSer: "",
                 enderecoUnidade: {
 
@@ -131,6 +131,53 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 baseStore.loading = false
                 baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` }
             }
+        },
+        async consultarCadweb() {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            this.dadosCadsus = null
+
+
+
+            let config = {
+                headers: { Authorization: "Bearer " + baseStore.usuario.tokenAcesso },
+                params: {
+                    tipoDocumento: 'cpf_cns',
+                    numeroDocumento: this.paciente.cpfPaciente.replace(/[.\-]/g, ''),
+                    'g-recaptcha-response': baseStore.recaptcha
+                }
+            }
+
+            try {
+                const resp = await axiosRoot.get("publico/controller/consultarCADWEB.php", config)
+                baseStore.loading = false
+
+                if (resp.data.status == false) baseStore.error = { status: false, msg: resp.data.msg }
+                if (resp.data.status == true) {
+                    this.dadosCadsus = resp.data
+                    this.preencheDadosCadsus()
+                    // this.buscaRegistrosPaciente(resp.data.idPaciente)
+                }
+            }
+            catch (e) {
+                baseStore.loading = false
+                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a consulta (${e.message})` }
+            }
+
+            baseStore.atualizaToken()
+        },
+        preencheDadosCadsus() {
+            this.paciente.idSMS = this.dadosCadsus.idPaciente
+            this.paciente.nome = this.dadosCadsus.dados.nomeCompleto
+            var now = moment()
+            var birth = moment(this.dadosCadsus.dados.dataNascimento)
+            this.paciente.iddMeses = now.diff(birth, 'months')
+            if (this.dadosCadsus.dados.sexo === 'M')
+                this.paciente.sexo = '1'
+            else
+                this.paciente.sexo = '2'
+            this.paciente.idade = this.dadosCadsus.dados.idade
         },
         limpaDados() {
             this.paciente = {

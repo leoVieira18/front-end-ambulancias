@@ -10,7 +10,7 @@
       </li>
       <li class="dropdown">
         <span class="dropbtn">
-          <router-link to="/solicitarVagaZero">Vaga Zero</router-link>
+          <router-link to="/solicitarVagaZero">Solicitar</router-link>
         </span>
         <div class="dropdown-content">
           <router-link to="/solicitarVagaZero">Vaga Zero</router-link>

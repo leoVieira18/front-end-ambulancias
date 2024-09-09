@@ -193,6 +193,7 @@
           </div>
         </div>
 
+
         <div class="row mb-3">
           <div class="col-md-5">
             <strong>Tempo estimado para a chegada à unidade solicitante: </strong>
