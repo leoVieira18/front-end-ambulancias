@@ -111,7 +111,10 @@
           </div>
           <div class="col-md-3">
             <!-- getListaAmbulancia/Equipe -->
-            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe">
+            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe" :class="vForm.frotaAmbulancia.$error
+              ? 'form-select is-invalid'
+              : 'form-select'
+              ">
               <option value="0" disabled selected>
                 Selecione o número da Frota
               </option>
@@ -127,59 +130,45 @@
 
         <!-- v-if com table equipe ? -->
 
-        <div class="row" v-if="
-          (disparoStore.equipe.lenght > 0 ||
-            disparoStore.equipe.equipe?.profissional.length > 0)
-        ">
+        <div class="row" v-if="disparoStore.equipe.length > 0 || disparoStore.equipe.equipe?.profissional.length > 0">
           <div class="col">
-            <table class="table stacked">
+            <table class="table table-vaga-zero">
               <thead>
                 <tr>
-                  <th olspan="2" style="text-align: center">
+                  <th colspan="2">
                     <h3>Dados da Ambulancia</h3>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>
-                    <strong>Telefone</strong>
-                  </td>
+                  <td><strong>Telefone</strong></td>
                   <td>{{ disparoStore.equipe.equipe?.telefone }}</td>
                 </tr>
                 <tr>
-                  <td>
-                    <strong>Empresa</strong>
-                  </td>
+                  <td><strong>Empresa</strong></td>
                   <td>{{ disparoStore.equipe.empresa }}</td>
                 </tr>
                 <tr>
-                  <td>
-                    <strong>Base</strong>
-                  </td>
+                  <td><strong>Base</strong></td>
                   <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div class="col">
-            <table class="table stacked">
+            <table class="table table-vaga-zero">
               <thead>
                 <tr>
-                  <th colspan="2" style="text-align: center">
+                  <th colspan="2">
                     <h3>Dados da Equipe</h3>
                   </th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in disparoStore.equipe.equipe
-                  ?.profissional" :key="index">
-                  <td>
-                    <strong>{{ item.cargo }}</strong>
-                  </td>
-                  <td>
-                    {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
-                  </td>
+                <tr v-for="(item, index) in disparoStore.equipe.equipe?.profissional" :key="index">
+                  <td><strong>{{ item.cargo }}</strong></td>
+                  <td>{{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small></td>
                 </tr>
               </tbody>
             </table>
@@ -200,7 +189,10 @@
           </div>
           <div class="col-2">
             <div class="input-tempo-estimado input-group">
-              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" />
+              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" :class="vForm.tempoEstimado.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
+                " />
               <div class="input-group-append">
                 <span class="input-group-text" id="minEtaSolicitante">min</span>
               </div>
@@ -227,20 +219,26 @@
           </div>
         </div>
         <div class="row mb-3">
-          <div class="col-md-3">
-            <strong>Ambulância:</strong>{{ props.item.regulacao.disparo.equipe.ambulancia.tipo }}
+          <div class="col-md-3"><span>
+              <strong>Ambulância: </strong>
+            </span>
+            {{ props.item.regulacao.disparo.equipe.ambulancia.tipo }}
+          </div>
+          <div class="col-md-4"><span>
+              <strong>Motorista: </strong>
+            </span>
+            <span v-if="props.item.regulacao.disparo.equipe.profissional">
+              {{ props.item.regulacao.disparo.equipe.profissional[0].nome }}
+            </span>
+
           </div>
           <div class="col-md-3">
-            <strong>Motorista:</strong>
-            <!-- {{ formatTime }} --> FAZER COMPUTED
-          </div>
-          <div class="col-md-3">
-            <strong>Telefone Motorista:</strong>
-            <!-- {{ formatTime }}  --> FAZER COMPUTED
+            <strong>Telefone Motorista: </strong>
+            <span v-if="props.item.regulacao.disparo.equipe.profissional">
+              {{ props.item.regulacao.disparo.equipe.profissional[0].telefone }}
+            </span>
           </div>
         </div>
-
-        <!-- <hr /> -->
 
         <Tempos :itemTempos="item" />
 
@@ -262,8 +260,7 @@
         </button>
       </div>
     </div>
-    <pre>
-</pre>
+
   </div>
   <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
     ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
@@ -277,19 +274,19 @@
   </vue-modality>
 
   <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%" ok-title="Salvar"
-    @ok="closeModalAltDhLiberacao()">
+    hide-cancel @ok="closeModalAltDhLiberacao()">
     <div class="row">
       <div class="col-auto">
         <strong>Data:</strong>
       </div>
-      <div class="col-3">
-        <input type="text" class="form-control" v-model="dataLiberacao" />
+      <div class="col-4">
+        <input type="date" class="form-control" v-model="dataLiberacao" />
       </div>
       <div class="col-auto">
         <strong>Hora:</strong>
       </div>
       <div class="col-3">
-        <input type="text" class="form-control" v-model="horaLiberacao" />
+        <input type="time" class="form-control" v-model="horaLiberacao" />
       </div>
     </div>
     <div class="text-center"></div>
@@ -315,6 +312,8 @@ import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
 import Tempos from "@/components/autorizarLiberacao/Tempos.vue"
+import { useVuelidate } from "@vuelidate/core";
+import { required } from "@vuelidate/validators";
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
@@ -328,20 +327,35 @@ const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
 const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
-const dataLiberacao = ref(null);
-const horaLiberacao = ref(null);
+const dataLiberacao = ref(new Date())
+const horaLiberacao = ref(new Date())
+
+const dhLiberacao = ref(null)
+
 
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTimeSol = computed(() => {
-  const time = new Date(props.item.dhSolicitacao);
-  return time.toLocaleTimeString();
+  const time = new Date(props.item.dhLiberacao);
+  return time.toLocaleTimeString().slice(0, 5)
 });
 
 const formatDateSol = computed(() => {
-  const date = new Date(props.item.dhSolicitacao);
+  const date = new Date(props.item.dhLiberacao);
   return date.toLocaleDateString();
 });
+
+const form = {
+  frotaAmbulancia,
+  tempoEstimado
+};
+
+const rules = {
+  frotaAmbulancia: { required },
+  tempoEstimado: { required }
+}
+
+const vForm = useVuelidate(rules, form);
 
 onMounted(() => {
   disparoStore.getFrota(props.item.tipo_ambulancia.id);
@@ -363,43 +377,48 @@ const buscaEquipe = async () => {
 };
 
 const setDisparo = async () => {
-  baseStore.loading = true;
-  baseStore.error = null;
-  let dhLiberacao;
-  const config = {
-    headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
-  };
-  if (dataLiberacao.value == null && horaLiberacao.value == null) {
-    dhLiberacao = 0;
+  vForm.value.$touch();
+  if (vForm.value.$invalid) {
+    return;
   } else {
-    dhLiberacao = dataLiberacao.value + " " + horaLiberacao.value;
-  }
-  const dados = {
-    idRegulacao: props.item.regulacao.id,
-    idEquipe: disparoStore.equipe.equipe.id,
-    tempoEstimado: tempoEstimado.value,
-    dhLiberacao: dhLiberacao,
-  };
-  try {
-    const resp = await axios.post("disparo/setDisparo", dados, config);
-    baseStore.loading = false;
-    if (resp.data.success) {
-      emit("close");
-      baseStore.error = {
-        status: true,
-        msg: `Solicitação Disparada com sucesso!`,
-      };
-    } else {
-      baseStore.error = { status: false, msg: resp.data.content };
-    }
-  } catch (e) {
-    baseStore.loading = false;
-    baseStore.error = {
-      status: false,
-      msg: `Ocorreu um erro ao realizar o disparo (${e.message})`,
+    baseStore.loading = true;
+    baseStore.error = null;
+    // let dhLiberacao;
+    // dhLiberacao = `${dataLiberacao} ${horaLiberacao}`
+
+    const config = {
+      headers: {
+        Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+      },
     };
+    const dados = {
+      idRegulacao: props.item.regulacao.id,
+      idEquipe: disparoStore.equipe.equipe.id,
+      tempoEstimado: tempoEstimado.value,
+      dhLiberacao: dhLiberacao.value,
+    };
+    // console.log(dados);
+    // baseStore.loading = false;
+    try {
+      const resp = await axios.post("disparo/setDisparo", dados, config);
+
+      baseStore.loading = false;
+      if (resp.data.success) {
+        emit("close");
+        baseStore.error = {
+          status: true,
+          msg: `Solicitação Disparada com sucesso!`,
+        };
+      } else {
+        baseStore.error = { status: false, msg: resp.data.content };
+      }
+    } catch (e) {
+      baseStore.loading = false;
+      baseStore.error = {
+        status: false,
+        msg: `Ocorreu um erro ao realizar o disparo (${e.message})`,
+      };
+    }
   }
 };
 
@@ -487,14 +506,13 @@ const closeModalDisparar = () => {
 }
 
 const closeModalAltDhLiberacao = () => {
-  dataLiberacao.value = "";
-  horaLiberacao.value = "";
-  // alterarDataHora.value.hide()
+  dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
+  alterarDataHora.value.hide()
 };
+
 const openModalAlterarDataHora = () => {
-  moment().locale("pt-br");
-  dataLiberacao.value = moment().format("DD/MM/YYYY");
-  horaLiberacao.value = moment().format("HH:mm:ss");
+  dataLiberacao.value = moment().format("YYYY-MM-DD")
+  horaLiberacao.value = moment().format("HH:mm")
   alterarDataHora.value.open();
 };
 
@@ -526,11 +544,69 @@ h2 {
 }
 
 .input-tempo-estimado {
-  width: 67%;
+  width: 80%;
   left: -37px;
 }
 
 .cancelarSolicitacao .vue-modality-dialog {
   max-height: 30vh;
+}
+
+.table-vaga-zero {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-vaga-zero thead th {
+  border: 0 !important;
+  background-color: #013a80;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  color: #fff;
+  font-weight: 500;
+  padding: 6px !important;
+  cursor: default;
+  text-align: center;
+}
+
+.table-vaga-zero tbody td {
+  background-color: #aad4f5;
+  padding: 10px;
+  color: #000;
+}
+
+.table-vaga-zero tbody tr {
+  border-bottom: 2px solid #fff;
+}
+
+.table-vaga-zero tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table-vaga-zero tbody td strong {
+  color: #013a80;
+}
+
+.table-vaga-zero tbody td small {
+  color: #555;
+}
+
+.table-vaga-zero thead h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.table-vaga-zero tbody td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table-vaga-zero td:first-child {
+  text-align: left;
+}
+
+.table-vaga-zero {
+  border-radius: 10px;
+  overflow: hidden;
 }
 </style>

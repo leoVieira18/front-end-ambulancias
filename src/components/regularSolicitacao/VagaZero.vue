@@ -245,11 +245,11 @@ const delBloqueio = () => {
 };
 
 const closeModalRegular = () => {
-  // regulacaoStore.getLista("Lista");
   regular.value.hide();
 };
 
 const closeModalCancelarSol = () => {
+  regulacaoStore.getLista("Lista");
   cancelarSol.value.hide();
 };
 
@@ -328,7 +328,9 @@ const formattedDate = (dateString) => {
 };
 
 const getFormattedTime = (item) => {
-  if (item.status_sol.cod > 2) {
+  if (item.status_sol.cod > 2 && item.status_sol.cod != 8) {
+    console.log(item);
+
     return moment(item.dhSolicitacao)
       .add(item.regulacao.disparo?.tempoEstimado, "minute")
       .format("HH:mm");

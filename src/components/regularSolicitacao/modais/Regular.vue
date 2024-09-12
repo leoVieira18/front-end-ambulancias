@@ -130,7 +130,9 @@
       </div>
     </div>
     <hr />
-    {{ props.item.historico }}
+    <span class="quebra-linha">
+      {{ props.item.historico }}
+    </span>
     <div class="row mt-4">
       <div class="col-sm-12 text-start">
         <h5 style="color: #004a80">
@@ -139,7 +141,9 @@
       </div>
     </div>
     <hr />
-    {{ props.item.hipoteseDiagnostica }}
+    <span class="quebra-linha">
+      {{ props.item.hipoteseDiagnostica }}
+    </span>
     <div class="row mt-4">
       <div class="col-sm-12 text-start">
         <h5 style="color: #004a80">
@@ -149,7 +153,9 @@
     </div>
     <hr />
     <template v-if="props.item.observacao">
-      {{ props.item.observacao }}
+      <span class="quebra-linha">
+        {{ props.item.observacao }}
+      </span>
     </template>
     <template v-else> SEM OBSERVAÇÕES </template>
     <div class="mt-5">
@@ -176,8 +182,10 @@
         <tr v-for="item in regulacaoStore.historicoRecusa" :key="item.id">
           <td>{{ item.unidadeAlterada }}</td>
           <td>{{ item.medicoRegulador }}</td>
-          <td>{{ item.dhAlteracao }}</td>
-          <td>{{ item.outrosMotivos }}</td>
+          <td>{{ formattedDate(item.dhAlteracao) }}</td>
+          <!-- Acredito que esta regra esta errada, verificar com Thiago / Léo -->
+          <td v-if="item.definicaoRegulador">{{ item.definicaoRegulador }}</td>
+          <td v-else>-</td>
         </tr>
       </tbody>
     </table>
@@ -402,9 +410,11 @@
     </div>
   </vue-modality>
 
-  <vue-modality class="AlterarUnidadeExecutanteFinal" :class="{ regulacao: props.item.regulacao }"
+  <vue-modality class="AlterarUnidadeExecutanteFinal"
+    :class="{ regulacao: props.item.regulacao && (props.item.regulacao.statusRegulacao > 1 && props.item.regulacao.statusRegulacao != 8) }"
     ref="alterarUnidadeExecFinal" title="Dados Unidade Executante" centered width="40%" hide-cancel ok-title="Salvar"
     @ok="closeModalDestinoFinal" @unidadeExecFinal="unidadeSelecionadaFinal">
+
     <div class="row">
       <div class="col-2">
         <strong>Unidade Executante: </strong>
@@ -428,56 +438,63 @@
     </div>
   </vue-modality>
 
-  <vue-modality class="AlterarUnidadeExecutante" :class="{ regulacao: props.item.regulacao }" ref="AlterarUnidadeExec"
-    title="Dados Unidade Executante" centered width="40%" hide-footer>
-    <div class="row">
-      <div class="col-2">
-        <strong>Unidade Executante: </strong>
-      </div>
-      <div class="col">
-        <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
-          :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
-          clear-btn list-max-height="190" />
-      </div>
-    </div>
-    <div class="row mt-4 mb-4">
-      <div class="col">
-        <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
-      </div>
-      <div class="col">
-        <strong>CNES: </strong> {{ unidadeSelecionada?.COD_UB }}
-      </div>
-      <div class="col">
-        <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
-      </div>
-    </div>
-    <div>
-      <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
-      <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
-        :disabled="!unidadeSelecionada"></textarea>
-    </div>
-    <template v-if="props.item.regulacao">
-      <div class="row" style="margin-top: 20px">
-        <div class="col-4">
-          <strong>Motivo da Recusa / Alteração: </strong>
+  <vue-modality class="AlterarUnidadeExecutante"
+    :class="{ regulacao: props.item.regulacao && (props.item.regulacao.statusRegulacao > 1 && props.item.regulacao.statusRegulacao != 8) }"
+    ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
+
+    <div class="modal-regular-container">
+
+      <div class="row">
+        <div class="col-2">
+          <strong>Unidade Executante: </strong>
         </div>
-        <div class="col-4">
-          <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
-            <option value="0" selected>Selecione</option>
-            <option v-for="item in selects.OpcaoRecusa" :key="item.id" :value="item.id">
-              {{ item.descricao }}
-            </option>
-          </select>
+        <div class="col">
+          <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
+            :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
+            clear-btn list-max-height="190" />
         </div>
       </div>
-      <div class="row" style="margin-top: 20px">
-        <strong>Outros Motivos:</strong>
-        <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
+      <div class="row mt-4 mb-4">
+        <div class="col">
+          <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
+        </div>
+        <div class="col">
+          <strong>CNES: </strong> {{ unidadeSelecionada?.COD_UB }}
+        </div>
+        <div class="col">
+          <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
+        </div>
+      </div>
+      <div>
+        <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
+        <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
           :disabled="!unidadeSelecionada"></textarea>
       </div>
-    </template>
 
-    <div class="row">
+      <template
+        v-if="props.item.regulacao && (props.item.regulacao.statusRegulacao > 1 && props.item.regulacao.statusRegulacao != 8)">
+        <div class="row" style="margin-top: 20px">
+          <div class="col-4">
+            <strong>Motivo da Recusa / Alteração: </strong>
+          </div>
+          <div class="col-4">
+            <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
+              <option value="0" selected>Selecione</option>
+              <option v-for="item in selects.OpcaoRecusa" :key="item.id" :value="item.id">
+                {{ item.descricao }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 20px">
+          <strong>Outros Motivos:</strong>
+          <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
+            :disabled="!unidadeSelecionada"></textarea>
+        </div>
+      </template>
+    </div>
+
+    <div class="row" style="height: 25px !important">
       <div class="col text-end">
         <button class="btn btn-primary float-end" @click="changeUnidadeExecutante">
           Salvar
@@ -530,7 +547,7 @@ const formattedTel = (num) => {
   } else if (num.length === 8) {
     return num.slice(0, 4) + "-" + num.slice(4);
   }
-  return num; // Return as is if it doesn't match expected lengths
+  return num;
 };
 
 const formattedDate = (dateString) => {
@@ -870,12 +887,12 @@ const setCancelar = async () => {
   max-height: 20vh;
 }
 
-.cancelarSolicitacao .vue-modality-dialog {
-  max-height: 30vh;
-}
+/* .cancelarSolicitacao .vue-modality-dialog {
+  max-height: 35vh;
+} */
 
 .AlterarUnidadeExecutante .vue-modality-dialog {
-  max-height: 41vh;
+  max-height: 45vh;
 }
 
 .alterarUnidadeExecFinal .vue-modality-dialog {
@@ -883,14 +900,27 @@ const setCancelar = async () => {
 }
 
 .AlterarUnidadeExecutante.regulacao .vue-modality-dialog {
-  max-height: 61vh;
+  max-height: 65vh;
 }
 
-.AlterarUnidadeExecutante .vue-modality-dialog footer {
-  bottom: 0;
-  position: absolute;
-  padding: 10px 0 10px;
-  right: 4%;
+.AlterarUnidadeExecutante.regular .vue-modality-dialog {
+  height: 41vh;
+  overflow: hidden !important;
+}
+
+.AlterarUnidadeExecutante .vm-body {
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.AlterarUnidadeExecutante.regular .modal-regular-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-bottom: 20px;
 }
 
 .box-sol {
@@ -919,5 +949,9 @@ const setCancelar = async () => {
 .label-clinico {
   color: #000;
   font-weight: 600;
+}
+
+.quebra-linha {
+  white-space: pre-line;
 }
 </style>

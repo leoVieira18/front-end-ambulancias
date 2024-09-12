@@ -14,7 +14,8 @@
     </div>
     <div>
       <label for="telefone" class="form-label">Telefone</label>
-      <input type="text" class="form-control mb-3" v-model="item.telefone" name="telefone" id="telefone" />
+      <input type="text" class="form-control mb-3" v-model="item.telefone" name="telefone" id="telefone" v-maska
+        data-maska="['(##) #####-####', '(##) ####-####']" />
     </div>
     <div>
       <label for="tipo" class="form-label">Cargo</label>
@@ -28,7 +29,7 @@
     <div>
       <label for="conselho" class="form-label">
         <span v-if="item.idOpcaoCargo == 1">CNH</span>
-        <span v-else-if="item.idOpcaoCargo == 4">CRM</span>
+        <span v-else-if="item.idOpcaoCargo == 2">CRM</span>
         <span v-else>COREN</span>
       </label>
       <input type="text" class="form-control mb-3" v-model="item.conselho" name="conselho" id="conselho" />
@@ -46,6 +47,7 @@
 import Titulo from "../../../layout/Titulo.vue";
 const props = defineProps(["item"]);
 import { useBaseStore } from "@/stores/base";
+import { vMaska } from "maska";
 import axios from "@/axios/axios-api";
 
 const baseStore = useBaseStore();

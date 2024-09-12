@@ -139,10 +139,10 @@
                 <td class="text-start label" colspan="2">
                   Definição da Regulação pelo Médico Regulador
                 </td>
-                <td v-if="item.hipoteseDiagnostica" colspan="4">
-                  {{ item.hipoteseDiagnostica }}
+                <td v-if="item.regulacao?.definicaoRegulador" colspan="4">
+                  {{ item.regulacao.definicaoRegulador }}
                 </td>
-                <td v-else>
+                <td v-else colspan="4">
                   -
                 </td>
               </tr>
@@ -150,7 +150,7 @@
                 <td class="text-start label" colspan="2">
                   Hipótese diagnóstica
                 </td>
-                <td colspan="4">
+                <td colspan="4" style="white-space: pre-line;">
                   {{ item.hipoteseDiagnostica }}
                 </td>
               </tr>
@@ -163,7 +163,7 @@
               <tr>
                 <td class="text-start label" colspan="2">Observações</td>
                 <td v-if="item.observações" colspan="4">
-                  {{ item.observações }}
+                  {{ item.observacao }}
                 </td>
                 <td v-else colspan="4">Sem observações</td>
               </tr>

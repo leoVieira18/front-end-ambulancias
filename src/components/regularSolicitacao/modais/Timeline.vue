@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <div v-if="itemTimeline.statusSolicitacao > 1">
+    <div v-if="itemTimeline.regulacao && (itemTimeline.statusSolicitacao > 1 && itemTimeline.statusSolicitacao != 8)">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">
@@ -51,12 +51,24 @@
         </div>
       </div>
     </div>
+    <div v-else-if="itemTimeline.statusSolicitacao == 0">
+      <div class="linha-azul-vertical"></div>
+      <div class="box-timeline">
+        <div class="timeline-title text-center mb-2">
+          Regulação Cancelada
+        </div>
+        <div class="item-timeline">
+          <div>
+            <span><strong> Data e Hora: </strong> </span> {{ formattedDate(itemTimeline.dadosCancelamento.timestamp) }}
+          </div>
+          <div>
+            <span><strong> Médico Regulador: </strong> </span> {{ itemTimeline.dadosCancelamento.profissional }}
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- <code><pre>
-      {{ itemTimeline }}
-    </pre></code> -->
-
-    <div v-if="itemTimeline.statusSolicitacao > 2">
+    <div v-if="itemTimeline.statusSolicitacao > 2 && itemTimeline.statusSolicitacao != 8">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">
@@ -117,7 +129,8 @@
         </div>
       </div>
     </div>
-    <div v-if="itemTimeline.statusSolicitacao > 3">
+
+    <div v-if="itemTimeline.statusSolicitacao > 3 && itemTimeline.statusSolicitacao != 8">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">Saída da Solicitante</div>
@@ -135,7 +148,7 @@
         </div>
       </div>
     </div>
-    <div v-if="itemTimeline.statusSolicitacao > 4">
+    <div v-if="itemTimeline.statusSolicitacao > 4 && itemTimeline.statusSolicitacao != 8">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">Chegada ao Destino</div>
@@ -156,7 +169,7 @@
         </div>
       </div>
     </div>
-    <div v-if="itemTimeline.statusSolicitacao > 5">
+    <div v-if="itemTimeline.statusSolicitacao > 5 && itemTimeline.statusSolicitacao != 8">
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">Saída do Destino</div>

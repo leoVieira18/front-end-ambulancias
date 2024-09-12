@@ -12,7 +12,7 @@
                     <input v-else type="date" id="dtChdSol" class="form-control" :min="hoje" :max="amanha"
                         v-model="dtChdSolConfirmado" onkeydown="return false" disabled>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Hora da Chegada:</label>
                     <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
                         v-model="hrChdSol" :disabled="temposStatus(1) != 'confirmado'">
@@ -37,10 +37,12 @@
                     <label class="form-label">Data da Chegada:</label>
                     <input v-if="temposStatus(2) == 'confirmado'" type="date" id="dtSaidaSol" class="form-control"
                         :min="hoje" :max="amanha" v-model="dtSaidaSol" onkeydown="return false">
-                    <input v-else type="date" id="dtSaidaSol" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtSaidaSolConfirmado" onkeydown="return false" disabled>
+                    <input v-else-if="!dtSaidaSolConfirmado" type="date" id="dtSaidaSol" class="form-control"
+                        v-model="dtSaidaSol" disabled>
+                    <input v-else type="date" id="dtSaidaSol" class="form-control" v-model="dtSaidaSolConfirmado"
+                        disabled>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Hora da Chegada:</label>
                     <input v-if="temposStatus(2) == 'confirmado'" type="time" id="hrSaidaSol" class="form-control"
                         v-model="hrSaidaSol">
@@ -74,10 +76,12 @@
                     <label class="form-label">Data da Saída:</label>
                     <input v-if="temposStatus(3) == 'confirmado'" type="date" id="dtChdExec" class="form-control"
                         :min="hoje" :max="amanha" v-model="dtChdExec" onkeydown="return false">
-                    <input v-else type="date" id="dtChdExec" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtChdExecConfirmado" onkeydown="return false" disabled>
+                    <input v-else-if="!dtChdExecConfirmado" type="date" id="dtSaidaSol" class="form-control"
+                        v-model="dtChdExec" disabled>
+                    <input v-else type="date" id="dtChdExec" class="form-control" v-model="dtChdExecConfirmado"
+                        disabled>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Hora da Saída:</label>
                     <input v-if="temposStatus(3) == 'confirmado'" type="time" id="hrChdExec" class="form-control"
                         v-model="hrChdExec">
@@ -104,10 +108,12 @@
                     <label class="form-label">Data da Saída:</label>
                     <input v-if="temposStatus(4) == 'confirmado'" type="date" id="dtSaidaExec" class="form-control"
                         :min="hoje" :max="amanha" v-model="dtSaidaExec" onkeydown="return false">
-                    <input v-else type="date" id="dtSaidaExec" class="form-control" :min="hoje" :max="amanha"
-                        v-model="dtSaidaExecConfirmado" onkeydown="return false" disabled>
+                    <input v-else-if="!dtSaidaExecConfirmado" type="date" id="dtSaidaSol" class="form-control"
+                        v-model="dtChdExec" disabled>
+                    <input v-else type="date" id="dtSaidaExec" class="form-control" v-model="dtSaidaExecConfirmado"
+                        disabled>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Hora da Saída:</label>
                     <input v-if="temposStatus(4) == 'confirmado'" type="time" id="hrSaidaExec" class="form-control"
                         v-model="hrSaidaExec">
@@ -145,7 +151,7 @@ const hoje = computed(() => {
 
 const agora = computed(() => {
     const now = new Date();
-    return now.toLocaleTimeString();
+    return now.toLocaleTimeString().slice(0, 5);
 })
 
 const dtChdSol = ref("");
@@ -204,7 +210,7 @@ const dtChdSolConfirmado = computed(() => {
 
 const hrChdSolConfirmado = computed(() => {
     if (props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 && props.itemTempos.regulacao.disparo.tempos_disparo[1].statusSolicitacao == '4') {
-        return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1]
+        return props.itemTempos.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1].slice(0, 5)
     }
 })
 

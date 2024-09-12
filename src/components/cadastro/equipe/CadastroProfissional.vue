@@ -13,8 +13,8 @@
     </div>
     <div>
       <label for="telefone" class="form-label">Telefone</label>
-      <input type="text" class="form-control mb-3" v-model="store.profissional.telefone" name="telefone"
-        id="telefone" />
+      <input type="text" class="form-control mb-3" v-model="store.profissional.telefone" name="telefone" id="telefone"
+        v-maska data-maska="['(##) #####-####', '(##) ####-####']" />
     </div>
     <div>
       <label for="tipo" class="form-label">Cargo</label>
@@ -45,8 +45,8 @@
 
 <script setup>
 import { ref, computed } from "vue";
-
 import { useCadastroProfissionalStore } from "@/stores/cadastroProfissional";
+import { vMaska } from "maska";
 
 const store = useCadastroProfissionalStore();
 
