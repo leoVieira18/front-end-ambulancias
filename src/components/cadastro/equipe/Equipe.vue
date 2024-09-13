@@ -1,8 +1,5 @@
 <template>
-  <div
-    :class="{ 'conteudo-maior': aba == 1, 'conteudo-menor': aba == 2 }"
-    class="conteudo-transition"
-  >
+  <div :class="{ 'conteudo-maior': aba == 1, 'conteudo-menor': aba == 2 }" class="conteudo-transition">
     <ul class="abas">
       <li :class="aba == 1 ? 'liativa' : ''" @click="mudaAba(1)">
         <i class="fa fa-hospital-o mr-2"></i>
@@ -14,12 +11,8 @@
       </li>
     </ul>
 
-    <ListarProfissional v-if="aba == 1" @mudaAba="mudaAba" />
-    <CadastroProfissional
-      v-if="aba == 2"
-      @mudaAba="mudaAba"
-      @emitAba="resetAba"
-    />
+    <ListarProfissional v-if="aba == 1" />
+    <CadastroProfissional v-if="aba == 2" @emitAba="resetAba" />
   </div>
 </template>
 
