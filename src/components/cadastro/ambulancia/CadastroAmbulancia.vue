@@ -2,31 +2,74 @@
   <div class="col d-flex flex-column p-4">
     <div class="form-row">
       <label for="frota" class="form-label">Frota: </label>
-      <input type="text" class="form-control mb-3" v-model="store.ambulancia.frota" name="frota" id="frota" />
+      <input
+        type="text"
+        :class="
+          vForm.ambulancia.frota.$error
+            ? 'form-control is-invalid'
+            : 'form-control mb-3'
+        "
+        v-model="store.ambulancia.frota"
+        v-maska
+        data-maska="###"
+        name="frota"
+        id="frota"
+      />
     </div>
     <div>
       <label for="placa" class="form-label">Placa: </label>
-      <input type="text" class="form-control mb-3" v-model="store.ambulancia.placa" name="placa" id="placa" v-maska
-        data-maska="@@@-#*##" v-uppercase />
+      <input
+        type="text"
+        :class="
+          vForm.ambulancia.placa.$error
+            ? 'form-control is-invalid'
+            : 'form-control mb-3'
+        "
+        v-model="store.ambulancia.placa"
+        name="placa"
+        id="placa"
+        v-maska
+        data-maska="@@@-#*##"
+        v-uppercase
+      />
     </div>
+    <span v-if="vForm.ambulancia.placa.$error" class="mb-3 text-danger"
+      ><small>Verificar a placa do veículo</small></span
+    >
     <div>
       <label for="empresa" class="form-label">Empresa: </label>
-      <select class="form-select mb-3" id="empresa" v-model="store.ambulancia.idEmpresaAmbulancia">
+      <select
+        class="form-select mb-3"
+        id="empresa"
+        v-model="store.ambulancia.idEmpresaAmbulancia"
+      >
         <option disabled value="">Selecione</option>
-        <option v-for="(option, index) in selects.EmpresaAmbulancia" :value="option.id" :key="index">
+        <option
+          v-for="(option, index) in selects.EmpresaAmbulancia"
+          :value="option.id"
+          :key="index"
+        >
           {{ option.descricao }}
         </option>
       </select>
     </div>
     <div>
       <label for="tipo" class="form-label">Tipo de Ambulância</label>
-      <select class="form-select mb-3" v-model="store.ambulancia.idTipoAmbulancia">
+      <select
+        class="form-select mb-3"
+        v-model="store.ambulancia.idTipoAmbulancia"
+      >
         <option disabled value="">Selecione</option>
-        <option v-for="(option, index) in selects.TipoAmbulancia" :value="option.id" :key="index">
+        <option
+          v-for="(option, index) in selects.TipoAmbulancia"
+          :value="option.id"
+          :key="index"
+        >
           {{ option.tipo }}
         </option>
       </select>
     </div>
+
     <!-- <div>
             <label for="status" class="form-label">Status ambulância</label>
             <select class="form-select mb-3" id="status" v-model="statusAmbulancia">
@@ -52,6 +95,9 @@ import { useBaseStore } from "@/stores/base";
 import { useCadastroAmbulanciaStore } from "@/stores/CadastroAmbulancia";
 import { vMaska } from "maska";
 
+import useVuelidate from "@vuelidate/core";
+import { required, minLength, requiredIf } from "@vuelidate/validators";
+
 const baseStore = useBaseStore();
 const store = useCadastroAmbulanciaStore();
 const selects = computed(() => baseStore.selects);
@@ -59,19 +105,33 @@ const ambulancia = computed(() => store.ambulancia);
 
 const emit = defineEmits(["emitAba"]);
 
-const enviar = () => {
-  // v.value.$touch();
-  // if (v.value.$invalid) {
-  //     console.log('inválido');
-  //     scrollToLabel();
-  // } else {
-  let dados = {
-    ...store.ambulancia,
-  };
+const form = computed(() => ({
+  ambulancia: ambulancia.value,
+}));
 
-  store.salvar(dados);
-  emit("emitAba", 1);
-  // }
+const rules = {
+  ambulancia: {
+    frota: { required, minLength: minLength(3) },
+    placa: { required, minLength: minLength(8) },
+    idEmpresaAmbulancia: { required },
+    idTipoAmbulancia: { required },
+  },
+};
+const vForm = useVuelidate(rules, form);
+
+const enviar = () => {
+  vForm.value.$touch();
+  if (vForm.value.$invalid) {
+    console.log("inválido");
+  } else {
+    let dados = {
+      ...store.ambulancia,
+    };
+    console.log(dados);
+
+    // store.salvar(dados);
+    emit("emitAba", 1);
+  }
 };
 </script>
 

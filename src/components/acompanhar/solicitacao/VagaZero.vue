@@ -141,7 +141,7 @@
           <img
             class="iconeLiberar"
             @click="openMyModal"
-            src="/img/SistemaAmbulancias-Icones_icone06.svg"
+            src="/img/icone_dados_clinicos_user.svg"
             alt=""
           />
           <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
@@ -161,7 +161,7 @@
             <img
               class="iconeLiberar"
               style="cursor: default"
-              src="/img/SistemaAmbulancias-Icones_icone03.svg"
+              src="/img/icone_cancelar_vermelho.svg"
               alt="Cancelar Solicitação"
             />
           </template>
@@ -169,7 +169,7 @@
             <img
               class="iconeLiberar"
               @click="openModalCancelarTb(item)"
-              src="/img/SistemaAmbulancias-Icones_icone03.svg"
+              src="/img/icone_cancelar_vermelho.svg"
               alt="Cancelar Solicitação"
             />
           </template>

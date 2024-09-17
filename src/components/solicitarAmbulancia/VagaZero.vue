@@ -972,13 +972,11 @@ const form = computed(() => ({
 }));
 
 const hoje = computed(() => {
-  return new Date().toISOString().split("T")[0];
+  return moment().format("YYYY-MM-DD");
 });
 
 const ontem = computed(() => {
-  const ontem = new Date();
-  ontem.setDate(ontem.getDate() - 1);
-  return ontem.toISOString().split("T")[0];
+  return moment().clone().subtract(1, "days").format("YYYY-MM-DD");
 });
 
 const possuiCPF = computed(() => {
@@ -999,7 +997,10 @@ onMounted(() => {
     }
   });
 
-  dataSolicitacao.value = new Date().toISOString().split("T")[0];
+  dataSolicitacao.value = moment().format("YYYY-MM-DD");
+
+  console.log(ontem.value);
+
   let hora =
     new Date().getHours() < 10
       ? `0${new Date().getHours()}`
@@ -1093,12 +1094,26 @@ watch(medicoUnidade, (newVal) => {
 });
 
 const checkHour = () => {
-  const inputTime = moment(horaSolicitacao.value, "HH:mm");
-  const pastTime = inputTime.clone().subtract(10, "minutes");
-  const futureTime = inputTime.clone().add(10, "minutes");
-  const now = moment();
+  const now = new Date();
+  const futureDateTime = new Date(now.getTime() + 10 * 60 * 1000); // 10 minutes in the future from now
+  const inputDateTime = new Date(
+    `${dataSolicitacao.value} ${horaSolicitacao.value}`
+  );
 
-  return now.isBetween(pastTime, futureTime, "minute", "[]");
+  const formatDateTime = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hour = String(date.getHours()).padStart(2, "0");
+    const minute = String(date.getMinutes()).padStart(2, "0");
+    return `${year}-${month}-${day} ${hour}:${minute}`;
+  };
+
+  const formattedFutureDateTime = formatDateTime(futureDateTime);
+  const formattedInputDateTime = formatDateTime(inputDateTime);
+  // const formattedNow = formatDateTime(now);
+
+  return formattedInputDateTime <= formattedFutureDateTime;
 };
 
 const rulesPaciente = {

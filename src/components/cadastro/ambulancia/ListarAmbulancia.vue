@@ -1,5 +1,8 @@
 <template>
-  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+  <div
+    class="my-4 p-2"
+    :class="{ 'table-responsive': true, 'table-hover': true }"
+  >
     <table class="table table-vaga-zero">
       <thead>
         <tr>
@@ -25,10 +28,17 @@
           <td class="text-center" v-if="item.equipe && item.equipe.turno == 1">
             12h
           </td>
-          <td class="text-center" v-if="item.equipe && item.equipe.turno == 2">
+          <td
+            class="text-center"
+            v-else-if="item.equipe && item.equipe.turno == 2"
+          >
             24h
           </td>
-          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
+          <td class="text-center" v-else>-</td>
+          <td
+            class="text-center"
+            v-if="item.equipe && item.equipe.profissional"
+          >
             {{
               (item.equipe &&
                 item.equipe.profissional &&
@@ -40,9 +50,13 @@
           <td class="text-center" v-else>-</td>
           <td>
             <div v-if="item.equipe">
-              <div class="text-center" v-for="profissional in filteredProfissionais(
-                item.equipe.profissional
-              )" :key="profissional.id">
+              <div
+                class="text-center"
+                v-for="profissional in filteredProfissionais(
+                  item.equipe.profissional
+                )"
+                :key="profissional.id"
+              >
                 <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
@@ -54,7 +68,8 @@
           </td>
           <td class="text-center" v-else>-</td>
           <td class="text-center">{{ item.tipo }}</td>
-          <td class="text-center">{{ item.ativo == 0 ? "INDISPONIVEL" : "DISPONIVEL" }}
+          <td class="text-center">
+            {{ item.ativo == 0 ? "INDISPONIVEL" : "DISPONIVEL" }}
           </td>
         </tr>
       </tbody>

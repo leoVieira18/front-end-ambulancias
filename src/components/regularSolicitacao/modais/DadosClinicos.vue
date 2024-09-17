@@ -7,23 +7,37 @@
   <div class="row">
     <div class="col-sm-1 p-0">
       <div style="cursor: pointer">
-        <img src="/img/SistemaAmbulancias-Icones_icone06.svg" alt="" @click="item.iconeSelect = 1" />
+        <img
+          src="/img/icone_dados_clinicos_user.svg"
+          alt=""
+          @click="item.iconeSelect = 1"
+        />
         <div v-if="item.iconeSelect == 1" class="linha-azul-1"></div>
       </div>
       <div v-if="props.item.regulacao?.disparo" style="cursor: pointer">
-        <img src="/img/SistemaAmbulancias-Icones_icone08.svg" alt="" @click="item.iconeSelect = 2" />
+        <img
+          src="/img/SistemaAmbulancias-Icones_icone08.svg"
+          alt=""
+          @click="item.iconeSelect = 2"
+        />
         <div v-if="item.iconeSelect == 2" class="linha-azul-2"></div>
       </div>
       <div v-else><img src="/img/icone_ambulancia_cinza.svg" alt="" /></div>
       <div style="cursor: pointer">
-        <img src="/img/icone_timeline.svg" alt="" @click="item.iconeSelect = 3" />
+        <img
+          src="/img/icone_timeline.svg"
+          alt=""
+          @click="item.iconeSelect = 3"
+        />
         <div v-if="item.iconeSelect == 3" class="linha-azul-3"></div>
       </div>
     </div>
 
     <template v-if="item.iconeSelect == 1">
       <div class="col-sm-11">
-        <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <table
+          class="table-dados-clinicos table table-vaga-zero text-start mt-2"
+        >
           <template v-for="(item, index) in props" :key="index">
             <tr>
               <td class="text-start label">Nº da Solicitação</td>
@@ -142,15 +156,13 @@
                 <td v-if="item.regulacao?.definicaoRegulador" colspan="4">
                   {{ item.regulacao.definicaoRegulador }}
                 </td>
-                <td v-else colspan="4">
-                  -
-                </td>
+                <td v-else colspan="4">-</td>
               </tr>
               <tr>
                 <td class="text-start label" colspan="2">
                   Hipótese diagnóstica
                 </td>
-                <td colspan="4" style="white-space: pre-line;">
+                <td colspan="4" style="white-space: pre-line">
                   {{ item.hipoteseDiagnostica }}
                 </td>
               </tr>
@@ -177,7 +189,9 @@
       <!-- {{ item }} -->
 
       <div class="col-sm-11">
-        <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <table
+          class="table-dados-clinicos table table-vaga-zero text-start mt-2"
+        >
           <!-- <template v-for="(item, index) in props.item.regulacao.disparo" :key="index" -->
           <template v-for="(item, index) in props" :key="index">
             <pre>
