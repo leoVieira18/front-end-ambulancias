@@ -92,7 +92,6 @@
 
       <hr />
 
-
       <template v-if="props.item.statusSolicitacao == 2">
         <div class="row mb-3">
           <div class="col-md-3">
@@ -212,10 +211,10 @@
         <h5 class="mb-4"><strong>Dados da Liberação</strong></h5>
         <div class="row mb-3">
           <div class="col-md-3">
-            <strong>Data da Liberação:</strong> {{ formatDateSol }}
+            <strong>Data da Liberação:</strong> {{ formatDateLib }}
           </div>
           <div class="col-md-3">
-            <strong>Hora da Liberação:</strong> {{ formatTimeSol }}
+            <strong>Hora da Liberação:</strong> {{ formatTimeLib }}
           </div>
         </div>
         <div class="row mb-3">
@@ -327,35 +326,61 @@ const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
 const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
-const dataLiberacao = ref(new Date())
-const horaLiberacao = ref(new Date())
+const dataLiberacao = ref("")
+const horaLiberacao = ref("")
 
 const dhLiberacao = ref(null)
-
+const dateIsInvalid = ref(false);
+const timeIsInvalid = ref(false);
 
 const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTimeSol = computed(() => {
-  const time = new Date(props.item.dhLiberacao);
+  const time = new Date(props.item.dhSolicitacao);
   return time.toLocaleTimeString().slice(0, 5)
 });
 
 const formatDateSol = computed(() => {
-  const date = new Date(props.item.dhLiberacao);
+  const date = new Date(props.item.dhSolicitacao);
   return date.toLocaleDateString();
 });
 
+const formatTimeLib = computed(() => {
+  const time = props.item.regulacao.disparo?.tempos_disparo[0].dataHora
+  return time.split(" ")[1]
+});
+
+const formatDateLib = computed(() => {
+  const date = props.item.regulacao.disparo?.tempos_disparo[0].dataHora
+  return date.substr(0, 10).split('-').reverse().join('/')
+});
+
 const form = {
+  dataLiberacao,
+  horaLiberacao
+};
+
+const form2 = {
   frotaAmbulancia,
   tempoEstimado
 };
 
 const rules = {
   frotaAmbulancia: { required },
-  tempoEstimado: { required }
+  tempoEstimado: { required },
+  dataLiberacao: { required },
+  horaLiberacao: { required }
+}
+
+const rules2 = {
+  frotaAmbulancia: { required },
+  tempoEstimado: { required },
+  dataLiberacao: { required },
+  horaLiberacao: { required }
 }
 
 const vForm = useVuelidate(rules, form);
+const vForm2 = useVuelidate(rules2, form2);
 
 onMounted(() => {
   disparoStore.getFrota(props.item.tipo_ambulancia.id);
@@ -363,7 +388,6 @@ onMounted(() => {
     return item == props.item.statusSolicitacao;
   });
   if (permitido) {
-    console.log(props.item);
     disparoStore.equipe = { equipe: props.item.regulacao.disparo?.equipe };
     frotaAmbulancia.value = disparoStore.equipe.equipe?.ambulancia.id;
     disparoStore.equipe.empresa = disparoStore.equipe.equipe?.ambulancia.empresa;
@@ -377,28 +401,42 @@ const buscaEquipe = async () => {
 };
 
 const setDisparo = async () => {
-  vForm.value.$touch();
-  if (vForm.value.$invalid) {
+  vForm2.value.$touch();
+  if (vForm2.value.$invalid) {
     return;
   } else {
     baseStore.loading = true;
     baseStore.error = null;
-    // let dhLiberacao;
-    // dhLiberacao = `${dataLiberacao} ${horaLiberacao}`
+
 
     const config = {
       headers: {
         Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
       },
     };
+
+    if (dataLiberacao.value != "" && horaLiberacao.value != "") {
+      dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
+    } else {
+      let data = new Date();
+      let formattedDate = data.toLocaleDateString('en-CA');
+      let formattedTime = data.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+      dhLiberacao.value = `${formattedDate} ${formattedTime}`;
+
+    }
+
     const dados = {
       idRegulacao: props.item.regulacao.id,
       idEquipe: disparoStore.equipe.equipe.id,
       tempoEstimado: tempoEstimado.value,
-      dhLiberacao: dhLiberacao.value,
+      dhLiberacao: dhLiberacao.value
     };
-    // console.log(dados);
-    // baseStore.loading = false;
+
+    console.log(dados);
+    baseStore.loading = false;
+
+
     try {
       const resp = await axios.post("disparo/setDisparo", dados, config);
 
@@ -506,13 +544,43 @@ const closeModalDisparar = () => {
 }
 
 const closeModalAltDhLiberacao = () => {
+  vForm.value.$touch(); // Trigger Vuelidate to validate fields
+  if (vForm.value.$invalid) {
+    dateIsInvalid.value = true;
+    timeIsInvalid.value = true;
+    return;
+  }
+
+  // Convert dhRegulacao to moment object
+  const regulacaoDateTime = moment(props.item.regulacao?.dhRegulacao, 'YYYY-MM-DD HH:mm:ss');
+
+  // Create the selected input date and time moment object
+  const inputDateTime = moment(`${dataLiberacao.value} ${horaLiberacao.value}`, 'YYYY-MM-DD HH:mm');
+
+  // Check if inputDateTime is before dhRegulacao
+  if (inputDateTime.isBefore(regulacaoDateTime)) {
+    alert('The selected date and time cannot be before the dhRegulacao value!');
+    return;
+  }
+
+  // Proceed with form submission or any other logic
   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
-  alterarDataHora.value.hide()
+  console.log('The selected date and time is valid (after dhRegulacao)!');
+  console.log(dhLiberacao.value);
+  alterarDataHora.value.hide(); // Close modal if valid
 };
+
+
+// const closeModalAltDhLiberacao = () => {
+//   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
+//   alterarDataHora.value.hide()
+// };
 
 const openModalAlterarDataHora = () => {
   dataLiberacao.value = moment().format("YYYY-MM-DD")
   horaLiberacao.value = moment().format("HH:mm")
+  dateIsInvalid.value = false;
+  timeIsInvalid.value = false;
   alterarDataHora.value.open();
 };
 

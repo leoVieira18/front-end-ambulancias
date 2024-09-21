@@ -4,9 +4,6 @@
   </div>
 
   <div class="modal-regular-container">
-
-
-
     <div class="row">
       <div class="col-sm-12 text-center mb-3">
         <h5>
@@ -179,14 +176,24 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="item in regulacaoStore.historicoRecusa" :key="item.id">
+        <tr v-for="(item, i) in regulacaoStore.historicoRecusa" :key="i.id">
           <td>{{ item.unidadeAlterada }}</td>
           <td>{{ item.medicoRegulador }}</td>
           <td>{{ formattedDate(item.dhAlteracao) }}</td>
-          <!-- Acredito que esta regra esta errada, verificar com Thiago / Léo -->
-          <td v-if="item.definicaoRegulador">{{ item.definicaoRegulador }}</td>
+          <td v-if="item.definicaoRegulador">
+
+            <button v-if="item.definicaoRegulador" type="button" class="btn btn-lg" data-bs-toggle="popover"
+              data-bs-trigger="focus" data-bs-html="true" :data-bs-content="item.definicaoRegulador"><span><small>
+                  {{
+                    item.definicaoRegulador.substring(0, 11) }}...
+                </small>
+              </span>
+            </button>
+          </td>
           <td v-else>-</td>
+
         </tr>
+
       </tbody>
     </table>
 
@@ -204,24 +211,24 @@
         </button>
       </div>
     </div>
-    <!-- <pre>
-  {{ props.item }}
-</pre> -->
-
 
     <div class="alert alert-warning mt-4">
       <div class="text-center mb-2">
-        <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação </strong></span>
+        <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação
+          </strong></span>
         <span v-else><strong> Não há definição da regulação </strong></span>
       </div>
 
-      <div>
-        <span v-if="props.item.regulacao?.definicaoRegulador">
-          <strong>{{ props.item.regulacao.medicoRegulador }} -
-            {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong><br />{{
-              props.item.regulacao.definicaoRegulador
-            }}
-        </span>
+      <div v-if="props.item.regulacao?.definicaoRegulador">
+        <div class="mb-2">
+          <span>
+            <strong>{{ props.item.regulacao.medicoRegulador }} -
+              {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong>
+          </span>
+        </div>
+        <div>
+          {{ props.item.regulacao.definicaoRegulador }}
+        </div>
       </div>
     </div>
 
@@ -245,7 +252,7 @@
       <div class="col-md-4">
         <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
           <option value="0" disabled>Selecione</option>
-          <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
+          <option v-for="item in tipoUrgenciaFiltrado" :key="item.id" :value="item.id">
             {{ item.descricao }}
           </option>
         </select>
@@ -359,6 +366,7 @@
           </div>
         </div>
 
+
         <!-- <div class="col-md-6">
         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
           <span><strong>Alterar DATA e HORA da regulação:</strong></span>
@@ -372,6 +380,7 @@
 
 
 
+
   <div class="row">
     <div class="col-4">
       <button class="btn btn-warning" @click="setEmRegulacao" style="color: #fff !important">
@@ -379,7 +388,8 @@
       </button>
     </div>
     <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
-      <button class="btn btn-danger me-md-1" @click="openModalCancelar">
+      <button v-if="props.item.status_sol.cod != 0 && props.item.status_sol.cod != 7" class="btn btn-danger me-md-1"
+        @click="openModalCancelar">
         Cancelar Solicitação
       </button>
       <button class="btn btn-primary" @click="autorizarLiberacao" :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada
@@ -392,7 +402,7 @@
   <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="48%"
     ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
-      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+      <div v-for="option in tipoAmbulanciaFiltrado" :key="option.id" class="form-check form-check-inline">
         <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
           v-model="tipoAmbulanciaSelecionada" />
         <label class="form-check-label">{{ option.tipo }}</label>
@@ -410,7 +420,7 @@
     </div>
   </vue-modality>
 
-  <vue-modality class="AlterarUnidadeExecutanteFinal"
+  <vue-modality class="alterarUnidadeExecutanteFinal"
     :class="{ regulacao: props.item.regulacao && (props.item.regulacao.statusRegulacao > 1 && props.item.regulacao.statusRegulacao != 8) }"
     ref="alterarUnidadeExecFinal" title="Dados Unidade Executante" centered width="40%" hide-cancel ok-title="Salvar"
     @ok="closeModalDestinoFinal" @unidadeExecFinal="unidadeSelecionadaFinal">
@@ -438,9 +448,9 @@
     </div>
   </vue-modality>
 
-  <vue-modality class="AlterarUnidadeExecutante"
+  <vue-modality class="alterarUnidadeExecutante"
     :class="{ regulacao: props.item.regulacao && (props.item.regulacao.statusRegulacao > 1 && props.item.regulacao.statusRegulacao != 8) }"
-    ref="AlterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
+    ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
 
     <div class="modal-regular-container">
 
@@ -510,6 +520,7 @@ import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
+import popover from "../../../assets/css/js/popover";
 
 const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
@@ -519,7 +530,7 @@ const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
 const justDefRegulador = ref(null);
 const justDefReguladorFinal = ref(null);
-const AlterarUnidadeExec = ref(null);
+const alterarUnidadeExec = ref(null);
 const alterarUnidadeExecFinal = ref(null);
 const idMotivo = ref(null);
 const outrosMotivosRecusa = ref(null);
@@ -534,11 +545,14 @@ const store = computed(() => regulacaoStore.regulacao);
 const temDestinoFinal = ref(false);
 const emit = defineEmits(["close", "unidadeExecFinal"]);
 
-onMounted(() => {
-  baseStore.getOpcao("OpcaoRecusa");
-  regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id);
-  baseStore.getOpcao("UnidadesExecutantes");
-  regulacaoStore.getHistoricoAlteracao(props.item.id);
+onMounted(async () => {
+  await Promise.all([
+    baseStore.getOpcao("OpcaoRecusa"),
+    regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id),
+    baseStore.getOpcao("UnidadesExecutantes"),
+    regulacaoStore.getHistoricoAlteracao(props.item.id),
+  ]);
+  popover();
 });
 
 const formattedTel = (num) => {
@@ -582,7 +596,9 @@ const openModalCancelar = () => {
 };
 
 const openModalAterarExec = () => {
-  AlterarUnidadeExec.value.open();
+  unidadeSelecionada.value = "";
+  justDefRegulador.value = "";
+  alterarUnidadeExec.value.open();
 };
 const openModalAterarExecFinal = () => {
   alterarUnidadeExecFinal.value.open();
@@ -665,13 +681,14 @@ const changeAmbulanceType = async () => {
   tipoAmbulancia.value.hide();
 };
 
+//REVER NESCESSIDADE
 const clearUnidadeSelecionada = () => {
   if (!unidadeSelecionada) unidadeSelecionada.value = "";
   idMotivo.value = "";
   outrosMotivosRecusa.value = "";
 };
 
-// melhorar isso
+// popover só funciona quando fecha a modal principal
 const changeUnidadeExecutante = async () => {
   baseStore.loading = true;
   baseStore.error = null;
@@ -707,7 +724,7 @@ const changeUnidadeExecutante = async () => {
           msg: `Solicitação registrada com sucesso!`,
         };
         regulacaoStore.getHistoricoAlteracao(props.item.id);
-        AlterarUnidadeExec.value.hide();
+        alterarUnidadeExec.value.hide();
       } else {
         baseStore.error = { status: false, msg: resp.data.content };
       }
@@ -738,6 +755,38 @@ const closeModalDestinoFinal = () => {
   emit("unidadeExecFinal");
   alterarUnidadeExecFinal.value.hide();
 };
+
+const tipoAmbulanciaFiltrado = computed(() => {
+  let lista = selects.value.TipoAmbulancia;
+
+  if (props.item.paciente?.sexo == "1") {
+    if (props.item.paciente?.idade >= 15) {
+      lista = lista.slice(0, 2);
+    } else if (props.item.paciente?.idade < 15) {
+      lista = lista.slice(0, 3);
+    }
+  } else if (props.item.paciente?.sexo == "2") {
+    if (props.item.paciente?.idade >= 15) {
+      lista = lista.filter((item, index) => [0, 1, 3].includes(index));
+    } else if (props.item.paciente?.idade < 15 && props.item.paciente?.idade >= 12) {
+      lista = lista.filter((item, index) => [0, 1, 2, 3].includes(index));
+    } else if (props.item.paciente?.idade < 12) {
+      lista = lista.filter((item, index) => [0, 1, 2].includes(index));
+    }
+  }
+
+  return lista;
+});
+
+const tipoUrgenciaFiltrado = computed(() => {
+  return selects.value.TipoUrgencia.filter((item) => {
+    if (item.descricao === "Pediátrica") {
+      return props.item.paciente?.idade <= item.idadeMin;
+    } else {
+      return props.item.paciente?.idade >= item.idadeMin;
+    }
+  }).sort((a, b) => a.descricao.localeCompare(b.descricao));
+});
 
 const changeTipoUrgencia = async (payload) => {
   baseStore.loading = true;
@@ -891,7 +940,7 @@ const setCancelar = async () => {
   max-height: 35vh;
 } */
 
-.AlterarUnidadeExecutante .vue-modality-dialog {
+.alterarUnidadeExecutante .vue-modality-dialog {
   max-height: 45vh;
 }
 
@@ -899,16 +948,16 @@ const setCancelar = async () => {
   max-height: 38vh;
 }
 
-.AlterarUnidadeExecutante.regulacao .vue-modality-dialog {
+.alterarUnidadeExecutante.regulacao .vue-modality-dialog {
   max-height: 65vh;
 }
 
-.AlterarUnidadeExecutante.regular .vue-modality-dialog {
+.alterarUnidadeExecutante.regular .vue-modality-dialog {
   height: 41vh;
   overflow: hidden !important;
 }
 
-.AlterarUnidadeExecutante .vm-body {
+.alterarUnidadeExecutante .vm-body {
   overflow: hidden;
   padding: 20px;
   display: flex;
@@ -916,7 +965,7 @@ const setCancelar = async () => {
   max-height: 100%;
 }
 
-.AlterarUnidadeExecutante.regular .modal-regular-container {
+.alterarUnidadeExecutante.regular .modal-regular-container {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
@@ -953,5 +1002,9 @@ const setCancelar = async () => {
 
 .quebra-linha {
   white-space: pre-line;
+}
+
+.popover {
+  --bs-popover-zindex: 10000;
 }
 </style>
