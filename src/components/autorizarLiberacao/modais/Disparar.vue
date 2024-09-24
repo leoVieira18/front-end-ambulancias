@@ -95,7 +95,8 @@
       <template v-if="props.item.statusSolicitacao == 2">
         <div class="row mb-3">
           <div class="col-md-3">
-            <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
+            <strong>Tipo de Ambulância: </strong
+            >{{ props.item.tipo_ambulancia.tipo }}
           </div>
           <div class="col-md-3">
             <button class="btn btn-primary me-md-1" @click="openModal">
@@ -110,14 +111,25 @@
           </div>
           <div class="col-md-3">
             <!-- getListaAmbulancia/Equipe -->
-            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe" :class="vForm.frotaAmbulancia.$error
-              ? 'form-select is-invalid'
-              : 'form-select'
-              ">
+            <select
+              class="form-select"
+              id="slcFrota"
+              v-model="frotaAmbulancia"
+              @change="buscaEquipe"
+              :class="
+                vForm.frotaAmbulancia.$error
+                  ? 'form-select is-invalid'
+                  : 'form-select'
+              "
+            >
               <option value="0" disabled selected>
                 Selecione o número da Frota
               </option>
-              <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
+              <option
+                v-for="item in disparoStore.selects['frota']"
+                :key="item.id"
+                :value="item.id"
+              >
                 {{ item.frota }}
               </option>
             </select>
@@ -129,7 +141,13 @@
 
         <!-- v-if com table equipe ? -->
 
-        <div class="row" v-if="disparoStore.equipe.length > 0 || disparoStore.equipe.equipe?.profissional.length > 0">
+        <div
+          class="row"
+          v-if="
+            disparoStore.equipe.length > 0 ||
+            disparoStore.equipe.equipe?.profissional.length > 0
+          "
+        >
           <div class="col">
             <table class="table table-vaga-zero">
               <thead>
@@ -165,9 +183,19 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(item, index) in disparoStore.equipe.equipe?.profissional" :key="index">
-                  <td><strong>{{ item.cargo }}</strong></td>
-                  <td>{{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small></td>
+                <tr
+                  v-for="(item, index) in disparoStore.equipe.equipe
+                    ?.profissional"
+                  :key="index"
+                >
+                  <td>
+                    <strong>{{ item.cargo }}</strong>
+                  </td>
+                  <td>
+                    {{ item.nome }}<br /><small
+                      >Telefone: {{ item.telefone }}</small
+                    >
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -181,17 +209,25 @@
           </div>
         </div>
 
-
         <div class="row mb-3">
           <div class="col-md-5">
-            <strong>Tempo estimado para a chegada à unidade solicitante: </strong>
+            <strong
+              >Tempo estimado para a chegada à unidade solicitante:
+            </strong>
           </div>
           <div class="col-2">
             <div class="input-tempo-estimado input-group">
-              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" :class="vForm.tempoEstimado.$error
-                ? 'form-control is-invalid'
-                : 'form-control'
-                " />
+              <input
+                type="text"
+                class="form-control"
+                id="etaSolicitante"
+                v-model="tempoEstimado"
+                :class="
+                  vForm.tempoEstimado.$error
+                    ? 'form-control is-invalid'
+                    : 'form-control'
+                "
+              />
               <div class="input-group-append">
                 <span class="input-group-text" id="minEtaSolicitante">min</span>
               </div>
@@ -218,18 +254,19 @@
           </div>
         </div>
         <div class="row mb-3">
-          <div class="col-md-3"><span>
+          <div class="col-md-3">
+            <span>
               <strong>Ambulância: </strong>
             </span>
             {{ props.item.regulacao.disparo.equipe.ambulancia.tipo }}
           </div>
-          <div class="col-md-4"><span>
+          <div class="col-md-4">
+            <span>
               <strong>Motorista: </strong>
             </span>
             <span v-if="props.item.regulacao.disparo.equipe.profissional">
               {{ props.item.regulacao.disparo.equipe.profissional[0].nome }}
             </span>
-
           </div>
           <div class="col-md-3">
             <strong>Telefone Motorista: </strong>
@@ -240,18 +277,19 @@
         </div>
 
         <Tempos :itemTempos="item" />
-
       </template>
 
       <hr />
-
-
 
       <div class="d-flex justify-content-between">
         <button class="btn btn-danger" @click="openModalCancelar">
           Cancelar Solicitação
         </button>
-        <button v-if="props.item.statusSolicitacao == 2" class="btn btn-primary" @click="setDisparo">
+        <button
+          v-if="props.item.statusSolicitacao == 2"
+          class="btn btn-primary"
+          @click="setDisparo"
+        >
           Autorizar Liberação
         </button>
         <button v-else class="btn btn-primary" @click="closeModalDisparar">
@@ -259,48 +297,96 @@
         </button>
       </div>
     </div>
-
   </div>
-  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
-    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+  <vue-modality
+    class="tpAmb"
+    ref="tipoAmbulancia"
+    title="Novo tipo de Ambulância"
+    centered
+    width="28%"
+    ok-title="Salvar"
+    hide-cancel
+    @ok="changeAmbulanceType"
+  >
     <div class="text-center">
-      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
-          v-model="tipoAmbulanciaSelecionada" />
+      <div
+        v-for="option in selects.TipoAmbulancia"
+        :key="option.id"
+        class="form-check form-check-inline"
+      >
+        <input
+          class="form-check-input"
+          type="radio"
+          name="tpAmbulaNew"
+          :value="option"
+          v-model="tipoAmbulanciaSelecionada"
+        />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
   </vue-modality>
 
-  <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%" ok-title="Salvar"
-    hide-cancel @ok="closeModalAltDhLiberacao()">
+  <vue-modality
+    ref="alterarDataHora"
+    title="Alterar Data e Hora de liberação?"
+    centered
+    width="28%"
+    ok-title="Salvar"
+    hide-cancel
+    @ok="closeModalAltDhLiberacao()"
+  >
     <div class="row">
       <div class="col-auto">
         <strong>Data:</strong>
       </div>
       <div class="col-4">
-        <input type="date" class="form-control" v-model="dataLiberacao" />
+        <input
+          type="date"
+          class="form-control"
+          :class="{ 'is-invalid': timeIsInvalid }"
+          v-model="dataLiberacao"
+        />
       </div>
       <div class="col-auto">
         <strong>Hora:</strong>
       </div>
       <div class="col-3">
-        <input type="time" class="form-control" v-model="horaLiberacao" />
+        <input
+          type="time"
+          class="form-control"
+          :class="{ 'is-invalid': timeIsInvalid }"
+          v-model="horaLiberacao"
+        />
+      </div>
+      <div v-if="timeIsInvalid" class="text-center text-danger mt-3">
+        Data/Hora não pode ser anterior há regulação
       </div>
     </div>
     <div class="text-center"></div>
   </vue-modality>
 
-  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-    width="38%" ok-title="Confirmar" @ok="setCancelar">
+  <vue-modality
+    class="cancelarSolicitacao"
+    ref="cancelarSol"
+    title="Cancelar Solicitação"
+    hide-cancel
+    centered
+    width="38%"
+    ok-title="Confirmar"
+    @ok="setCancelar"
+  >
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
+      <textarea
+        name="motivo"
+        class="form-control"
+        v-model="motivoCancelamento"
+        rows="5"
+      ></textarea>
     </div>
   </vue-modality>
-
 </template>
 
 <script setup>
@@ -310,7 +396,7 @@ import { useDisparoStore } from "@/stores/disparo";
 import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
-import Tempos from "@/components/autorizarLiberacao/Tempos.vue"
+import Tempos from "@/components/autorizarLiberacao/Tempos.vue";
 import { useVuelidate } from "@vuelidate/core";
 import { required } from "@vuelidate/validators";
 const baseStore = useBaseStore();
@@ -326,10 +412,10 @@ const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
 const frotaAmbulancia = ref(null);
 const tempoEstimado = ref(null);
-const dataLiberacao = ref("")
-const horaLiberacao = ref("")
+const dataLiberacao = ref("");
+const horaLiberacao = ref("");
 
-const dhLiberacao = ref(null)
+const dhLiberacao = ref(null);
 const dateIsInvalid = ref(false);
 const timeIsInvalid = ref(false);
 
@@ -337,7 +423,7 @@ const tipoAmbulanciaSelecionada = ref(props.item.tipo_ambulancia);
 
 const formatTimeSol = computed(() => {
   const time = new Date(props.item.dhSolicitacao);
-  return time.toLocaleTimeString().slice(0, 5)
+  return time.toLocaleTimeString().slice(0, 5);
 });
 
 const formatDateSol = computed(() => {
@@ -346,38 +432,34 @@ const formatDateSol = computed(() => {
 });
 
 const formatTimeLib = computed(() => {
-  const time = props.item.regulacao.disparo?.tempos_disparo[0].dataHora
-  return time.split(" ")[1]
+  const time = props.item.regulacao.disparo?.tempos_disparo[0].dataHora;
+  return time.split(" ")[1];
 });
 
 const formatDateLib = computed(() => {
-  const date = props.item.regulacao.disparo?.tempos_disparo[0].dataHora
-  return date.substr(0, 10).split('-').reverse().join('/')
+  const date = props.item.regulacao.disparo?.tempos_disparo[0].dataHora;
+  return date.substr(0, 10).split("-").reverse().join("/");
 });
 
-const form = {
+const form2 = {
   dataLiberacao,
-  horaLiberacao
+  horaLiberacao,
 };
 
-const form2 = {
+const form = {
   frotaAmbulancia,
-  tempoEstimado
+  tempoEstimado,
 };
 
 const rules = {
   frotaAmbulancia: { required },
   tempoEstimado: { required },
-  dataLiberacao: { required },
-  horaLiberacao: { required }
-}
+};
 
 const rules2 = {
-  frotaAmbulancia: { required },
-  tempoEstimado: { required },
   dataLiberacao: { required },
-  horaLiberacao: { required }
-}
+  horaLiberacao: { required },
+};
 
 const vForm = useVuelidate(rules, form);
 const vForm2 = useVuelidate(rules2, form2);
@@ -390,7 +472,8 @@ onMounted(() => {
   if (permitido) {
     disparoStore.equipe = { equipe: props.item.regulacao.disparo?.equipe };
     frotaAmbulancia.value = disparoStore.equipe.equipe?.ambulancia.id;
-    disparoStore.equipe.empresa = disparoStore.equipe.equipe?.ambulancia.empresa;
+    disparoStore.equipe.empresa =
+      disparoStore.equipe.equipe?.ambulancia.empresa;
   } else {
     frotaAmbulancia.value = 0;
   }
@@ -401,13 +484,12 @@ const buscaEquipe = async () => {
 };
 
 const setDisparo = async () => {
-  vForm2.value.$touch();
-  if (vForm2.value.$invalid) {
+  vForm.value.$touch();
+  if (vForm.value.$invalid) {
     return;
   } else {
     baseStore.loading = true;
     baseStore.error = null;
-
 
     const config = {
       headers: {
@@ -416,26 +498,27 @@ const setDisparo = async () => {
     };
 
     if (dataLiberacao.value != "" && horaLiberacao.value != "") {
-      dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
+      dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`;
     } else {
       let data = new Date();
-      let formattedDate = data.toLocaleDateString('en-CA');
-      let formattedTime = data.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      let formattedDate = data.toLocaleDateString("en-CA");
+      let formattedTime = data.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
 
       dhLiberacao.value = `${formattedDate} ${formattedTime}`;
-
     }
 
     const dados = {
       idRegulacao: props.item.regulacao.id,
       idEquipe: disparoStore.equipe.equipe.id,
       tempoEstimado: tempoEstimado.value,
-      dhLiberacao: dhLiberacao.value
+      dhLiberacao: dhLiberacao.value,
     };
 
     console.log(dados);
     baseStore.loading = false;
-
 
     try {
       const resp = await axios.post("disparo/setDisparo", dados, config);
@@ -540,36 +623,38 @@ const openModal = () => {
 };
 
 const closeModalDisparar = () => {
-  emit('close');
-}
+  emit("close");
+};
 
 const closeModalAltDhLiberacao = () => {
-  vForm.value.$touch(); // Trigger Vuelidate to validate fields
-  if (vForm.value.$invalid) {
+  vForm2.value.$touch();
+  if (vForm2.value.$invalid) {
     dateIsInvalid.value = true;
     timeIsInvalid.value = true;
     return;
   }
 
-  // Convert dhRegulacao to moment object
-  const regulacaoDateTime = moment(props.item.regulacao?.dhRegulacao, 'YYYY-MM-DD HH:mm:ss');
+  const regulacaoDateTime = moment(
+    props.item.regulacao?.dhRegulacao,
+    "YYYY-MM-DD HH:mm:ss"
+  );
 
-  // Create the selected input date and time moment object
-  const inputDateTime = moment(`${dataLiberacao.value} ${horaLiberacao.value}`, 'YYYY-MM-DD HH:mm');
+  const inputDateTime = moment(
+    `${dataLiberacao.value} ${horaLiberacao.value}`,
+    "YYYY-MM-DD HH:mm"
+  );
 
-  // Check if inputDateTime is before dhRegulacao
   if (inputDateTime.isBefore(regulacaoDateTime)) {
-    alert('The selected date and time cannot be before the dhRegulacao value!');
+    dateIsInvalid.value = true;
+    timeIsInvalid.value = true;
     return;
   }
 
-  // Proceed with form submission or any other logic
-  dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
-  console.log('The selected date and time is valid (after dhRegulacao)!');
-  console.log(dhLiberacao.value);
+  dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`;
+  dateIsInvalid.value = false;
+  timeIsInvalid.value = false;
   alterarDataHora.value.hide(); // Close modal if valid
 };
-
 
 // const closeModalAltDhLiberacao = () => {
 //   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
@@ -577,8 +662,8 @@ const closeModalAltDhLiberacao = () => {
 // };
 
 const openModalAlterarDataHora = () => {
-  dataLiberacao.value = moment().format("YYYY-MM-DD")
-  horaLiberacao.value = moment().format("HH:mm")
+  dataLiberacao.value = moment().format("YYYY-MM-DD");
+  horaLiberacao.value = moment().format("HH:mm");
   dateIsInvalid.value = false;
   timeIsInvalid.value = false;
   alterarDataHora.value.open();
