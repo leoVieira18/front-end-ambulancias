@@ -441,7 +441,7 @@ const formatDateLib = computed(() => {
   return date.substr(0, 10).split("-").reverse().join("/");
 });
 
-const form2 = {
+const formDataHora = {
   dataLiberacao,
   horaLiberacao,
 };
@@ -456,13 +456,13 @@ const rules = {
   tempoEstimado: { required },
 };
 
-const rules2 = {
+const rulesDataHora = {
   dataLiberacao: { required },
   horaLiberacao: { required },
 };
 
 const vForm = useVuelidate(rules, form);
-const vForm2 = useVuelidate(rules2, form2);
+const vFormDataHora = useVuelidate(rulesDataHora, formDataHora);
 
 onMounted(() => {
   disparoStore.getFrota(props.item.tipo_ambulancia.id);
@@ -516,9 +516,6 @@ const setDisparo = async () => {
       tempoEstimado: tempoEstimado.value,
       dhLiberacao: dhLiberacao.value,
     };
-
-    console.log(dados);
-    baseStore.loading = false;
 
     try {
       const resp = await axios.post("disparo/setDisparo", dados, config);
@@ -627,8 +624,8 @@ const closeModalDisparar = () => {
 };
 
 const closeModalAltDhLiberacao = () => {
-  vForm2.value.$touch();
-  if (vForm2.value.$invalid) {
+  vFormDataHora.value.$touch();
+  if (vFormDataHora.value.$invalid) {
     dateIsInvalid.value = true;
     timeIsInvalid.value = true;
     return;
