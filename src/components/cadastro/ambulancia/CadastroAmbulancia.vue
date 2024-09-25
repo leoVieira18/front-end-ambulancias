@@ -2,69 +2,40 @@
   <div class="col d-flex flex-column p-4">
     <div class="form-row">
       <label for="frota" class="form-label">Frota: </label>
-      <input
-        type="text"
-        :class="
-          vForm.ambulancia.frota.$error
-            ? 'form-control is-invalid'
-            : 'form-control mb-3'
-        "
-        v-model="store.ambulancia.frota"
-        v-maska
-        data-maska="###"
-        name="frota"
-        id="frota"
-      />
+      <input type="text" :class="vForm.ambulancia.frota.$error
+        ? 'form-control is-invalid'
+        : 'form-control mb-3'
+        " v-model="store.ambulancia.frota" v-maska data-maska="###" name="frota" id="frota" />
     </div>
     <div>
       <label for="placa" class="form-label">Placa: </label>
-      <input
-        type="text"
-        :class="
-          vForm.ambulancia.placa.$error
-            ? 'form-control is-invalid'
-            : 'form-control mb-3'
-        "
-        v-model="store.ambulancia.placa"
-        name="placa"
-        id="placa"
-        v-maska
-        data-maska="@@@-#*##"
-        v-uppercase
-      />
+      <input type="text" :class="vForm.ambulancia.placa.$error
+        ? 'form-control is-invalid'
+        : 'form-control mb-3'
+        " v-model="store.ambulancia.placa" name="placa" id="placa" v-maska data-maska="@@@-#*##" v-uppercase />
     </div>
-    <span v-if="vForm.ambulancia.placa.$error" class="mb-3 text-danger"
-      ><small>Verificar a placa do veículo</small></span
-    >
+    <span v-if="vForm.ambulancia.placa.$error" class="mb-3 text-danger"><small>Verificar a placa do
+        veículo</small></span>
     <div>
       <label for="empresa" class="form-label">Empresa: </label>
-      <select
-        class="form-select mb-3"
-        id="empresa"
-        v-model="store.ambulancia.idEmpresaAmbulancia"
-      >
+      <select :class="vForm.ambulancia.idEmpresaAmbulancia.$error
+        ? 'form-select is-invalid mb-3'
+        : 'form-select mb-3'
+        " id="empresa" v-model="store.ambulancia.idEmpresaAmbulancia">
         <option disabled value="">Selecione</option>
-        <option
-          v-for="(option, index) in selects.EmpresaAmbulancia"
-          :value="option.id"
-          :key="index"
-        >
+        <option v-for="(option, index) in selects.EmpresaAmbulancia" :value="option.id" :key="index">
           {{ option.descricao }}
         </option>
       </select>
     </div>
     <div>
       <label for="tipo" class="form-label">Tipo de Ambulância</label>
-      <select
-        class="form-select mb-3"
-        v-model="store.ambulancia.idTipoAmbulancia"
-      >
+      <select :class="vForm.ambulancia.idTipoAmbulancia.$error
+        ? 'form-select is-invalid mb-3'
+        : 'form-select mb-3'
+        " v-model="store.ambulancia.idTipoAmbulancia">
         <option disabled value="">Selecione</option>
-        <option
-          v-for="(option, index) in selects.TipoAmbulancia"
-          :value="option.id"
-          :key="index"
-        >
+        <option v-for="(option, index) in selects.TipoAmbulancia" :value="option.id" :key="index">
           {{ option.tipo }}
         </option>
       </select>

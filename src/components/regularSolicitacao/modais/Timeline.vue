@@ -55,7 +55,7 @@
       <div class="linha-azul-vertical"></div>
       <div class="box-timeline">
         <div class="timeline-title text-center mb-2">
-          Regulação Cancelada
+          Solicitação Cancelada
         </div>
         <div class="item-timeline">
           <div>
