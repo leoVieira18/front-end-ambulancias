@@ -1,20 +1,12 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-12">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(0)">
         Cancelados ({{ countCancelados }})
       </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
+        @click="toggleFilterFinalizados">
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
@@ -54,11 +46,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr
-        v-for="(item, index) in filteredDados"
-        :key="index"
-        :class="getStatusClass(item.statusSolicitacao)"
-      >
+      <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.statusSolicitacao)">
         <td class="text-center">
           {{ index + 1 }}
         </td>
@@ -69,28 +57,16 @@
           <span class="emergencia"></span>
         </td>
         <td v-else class="text-center"><span class="urgencia"></span></td>
-        <td
-          v-if="
-            item.statusSolicitacao == 1 ||
-            item.statusSolicitacao == 2 ||
-            item.statusSolicitacao == 7
-          "
-          class="text-center"
-        >
-          <img
-            class="iconeLiberar"
-            @click="openModalInfo(item.id)"
-            src="/img/SistemaAmbulancias-Icones_icone01.svg"
-            alt=""
-          />
+        <td v-if="
+          item.statusSolicitacao == 1 ||
+          item.statusSolicitacao == 2 ||
+          item.statusSolicitacao == 7
+        " class="text-center">
+          <img class="iconeLiberar" @click="openModalInfo(item.id)" src="/img/SistemaAmbulancias-Icones_icone01.svg"
+            alt="" />
         </td>
         <td v-else class="text-center">
-          <img
-            class="iconeLiberar"
-            @click="openModalInfo(item.id)"
-            src="/img/icone_ambulancia_cinza.svg"
-            alt=""
-          />
+          <img class="iconeLiberar" @click="openModalInfo(item.id)" src="/img/icone_ambulancia_cinza.svg" alt="" />
         </td>
 
         <td class="text-center">
@@ -105,10 +81,7 @@
           {{ getStatusLabel(item.statusSolicitacao) }}
         </td>
         <td class="text-center">
-          <img
-            class="iconeLiberar"
-            src="/img/SistemaAmbulancias-Icones_icone04.svg"
-          />
+          <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
         </td>
         <td v-if="item.regulacao && item.regulacao.disparo" class="text-center">
           {{ item.regulacao.disparo.tempos_disparo[0].dataHora.split(" ")[1] }}
@@ -125,53 +98,27 @@
           {{ elapsedTime[index] }}
         </td>
         <td v-else class="text-center">-</td>
-        <td
-          v-if="
-            item.regulacao &&
-            item.regulacao.disparo &&
-            item.regulacao.disparo.tempos_disparo.length > 1 &&
-            item.regulacao.disparo.tempos_disparo[0].statusSolicitacao == '3'
-          "
-          class="text-center"
-        >
+        <td v-if="
+          item.regulacao &&
+          item.regulacao.disparo &&
+          item.regulacao.disparo.tempos_disparo.length > 1 &&
+          item.regulacao.disparo.tempos_disparo[0].statusSolicitacao == '3'
+        " class="text-center">
           {{ item.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1] }}
         </td>
         <td v-else class="text-center">-</td>
         <td class="text-center">
-          <img
-            class="iconeLiberar"
-            @click="openMyModal"
-            src="/img/icone_dados_clinicos_user.svg"
-            alt=""
-          />
+          <img class="iconeLiberar" @click="openMyModal" src="/img/icone_dados_clinicos_user.svg" alt="" />
           <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
-          <img
-            class="iconeLiberar"
-            src="/img/icone_ambulancia_vermelha.svg.svg"
-            alt=""
-          />
-          <img
-            class="iconeLiberar"
-            src="/img/SistemaAmbulancias-Icones_icone09.svg"
-            alt=""
-          />
-          <template
-            v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0"
-          >
-            <img
-              class="iconeLiberar"
-              style="cursor: default"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+          <img class="iconeLiberar" src="/img/icone_ambulancia_vermelha.svg" alt="" />
+          <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
+          <template v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0">
+            <img class="iconeLiberar" style="cursor: default" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
           </template>
           <template v-else>
-            <img
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+            <img class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
           </template>
         </td>
       </tr>
@@ -184,39 +131,17 @@
     </li>
   </ul>
 
-  <vue-modality
-    class="info"
-    ref="info"
-    title=""
-    centered
-    width="55%"
-    hide-cancel
-    ok-title="Fechar"
-    @ok="closeModal"
-  >
+  <vue-modality class="info" ref="info" title="" centered width="55%" hide-cancel ok-title="Fechar" @ok="closeModal">
     <DadosClinicos :item="itemSelecionado" />
   </vue-modality>
 
-  <vue-modality
-    class="cancelarSolicitacao"
-    ref="cancelarSol"
-    title="Cancelar Solicitação"
-    hide-cancel
-    centered
-    width="38%"
-    ok-title="Confirmar"
-    @ok="setCancelar"
-  >
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea
-        name="motivo"
-        class="form-control"
-        v-model="motivoCancelamento"
-        rows="5"
-      ></textarea>
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
 </template>
