@@ -1129,9 +1129,9 @@ const setCancelar = async () => {
   max-height: 20vh;
 }
 
-/* .cancelarSolicitacao .vue-modality-dialog {
+.cancelarSolicitacao .vue-modality-dialog {
   max-height: 35vh;
-} */
+}
 
 .alterarUnidadeExecutante .vue-modality-dialog {
   max-height: 45vh;

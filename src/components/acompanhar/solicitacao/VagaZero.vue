@@ -147,7 +147,7 @@
           <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
           <img
             class="iconeLiberar"
-            src="/img/SistemaAmbulancias-Icones_icone08.svg"
+            src="/img/icone_ambulancia_vermelha.svg.svg"
             alt=""
           />
           <img

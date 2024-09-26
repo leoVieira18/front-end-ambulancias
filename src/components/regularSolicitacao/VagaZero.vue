@@ -176,7 +176,7 @@
               v-if="item.regulacao?.disparo"
               class="iconeLiberar"
               @click="openMyModal(item.id, '2')"
-              src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              src="/img/icone_ambulancia_vermelha.svg.svg"
               alt=""
             />
             <img
@@ -658,6 +658,10 @@ td {
   color: #000;
   font-weight: 400;
   padding: 6px !important;
+}
+
+.cancelarSolicitacao .vue-modality-dialog {
+  max-height: 35vh;
 }
 
 .iconeLiberar {

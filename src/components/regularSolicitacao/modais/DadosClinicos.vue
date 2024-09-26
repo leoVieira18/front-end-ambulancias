@@ -16,7 +16,7 @@
       </div>
       <div v-if="props.item.regulacao?.disparo" style="cursor: pointer">
         <img
-          src="/img/SistemaAmbulancias-Icones_icone08.svg"
+          src="/img/icone_ambulancia_vermelha.svg.svg"
           alt=""
           @click="item.iconeSelect = 2"
         />

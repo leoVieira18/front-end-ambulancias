@@ -149,14 +149,27 @@
           <td class="text-center">
             <img
               class="iconeLiberar"
-              @click="openMyModal"
+              @click="openModalActions(item.id, '1')"
               src="/img/icone_dados_clinicos_user.svg"
               alt=""
             />
-            <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
             <img
               class="iconeLiberar"
-              src="/img/SistemaAmbulancias-Icones_icone08.svg"
+              @click="openModalActions(item.id, '3')"
+              src="/img/icone_timeline.svg"
+              alt="timeline"
+            />
+            <img
+              v-if="item.regulacao?.disparo"
+              class="iconeLiberar"
+              @click="openModalActions(item.id, '2')"
+              src="/img/icone_ambulancia_vermelha.svg.svg"
+              alt=""
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_ambulancia_cinza.svg"
               alt=""
             />
             <img
@@ -165,14 +178,59 @@
               alt=""
             />
             <img
+              v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
               class="iconeLiberar"
+              @click="openModalCancelarTb(item)"
               src="/img/icone_cancelar_vermelho.svg"
-              alt=""
+              alt="Cancelar Solicitação"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
             />
           </td>
         </tr>
       </tbody>
     </table>
+
+    <vue-modality
+      class="dadosClinicos"
+      ref="modalDadosClinicos"
+      centered
+      width="890px"
+      title=""
+      hide-cancel
+      ok-title="Fechar"
+      @ok="modalDadosClinicos.hide()"
+    >
+      <DadosClinicos :item="itemSelecionado" />
+    </vue-modality>
+
+    <vue-modality
+      class="cancelarSolicitacao"
+      ref="cancelarSol"
+      title="Cancelar Solicitação"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Confirmar"
+      @ok="setCancelarTb()"
+    >
+      <div class="mb-2">
+        <span>Motivo</span>
+      </div>
+      <div class="text-center">
+        <textarea
+          name="motivo"
+          ref="motivoTextarea"
+          class="form-control text-uppercase"
+          v-model="motivoCancelamento"
+          rows="5"
+        ></textarea>
+      </div>
+    </vue-modality>
 
     <vue-modality
       class="disparar"
@@ -193,9 +251,14 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed } from "vue";
+import axios from "@/axios/axios-api";
 import Disparar from "./modais/Disparar.vue";
+import DadosClinicos from "../regularSolicitacao/modais/DadosClinicos.vue";
 import { useDisparoStore } from "@/stores/disparo";
+import { useBaseStore } from "@/stores/base";
 import moment from "moment";
+
+const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 
 const emits = defineEmits(["mudaAba"]);
@@ -206,7 +269,11 @@ const emRegulacaoActive = ref(false);
 const canceladoActive = ref(false);
 const finalizadoActive = ref(false);
 const itemSelecionadoId = ref(null);
+const itemSelecionado = ref(null);
 const disparar = ref(null);
+const modalDadosClinicos = ref(null);
+const cancelarSol = ref(null);
+const motivoCancelamento = ref(null);
 
 const dados = computed(() => disparoStore.selects);
 
@@ -222,6 +289,76 @@ const countFinalizados = computed(
       (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
     ).length
 );
+
+const openModalActions = (id, iconNumber) => {
+  if (dados.value && dados.value.Lista) {
+    itemSelecionado.value = null;
+    const item = dados.value.Lista.find((item) => item.id === id);
+    if (item) {
+      itemSelecionado.value = { ...item, iconeSelect: iconNumber };
+
+      modalDadosClinicos.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
+};
+
+const openModalCancelarTb = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  cancelarSol.value.open();
+  focusTextarea();
+};
+
+const setCancelarTb = async () => {
+  baseStore.loading = true;
+  baseStore.error = null;
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+  };
+  const dados = {
+    idSolicitacao: itemSelecionado.value.id,
+    justificativa: motivoCancelamento.value,
+  };
+  try {
+    const resp = await axios.post("solicitacao/setCancelar", dados, config);
+    baseStore.loading = false;
+    if (resp.data.success) {
+      closeModalCancelarSol();
+      baseStore.error = {
+        status: true,
+        msg: `Solicitação cancelada com sucesso!`,
+      };
+    } else {
+      baseStore.error = { status: false, msg: resp.data.content };
+    }
+  } catch (e) {
+    baseStore.loading = false;
+    baseStore.error = {
+      status: false,
+      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
+    };
+  }
+};
+
+const closeModalCancelarSol = () => {
+  disparoStore.getLista("Lista");
+  cancelarSol.value.hide();
+};
+
+const focusTextarea = () => {
+  nextTick(() => {
+    const textarea = document.querySelector(".cancelarSolicitacao textarea");
+    if (textarea) {
+      textarea.focus();
+    }
+  });
+};
 
 const refresh = () => {
   disparoStore.getLista("Lista");
@@ -380,6 +517,10 @@ const openModalDisparar = (id) => {
 </script>
 
 <style>
+.dadosClinicos .vue-modality-dialog {
+  max-height: 85vh;
+}
+
 .trCancelado {
   --bs-table-bg: #f6c1c1 !important;
 }
@@ -418,14 +559,14 @@ const openModalDisparar = (id) => {
 }
 
 .table-vaga-zero th,
-.table-vaga-zero th td {
+td {
   padding: 0.75rem;
   vertical-align: middle;
   border-top: 0 !important;
   border-collapse: separate;
   border-spacing: 4px;
-  background-color: #aeaeae;
-  cursor: pointer;
+  /* background-color: #aeaeae; */
+  /* cursor: pointer; */
 }
 
 .bg-transparent {
@@ -440,7 +581,7 @@ const openModalDisparar = (id) => {
   color: #fff;
   font-weight: 500;
   padding: 6px !important;
-  cursor: default;
+  /* cursor: default; */
 }
 
 .table-vaga-zero tbody td {
@@ -451,8 +592,17 @@ const openModalDisparar = (id) => {
   padding: 6px !important;
 }
 
+.cancelarSolicitacao .vue-modality-dialog {
+  max-height: 35vh;
+}
+
 .iconeLiberar {
   height: 40px;
   cursor: pointer;
+}
+
+.iconeInativo {
+  height: 40px;
+  cursor: default;
 }
 </style>

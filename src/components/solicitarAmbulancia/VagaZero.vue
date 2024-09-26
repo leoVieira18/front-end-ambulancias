@@ -1107,7 +1107,7 @@ watch(
       store.solicitacao.idTipoAmbulanciaSolicitacao = "";
       store.solicitacao.unidadeCegonhaCarioca = "";
       store.solicitacao.unidadeCegonhaCariocaCheckbox = false;
-      store.solicitacao.idOpcaoIdadeGestacional = 0;
+      store.solicitacao.idOpcaoIdadeGestacional = "";
     }
   }
 );

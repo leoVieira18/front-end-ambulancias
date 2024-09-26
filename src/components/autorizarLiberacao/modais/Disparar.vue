@@ -706,7 +706,7 @@ h2 {
 }
 
 .cancelarSolicitacao .vue-modality-dialog {
-  max-height: 30vh;
+  max-height: 35vh;
 }
 
 .table-vaga-zero {
