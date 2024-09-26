@@ -28,75 +28,160 @@
               {{ item.tipo }}
 
               <!-- Fazer para permissão master -->
-              <i v-if="baseStore.usuario.pamb == '9'" class="bi bi-pencil-square" @click="openModal(item.id)"
-                title="Editar" style="margin-left: 10px"></i>
+              <i
+                v-if="baseStore.usuario.pamb == '9'"
+                class="bi bi-pencil-square"
+                @click="openModal(item.id)"
+                title="Editar"
+                style="margin-left: 10px"
+              ></i>
             </td>
             <td class="text-center">{{ item.frota }}</td>
 
-            <td class="text-center" v-if="
-              item.equipe && item.equipe.profissional && isNotEditing(index)
-            " style="width: 9%">
+            <td
+              class="text-center"
+              v-if="
+                item.equipe && item.equipe.profissional && isNotEditing(index)
+              "
+              style="width: 9%"
+            >
               {{ item.equipe.telefone }}
             </td>
-            <td class="text-center" style="width: 9%" v-else-if="!isNotEditing(index) && item.ativo">
-              <input type="text" v-model="telefoneFrota" :disabled="isNotEditing(index)" class="form-control" :class="vForm.telefoneFrota.$error
-                ? 'form-control is-invalid'
-                : 'form-control'
-                " v-maska data-maska="(##) #####-####" />
+            <td
+              class="text-center"
+              style="width: 9%"
+              v-else-if="!isNotEditing(index) && item.ativo"
+            >
+              <input
+                type="text"
+                v-model="telefoneFrota"
+                :disabled="isNotEditing(index)"
+                class="form-control"
+                :class="
+                  vForm.telefoneFrota.$error
+                    ? 'form-control is-invalid'
+                    : 'form-control'
+                "
+                v-maska
+                data-maska="(##) #####-####"
+              />
             </td>
             <td class="text-center" style="width: 9%" v-else>-</td>
             <td class="text-center" style="width: 5%">
               <div class="form-check form-switch">
-                <input class="form-check-input" style="cursor: pointer" type="checkbox" :value="item.ativo"
-                  @change="item.ativo = !item.ativo" :id="'check_' + index" :checked="item.ativo"
-                  :disabled="isNotEditing(index)" />
-                <label class="form-check-label" style="cursor: pointer" :disabled="isNotEditing(index)"
-                  :for="'check_' + index">{{ item.ativo ? "Sim" : "Não" }}</label>
+                <input
+                  class="form-check-input"
+                  style="cursor: pointer"
+                  type="checkbox"
+                  :value="item.ativo"
+                  @change="item.ativo = !item.ativo"
+                  :id="'check_' + index"
+                  :checked="item.ativo"
+                  :disabled="isNotEditing(index)"
+                />
+                <label
+                  class="form-check-label"
+                  style="cursor: pointer"
+                  :disabled="isNotEditing(index)"
+                  :for="'check_' + index"
+                  >{{ item.ativo ? "Sim" : "Não" }}</label
+                >
               </div>
             </td>
-            <td class="text-center" v-if="item.equipe && item.equipe.base && isNotEditing(index)">
+            <td
+              class="text-center"
+              v-if="item.equipe && item.equipe.base && isNotEditing(index)"
+            >
               {{ item.equipe.base.sigla }}
             </td>
-            <td class="text-center" v-else-if="!isNotEditing(index) && item.ativo">
-              <select class="form-select" :class="vForm.idBaseSelecionado.$error
-                ? 'form-select is-invalid'
-                : 'form-select'
-                " name="base" id="base" :disabled="isNotEditing(index)" v-model="idBaseSelecionado">
+            <td
+              class="text-center"
+              v-else-if="!isNotEditing(index) && item.ativo"
+            >
+              <select
+                class="form-select"
+                :class="
+                  vForm.idBaseSelecionado.$error
+                    ? 'form-select is-invalid'
+                    : 'form-select'
+                "
+                name="base"
+                id="base"
+                :disabled="isNotEditing(index)"
+                v-model="idBaseSelecionado"
+              >
                 <option value="0" disabled>Selecione a Base</option>
-                <option v-for="option in selects.base.content" :key="option.id" :value="option.id">
+                <option
+                  v-for="option in selects.base.content"
+                  :key="option.id"
+                  :value="option.id"
+                >
                   {{ option.sigla }}
                 </option>
               </select>
             </td>
             <td class="text-center" v-else>
-              <select class="form-select" name="base" id="base" disabled></select>
+              <select
+                class="form-select"
+                name="base"
+                id="base"
+                disabled
+              ></select>
             </td>
-            <td v-if="
-              item.equipe && item.equipe.profissional && isNotEditing(index)
-            " class="text-center" style="width: 5%">
-              <select class="form-select" name="turno" id="turno" v-model="item.equipe.turno"
-                :disabled="isNotEditing(index)">
+            <td
+              v-if="
+                item.equipe && item.equipe.profissional && isNotEditing(index)
+              "
+              class="text-center"
+              style="width: 5%"
+            >
+              <select
+                class="form-select"
+                name="turno"
+                id="turno"
+                v-model="item.equipe.turno"
+                :disabled="isNotEditing(index)"
+              >
                 <option value="0" disabled hidden>Select Turno</option>
                 <option value="1">12h</option>
                 <option value="2">24h</option>
               </select>
             </td>
-            <td v-else-if="!isNotEditing(index) && item.ativo" class="text-center" style="width: 5%">
-              <select v-model="idTurnoSelecionado" class="form-select" :class="vForm.idTurnoSelecionado.$error
-                ? 'form-select is-invalid'
-                : 'form-select'
-                " name="turno" id="turno">
+            <td
+              v-else-if="!isNotEditing(index) && item.ativo"
+              class="text-center"
+              style="width: 5%"
+            >
+              <select
+                v-model="idTurnoSelecionado"
+                class="form-select"
+                :class="
+                  vForm.idTurnoSelecionado.$error
+                    ? 'form-select is-invalid'
+                    : 'form-select'
+                "
+                name="turno"
+                id="turno"
+              >
                 <option value="0" disabled>Selecione o Turno</option>
                 <option value="1">12h</option>
                 <option value="2">24h</option>
               </select>
             </td>
             <td v-else class="text-center" style="width: 5%">
-              <select class="form-select" name="turno" id="turno" disabled></select>
+              <select
+                class="form-select"
+                name="turno"
+                id="turno"
+                disabled
+              ></select>
             </td>
-            <td class="text-center" v-if="
-              item.equipe && item.equipe.profissional && isNotEditing(index)
-            ">
+            <td
+              class="text-center"
+              v-if="
+                item.equipe && item.equipe.profissional && isNotEditing(index)
+              "
+            >
               {{
                 (item.equipe &&
                   item.equipe.profissional &&
@@ -105,58 +190,112 @@
                 "-"
               }}
             </td>
-            <td v-else-if="!isNotEditing(index) && item.ativo" class="text-center">
-              <multiselect v-model="motoristaSelecionado" :options="dadosProfissional.Lista.content.motorista"
-                placeholder="Selecione o motorista" label="nome" track-by="nome" :showLabels="false">
+            <td
+              v-else-if="!isNotEditing(index) && item.ativo"
+              class="text-center"
+            >
+              <multiselect
+                v-model="motoristaSelecionado"
+                :options="dadosProfissional.Lista.content.motorista"
+                placeholder="Selecione o motorista"
+                label="nome"
+                track-by="nome"
+                :showLabels="false"
+              >
               </multiselect>
-              <div v-if="vForm.motoristaSelecionado.$error" class="text-danger mt-2">
+              <div
+                v-if="vForm.motoristaSelecionado.$error"
+                class="text-danger mt-2"
+              >
                 Selecione um motorista.
               </div>
             </td>
             <td v-else class="text-center">
               <select class="form-select" disabled></select>
             </td>
-            <td v-if="
-              item.equipe && item.equipe.profissional && isNotEditing(index)
-            ">
-              <div class="text-center" v-for="profissional in filteredProfissionais(
-                item.equipe.profissional
-              )" :key="profissional.id">
+            <td
+              v-if="
+                item.equipe && item.equipe.profissional && isNotEditing(index)
+              "
+            >
+              <div
+                class="text-center"
+                v-for="profissional in filteredProfissionais(
+                  item.equipe.profissional
+                )"
+                :key="profissional.id"
+              >
                 <strong>{{ profissional.cargo }}</strong> -
                 {{ profissional.nome }}
               </div>
             </td>
 
-            <td v-else-if="!isNotEditing(index) && item.ativo" class="text-center">
+            <td
+              v-else-if="!isNotEditing(index) && item.ativo"
+              class="text-center"
+            >
               <template v-if="item.idTipoAmbulancia == 1">
-                <multiselect v-model="tecnicoSelecionado" :options="dadosProfissional.Lista.content.tecnico"
-                  placeholder="Selecione o técnico(a)" label="nome" track-by="nome" :showLabels="false">
+                <multiselect
+                  v-model="tecnicoSelecionado"
+                  :options="dadosProfissional.Lista.content.tecnico"
+                  placeholder="Selecione o técnico(a)"
+                  label="nome"
+                  track-by="nome"
+                  :showLabels="false"
+                >
                 </multiselect>
-                <div v-if="vForm.tecnicoSelecionado.$error" class="text-danger mt-2">
+                <div
+                  v-if="vForm.tecnicoSelecionado.$error"
+                  class="text-danger mt-2"
+                >
                   Selecione um técnico.
                 </div>
               </template>
-              <template v-else-if="
-                item.idTipoAmbulancia == 2 || item.idTipoAmbulancia == 3
-              ">
-                <multiselect v-model="enfermeiroSelecionado" :options="dadosProfissional.Lista.content.enfermeiro"
-                  placeholder="Selecione o enfermeiro(a)" label="nome" track-by="nome" :showLabels="false">
+              <template
+                v-else-if="
+                  item.idTipoAmbulancia == 2 || item.idTipoAmbulancia == 3
+                "
+              >
+                <multiselect
+                  v-model="enfermeiroSelecionado"
+                  :options="dadosProfissional.Lista.content.enfermeiro"
+                  placeholder="Selecione o enfermeiro(a)"
+                  label="nome"
+                  track-by="nome"
+                  :showLabels="false"
+                >
                 </multiselect>
-                <div v-if="vForm.enfermeiroSelecionado.$error" class="text-danger mt-2">
+                <div
+                  v-if="vForm.enfermeiroSelecionado.$error"
+                  class="text-danger mt-2"
+                >
                   Selecione um enfermeiro.
                 </div>
-                <multiselect v-model="medicoSelecionado" :options="dadosProfissional.Lista.content.medico"
-                  placeholder="Selecione o médico(a)" label="nome" track-by="nome" :showLabels="false">
+                <multiselect
+                  v-model="medicoSelecionado"
+                  :options="dadosProfissional.Lista.content.medico"
+                  placeholder="Selecione o médico(a)"
+                  label="nome"
+                  track-by="nome"
+                  :showLabels="false"
+                >
                 </multiselect>
-                <div v-if="vForm.medicoSelecionado.$error" class="text-danger mt-2">
+                <div
+                  v-if="vForm.medicoSelecionado.$error"
+                  class="text-danger mt-2"
+                >
                   Selecione um medico.
                 </div>
               </template>
               <template v-else-if="item.idTipoAmbulancia == 4">
                 <select class="form-select" v-model="enfermeiroSelecionado">
                   <option value="0" disabled>Enfermeiro (a)</option>
-                  <option v-for="(option, i) in dadosProfissional.Lista.content
-                    .enfermeiro" :value="option.id" :key="i">
+                  <option
+                    v-for="(option, i) in dadosProfissional.Lista.content
+                      .enfermeiro"
+                    :value="option.id"
+                    :key="i"
+                  >
                     {{ option.nome }}
                   </option>
                 </select>
@@ -168,12 +307,28 @@
             </td>
 
             <td v-if="!isEditing" class="text-center">
-              <i class="bi bi-pencil-square" title="Editar" @click="toggleEditing(index)"></i>
+              <i
+                class="bi bi-pencil-square"
+                title="Editar"
+                @click="toggleEditing(index)"
+              ></i>
             </td>
-            <td v-else-if="!isNotEditing(index)" class="text-center" style="width: 5%">
+            <td
+              v-else-if="!isNotEditing(index)"
+              class="text-center"
+              style="width: 5%"
+            >
               <div class="icon-container">
-                <i class="bi bi-check2-square" title="Salvar" @click="editarEquipe(item.id)"></i>
-                <i class="bi bi-x" title="Cancelar Edição" @click="cancelEditing(index)"></i>
+                <i
+                  class="bi bi-check2-square"
+                  title="Salvar"
+                  @click="editarEquipe(item.id)"
+                ></i>
+                <i
+                  class="bi bi-x"
+                  title="Cancelar Edição"
+                  @click="cancelEditing(index)"
+                ></i>
               </div>
             </td>
             <td v-else class="text-center" style="width: 5%"></td>
@@ -182,12 +337,29 @@
       </table>
     </div>
 
-    <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
-      ok-title="Salvar" hide-cancel @ok="changeAmbulanceType()">
+    <vue-modality
+      class="tpAmb"
+      ref="tipoAmbulancia"
+      title="Novo tipo de Ambulância"
+      centered
+      width="28%"
+      ok-title="Salvar"
+      hide-cancel
+      @ok="changeAmbulanceType()"
+    >
       <div class="text-center">
-        <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option.id"
-            v-model="tipoAmbulanciaSelecionada" />
+        <div
+          v-for="option in selects.TipoAmbulancia"
+          :key="option.id"
+          class="form-check form-check-inline"
+        >
+          <input
+            class="form-check-input"
+            type="radio"
+            name="tpAmbulaNew"
+            :value="option.id"
+            v-model="tipoAmbulanciaSelecionada"
+          />
           <label class="form-check-label">{{ option.tipo }}</label>
         </div>
       </div>
@@ -285,7 +457,7 @@ const openModal = (id) => {
 
     if (item) {
       itemSelecionado.value = item;
-      tipoAmbulanciaSelecionada.value = itemSelecionado.value.idTipoAmbulancia
+      tipoAmbulanciaSelecionada.value = itemSelecionado.value.idTipoAmbulancia;
 
       tipoAmbulancia.value.open();
     } else {
@@ -295,7 +467,6 @@ const openModal = (id) => {
     console.error("dados or dados.Lista is undefined");
   }
 };
-
 
 const form = {
   telefoneFrota,
@@ -330,7 +501,7 @@ const changeAmbulanceType = async () => {
 
   const dados = {
     id: itemSelecionado.value.id,
-    idTipoAmbulancia: tipoAmbulanciaSelecionada.value.id,
+    idTipoAmbulancia: tipoAmbulanciaSelecionada.value,
   };
 
   try {
@@ -360,7 +531,9 @@ const changeAmbulanceType = async () => {
 
 const editarEquipe = async (id) => {
   vForm.value.$touch();
-  itemSelecionado.value = dados.value.Lista.content.find((item) => item.id === id);
+  itemSelecionado.value = dados.value.Lista.content.find(
+    (item) => item.id === id
+  );
 
   if (itemSelecionado.value.ativo) {
     if (vForm.value.$invalid) {
@@ -377,7 +550,6 @@ const editarEquipe = async (id) => {
   //   };
   //   return;
   // }
-
 
   baseStore.loading = true;
   baseStore.error = null;
@@ -456,7 +628,6 @@ const editarEquipe = async (id) => {
     }
 
     baseStore.loading = false;
-
 
     if (resp.data.success) {
       cancelEditing();

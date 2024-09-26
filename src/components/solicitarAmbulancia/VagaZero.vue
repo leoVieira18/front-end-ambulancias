@@ -297,10 +297,10 @@
             type="checkbox"
             v-model="menorUmAno"
             value="1"
-            id="flexCheckDefault"
+            id="menorUmAno"
             :disabled="cpf == 1"
           />
-          <label class="form-check-label" for="flexCheckDefault">
+          <label class="form-check-label" for="menorUmAno">
             Paciente menor de 1 ano?
           </label>
         </div>
@@ -432,9 +432,9 @@
             type="checkbox"
             v-model="store.solicitacao.unidadeCegonhaCariocaCheckbox"
             value="true"
-            id="flexCheckDefault"
+            id="cegonhaCarioca"
           />
-          <label class="form-check-label" for="flexCheckDefault">
+          <label class="form-check-label" for="cegonhaCarioca">
             Não é cadastrada no Cegonha Carioca
           </label>
         </div>
@@ -955,13 +955,19 @@ const tipoAmbulanciaFiltrado = computed(() => {
 });
 
 const tipoUrgenciaFiltrado = computed(() => {
-  return selects.value.TipoUrgencia.filter((item) => {
-    if (item.descricao === "Pediátrica") {
-      return store.paciente.idade <= item.idadeMin;
-    } else {
-      return store.paciente.idade >= item.idadeMin;
-    }
-  }).sort((a, b) => a.descricao.localeCompare(b.descricao));
+  let lista = selects.value.TipoUrgencia;
+
+  lista = lista.filter((i) => i.sexo == store.paciente.sexo || i.sexo == 3);
+
+  return lista
+    .filter((item) => {
+      if (item.id === 15 || item.id === 16) {
+        return store.paciente.idade <= item.idadeMin;
+      } else {
+        return store.paciente.idade >= item.idadeMin;
+      }
+    })
+    .sort((a, b) => a.descricao.localeCompare(b.descricao));
 });
 
 const form = computed(() => ({
@@ -1092,6 +1098,19 @@ watch(medicoUnidade, (newVal) => {
     store.solicitacao.idOpcaoProfSolicitacao = null;
   }
 });
+
+watch(
+  () => store.paciente.sexo,
+  (newSex) => {
+    if (newSex == 1 || newSex == 2) {
+      store.solicitacao.idOpcaoTipoUrgencia = "";
+      store.solicitacao.idTipoAmbulanciaSolicitacao = "";
+      store.solicitacao.unidadeCegonhaCarioca = "";
+      store.solicitacao.unidadeCegonhaCariocaCheckbox = false;
+      store.solicitacao.idOpcaoIdadeGestacional = 0;
+    }
+  }
+);
 
 const checkHour = () => {
   const now = new Date();
