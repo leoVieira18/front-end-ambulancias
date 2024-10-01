@@ -1,9 +1,6 @@
 <template>
-  <div
-    class="my-4 p-2"
-    :class="{ 'table-responsive': true, 'table-hover': true }"
-  >
-    <table class="table table-vaga-zero">
+  <div class="my-4 p-2" :class="{ 'table-responsive': true, 'table-hover': true }">
+    <table class="table table-lista-ambulancia">
       <thead>
         <tr>
           <th scope="col" class="text-center">Empresa</th>
@@ -28,17 +25,11 @@
           <td class="text-center" v-if="item.equipe && item.equipe.turno == 1">
             12h
           </td>
-          <td
-            class="text-center"
-            v-else-if="item.equipe && item.equipe.turno == 2"
-          >
+          <td class="text-center" v-else-if="item.equipe && item.equipe.turno == 2">
             24h
           </td>
           <td class="text-center" v-else>-</td>
-          <td
-            class="text-center"
-            v-if="item.equipe && item.equipe.profissional"
-          >
+          <td class="text-center" v-if="item.equipe && item.equipe.profissional">
             {{
               (item.equipe &&
                 item.equipe.profissional &&
@@ -50,13 +41,9 @@
           <td class="text-center" v-else>-</td>
           <td>
             <div v-if="item.equipe">
-              <div
-                class="text-center"
-                v-for="profissional in filteredProfissionais(
-                  item.equipe.profissional
-                )"
-                :key="profissional.id"
-              >
+              <div class="text-center" v-for="profissional in filteredProfissionais(
+                item.equipe.profissional
+              )" :key="profissional.id">
                 <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
@@ -102,12 +89,12 @@ onMounted(() => {
 </script>
 
 <style>
-.table-vaga-zero {
+.table-lista-ambulancia {
   border-collapse: separate;
   border-spacing: 4px;
 }
 
-.table-vaga-zero th,
+.table-lista-ambulancia th,
 td {
   padding: 0.75rem;
   vertical-align: middle;
@@ -121,7 +108,7 @@ td {
   background-color: transparent !important;
 }
 
-.table-vaga-zero thead th {
+.table-lista-ambulancia thead th {
   border: 0 !important;
   background-color: #013a80;
   border-top-left-radius: 10px;
@@ -132,7 +119,7 @@ td {
   /* cursor: default; */
 }
 
-.table-vaga-zero tbody td {
+.table-lista-ambulancia tbody td {
   border: 0 !important;
   --bs-table-bg: #f2f1f3;
   color: #000;

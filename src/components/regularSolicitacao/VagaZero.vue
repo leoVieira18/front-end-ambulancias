@@ -106,7 +106,7 @@
               )
             }}
           </td>
-          <td v-if="item.status_sol.cod == 7" class="text-center">
+          <td v-else-if="item.status_sol.cod == 7" class="text-center">
             {{
               calculateFinalElapsedTime(
                 item.dhSolicitacao,
@@ -551,7 +551,6 @@ td {
 
 .table-vaga-zero tbody td {
   border: 0 !important;
-  /* background-color: #f2f1f3; */
   color: #000;
   font-weight: 400;
   padding: 6px !important;

@@ -399,79 +399,12 @@ const openModalCancelarTb = (item) => {
 </script>
 
 <style>
-.trCancelado {
-  --bs-table-bg: #f6c1c1 !important;
-}
-
-.trFinalizado {
-  --bs-table-bg: #99ff99 !important;
-}
-
-.trLiberar {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trEmRegula {
-  --bs-table-bg: #fdfd9f !important;
-}
-
-.trAguardando {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trAguardandoLiberacao {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trNormal {
-  --bs-table-bg: #f2f1f3 !important;
-}
-
-.repetido {
-  color: red;
-}
-
 .info .vue-modality-dialog {
   height: 95vh;
 }
 
-.table-vaga-zero {
-  border-collapse: separate;
-  border-spacing: 4px;
-}
-
-.table-vaga-zero th,
-td {
-  padding: 0.75rem;
-  vertical-align: middle;
-  border-top: 0 !important;
-  border-collapse: separate;
-  border-spacing: 4px;
-  background-color: #aeaeae;
-  cursor: pointer;
-}
-
 .bg-transparent {
   background-color: transparent !important;
-}
-
-.table-vaga-zero thead th {
-  border: 0 !important;
-  background-color: #013a80;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  color: #fff;
-  font-weight: 500;
-  padding: 6px !important;
-  cursor: default;
-}
-
-.table-vaga-zero tbody td {
-  border: 0 !important;
-  /* background-color: #f2f1f3; */
-  color: #000;
-  font-weight: 400;
-  padding: 6px !important;
 }
 
 .emergencia {

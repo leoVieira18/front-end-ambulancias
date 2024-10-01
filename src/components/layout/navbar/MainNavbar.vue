@@ -38,7 +38,8 @@
           <router-link to="/cadastro/ambulancia">Ambulância</router-link>
           <router-link to="/cadastro/equipe">Equipe</router-link>
           <!-- <router-link to="/cadastro/motorista">Motorista</router-link> -->
-          <router-link to="/cadastro/desbloquear">Desbloquear Solicitação</router-link>
+          <router-link v-if="usuario.pamb === 9" to="/cadastro/desbloquear">Desbloquear
+            Solicitação</router-link>
         </div>
       </li>
       <li class="dropdown">

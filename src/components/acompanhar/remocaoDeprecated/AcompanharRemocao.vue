@@ -1,6 +1,6 @@
 <template>
     <div class="row my-4 p-2 conteudo-maior-extra">
-        <table class="table table-vaga-zero">
+        <table class="table table-remocao">
             <thead>
                 <tr>
                     <th style="width: 5%" scope="col" class="text-center">Ordem</th>
@@ -278,12 +278,12 @@ const openModalDisparar = (id) => {
     color: red;
 }
 
-.table-vaga-zero {
+.table-remocao {
     border-collapse: separate;
     border-spacing: 4px;
 }
 
-.table-vaga-zero th,
+.table-remocao th,
 td {
     padding: 0.75rem;
     vertical-align: middle;
@@ -298,7 +298,7 @@ td {
     background-color: transparent !important;
 }
 
-.table-vaga-zero thead th {
+.table-remocao thead th {
     border: 0 !important;
     background-color: #013a80;
     border-top-left-radius: 10px;
@@ -309,7 +309,7 @@ td {
     cursor: default;
 }
 
-.table-vaga-zero tbody td {
+.table-remocao tbody td {
     border: 0 !important;
     /* background-color: #f2f1f3; */
     color: #000;

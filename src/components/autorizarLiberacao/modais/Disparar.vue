@@ -95,8 +95,7 @@
       <template v-if="props.item.statusSolicitacao == 2">
         <div class="row mb-3">
           <div class="col-md-3">
-            <strong>Tipo de Ambulância: </strong
-            >{{ props.item.tipo_ambulancia.tipo }}
+            <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }}
           </div>
           <div class="col-md-3">
             <button class="btn btn-primary me-md-1" @click="openModal">
@@ -111,25 +110,14 @@
           </div>
           <div class="col-md-3">
             <!-- getListaAmbulancia/Equipe -->
-            <select
-              class="form-select"
-              id="slcFrota"
-              v-model="frotaAmbulancia"
-              @change="buscaEquipe"
-              :class="
-                vForm.frotaAmbulancia.$error
-                  ? 'form-select is-invalid'
-                  : 'form-select'
-              "
-            >
+            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe" :class="vForm.frotaAmbulancia.$error
+              ? 'form-select is-invalid'
+              : 'form-select'
+              ">
               <option value="0" disabled selected>
                 Selecione o número da Frota
               </option>
-              <option
-                v-for="item in disparoStore.selects['frota']"
-                :key="item.id"
-                :value="item.id"
-              >
+              <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
                 {{ item.frota }}
               </option>
             </select>
@@ -141,15 +129,12 @@
 
         <!-- v-if com table equipe ? -->
 
-        <div
-          class="row"
-          v-if="
-            disparoStore.equipe.length > 0 ||
-            disparoStore.equipe.equipe?.profissional.length > 0
-          "
-        >
+        <div class="row" v-if="
+          disparoStore.equipe.length > 0 ||
+          disparoStore.equipe.equipe?.profissional.length > 0
+        ">
           <div class="col">
-            <table class="table table-vaga-zero">
+            <table class="table table-autorizar">
               <thead>
                 <tr>
                   <th colspan="2">
@@ -174,7 +159,7 @@
             </table>
           </div>
           <div class="col">
-            <table class="table table-vaga-zero">
+            <table class="table table-autorizar">
               <thead>
                 <tr>
                   <th colspan="2">
@@ -183,18 +168,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr
-                  v-for="(item, index) in disparoStore.equipe.equipe
-                    ?.profissional"
-                  :key="index"
-                >
+                <tr v-for="(item, index) in disparoStore.equipe.equipe
+                  ?.profissional" :key="index">
                   <td>
                     <strong>{{ item.cargo }}</strong>
                   </td>
                   <td>
-                    {{ item.nome }}<br /><small
-                      >Telefone: {{ item.telefone }}</small
-                    >
+                    {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
                   </td>
                 </tr>
               </tbody>
@@ -211,23 +191,15 @@
 
         <div class="row mb-3">
           <div class="col-md-5">
-            <strong
-              >Tempo estimado para a chegada à unidade solicitante:
+            <strong>Tempo estimado para a chegada à unidade solicitante:
             </strong>
           </div>
           <div class="col-2">
             <div class="input-tempo-estimado input-group">
-              <input
-                type="text"
-                class="form-control"
-                id="etaSolicitante"
-                v-model="tempoEstimado"
-                :class="
-                  vForm.tempoEstimado.$error
-                    ? 'form-control is-invalid'
-                    : 'form-control'
-                "
-              />
+              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" :class="vForm.tempoEstimado.$error
+                ? 'form-control is-invalid'
+                : 'form-control'
+                " />
               <div class="input-group-append">
                 <span class="input-group-text" id="minEtaSolicitante">min</span>
               </div>
@@ -282,21 +254,13 @@
       <hr />
 
       <div class="d-flex justify-content-between">
-        <button
-          v-if="
-            !props.item.statusSolicitacao == 0 ||
-            !props.item.statusSolicitacao == 7
-          "
-          class="btn btn-danger"
-          @click="openModalCancelar"
-        >
+        <button v-if="
+          !props.item.statusSolicitacao == 0 ||
+          !props.item.statusSolicitacao == 7
+        " class="btn btn-danger" @click="openModalCancelar">
           Cancelar Solicitação
         </button>
-        <button
-          v-if="props.item.statusSolicitacao == 2"
-          class="btn btn-primary"
-          @click="setDisparo"
-        >
+        <button v-if="props.item.statusSolicitacao == 2" class="btn btn-primary" @click="setDisparo">
           Autorizar Liberação
         </button>
         <button v-else class="btn btn-primary" @click="closeModalDisparar">
@@ -305,65 +269,31 @@
       </div>
     </div>
   </div>
-  <vue-modality
-    class="tpAmb"
-    ref="tipoAmbulancia"
-    title="Novo tipo de Ambulância"
-    centered
-    width="28%"
-    ok-title="Salvar"
-    hide-cancel
-    @ok="changeAmbulanceType"
-  >
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
-      <div
-        v-for="option in selects.TipoAmbulancia"
-        :key="option.id"
-        class="form-check form-check-inline"
-      >
-        <input
-          class="form-check-input"
-          type="radio"
-          name="tpAmbulaNew"
-          :value="option"
-          v-model="tipoAmbulanciaSelecionada"
-        />
+      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+          v-model="tipoAmbulanciaSelecionada" />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
   </vue-modality>
 
-  <vue-modality
-    ref="alterarDataHora"
-    title="Alterar Data e Hora de liberação?"
-    centered
-    width="28%"
-    ok-title="Salvar"
-    hide-cancel
-    @ok="closeModalAltDhLiberacao()"
-  >
+  <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%" ok-title="Salvar"
+    hide-cancel @ok="closeModalAltDhLiberacao()">
     <div class="row">
       <div class="col-auto">
         <strong>Data:</strong>
       </div>
       <div class="col-4">
-        <input
-          type="date"
-          class="form-control"
-          :class="{ 'is-invalid': timeIsInvalid }"
-          v-model="dataLiberacao"
-        />
+        <input type="date" class="form-control" :class="{ 'is-invalid': timeIsInvalid }" v-model="dataLiberacao" />
       </div>
       <div class="col-auto">
         <strong>Hora:</strong>
       </div>
       <div class="col-3">
-        <input
-          type="time"
-          class="form-control"
-          :class="{ 'is-invalid': timeIsInvalid }"
-          v-model="horaLiberacao"
-        />
+        <input type="time" class="form-control" :class="{ 'is-invalid': timeIsInvalid }" v-model="horaLiberacao" />
       </div>
       <div v-if="timeIsInvalid" class="text-center text-danger mt-3">
         Data/Hora não pode ser anterior há regulação
@@ -372,26 +302,13 @@
     <div class="text-center"></div>
   </vue-modality>
 
-  <vue-modality
-    class="cancelarSolicitacao"
-    ref="cancelarSol"
-    title="Cancelar Solicitação"
-    hide-cancel
-    centered
-    width="38%"
-    ok-title="Confirmar"
-    @ok="setCancelar"
-  >
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea
-        name="motivo"
-        class="form-control"
-        v-model="motivoCancelamento"
-        rows="5"
-      ></textarea>
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
 </template>
@@ -709,12 +626,12 @@ h2 {
   max-height: 35vh;
 }
 
-.table-vaga-zero {
+.table-autorizar {
   width: 100%;
   border-collapse: collapse;
 }
 
-.table-vaga-zero thead th {
+.table-autorizar thead th {
   border: 0 !important;
   background-color: #013a80;
   border-top-left-radius: 10px;
@@ -726,43 +643,43 @@ h2 {
   text-align: center;
 }
 
-.table-vaga-zero tbody td {
+.table-autorizar tbody td {
   background-color: #aad4f5;
   padding: 10px;
   color: #000;
 }
 
-.table-vaga-zero tbody tr {
+.table-autorizar tbody tr {
   border-bottom: 2px solid #fff;
 }
 
-.table-vaga-zero tbody tr:last-child {
+.table-autorizar tbody tr:last-child {
   border-bottom: none;
 }
 
-.table-vaga-zero tbody td strong {
+.table-autorizar tbody td strong {
   color: #013a80;
 }
 
-.table-vaga-zero tbody td small {
+.table-autorizar tbody td small {
   color: #555;
 }
 
-.table-vaga-zero thead h3 {
+.table-autorizar thead h3 {
   margin: 0;
   font-size: 1.2rem;
 }
 
-.table-vaga-zero tbody td {
+.table-autorizar tbody td {
   vertical-align: middle;
   text-align: center;
 }
 
-.table-vaga-zero td:first-child {
+.table-autorizar td:first-child {
   text-align: left;
 }
 
-.table-vaga-zero {
+.table-autorizar {
   border-radius: 10px;
   overflow: hidden;
 }
