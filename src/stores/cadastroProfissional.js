@@ -33,8 +33,15 @@ export const useCadastroProfissionalStore = defineStore('cadastroProfissional', 
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
+
+            const config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+
             try {
-                const resp = await axios.get(`/equipe/get${param}`)
+                const resp = await axios.get(`/equipe/get${param}`, config)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }

@@ -1114,7 +1114,7 @@ watch(
 
 const checkHour = () => {
   const now = new Date();
-  const futureDateTime = new Date(now.getTime() + 10 * 60 * 1000); // 10 minutes in the future from now
+  const futureDateTime = new Date(now.getTime() + 10 * 60 * 1000);
   const inputDateTime = new Date(
     `${dataSolicitacao.value} ${horaSolicitacao.value}`
   );

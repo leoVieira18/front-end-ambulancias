@@ -29,8 +29,15 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
+
+            const config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+
             try {
-                const resp = await axios.get(`/cadambulancia/get${param}`)
+                const resp = await axios.get(`/cadambulancia/get${param}`, config)
                 baseStore.loading = false
                 this.selects[param] = resp.data
             }
@@ -69,7 +76,7 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
                 const resp = await axios.post('cadambulancia/setambulancia', payload, config)
                 baseStore.loading = false
                 if (resp.data.success) {
-                    baseStore.error = { status: true, msg: `Solicitação registrada com sucesso!` }
+                    baseStore.error = { status: true, msg: `Cadastro realizado com sucesso!` }
                     this.limpaDados()
                 }
                 else if (!resp.data.success) {
@@ -78,7 +85,7 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             }
             catch (e) {
                 baseStore.loading = false
-                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a solicitação (${e.message})` }
+                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar o cadastramento (${e.message})` }
             }
         },
         limpaDados() {
