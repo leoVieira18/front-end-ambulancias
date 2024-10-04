@@ -56,7 +56,7 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 }
             },
             destino: {
-                idTipoUnidade: "",
+                idTipoUnidade: "1",
                 idtipoContato: "",
                 cnesUnidadeOrigem: "",
                 numeroLaudoSisreg: "",
@@ -98,6 +98,8 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
             selects: {
                 tipoTransferencia: [],
                 tipoProcedimento: [],
+                tipoUnidade: [],
+                tipoContato: [],
                 tipoAmbulancia: []
             }
         }
@@ -262,6 +264,9 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 this.selects.tipoAmbulancia = resp.data.content.tipoAmbulancia
                 this.selects.tipoProcedimento = resp.data.content.tipoProcedimento
                 this.selects.tipoTransferencia = resp.data.content.tipoTransferencia
+                this.selects.tipoContato = resp.data.content.tipoContato
+                this.selects.tipoUnidade = resp.data.content.tipoUnidade
+
             } catch (e) {
                 console.log(e.menssage)
             }
