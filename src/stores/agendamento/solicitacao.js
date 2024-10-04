@@ -33,7 +33,11 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 cnesSolicitante: "",
                 peso: "",
                 observacoes: "",
-                diagnostico: ""
+                diagnostico: "",
+                idVentilacao: "",
+                pa: "",
+                fc: "",
+                temp: ""
             },
             origem: {
                 idTipoUnidade: "",
@@ -69,10 +73,6 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 }
             },
             transfProcedHospitalar: {
-                idVentilacao: "",
-                pa: "",
-                fc: "",
-                temp: "",
                 glasglow: "",
                 idProcedimento: "",
                 telContatoDestino: "",
@@ -89,7 +89,6 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 leitoOrigem: "",
                 enfermariaOrigem: "",
                 cnesOrigem: ""
-
             },
             equipamento: [{
                 idOpEquipamento: "",
