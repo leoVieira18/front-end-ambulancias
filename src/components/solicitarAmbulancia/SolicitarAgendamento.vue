@@ -11,7 +11,7 @@
             <label class="form-label">Tipo de Transferência: </label>
             <select
               v-model="storeAgendamento.solicitacao.idTipoTransferencia"
-              :class="'form-select'"
+              :class="vForm.solicitacao.idTipoTransferencia.$error ? 'form-select is-invalid' : 'form-select'"
             >
               <option value="" selected disabled>Selecione</option>
               <option
@@ -29,7 +29,7 @@
             <label class="form-label">Tipo de Ambulância: </label>
             <select
               v-model="storeAgendamento.solicitacao.idTipoAmbulancia"
-              :class="'form-select'"
+              :class="vForm.solicitacao.idTipoAmbulancia.$error ? 'form-select is-invalid' : 'form-select'"
             >
               <option value="" selected disabled>Selecione</option>
               <option
@@ -822,6 +822,8 @@
           </div>
         </template>
 
+        
+
         <template
           v-else-if="storeAgendamento.solicitacao.idTipoTransferencia > 4"
         >
@@ -1170,26 +1172,18 @@
           <div class="col-sm-10 mb-3">
             <label class="form-label">Unidade de Destino</label>
             <vue3-basic-autocomplete
-              v-if="baseStore.usuarioGestao"
-              v-model="unidadeSelecionadaDestino"
+              v-model="storeAgendamento.destino.cnesUnidadeDestino"
               :options="selects.Unidades"
               trackby="NOME_FANTA"
               none-find="sem resultados"
               :input-class="
-                vForm.unidadeSelecionadaDestino?.NOME_FANTA?.$error
+                vForm.destino?.cnesUnidadeDestino?.$error
                   ? 'form-control is-invalid'
                   : 'form-control'
               "
               :minlength="3"
               clear-btn
               list-max-height="190"
-            />
-            <input
-              v-else
-              type="text"
-              class="form-control"
-              :value="baseStore.usuario.unidade"
-              disabled
             />
           </div>
         </div>
@@ -1231,49 +1225,38 @@
           </div>
         </div>
 
+
+        
         <div class="row">
           <div class="col mb-3">
             <label
-              for="tipoContato"
-              class="form-label mb-3"
-              style="margin-right: 10px"
-              >Tipo Contato:
-            </label>
-            <div class="mr-3 form-check form-check-inline">
-              <input
-                class="form-check-input"
-                type="radio"
-                name="idTpCtt"
-                value="1"
-                v-model="storeAgendamento.destino.idtipoContato"
-              />
-              <label class="form-check-label" for="perguntaMedico1"
-                >SISREG</label
+            for="tipoContato"
+            class="form-label mb-3"
+            style="margin-right: 10px"
+            >Tipo Contato:
+          </label>
+          <!-- <div class="row mb-3">
+            <div class="col"> -->
+              <div
+                v-for="item in storeAgendamento.selects.tipoContato"
+                :key="item.id"
+                class="form-check form-check-inline"
               >
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  :name="`tipoUnidade${item.id}`"
+                  :value="item.id"
+                  v-model="storeAgendamento.destino.idtipoContato"
+                  :class="vForm.destino.idtipoContato.$error ? 'form-check-input is-ivalid' : 'form-check-input'"
+                />
+                <label class="form-check-label" :for="`tipoUnidade${item.id}`">
+                  {{ item.tipo }}
+                </label>
+              </div>
             </div>
-            <div class="form-check form-check-inline">
-              <input
-                class="form-check-input"
-                type="radio"
-                name="idTpCtt"
-                value="2"
-                v-model="storeAgendamento.destino.idtipoContato"
-              />
-              <label class="form-check-label" for="perguntaMedico2"
-                >Contato</label
-              >
-            </div>
-            <div class="form-check form-check-inline">
-              <input
-                class="form-check-input"
-                type="radio"
-                name="idTpCtt"
-                value="3"
-                v-model="storeAgendamento.destino.idtipoContato"
-              />
-              <label class="form-check-label" for="perguntaMedico2">SER</label>
-            </div>
-          </div>
+          <!-- </div>          
+          </div> -->
         </div>
 
         <div
@@ -1287,6 +1270,7 @@
               type="text"
               name="numeroSolSisreg"
               v-model="storeAgendamento.destino.numeroLaudoSisreg"
+              :class="vForm.destino.numeroLaudoSisreg.$error ? 'form-control is-invalid' : 'form-control'"
             />
           </div>
         </div>
@@ -1302,6 +1286,7 @@
               type="text"
               name="nomeContatoDestino"
               v-model="storeAgendamento.destino.nomeContato"
+              :class="vForm.destino.nomeContato.$error ? 'form-control is-invalid' : 'form-control'"
             />
           </div>
           <div class="col-md-3">
@@ -1311,6 +1296,7 @@
               type="text"
               name="telContatoDestino"
               v-model="storeAgendamento.destino.telContato"
+              :class="vForm.destino.telContato.$error ? 'form-control is-invalid' : 'form-control'"
             />
           </div>
         </div>
@@ -1326,6 +1312,7 @@
               type="text"
               name="numeroSolSer"
               v-model="storeAgendamento.destino.numeroLaudoSer"
+              :class="vForm.destino.numeroLaudoSer.$error ? 'form-control is-invalid' : 'form-control'"
             />
           </div>
         </div>
@@ -1588,21 +1575,21 @@ const rulesPaciente = {
 };
 
 const rules = {
-  unidadeSelecionada: { required },
-  classificacaoRisco: { required },
-  idTipoAmbulanciaSolicitacao: { required },
-  idOpcaoTipoUrgencia: { required },
-  idOpcaoProfSolicitacao: { required },
-  conselhoProfissional: { required },
-  nomeProfissional: { required },
-  telefoneProfissional: { required },
+  // unidadeSelecionada: { required },
+  // classificacaoRisco: { required },
+  idTipoAmbulancia: { required },
+  idTipoTransferencia: { required },
+  // idOpcaoTipoUrgencia: { required },
+  // idOpcaoProfSolicitacao: { required },
+  // conselhoProfissional: { required },
+  // nomeProfissional: { required },
+  // telefoneProfissional: { required },
   diagnostico: { required },
   pa: { required },
   fc: { required },
   fr: { required },
   temp: { required },
   peso: { required },
-  testeAntigeno: { required },
   idVentilacao: { required },
   unidadeCegonhaCarioca: {
     required: requiredIf(
@@ -1614,8 +1601,6 @@ const rules = {
   idOpcaoIdadeGestacional: {
     required: requiredIf(() => store.solicitacao.idOpcaoTipoUrgencia == "14"),
   },
-  historico: { required, minLength: minLength(10) },
-  hipoteseDiagnostica: { required, minLength: minLength(10) },
 
   // Deixei como exemplo do projeto de Victor Pereira
   // data_procedimento: { required, minLength: minLength(10, limiteData) },
@@ -1624,12 +1609,27 @@ const rules = {
 
 const rulesOrigem = {
   cnesUnidadeOrigem: { required },
-  nomeContato: { required },
-  telContato: { required },
+  // nomeContato: { required },
+  // telContato: { required },
   enderecoUnidade: {
-    endereco: { required },
-    bairro: { required },
-    municipio: { required },
+    endereco: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
+    bairro: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
+    municipio: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
+  },
+};
+
+const rulesDestino = {
+  cnesUnidadeDestino: { required },
+  nomeContato: {required: requiredIf(() => storeAgendamento.destino.idtipoContato === 2)},
+  telContato: {required: requiredIf(() => storeAgendamento.destino.idtipoContato === 2)},
+  idTipoUnidade: {required},
+  numeroLaudoSisreg: {required: requiredIf(() => storeAgendamento.destino.idtipoContato === 1)},
+  numeroLaudoSer: {required: requiredIf(() => storeAgendamento.destino.idtipoContato === 3)},
+  idtipoContato: {required},
+  enderecoUnidade: {
+    endereco: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
+    bairro: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
+    municipio: { required: requiredIf(() => storeAgendamento.destino.tipoUnidade === 2) },
   },
 };
 
@@ -1651,6 +1651,7 @@ const rulesGlasgow = {
 const rulesForm = {
   solicitacao: rules,
   paciente: rulesPaciente,
+  destino: rulesDestino,
   origem: rulesOrigem,
   transfProcedHospitalar: rulesTransfProcedHospitalar,
   // glasgow: rulesGlasgow,
@@ -1661,7 +1662,7 @@ const vForm = useVuelidate(rulesForm, form);
 
 const enviar = () => {
   vForm.value.$touch();
-  if (vForm.value.$invalid) {
+  if (!vForm.value.$invalid) {
     console.log(vForm.value);
     console.log("inválido");
     scrollToLabel();
@@ -1693,7 +1694,7 @@ const enviar = () => {
     dados.solicitacao.cnesSolicitante = unidadeSelecionada.value.COD_UB;
     dados.origem.cnesUnidadeOrigem = dados.origem.cnesUnidadeOrigem.COD_UB;
     dados.destino.cnesUnidadeOrigem = dados.origem.cnesUnidadeOrigem;
-    dados.destino.cnesUnidadeDestino = unidadeSelecionadaDestino.value.COD_UB;
+    dados.destino.cnesUnidadeDestino = dados.destino.cnesUnidadeDestino.COD_UB;
     dados.transfProcedHospitalar.cnesOrigem = dados.origem.cnesUnidadeOrigem;
     dados.solicitacao.diagnostico = dados.solicitacao.diagnostico.cid;
 

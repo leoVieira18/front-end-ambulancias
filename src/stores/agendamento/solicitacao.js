@@ -40,7 +40,7 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 temp: ""
             },
             origem: {
-                idTipoUnidade: "",
+                idTipoUnidade: "1",
                 idtipoContato: "",
                 cnesUnidadeOrigem: "",
                 numeroLaudoSisreg: "",
@@ -57,7 +57,7 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
             },
             destino: {
                 idTipoUnidade: "1",
-                idtipoContato: "",
+                idtipoContato: "3",
                 cnesUnidadeOrigem: "",
                 numeroLaudoSisreg: "",
                 nomeContato: "",
