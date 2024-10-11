@@ -299,7 +299,6 @@ const finalizadoActive = ref(false);
 const searchQuery = ref("");
 
 const elapsedTime = ref([]);
-const finalElapsedTimes = ref([]);
 
 const updateElapsedTimes = () => {
   const currentTime = new Date();
@@ -320,7 +319,6 @@ const updateElapsedTimes = () => {
   });
 };
 
-// Function to calculate final elapsed time between two timestamps
 const calculateFinalElapsedTime = (dhSolicitacao, cancelTime) => {
   const startTime = new Date(dhSolicitacao);
   const endTime = new Date(cancelTime);
@@ -330,7 +328,6 @@ const calculateFinalElapsedTime = (dhSolicitacao, cancelTime) => {
   const minutesDiff = Math.floor((diffInSeconds % 3600) / 60);
   const secondsDiff = diffInSeconds % 60;
 
-  // Return formatted final elapsed time
   return `${pad(hoursDiff)}:${pad(minutesDiff)}:${pad(secondsDiff)}`;
 };
 

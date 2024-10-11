@@ -258,6 +258,8 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 }]
         },
         async getItensFormulario() {
+            const baseStore = useBaseStore()
+            baseStore.setLoading(true);
             try {
                 let resp = await axios.get(`/opcao/agendamento/itemFormulario`)
                 console.log(resp.data.content)
@@ -266,17 +268,17 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 this.selects.tipoTransferencia = resp.data.content.tipoTransferencia
                 this.selects.tipoContato = resp.data.content.tipoContato
                 this.selects.tipoUnidade = resp.data.content.tipoUnidade
+                baseStore.setLoading(false);
 
             } catch (e) {
-                console.log(e.menssage)
+                baseStore.loading = false;
+                baseStore.setLoading(true);
             }
         },
         addEquipamento(equip) {
-            // Remove initial empty object if it exists
             if (this.equipamento.length === 1 && this.equipamento[0].idOpEquipamento === "") {
                 this.equipamento = [];
             }
-            // Add new equipment
             this.equipamento.push(equip);
         },
         removeEquipamento(idOpEquipamento) {

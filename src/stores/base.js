@@ -47,6 +47,9 @@ export const useBaseStore = defineStore('base', {
         console.error(e.message)
       }
     },
+    setLoading(loading) {
+      this.loading = loading;
+    },
     async getListaAcompanhar() {
       this.loading = true
       this.error = null

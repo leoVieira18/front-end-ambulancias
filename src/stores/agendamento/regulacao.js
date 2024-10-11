@@ -99,7 +99,9 @@ export const useRegulacaoAgendamentoStore = defineStore('regulacaoAgendamento', 
 
         selects: {
             Lista: [],
+            itemFormulario: [],
         },
+
     }),
     actions: {
         async getLista(param) {
@@ -126,6 +128,31 @@ export const useRegulacaoAgendamentoStore = defineStore('regulacaoAgendamento', 
                 console.error(e.message)
             }
         },
+        async getItemFormulario() {
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            try {
+                const resp = await axios.get(`/opcao/agendamento/itemFormulario`, config)
+                if (resp.data.success == 'false') {
+                    baseStore.loading = false
+                    baseStore.error = { status: false, msg: resp.data.content }
+                    return
+                }
+                baseStore.loading = false
+                this.selects.itemFormulario = resp.data.content
+            }
+            catch (e) {
+                baseStore.loading = false
+                console.error(e.message)
+            }
+        },
+
         async definicaoRegulador(id) {
 
         },
