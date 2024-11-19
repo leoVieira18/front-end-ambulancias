@@ -1,68 +1,22 @@
 <template>
   <div>
     <div class="container">
-      {{ props }}
-      <!-- Alterar depois color h5 -->
-      <h5 class="mb-4"><strong>Dados da Solicitação</strong></h5>
-
-      <div class="row mb-3">
-        <div class="col-md-3">
-          <strong>Data da Solicitação:</strong> {{ formatDateSol }}
-        </div>
-        <div class="col-md-3">
-          <strong>Hora da Solicitação:</strong> {{ formatTimeSol }}
-        </div>
-      </div>
-      <div class="row mb-3">
-        <div class="col-md-11">
-          <strong>Unidade:</strong>
-          <!-- {{ props.item.unidade_solicitante.NOME_FANTA }} -->
-        </div>
-        <div class="col-md-1">
-          <strong>AP:</strong>
-
-          <!-- {{ props.item.unidade_solicitante.DIST_SANIT }} -->
-        </div>
-      </div>
-      <!-- <div v-if="props.item.statusSolicitacao != 2" class="row mb-3">
-        <div class="col">
-          <strong>Unidade de Destino: </strong>
-          {{ props.item.regulacao.unidade_executante.NOME_FANTA }}
-        </div>
-      </div> -->
-
-      <div class="row mb-4">
-        <div class="col-md-7">
-          <strong>Profissional Solicitante:</strong>
-          <!-- {{ props.item.nomeProfissional }} -->
-        </div>
-        <div class="col-md-3">
-          <strong>Código do Conselho:</strong>
-          <!-- {{ props.item.conselhoProfissional }} -->
-        </div>
-        <div class="col-md-2">
-          <strong>Tel:</strong>
-          <!-- {{ formatPhoneNumber(props.item.telefoneProfissional) }} -->
-        </div>
-      </div>
-
-      <hr class="mb-4" />
-
-      <h5 class="mb-4"><strong>Dados do Paciente</strong></h5>
+      <h5 class="mb-3"><strong>Dados do Paciente</strong></h5>
       <div class="row mb-3">
         <div class="col-md-6">
-          <!-- <strong>Nome do Paciente:</strong> {{ props.item.paciente.nome }} -->
+          <strong>Nome do Paciente:</strong> {{ item.paciente.nome }}
         </div>
-        <div class="col">
+        <div v-if="item.paciente.cpfPaciente != ''" class="col">
           <strong>CPF:</strong>
-          <!-- <span v-if="props.item.paciente.cpfPaciente != null"> -->
-          <!-- {{ formatCPF(props.item.paciente.cpfPaciente) }} -->
-          <!-- </span> -->
-          <!-- <span v-else> -->
-          <!-- {{ props.item.paciente.justificativa }} -->
-          <!-- </span> -->
+          <span> {{ formatCPF(item.paciente.cpfPaciente) }}aaaa </span>
         </div>
-        <!-- <div v-if="props.item.paciente.idade" class="col">
+        <div v-else class="col">
+          <strong>Justificava CPF: </strong>
+          <span>
+            {{ props.item.paciente.justificativa }}
+          </span>
+        </div>
+        <div v-if="props.item.paciente.idade" class="col">
           <strong>Idade:</strong> {{ props.item.paciente.idade }} Anos
         </div>
         <div v-else-if="props.item.paciente.iddMeses == '0'" class="col">
@@ -70,71 +24,60 @@
         </div>
         <div v-else class="col">
           <strong>Idade:</strong> {{ props.item.paciente.idade }} Meses
-        </div> -->
-      </div>
-
-      <div class="row mb-3">
-        <!-- <div v-if="props.item.idOpcaoTipoUrgencia == 12" class="col-md-6">
-          <strong>Idade Gestacional: </strong> Falta no backend
-        </div> -->
-        <div class="col">
-          <strong>Classificação de risco:</strong>
-          <!-- {{ props.item.classificacaoRisco }} -->
-        </div>
-        <div class="col">
-          <!-- <strong>Tipo de Urgência:</strong> {{ props.item.tipoUrgencia }} -->
-        </div>
-      </div>
-      <div class="row mb-3">
-        <div class="col-md-12">
-          <!-- <strong>CID Diagnostico:</strong> {{ props.item.cid10 }} -->
         </div>
       </div>
 
-      <hr />
-
-      <!-- <template v-if="props.item.statusSolicitacao == 2"> -->
-      <template v-if="props.item">
+      <template v-if="props.item.idStatus == '2'">
         <div class="row mb-3">
           <div class="col-md-3">
-            <!-- <strong>Tipo de Ambulância: </strong>{{ props.item.tipo_ambulancia.tipo }} -->
+            <strong>Tipo de Ambulância: </strong>{{ item.tipoAmbulancia.tipo }}
           </div>
           <div class="col-md-3">
             <button class="btn btn-primary me-md-1" @click="openModal">
               Alterar
             </button>
           </div>
-        </div>
-
-        <div class="row mb-3">
           <div class="col-md-2">
             <strong>Número da Frota: </strong>
           </div>
           <div class="col-md-3">
-            <!-- getListaAmbulancia/Equipe -->
-            <select class="form-select" id="slcFrota" v-model="frotaAmbulancia" @change="buscaEquipe" :class="vForm.frotaAmbulancia.$error
-              ? 'form-select is-invalid'
-              : 'form-select'
-              ">
+            <select
+              class="form-select"
+              id="slcFrota"
+              v-model="frotaAmbulancia"
+              @change="buscaEquipe"
+              :class="
+                vForm.frotaAmbulancia.$error
+                  ? 'form-select is-invalid'
+                  : 'form-select'
+              "
+            >
               <option value="0" disabled selected>
                 Selecione o número da Frota
               </option>
-              <option v-for="item in disparoStore.selects['frota']" :key="item.id" :value="item.id">
-                <!-- {{ item.frota }} -->
+              <option
+                v-for="item in disparoStore.selects['frota']"
+                :key="item.id"
+                :value="item.id"
+              >
+                {{ item.frota }}
               </option>
             </select>
           </div>
-          <!-- <div class="col-md-1" v-if="disparoStore.loadingFrota">
+          <div class="col-md-1" v-if="disparoStore.loadingFrota">
             <div class="spinner-border text-secondary" role="status"></div>
-          </div> -->
+          </div>
         </div>
 
-        <!-- v-if com table equipe ? -->
+        <div class="row mb-3"></div>
 
-        <div class="row" v-if="
-          disparoStore.equipe.length > 0 ||
-          disparoStore.equipe.equipe?.profissional.length > 0
-        ">
+        <div
+          class="row"
+          v-if="
+            disparoStore.equipe.length > 0 ||
+            disparoStore.equipe.equipe?.profissional.length > 0
+          "
+        >
           <div class="col">
             <table class="table table-autorizar-modal">
               <thead>
@@ -147,19 +90,20 @@
               <tbody>
                 <tr>
                   <td><strong>Telefone</strong></td>
-                  <!-- <td>{{ disparoStore.equipe.equipe?.telefone }}</td> -->
+                  <td>{{ disparoStore.equipe.equipe?.telefone }}</td>
                 </tr>
                 <tr>
                   <td><strong>Empresa</strong></td>
-                  <!-- <td>{{ disparoStore.equipe.empresa }}</td> -->
+                  <td>{{ disparoStore.equipe.empresa }}</td>
                 </tr>
                 <tr>
                   <td><strong>Base</strong></td>
-                  <!-- <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td> -->
+                  <td>{{ disparoStore.equipe.equipe?.base.sigla }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
+
           <div class="col">
             <table class="table table-autorizar-modal">
               <thead>
@@ -170,61 +114,121 @@
                 </tr>
               </thead>
               <tbody>
-                <!-- <tr v-for="(item, index) in disparoStore.equipe.equipe
-                  ?.profissional" :key="index">
+                <tr
+                  v-for="(item, index) in disparoStore.equipe.equipe
+                    ?.profissional"
+                  :key="index"
+                >
                   <td>
                     <strong>{{ item.cargo }}</strong>
                   </td>
                   <td>
-                    {{ item.nome }}<br /><small>Telefone: {{ item.telefone }}</small>
+                    {{ item.nome }}<br /><small
+                      >Telefone: {{ item.telefone }}</small
+                    >
                   </td>
-                </tr> -->
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
-
-        <div class="row mb-3">
-          <div class="col">
-            <strong>Unidade de Destino: </strong>
-            <!-- {{ props.item.regulacao.unidade_executante.NOME_FANTA }} -->
-          </div>
-        </div>
-
-        <div class="row mb-3">
-          <div class="col-md-5">
-            <strong>Tempo estimado para a chegada à unidade solicitante:
-            </strong>
-          </div>
-          <div class="col-2">
-            <div class="input-tempo-estimado input-group">
-              <input type="text" class="form-control" id="etaSolicitante" v-model="tempoEstimado" :class="vForm.tempoEstimado.$error
-                ? 'form-control is-invalid'
-                : 'form-control'
-                " />
-              <div class="input-group-append">
-                <span class="input-group-text" id="minEtaSolicitante">min</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <strong>Alterar DATA e HORA de Liberação?</strong>
-          </div>
-          <div class="col-md-1">
-            <button class="btn btn-primary" @click="openModalAlterarDataHora">
-              Alterar
-            </button>
-          </div>
-        </div>
       </template>
-      <template v-else>
-        <h5 class="mb-4"><strong>Dados da Liberação</strong></h5>
+
+      <hr class="mb-4" />
+
+      <h5 class="mb-4"><strong>Informações da Solicitante</strong></h5>
+
+      <div class="row mb-3">
+        <div class="col-md">
+          <strong>Unidade Solicitante: </strong>
+          {{ item.origem.unidade.NOME_FANTA }}
+        </div>
+      </div>
+
+      <hr class="mb-4" />
+
+      <h5 class="mb-4"><strong>Informações da Origem</strong></h5>
+
+      <div class="row mb-3">
+        <div class="col-md-7">
+          <strong>Unidade de Origem:</strong>
+          {{ item.origem.unidade.NOME_FANTA }}
+        </div>
+        <div class="col-md-3">
+          <strong>Nome do Contato:</strong>
+          {{ item.transf_proced_hospitalar.nomeContatoOrigem }}
+        </div>
+        <div class="col-md-2">
+          <strong>Tel:</strong>
+          {{ item.transf_proced_hospitalar.telContatoOrigem }}
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-7">
+          <strong>Nome do Contato:</strong>
+          {{ item.transf_proced_hospitalar.medicoAssistenteOrigem }}
+        </div>
+        <div class="col-md-2">
+          <strong>CRM:</strong>
+          {{ item.transf_proced_hospitalar.crmMedicoAsstOrigem }}
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-7">
+          <strong>Enfermaria: </strong>
+          {{ item.transf_proced_hospitalar.enfermariaOrigem }}
+        </div>
+        <div class="col-md-2">
+          <strong>Leito:</strong>
+          {{ item.transf_proced_hospitalar.leitoOrigem }}
+        </div>
+      </div>
+
+      <hr />
+
+      <h5 class="mb-4"><strong>Informações do Destino</strong></h5>
+
+      <div class="row mb-3">
+        <div class="col-md-7">
+          <strong>Unidade de Destino:</strong>
+          {{ item.destino.unidade.NOME_FANTA }}
+        </div>
+
+        <div v-if="item.destino.numeroLaudoSisreg" class="col-md">
+          <strong>Nº da Solicitação SISREG</strong>
+          {{ item.destino.numeroLaudoSisreg }}
+        </div>
+
+        <template v-if="item.destino.nomeContato">
+          <div class="col-md-7">
+            <strong>Nome do Contato:</strong>
+            {{ item.destino.nomeContato }}
+          </div>
+          <div class="col-md-2">
+            <strong>Tel:</strong>
+            {{ item.destino.telContato }}
+          </div>
+        </template>
+
+        <div v-if="item.destino.numeroLaudoSer" class="col-md">
+          <strong>Nº da Solicitação SER</strong>
+          {{ item.destino.numeroLaudoSer }}
+        </div>
+      </div>
+
+      <hr />
+
+      <template v-if="props.item.idStatus > '3'">
+        <h5 class="mb-4"><strong>Dadis da Liberação</strong></h5>
         <div class="row mb-3">
           <div class="col-md-3">
-            <!-- <strong>Data da Liberação:</strong> {{ formatDateLib }} -->
+            <strong>Data da Liberação:</strong> {{ formatDateLib }}
           </div>
           <div class="col-md-3">
-            <!-- <strong>Hora da Liberação:</strong> {{ formatTimeLib }} -->
+            <strong>Hora da Liberação:</strong>
+            {{ formatTimeLib }}
           </div>
         </div>
         <div class="row mb-3">
@@ -232,71 +236,112 @@
             <span>
               <strong>Ambulância: </strong>
             </span>
-            <!-- {{ props.item.regulacao.disparo.equipe.ambulancia.tipo }} -->
+            {{ props.item.tipoAmbulancia.tipo }}
           </div>
           <div class="col-md-4">
             <span>
               <strong>Motorista: </strong>
             </span>
-            <!-- <span v-if="props.item.regulacao.disparo.equipe.profissional">
-              {{ props.item.regulacao.disparo.equipe.profissional[0].nome }}
-            </span> -->
+            <span v-if="props.item.regulacao.disparo.dadosEquipe.profissional">
+              {{
+                props.item.regulacao.disparo.dadosEquipe.profissional[0].nome
+              }}
+            </span>
           </div>
           <div class="col-md-3">
             <strong>Telefone Motorista: </strong>
-            <!-- <span v-if="props.item.regulacao.disparo.equipe.profissional">
-              {{ props.item.regulacao.disparo.equipe.profissional[0].telefone }}
-            </span> -->
+            <span v-if="props.item.regulacao.disparo.dadosEquipe.profissional">
+              {{
+                props.item.regulacao.disparo.dadosEquipe.profissional[0]
+                  .telefone
+              }}
+            </span>
           </div>
         </div>
 
-        <!-- <Tempos :itemTempos="item" /> -->
+        <TemposAgendamento :itemTempos="item" />
       </template>
 
-      <hr />
-
       <div class="d-flex justify-content-between">
-        <!-- <button v-if="
-          !props.item.statusSolicitacao == 0 ||
-          !props.item.statusSolicitacao == 7
-        " class="btn btn-danger" @click="openModalCancelar">
+        <button
+          v-if="!props.item.idStatus == 0 || !props.item.idStatus == 7"
+          class="btn btn-danger"
+          @click="openModalCancelar"
+        >
           Cancelar Solicitação
         </button>
-        <button v-if="props.item.statusSolicitacao == 2" class="btn btn-primary" @click="setDisparo">
+        <button
+          v-if="props.item.idStatus == 2"
+          class="btn btn-primary"
+          @click="setDisparo"
+        >
           Autorizar Liberação
         </button>
-        <button v-else class="btn btn-primary" @click="closeModalDisparar">
+        <button v-else class="btn btn-primary" @click="closeModalDisparar()">
           Fechar
-        </button> -->
+        </button>
       </div>
-      {{ props.item }}
     </div>
   </div>
-  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="28%"
-    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
+  <vue-modality
+    class="tpAmb"
+    ref="tipoAmbulancia"
+    title="Novo tipo de Ambulância"
+    centered
+    width="28%"
+    ok-title="Salvar"
+    hide-cancel
+    @ok="changeAmbulanceType"
+  >
     <div class="text-center">
-      <div v-for="option in selects.TipoAmbulancia" :key="option.id" class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
-          v-model="tipoAmbulanciaSelecionada" />
+      <div
+        v-for="option in selects.TipoAmbulancia"
+        :key="option.id"
+        class="form-check form-check-inline"
+      >
+        <input
+          class="form-check-input"
+          type="radio"
+          name="tpAmbulaNew"
+          :value="option"
+          v-model="tipoAmbulanciaSelecionada"
+        />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
   </vue-modality>
 
-  <vue-modality ref="alterarDataHora" title="Alterar Data e Hora de liberação?" centered width="28%" ok-title="Salvar"
-    hide-cancel @ok="closeModalAltDhLiberacao()">
+  <vue-modality
+    ref="alterarDataHora"
+    title="Alterar Data e Hora de liberação?"
+    centered
+    width="28%"
+    ok-title="Salvar"
+    hide-cancel
+    @ok="closeModalAltDhLiberacao()"
+  >
     <div class="row">
       <div class="col-auto">
         <strong>Data:</strong>
       </div>
       <div class="col-4">
-        <input type="date" class="form-control" :class="{ 'is-invalid': timeIsInvalid }" v-model="dataLiberacao" />
+        <input
+          type="date"
+          class="form-control"
+          :class="{ 'is-invalid': timeIsInvalid }"
+          v-model="dataLiberacao"
+        />
       </div>
       <div class="col-auto">
         <strong>Hora:</strong>
       </div>
       <div class="col-3">
-        <input type="time" class="form-control" :class="{ 'is-invalid': timeIsInvalid }" v-model="horaLiberacao" />
+        <input
+          type="time"
+          class="form-control"
+          :class="{ 'is-invalid': timeIsInvalid }"
+          v-model="horaLiberacao"
+        />
       </div>
       <div v-if="timeIsInvalid" class="text-center text-danger mt-3">
         Data/Hora não pode ser anterior há regulação
@@ -305,13 +350,26 @@
     <div class="text-center"></div>
   </vue-modality>
 
-  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-    width="38%" ok-title="Confirmar" @ok="setCancelar">
+  <vue-modality
+    class="cancelarSolicitacao"
+    ref="cancelarSol"
+    title="Cancelar Solicitação"
+    hide-cancel
+    centered
+    width="38%"
+    ok-title="Confirmar"
+    @ok="setCancelar"
+  >
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
+      <textarea
+        name="motivo"
+        class="form-control"
+        v-model="motivoCancelamento"
+        rows="5"
+      ></textarea>
     </div>
   </vue-modality>
 </template>
@@ -323,7 +381,7 @@ import { useDisparoStore } from "@/stores/disparo";
 import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
-import Tempos from "@/components/autorizarLiberacao/Tempos.vue";
+import TemposAgendamento from "@/components/autorizarLiberacao/TemposAgendamento.vue";
 import { useVuelidate } from "@vuelidate/core";
 import { required } from "@vuelidate/validators";
 const baseStore = useBaseStore();
@@ -346,7 +404,7 @@ const dhLiberacao = ref(null);
 const dateIsInvalid = ref(false);
 const timeIsInvalid = ref(false);
 
-// const tipoAmbulanciaSelecionada = ref(props.item);
+const tipoAmbulanciaSelecionada = ref(props.item.tipoAmbulancia);
 
 const formatTimeSol = computed(() => {
   // const time = new Date(props.item.dhSolicitacao);
@@ -355,18 +413,18 @@ const formatTimeSol = computed(() => {
 });
 
 const formatDateSol = computed(() => {
-  const date = new Date
+  const date = new Date();
   // const date = new Date(props.item.dhSolicitacao);
   return date.toLocaleDateString();
 });
 
 const formatTimeLib = computed(() => {
-  const time = props.item.regulacao.disparo?.tempos_disparo[0].dataHora;
+  const time = props.item.regulacao.disparo.timestamp;
   return time.split(" ")[1];
 });
 
 const formatDateLib = computed(() => {
-  const date = props.item.regulacao.disparo?.tempos_disparo[0].dataHora;
+  const date = props.item.regulacao.disparo.timestamp;
   return date.substr(0, 10).split("-").reverse().join("/");
 });
 
@@ -377,12 +435,10 @@ const formDataHora = {
 
 const form = {
   frotaAmbulancia,
-  tempoEstimado,
 };
 
 const rules = {
   frotaAmbulancia: { required },
-  tempoEstimado: { required },
 };
 
 const rulesDataHora = {
@@ -393,20 +449,20 @@ const rulesDataHora = {
 const vForm = useVuelidate(rules, form);
 const vFormDataHora = useVuelidate(rulesDataHora, formDataHora);
 
-// onMounted(() => {
-//   disparoStore.getFrota(props.item.tipo_ambulancia.id);
-//   let permitido = disparoStore.statusPermitido.filter((item) => {
-//     return item == props.item.statusSolicitacao;
-//   });
-//   if (permitido) {
-//     disparoStore.equipe = { equipe: props.item.regulacao.disparo?.equipe };
-//     frotaAmbulancia.value = disparoStore.equipe.equipe?.ambulancia.id;
-//     disparoStore.equipe.empresa =
-//       disparoStore.equipe.equipe?.ambulancia.empresa;
-//   } else {
-//     frotaAmbulancia.value = 0;
-//   }
-// });
+onMounted(() => {
+  disparoStore.getFrota(props.item.idTipoAmbulancia);
+  let permitido = disparoStore.statusPermitido.filter((item) => {
+    return item == props.item.statusSolicitacao;
+  });
+  if (permitido) {
+    disparoStore.equipe = { equipe: props.item.regulacao.disparo?.equipe };
+    frotaAmbulancia.value = disparoStore.equipe.equipe?.ambulancia.id;
+    disparoStore.equipe.empresa =
+      disparoStore.equipe.equipe?.ambulancia.empresa;
+  } else {
+    frotaAmbulancia.value = 0;
+  }
+});
 
 const buscaEquipe = async () => {
   disparoStore.getEquipe(frotaAmbulancia.value);
@@ -415,6 +471,8 @@ const buscaEquipe = async () => {
 const setDisparo = async () => {
   vForm.value.$touch();
   if (vForm.value.$invalid) {
+    console.log("teste");
+
     return;
   } else {
     baseStore.loading = true;
@@ -426,28 +484,18 @@ const setDisparo = async () => {
       },
     };
 
-    if (dataLiberacao.value != "" && horaLiberacao.value != "") {
-      dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`;
-    } else {
-      let data = new Date();
-      let formattedDate = data.toLocaleDateString("en-CA");
-      let formattedTime = data.toLocaleTimeString("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-
-      dhLiberacao.value = `${formattedDate} ${formattedTime}`;
-    }
-
     const dados = {
-      idRegulacao: props.item.regulacao.id,
+      idSolicitacao: props.item.regulacao.idAgSolicitacao,
       idEquipe: disparoStore.equipe.equipe.id,
-      tempoEstimado: tempoEstimado.value,
-      dhLiberacao: dhLiberacao.value,
+      idTipoAmbulancia: tipoAmbulanciaSelecionada.value.id,
     };
 
     try {
-      const resp = await axios.post("disparo/setDisparo", dados, config);
+      const resp = await axios.post(
+        "disparo/agendamento/setDisparo",
+        dados,
+        config
+      );
 
       baseStore.loading = false;
       if (resp.data.success) {
@@ -525,11 +573,12 @@ const changeAmbulanceType = async () => {
         status: true,
         msg: `Tipo de Ambulância alterado com sucesso!`,
       };
-      props.item.tipo_ambulancia = {
-        id: tipoAmbulanciaSelecionada.value.id,
-        tipo: tipoAmbulanciaSelecionada.value.tipo,
-      };
-      disparoStore.getFrota(tipoAmbulanciaSelecionada.value.id);
+      disparoStore.equipe = [];
+      // props.item.tipo_ambulancia = {
+      //   id: tipoAmbulanciaSelecionada.value.id,
+      //   tipo: tipoAmbulanciaSelecionada.value.tipo,
+      // };
+      // disparoStore.getFrota(tipoAmbulanciaSelecionada.value.id);
       frotaAmbulancia.value = 0;
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -599,15 +648,15 @@ const openModalCancelar = () => {
   cancelarSol.value.open();
 };
 
-const formatPhoneNumber = (phoneNumber) => {
-  return phoneNumber
-    .replace(/\D/g, "")
-    .replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-};
+// const formatPhoneNumber = (phoneNumber) => {
+//   return phoneNumber
+//     .replace(/\D/g, "")
+//     .replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+// };
 
-const formatCAP = (cap) => {
-  return cap.replace(/\D/g, "").replace(/^(\d{1})(\d{1})$/, "$1.$2");
-};
+// const formatCAP = (cap) => {
+//   return cap.replace(/\D/g, "").replace(/^(\d{1})(\d{1})$/, "$1.$2");
+// };
 
 const formatCPF = (cpf) => {
   return cpf

@@ -607,6 +607,7 @@ const changeAmbulanceType = async () => {
         id: tipoAmbulanciaSelecionada.value.id,
         tipo: tipoAmbulanciaSelecionada.value.tipo,
       };
+      disparoStore.equipe = [];
       disparoStore.getFrota(tipoAmbulanciaSelecionada.value.id);
       frotaAmbulancia.value = 0;
     } else {

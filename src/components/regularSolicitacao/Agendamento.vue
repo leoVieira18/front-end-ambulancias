@@ -1,23 +1,30 @@
 <template>
   <div class="row my-4 p-2">
-    <div class="col-md-10">
-
-    </div>
+    <div class="col-md-10"></div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" v-model="searchQuery" class="form-control" placeholder="Filtro"
-          aria-label="Recipient's username" aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          v-model="searchQuery"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
   </div>
 
   <code>
-  <pre>
+    <pre>
     {{ dados }}
-  </pre>
-</code>
+  </pre
+    >
+  </code>
 
   <div :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-agendamento">
@@ -30,9 +37,7 @@
           <th style="width: 25%" scope="col" class="text-center">
             Nome do paciente
           </th>
-          <th scope="col" class="text-center">
-            Tipo de ambulância
-          </th>
+          <th scope="col" class="text-center">Tipo de ambulância</th>
           <th scope="col" class="text-center">Dados da ambulância</th>
           <th scope="col" class="text-center">Unidade de Sestino</th>
           <th scope="col" class="text-center">Status</th>
@@ -69,13 +74,13 @@ import moment from "moment";
 const regulacaoAgendamentoStore = useRegulacaoAgendamentoStore();
 const baseStore = useBaseStore();
 
-const dados = computed(() => regulacaoAgendamentoStore.selects.Lista.agendamento);
-
+const dados = computed(
+  () => regulacaoAgendamentoStore.selects.Lista.agendamento
+);
 
 onMounted(() => {
   regulacaoAgendamentoStore.getLista("Lista");
 });
-
 
 const formattedDate = (dateString) => {
   const date = new Date(dateString.replace(/-/g, "/"));
@@ -90,9 +95,10 @@ const formattedDate = (dateString) => {
 };
 
 const getFormattedTime = (item) => {
-  if (item.status_sol.cod > 2) {
+  if (item.status_sol.cod > 2 && item.status_sol.cod != 8) {
+    const tempoEstimado = item?.regulacao?.disparo?.tempoEstimado ?? 0;
     return moment(item.dhSolicitacao)
-      .add(item.regulacao.disparo.tempoEstimado, "minute")
+      .add(tempoEstimado, "minute")
       .format("HH:mm");
   } else {
     return "-";
@@ -100,7 +106,6 @@ const getFormattedTime = (item) => {
 };
 
 const { emit } = defineEmits(["mudaAba"]);
-
 </script>
 
 

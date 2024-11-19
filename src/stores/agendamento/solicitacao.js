@@ -200,7 +200,7 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                     diagnostico: ''
                 },
                 this.origem = {
-                    idTipoUnidade: '',
+                    idTipoUnidade: '1',
                     idtipoContato: '',
                     cnesUnidadeOrigem: '',
                     numeroLaudoSisreg: '',
@@ -215,8 +215,8 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                     }
                 },
                 this.destino = {
-                    idTipoUnidade: '',
-                    idtipoContato: '',
+                    idTipoUnidade: '1',
+                    idtipoContato: '3',
                     cnesUnidadeOrigem: '',
                     numeroLaudoSisreg: '',
                     nomeContato: '',

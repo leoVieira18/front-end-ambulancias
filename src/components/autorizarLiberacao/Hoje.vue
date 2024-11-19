@@ -1,16 +1,28 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
         Cancelados ({{ countCancelados }} )
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(3)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: naoAutorizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(3)"
+      >
         Não Autorizado ( {{ countNaoAutorizado }})
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterFinalizados">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: finalizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterFinalizados"
+      >
         Finalizados ({{ countFinalizados }})
       </button>
       <!-- <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
@@ -21,9 +33,16 @@
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
 
@@ -31,7 +50,9 @@
       <thead>
         <tr>
           <th style="width: 3%" scope="col" class="text-center"></th>
-          <th style="width: 5%" scope="col" class="text-center">Data/hora Agendada</th>
+          <th style="width: 5%" scope="col" class="text-center">
+            Data/hora Agendada
+          </th>
           <th style="width: 15%" scope="col" class="text-center">
             Unidade Origem
           </th>
@@ -40,29 +61,29 @@
             Nome paciente
           </th>
           <th scope="col" class="text-center">Tipo de ambulância</th>
-          <th scope="col" class="text-center">
-            Dados da Ambulancia
+          <th scope="col" class="text-center">Dados da Ambulancia</th>
+          <th style="width: 15%" scope="col" class="text-center">
+            Unidade de destino
           </th>
-          <th style="width: 15%" scope="col" class="text-center">Unidade de destino</th>
           <th scope="col" class="text-center">Status</th>
-          <th style="width: 5%" scope="col" class="text-center">
-            Cancelar
-          </th>
+          <th style="width: 5%" scope="col" class="text-center">Cancelar</th>
         </tr>
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDadosAgendamento" :key="index" :class="getStatusClass(item.idStatus)">
+        <tr
+          v-for="(item, index) in filteredDadosAgendamento"
+          :key="index"
+          :class="getStatusClass(item.idStatus)"
+        >
           <td class="text-center">
-
-            <div v-if="item.idStatus === 1" class="acao-circulo" @click="openModalAutorizar(item)">
-              A
+            <div
+              class="acao-circulo"
+              :class="getStatusIconeClass(item.idStatus)"
+              @click="handleClick(item)"
+            >
+              {{ getInitials(getStatusLabel(item.idStatus)) }}
             </div>
-
-            <div v-if="item.idStatus === 2" class="acao-circulo" @click="openModalDisparo(item.id)">
-              D
-            </div>
-
           </td>
           <td class="text-center">{{ item.dhDestino }}</td>
           <td class="text-center">
@@ -77,80 +98,274 @@
           <td class="text-center">
             {{ getTipoAmbulancia(item.idTipoAmbulancia) }}
           </td>
-          <td v-if="item.idStatus >= 2 && item.idStatus <= 7" class="text-center">
-            <img class="iconeLiberar" @click="openModalDisparar(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+          <td
+            v-if="item.idStatus > 3 && item.idStatus <= 7"
+            class="text-center"
+          >
+            <img
+              class="iconeLiberar"
+              @click="openModalDadosAmbulancia(item)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg"
+              alt=""
+            />
           </td>
           <td v-else class="text-center">
-            <img class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
+            <img
+              class="iconeInativo"
+              src="/img/icone_ambulancia_cinza.svg"
+              alt=""
+            />
           </td>
           <td v-if="item.destino" class="text-center">
             {{ item.destino.unidade?.NOME_FANTA }}
           </td>
-          <td v-else class="text-center">
-            -
-          </td>
+          <td v-else class="text-center">-</td>
 
           <td class="text-center">
             {{ getStatusLabel(item.idStatus) }}
           </td>
           <td class="text-center">
-            <img v-if="item.idStatus != 0 && item.idStatus != 7" class="iconeLiberar" @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
-            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
+            <img
+              v-if="
+                item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
+              "
+              class="iconeLiberar"
+              @click="openModalCancelarTb(item)"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
-      ok-title="Salvar" @ok="defineAutorizar()" @cancel="closeModalAutorizar">
+    <vue-modality
+      class="autorizar"
+      ref="modalAutorizar"
+      centered
+      title="Autorizar Agendamento"
+      cancel-title="Fechar"
+      ok-title="Salvar"
+      @ok="defineAutorizar()"
+      @cancel="closeModalAutorizar"
+    >
       <div class="text-center mb-3">Deseja autorizar o agendamento?</div>
       <div class="text-center">
-        <button type="button" class="btn me-2" :class="simSelecionado ? 'btn-success clicked' : 'btn-outline-success'"
-          @click="selecionarSim">Sim</button>
-        <button type="button" class="btn" :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
-          @click="selecionarNao">Não</button>
+        <button
+          type="button"
+          class="btn me-2"
+          :class="
+            simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
+          "
+          @click="selecionarSim"
+        >
+          Sim
+        </button>
+        <button
+          type="button"
+          class="btn"
+          :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
+          @click="selecionarNao"
+        >
+          Não
+        </button>
       </div>
 
       <div v-if="simSelecionado" class="mt-3">
         <!-- <span>Informe o protocolo: </span> -->
-        <input type="text" class="form-control" v-model="protocolo" placeholder="Digite o número do protocolo" />
+        <input
+          type="text"
+          class="form-control"
+          v-model="protocolo"
+          placeholder="Digite o número do protocolo"
+        />
       </div>
 
       <div v-if="!simSelecionado" class="mt-3">
-        <textarea class="form-control" rows="3" v-model="motivoNaoAutorizar"
-          placeholder="Motivo para não autorizar"></textarea>
+        <textarea
+          class="form-control"
+          rows="3"
+          v-model="motivoNaoAutorizar"
+          placeholder="Motivo para não autorizar"
+        ></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
+    <vue-modality
+      class="cancelarSolicitacao"
+      ref="cancelarSol"
+      title="Cancelar Solicitação"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Confirmar"
+      @ok="setCancelarTb()"
+    >
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea name="motivo" ref="motivoTextarea" class="cancelarSolicitacao form-control text-uppercase"
-          v-model="motivoCancelamento" rows="5"></textarea>
+        <textarea
+          name="motivo"
+          ref="motivoTextarea"
+          class="cancelarSolicitacao form-control text-uppercase"
+          v-model="motivoCancelamento"
+          rows="5"
+        ></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality ref="modalDisparo" title="" centered hide-ok cancel-title="Fechar"
-      @cancel="$refs.modalDisparo.hide()">
-
+    <vue-modality
+      ref="modalDisparo"
+      title=""
+      centered
+      hide-ok
+      cancel-title="Fechar"
+      @cancel="$refs.modalDisparo.hide()"
+    >
       <div class="alert alert-danger" role="alert">
-        <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser disparada na DATA do Agendamento!
+        <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser
+        disparada na DATA do Agendamento!
+      </div>
+    </vue-modality>
+
+    <vue-modality
+      class="disparar"
+      ref="modalDisparoAgendamento"
+      title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE"
+      centered
+      width="55%"
+      hide-footer
+      @hide="refresh()"
+    >
+      <DispararAgendamento
+        :item="itemSelecionado"
+        @close="closeModalDisparar"
+      />
+    </vue-modality>
+
+    <vue-modality
+      ref="modalCanceladoNA"
+      title=""
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Fechar"
+      @ok="$refs.modalCanceladoNA.hide()"
+    >
+      <div v-if="itemSelecionado.idStatus == '0'">
+        <h4 class="mb-3">
+          <strong>Cancelamento</strong>
+        </h4>
+        <div class="mb-3">
+          <span
+            ><strong>Responsável pelo Cancelamento: </strong
+            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
+          >
+        </div>
+        <div class="mb-3">
+          <span
+            ><strong>Justificativa do Cancelamento: </strong
+            >{{ itemSelecionado.regulacao?.justificativa }}</span
+          >
+        </div>
       </div>
 
+      <div v-if="itemSelecionado.idStatus == '3'">
+        <h4 class="mb-3">
+          <strong>Não Autorização</strong>
+        </h4>
+        <div class="mb-3">
+          <span
+            ><strong>Responsável por Não Autorizar: </strong
+            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
+          >
+        </div>
+        <div class="mb-3">
+          <span
+            ><strong>Justificativa: </strong
+            >{{ itemSelecionado.regulacao?.justificativa }}</span
+          >
+        </div>
+      </div>
     </vue-modality>
 
-    <vue-modality class="disparar" ref="myModal" title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered
-      width="55%" hide-footer @hide="refresh()">
-      <DispararAgendamento :item="dados.value.ListaHoje.hoje.find((item) => item.id === itemSelecionadoId)"
-        @close="closeModalDisparar" />
-    </vue-modality>
-    <p>Selected Item ID: {{ itemSelecionadoId }}</p>
+    <vue-modality
+      ref="modalDadosAmbulancia"
+      title="Dados da Ambulancia"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Fechar"
+      @ok="$refs.modalDadosAmbulancia.hide()"
+    >
+      <div class="mb-3">
+        <span
+          ><strong>Hora do Disparo: </strong
+          >{{
+            itemSelecionado.regulacao?.disparo?.timestamp.split(" ")[1]
+          }}</span
+        >
+      </div>
+      <div class="mb-3">
+        <span
+          ><strong>Responsável pelo Disparo: </strong
+          >{{ itemSelecionado.regulacao.nomeProfissional }}</span
+        >
+      </div>
+      <div class="row">
+        <div class="col">
+          <span><strong>Tipo de Ambulância: </strong></span>
+          {{ getTipoAmbulancia(itemSelecionado.idTipoAmbulancia) }}
+        </div>
+        <div class="col">
+          <span><strong>Identificação da Frota: </strong></span>
+          T-601
+          <!-- {{ itemSelecionado }} -->
+        </div>
+      </div>
 
+      <hr />
+
+      <h5 class="mb-3"><strong>Dados da Equipe</strong></h5>
+
+      <div class="row mb-2">
+        <div class="col">
+          <span><strong>Motorista: </strong></span>
+          Zehhhh
+        </div>
+        <div class="col">
+          <span><strong>Telefone do Motorista: </strong></span>
+          (21) 99666-5522
+        </div>
+      </div>
+
+      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+        <span><strong>Médico(a):</strong></span>
+      </div>
+      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+        <span><strong>Enfermeiro(a):</strong></span>
+      </div>
+      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+        <span><strong>Técnico(a) de Enfermagem:</strong></span>
+      </div>
+
+      <hr />
+
+      <h5 class="mb-3"><strong>Observações</strong></h5>
+      <div>{{ itemSelecionado.observacoes }}</div>
+
+      <!-- <pre>
+      {{ itemSelecionado }}
+    </pre
+      > -->
+    </vue-modality>
   </div>
 </template>
 
@@ -169,12 +384,12 @@ import moment from "moment";
 const regulacoAgendamentoHojeStore = useRegulacaoAgendamentoHojeStore();
 const baseStore = useBaseStore();
 
-
-
 const modalAutorizar = ref(null);
 const modalDisparo = ref(null);
-const myModal = ref(null);
+const modalDisparoAgendamento = ref(null);
 const cancelarSol = ref(null);
+const modalCanceladoNA = ref(null);
+const modalDadosAmbulancia = ref(null);
 const itemSelecionado = ref(null);
 const itemSelecionadoId = ref(null);
 const protocolo = ref(null);
@@ -187,9 +402,11 @@ const canceladoActive = ref(false);
 const finalizadoActive = ref(false);
 const searchQuery = ref("");
 
-const dados = computed(() => regulacoAgendamentoHojeStore.selects)
-const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia)
-const tipoTransferencia = computed(() => regulacoAgendamentoHojeStore.selects.itemFormulario.tipoTransferencia)
+const dados = computed(() => regulacoAgendamentoHojeStore.selects);
+const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia);
+const tipoTransferencia = computed(
+  () => regulacoAgendamentoHojeStore.selects.itemFormulario.tipoTransferencia
+);
 const simSelecionado = ref(true);
 
 const selecionarSim = () => {
@@ -207,36 +424,63 @@ onMounted(() => {
   regulacoAgendamentoHojeStore.getItemFormulario();
 });
 
+const openModalCanceladoNA = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  modalCanceladoNA.value.open();
+};
+
+const openModalDadosAmbulancia = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  modalDadosAmbulancia.value.open();
+};
+
 const openModalAutorizar = (item) => {
   itemSelecionado.value = null;
   itemSelecionado.value = item;
   modalAutorizar.value.open();
 };
 
-
-const closeModalAutorizar = (() => {
+const closeModalAutorizar = () => {
   motivoNaoAutorizar.value = null;
   protocolo.value = null;
-  regulacoAgendamentoHojeStore.getLista("Lista");
-  modalAutorizar.value.hide()
-})
+  regulacoAgendamentoHojeStore.getLista("ListaHoje");
+  modalAutorizar.value.hide();
+};
 
-// const openModalDisparo = (() => {
-//   modalDisparo.value.open();
-// })
+const openModalDisparo = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = {
+    ...item,
+    tipoAmbulancia: {
+      id: item.idTipoAmbulancia,
+      tipo: getTipoAmbulancia(item.idTipoAmbulancia),
+    },
+  };
+  modalDisparoAgendamento.value.open();
+};
 
-const openModalDisparo = (id) => {
-  itemSelecionadoId.value = id;
-  console.log(itemSelecionadoId.value);
+const closeModalDisparar = () => {
+  regulacoAgendamentoHojeStore.getLista("ListaHoje");
+  modalDisparoAgendamento.value.hide();
+};
 
-  myModal.value.open();
-}
+const refresh = () => {
+  regulacoAgendamentoHojeStore.getLista("ListaHoje");
+  regulacoAgendamentoHojeStore.equipe = [];
+};
 
 const openModalCancelarTb = (item) => {
   itemSelecionado.value = null;
   itemSelecionado.value = item;
   cancelarSol.value.open();
   focusTextarea();
+};
+
+const closeModalCancelarSol = () => {
+  regulacoAgendamentoHojeStore.getLista("ListaHoje");
+  cancelarSol.value.hide();
 };
 
 const focusTextarea = () => {
@@ -257,6 +501,29 @@ const getStatusClass = (statusCode) => {
     trFinalizado: ["7", "9", "10"].includes(statusStr),
     trEmRegula: statusStr === "8",
   };
+};
+
+const getStatusIconeClass = (idStatus) => {
+  switch (idStatus) {
+    case 0:
+      return "status-cancelado";
+    case 1:
+      return "status-autorizacao";
+    case 2:
+      return "status-disparo";
+    case 3:
+      return "status-nao-autorizado";
+    case 4:
+      return "status-chegou-solicitante";
+    case 5:
+      return "status-saiu-solicitante";
+    case 6:
+      return "status-chegou-destino";
+    case 7:
+      return "status-finalizado";
+    default:
+      return "status-default";
+  }
 };
 
 const filteredDadosAgendamento = computed(() => {
@@ -303,39 +570,47 @@ const defineAutorizar = async () => {
   if (simSelecionado.value) {
     dados = {
       idSolicitacao: itemSelecionado.value.id,
-      protocolo: protocolo.value
+      protocolo: protocolo.value,
     };
   } else {
     dados = {
       idSolicitacao: itemSelecionado.value.id,
-      motivoNaoAutorizar: motivoNaoAutorizar.value
-    }
+      motivoNaoAutorizar: motivoNaoAutorizar.value,
+    };
   }
 
   try {
     let resp;
 
     if (simSelecionado.value) {
-      resp = await axios.post("regulacao/agendamento/setRegulacao", dados, config);
+      resp = await axios.post(
+        "regulacao/agendamento/setRegulacao",
+        dados,
+        config
+      );
     } else {
-      resp = await axios.post("regulacao/agendamento/setNaoAutorizado", dados, config);
+      resp = await axios.post(
+        "regulacao/agendamento/setNaoAutorizado",
+        dados,
+        config
+      );
     }
 
     baseStore.loading = false;
 
     if (resp.data.success) {
       closeModalAutorizar();
+      regulacoAgendamentoHojeStore.getLista("ListaHoje");
       baseStore.error = {
         status: true,
         msg: simSelecionado.value
           ? `Solicitação autorizada com sucesso!`
           : `Solicitação não autorizada com sucesso!`,
       };
-      modalAutorizar.value.hide()
+      modalAutorizar.value.hide();
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
-
   } catch (e) {
     baseStore.loading = false;
     baseStore.error = {
@@ -358,7 +633,11 @@ const setCancelarTb = async () => {
     justificativa: motivoCancelamento.value,
   };
   try {
-    const resp = await axios.post("regulacao/agendamento/setCancelar", dados, config);
+    const resp = await axios.post(
+      "regulacao/agendamento/setCancelar",
+      dados,
+      config
+    );
     baseStore.loading = false;
     if (resp.data.success) {
       closeModalCancelarSol();
@@ -401,6 +680,57 @@ const getStatusLabel = (cod) => {
   }
 };
 
+const handleClick = (item) => {
+  switch (item.idStatus) {
+    case 0:
+      openModalCanceladoNA(item);
+      break;
+    case 1:
+      openModalAutorizar(item);
+      break;
+    case 2:
+      openModalDisparo(item);
+      break;
+    case 3:
+      openModalCanceladoNA(item);
+      break;
+    case 4:
+      openModalDisparo(item);
+      break;
+    case 5:
+      openModalDisparo(item);
+      break;
+    case 6:
+      openModalDisparo(item);
+      break;
+    case 7:
+      openModalDisparo(item);
+      break;
+    default:
+      console.log("Que item é esse?");
+  }
+};
+
+const getInitials = (status, cod) => {
+  const smallWords = ["para", "na", "da", "no"];
+  const words = status
+    .split(" ")
+    .filter((word) => !smallWords.includes(word.toLowerCase()));
+
+  const twoInitialsStatuses = [
+    "Saiu da Solicitante",
+    "Chegou na Solicitante",
+    "Chegou no Destino",
+    "Não Autorizado",
+  ];
+
+  if (twoInitialsStatuses.includes(status)) {
+    return words.map((word) => word[0].toUpperCase()).join("");
+  }
+
+  return words[0][0].toUpperCase();
+};
+
 const toggleFilterFinalizados = () => {
   naoAutorizadoActive.value = false;
   canceladoActive.value = false;
@@ -432,31 +762,29 @@ const countCancelados = computed(() => {
 
 const countNaoAutorizado = computed(() => {
   const agendamentos = dados.value?.ListaHoje?.hoje || [];
-  const naoAutorizados = agendamentos.filter((item) => item.idStatus == "3")
+  const naoAutorizados = agendamentos.filter((item) => item.idStatus == "3");
   return naoAutorizados.length || 0;
 });
 
-const countFinalizados = computed(
-  () => {
-    const agendamentos = dados.value?.ListaHoje?.hoje || [];
-    const finalizados = agendamentos.filter((item) => item.idStatus == "7" || item.idStatus == "9")
-    return finalizados.length || 0;
-  });
-
-// () =>
-//     dados.value.ListaHoje.hoje?.filter(
-//       (item) => item.idStatus == "7" || item.idStatus == "9"
-//     ).length
-// );
+const countFinalizados = computed(() => {
+  const agendamentos = dados.value?.ListaHoje?.hoje || [];
+  const finalizados = agendamentos.filter(
+    (item) => item.idStatus == "7" || item.idStatus == "9"
+  );
+  return finalizados.length || 0;
+});
 
 const getTipoAmbulancia = (id) => {
-  return tipoAmbulancia.value.find((idTipoAmbulancia) => idTipoAmbulancia.id == id)?.tipo;
-}
+  return tipoAmbulancia.value.find(
+    (idTipoAmbulancia) => idTipoAmbulancia.id == id
+  )?.tipo;
+};
 
 const getTipoTransferencia = (id) => {
-  return tipoTransferencia?.value?.find((idTipoTransferencia) => idTipoTransferencia.id == id)?.tipo;
-}
-
+  return tipoTransferencia?.value?.find(
+    (idTipoTransferencia) => idTipoTransferencia.id == id
+  )?.tipo;
+};
 </script>
 
 <style>
@@ -467,7 +795,11 @@ const getTipoTransferencia = (id) => {
 
 .iconeInativo {
   height: 40px;
-  cursor: default;
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+  transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
 .acao-circulo {
@@ -476,7 +808,7 @@ const getTipoTransferencia = (id) => {
   align-items: center;
   width: 40px;
   height: 40px;
-  background-color: #a5cce6 !important;
+  /* background-color: #a5cce6 !important; */
   color: white;
   text-decoration: none;
   font-size: 18px;
@@ -486,15 +818,82 @@ const getTipoTransferencia = (id) => {
   transition: background-color 0.3s ease;
 }
 
-.acao-circulo:hover {
+/* .acao-circulo:hover {
+  background-color: #2980b9 !important;
+} */
+
+.status-cancelado {
+  background-color: #e07676 !important;
+}
+
+.status-cancelado:hover {
+  background-color: #c03f3f !important;
+}
+
+.status-autorizacao {
+  background-color: #de8d28 !important;
+}
+
+.status-autorizacao:hover {
+  background-color: #a76d26 !important;
+}
+
+.status-disparo {
+  background-color: #67a767 !important;
+}
+
+.status-disparo:hover {
+  background-color: #2b6b2b !important;
+}
+
+.status-nao-autorizado {
+  background-color: #1890ff;
+}
+
+.status-nao-autorizado:hover {
+  background-color: #1890ff;
+}
+
+.status-chegou-solicitante {
+  background-color: #67a767 !important;
+}
+
+.status-chegou-solicitante:hover {
+  background-color: #2b6b2b !important;
+}
+
+.status-saiu-solicitante {
+  background-color: #67a767 !important;
+}
+
+.status-saiu-solicitante:hover {
+  background-color: #2b6b2b !important;
+}
+
+.status-chegou-destino {
+  background-color: #67a767 !important;
+}
+
+.status-chegou-destino:hover {
+  background-color: #2b6b2b !important;
+}
+
+.status-finalizado {
+  background-color: #3896bd !important;
+}
+
+.status-finalizado:hover {
   background-color: #2980b9;
 }
 
+.status-default {
+  color: #1890ff;
+}
 .btn {
   transition: transform 0.1s ease, background-color 0.3s ease;
 }
 
 .clicked {
-  transform: scale(1.20);
+  transform: scale(1.2);
 }
 </style>

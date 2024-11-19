@@ -1,21 +1,36 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
         Cancelados ({{ countCancelados }} )
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(3)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: naoAutorizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(3)"
+      >
         Não Autorizado ( {{ countNaoAutorizado }})
       </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
 
@@ -23,7 +38,9 @@
       <thead>
         <tr>
           <th style="width: 3%" scope="col" class="text-center"></th>
-          <th style="width: 5%" scope="col" class="text-center">Data/hora Agendada</th>
+          <th style="width: 5%" scope="col" class="text-center">
+            Data/hora Agendada
+          </th>
           <th style="width: 5%" scope="col" class="text-center">Protocolo</th>
           <th style="width: 15%" scope="col" class="text-center">
             Unidade Origem
@@ -33,30 +50,60 @@
             Nome paciente
           </th>
           <th scope="col" class="text-center">Tipo de ambulância</th>
-          <th style="width: 15%" scope="col" class="text-center">Unidade de destino</th>
-          <th scope="col" class="text-center">Status</th>
-          <th style="width: 5%" scope="col" class="text-center">
-            Cancelar
+          <th style="width: 15%" scope="col" class="text-center">
+            Unidade de destino
           </th>
+          <th scope="col" class="text-center">Status</th>
+          <th style="width: 5%" scope="col" class="text-center">Cancelar</th>
         </tr>
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.idStatus)">
+        <tr
+          v-for="(item, index) in filteredDados"
+          :key="index"
+          :class="getStatusClass(item.idStatus)"
+        >
           <td class="text-center">
-
-            <div v-if="item.idStatus === 1" class="acao-circulo" @click="openModalAutorizar(item)">
+            <div
+              v-if="item.idStatus === 0"
+              class="acao-circulo status-cancelado"
+              @click="openModalCanceladoNA(item)"
+            >
+              C
+            </div>
+            <div
+              v-if="item.idStatus === 1"
+              class="acao-circulo status-autorizacao"
+              @click="openModalAutorizar(item)"
+            >
               A
             </div>
 
-            <div v-if="item.idStatus === 2" class="acao-circulo" @click="openModalDisparo()">
+            <div
+              v-if="item.idStatus === 2"
+              class="acao-circulo status-disparo"
+              @click="openModalDisparo()"
+            >
               D
             </div>
 
+            <div
+              v-if="item.idStatus === 3"
+              class="acao-circulo status-nao-autorizado"
+              @click="openModalCanceladoNA(item)"
+            >
+              NA
+            </div>
           </td>
           <td class="text-center">{{ item.dhDestino }}</td>
-          <td class="text-center" v-if="item.regulacao">{{ item.regulacao.protocolo }}</td>
-          <td class="text-center" v-else>VER <br> Modal</td>
+          <td class="text-center" v-if="item.regulacao">
+            {{ item.regulacao.protocolo }}
+          </td>
+          <td class="text-center" v-else>
+            VER <br />
+            Modal
+          </td>
           <td class="text-center">
             {{ item.origem?.unidade?.NOME_FANTA }}
           </td>
@@ -72,61 +119,166 @@
           <td v-if="item.destino" class="text-center">
             {{ item.destino.unidade?.NOME_FANTA }}
           </td>
-          <td v-else class="text-center">
-            -
-          </td>
+          <td v-else class="text-center">-</td>
 
           <td class="text-center">
             {{ getStatusLabel(item.idStatus) }}
           </td>
           <td class="text-center">
-            <img v-if="item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3" class="iconeLiberar"
-              @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
-            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
+            <img
+              v-if="
+                item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
+              "
+              class="iconeLiberar"
+              @click="openModalCancelarTb(item)"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
-      ok-title="Salvar" @ok="defineAutorizar()" @cancel="closeModalAutorizar">
+    <vue-modality
+      class="autorizar"
+      ref="modalAutorizar"
+      centered
+      title="Autorizar Agendamento"
+      cancel-title="Fechar"
+      ok-title="Salvar"
+      @ok="defineAutorizar()"
+      @cancel="closeModalAutorizar"
+    >
       <div class="text-center mb-3">Deseja autorizar o agendamento?</div>
       <div class="text-center">
-        <button type="button" class="btn me-2" :class="simSelecionado ? 'btn-success clicked' : 'btn-outline-success'"
-          @click="selecionarSim">Sim</button>
-        <button type="button" class="btn" :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
-          @click="selecionarNao">Não</button>
+        <button
+          type="button"
+          class="btn me-2"
+          :class="
+            simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
+          "
+          @click="selecionarSim"
+        >
+          Sim
+        </button>
+        <button
+          type="button"
+          class="btn"
+          :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
+          @click="selecionarNao"
+        >
+          Não
+        </button>
       </div>
 
       <div v-if="simSelecionado" class="mt-3">
         <!-- <span>Informe o protocolo: </span> -->
-        <input type="text" class="form-control" v-model="protocolo" placeholder="Digite o número do protocolo" />
+        <input
+          type="text"
+          class="form-control"
+          v-model="protocolo"
+          placeholder="Digite o número do protocolo"
+        />
       </div>
 
       <div v-if="!simSelecionado" class="mt-3">
-        <textarea class="form-control" rows="3" v-model="motivoNaoAutorizar"
-          placeholder="Motivo para não autorizar"></textarea>
+        <textarea
+          class="form-control"
+          rows="3"
+          v-model="motivoNaoAutorizar"
+          placeholder="Motivo para não autorizar"
+        ></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
+    <vue-modality
+      class="cancelarSolicitacao"
+      ref="cancelarSol"
+      title="Cancelar Solicitação"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Confirmar"
+      @ok="setCancelarTb()"
+    >
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea name="motivo" ref="motivoTextarea" class="cancelarSolicitacao form-control text-uppercase"
-          v-model="motivoCancelamento" rows="5"></textarea>
+        <textarea
+          name="motivo"
+          ref="motivoTextarea"
+          class="cancelarSolicitacao form-control text-uppercase"
+          v-model="motivoCancelamento"
+          rows="5"
+        ></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality ref="modalDisparo" title="" centered hide-ok cancel-title="Fechar"
-      @cancel="$refs.modalDisparo.hide()">
-
+    <vue-modality
+      ref="modalDisparo"
+      title=""
+      centered
+      hide-ok
+      cancel-title="Fechar"
+      @cancel="$refs.modalDisparo.hide()"
+    >
       <div class="alert alert-danger" role="alert">
-        <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser disparada na DATA do Agendamento!
+        <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser
+        disparada na DATA do Agendamento!
+      </div>
+    </vue-modality>
+
+    <vue-modality
+      ref="modalCanceladoNA"
+      title=""
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Fechar"
+      @ok="$refs.modalCanceladoNA.hide()"
+    >
+      <div v-if="itemSelecionado.idStatus == '0'">
+        <h4 class="mb-3">
+          <strong>Cancelamento</strong>
+        </h4>
+        <div class="mb-3">
+          <span
+            ><strong>Responsável pelo Cancelamento: </strong
+            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
+          >
+        </div>
+        <div class="mb-3">
+          <span
+            ><strong>Justificativa do Cancelamento: </strong
+            >{{ itemSelecionado.regulacao?.justificativa }}</span
+          >
+        </div>
       </div>
 
+      <div v-if="itemSelecionado.idStatus == '3'">
+        <h4 class="mb-3">
+          <strong>Não Autorização</strong>
+        </h4>
+        <div class="mb-3">
+          <span
+            ><strong>Responsável por Não Autorizar: </strong
+            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
+          >
+        </div>
+        <div class="mb-3">
+          <span
+            ><strong>Justificativa: </strong
+            >{{ itemSelecionado.regulacao?.justificativa }}</span
+          >
+        </div>
+      </div>
     </vue-modality>
   </div>
 </template>
@@ -146,24 +298,25 @@ import moment from "moment";
 const regulacoAgendamentoStore = useRegulacaoAgendamentoStore();
 const baseStore = useBaseStore();
 
-
-
 const modalAutorizar = ref(null);
 const modalDisparo = ref(null);
 const cancelarSol = ref(null);
-const itemSelecionado = ref(null)
-const protocolo = ref(null)
-const motivoNaoAutorizar = ref(null)
-const motivoCancelamento = ref(null)
+const modalCanceladoNA = ref(null);
+const itemSelecionado = ref(null);
+const protocolo = ref(null);
+const motivoNaoAutorizar = ref(null);
+const motivoCancelamento = ref(null);
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
 const naoAutorizadoActive = ref(false);
 const canceladoActive = ref(false);
 const searchQuery = ref("");
 
-const dados = computed(() => regulacoAgendamentoStore.selects)
-const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia)
-const tipoTransferencia = computed(() => regulacoAgendamentoStore.selects.itemFormulario.tipoTransferencia)
+const dados = computed(() => regulacoAgendamentoStore.selects);
+const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia);
+const tipoTransferencia = computed(
+  () => regulacoAgendamentoStore.selects.itemFormulario.tipoTransferencia
+);
 const simSelecionado = ref(true);
 
 const selecionarSim = () => {
@@ -187,23 +340,28 @@ const openModalAutorizar = (item) => {
   modalAutorizar.value.open();
 };
 
-
-const closeModalAutorizar = (() => {
+const closeModalAutorizar = () => {
   motivoNaoAutorizar.value = null;
   protocolo.value = null;
   regulacoAgendamentoStore.getLista("Lista");
-  modalAutorizar.value.hide()
-})
+  modalAutorizar.value.hide();
+};
 
-const openModalDisparo = (() => {
+const openModalDisparo = () => {
   modalDisparo.value.open();
-})
+};
 
 const openModalCancelarTb = (item) => {
   itemSelecionado.value = null;
   itemSelecionado.value = item;
   cancelarSol.value.open();
   focusTextarea();
+};
+
+const openModalCanceladoNA = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  modalCanceladoNA.value.open();
 };
 
 const focusTextarea = () => {
@@ -270,22 +428,30 @@ const defineAutorizar = async () => {
   if (simSelecionado.value) {
     dados = {
       idSolicitacao: itemSelecionado.value.id,
-      protocolo: protocolo.value
+      protocolo: protocolo.value,
     };
   } else {
     dados = {
       idSolicitacao: itemSelecionado.value.id,
-      motivoNaoAutorizar: motivoNaoAutorizar.value
-    }
+      motivoNaoAutorizar: motivoNaoAutorizar.value,
+    };
   }
 
   try {
     let resp;
 
     if (simSelecionado.value) {
-      resp = await axios.post("regulacao/agendamento/setRegulacao", dados, config);
+      resp = await axios.post(
+        "regulacao/agendamento/setRegulacao",
+        dados,
+        config
+      );
     } else {
-      resp = await axios.post("regulacao/agendamento/setNaoAutorizado", dados, config);
+      resp = await axios.post(
+        "regulacao/agendamento/setNaoAutorizado",
+        dados,
+        config
+      );
     }
 
     baseStore.loading = false;
@@ -298,11 +464,10 @@ const defineAutorizar = async () => {
           ? `Solicitação autorizada com sucesso!`
           : `Solicitação não autorizada com sucesso!`,
       };
-      modalAutorizar.value.hide()
+      modalAutorizar.value.hide();
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
     }
-
   } catch (e) {
     baseStore.loading = false;
     baseStore.error = {
@@ -325,7 +490,11 @@ const setCancelarTb = async () => {
     justificativa: motivoCancelamento.value,
   };
   try {
-    const resp = await axios.post("regulacao/agendamento/setCancelar", dados, config);
+    const resp = await axios.post(
+      "regulacao/agendamento/setCancelar",
+      dados,
+      config
+    );
     baseStore.loading = false;
     if (resp.data.success) {
       closeModalCancelarSol();
@@ -386,20 +555,25 @@ const toggleFilterStatus = (status) => {
 };
 
 const countCancelados = computed(
-  () => dados.value.Lista.agendamento?.filter((item) => item.idStatus == "0").length
+  () =>
+    dados.value.Lista.agendamento?.filter((item) => item.idStatus == "0").length
 );
 const countNaoAutorizado = computed(
-  () => dados.value.Lista.agendamento?.filter((item) => item.idStatus == "3").length
+  () =>
+    dados.value.Lista.agendamento?.filter((item) => item.idStatus == "3").length
 );
 
 const getTipoAmbulancia = (id) => {
-  return tipoAmbulancia.value.find((idTipoAmbulancia) => idTipoAmbulancia.id == id)?.tipo;
-}
+  return tipoAmbulancia.value.find(
+    (idTipoAmbulancia) => idTipoAmbulancia.id == id
+  )?.tipo;
+};
 
 const getTipoTransferencia = (id) => {
-  return tipoTransferencia?.value?.find((idTipoTransferencia) => idTipoTransferencia.id == id)?.tipo;
-}
-
+  return tipoTransferencia?.value?.find(
+    (idTipoTransferencia) => idTipoTransferencia.id == id
+  )?.tipo;
+};
 </script>
 
 <style>
@@ -433,11 +607,47 @@ const getTipoTransferencia = (id) => {
   background-color: #2980b9;
 }
 
+.status-cancelado {
+  background-color: #e07676 !important;
+}
+
+.status-cancelado:hover {
+  background-color: #c03f3f !important;
+}
+
+.status-autorizacao {
+  background-color: #de8d28 !important;
+}
+
+.status-autorizacao:hover {
+  background-color: #a76d26 !important;
+}
+
+.status-disparo {
+  background-color: #67a767 !important;
+}
+
+.status-disparo:hover {
+  background-color: #2b6b2b !important;
+}
+
+.status-nao-autorizado {
+  background-color: #a5cce6 !important;
+}
+
+.status-nao-autorizado:hover {
+  background-color: #2980b9 !important;
+}
+
+.status-default {
+  color: #1890ff;
+}
+
 .btn {
   transition: transform 0.1s ease, background-color 0.3s ease;
 }
 
 .clicked {
-  transform: scale(1.20);
+  transform: scale(1.2);
 }
 </style>

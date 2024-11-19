@@ -1,25 +1,45 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: emRegulacaoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(8)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: emRegulacaoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(8)"
+      >
         Em Regulação ({{ countEmRegulacao }})
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: canceladoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterStatus(0)"
+      >
         Cancelados ({{ countCancelados }} )
       </button>
-      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterFinalizados">
+      <button
+        class="btn btn-outline-secondary"
+        :class="{ active: finalizadoActive }"
+        style="margin-right: 5px"
+        @click="toggleFilterFinalizados"
+      >
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input type="text" v-model="searchQuery" class="form-control" placeholder="Filtro"
-          aria-label="Recipient's username" aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          v-model="searchQuery"
+          class="form-control"
+          placeholder="Filtro"
+          aria-label="Recipient's username"
+          aria-describedby="basic-addon2"
+        />
+        <span class="input-group-text" id="basic-addon2"
+          ><i class="bi bi-search"></i
+        ></span>
       </div>
     </div>
   </div>
@@ -53,7 +73,11 @@
       </thead>
 
       <tbody>
-        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.status_sol.cod)">
+        <tr
+          v-for="(item, index) in filteredDados"
+          :key="index"
+          :class="getStatusClass(item.status_sol.cod)"
+        >
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente?.nome }}</td>
           <td class="text-center">
@@ -66,31 +90,49 @@
             {{ item.unidade_solicitante.NOME_FANTA }}
           </td>
           <td class="text-center">
-            <template v-if="
-              item.regulacao != null &&
-              item.regulacao.unidade_executante &&
-              item.regulacao.unidade_executante.NOME_FANTA
-            ">
+            <template
+              v-if="
+                item.regulacao != null &&
+                item.regulacao.unidade_executante &&
+                item.regulacao.unidade_executante.NOME_FANTA
+              "
+            >
               {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td v-if="
-            item.status_sol.cod == 1 ||
-            item.status_sol.cod == 2 ||
-            item.status_sol.cod == 7 ||
-            item.status_sol.cod == 8
-          " class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
+          <td
+            v-if="
+              item.status_sol.cod == 1 ||
+              item.status_sol.cod == 2 ||
+              item.status_sol.cod == 7 ||
+              item.status_sol.cod == 8
+            "
+            class="text-center"
+          >
+            <img
+              class="iconeLiberar"
+              @click="openModalRegular(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg"
+              alt=""
+            />
           </td>
           <td v-else class="text-center">
-            <img class="iconeLiberar" @click="openModalRegular(item.id)" src="/img/icone_ambulancia_cinza.svg" alt="" />
+            <img
+              class="iconeLiberar"
+              @click="openModalRegular(item.id)"
+              src="/img/icone_ambulancia_cinza.svg"
+              alt=""
+            />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
+            <img
+              class="iconeLiberar"
+              @click="openModalChat()"
+              src="/img/SistemaAmbulancias-Icones_icone04.svg"
+            />
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
@@ -118,40 +160,133 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg"
-              alt="" />
-            <img class="iconeLiberar" @click="openMyModal(item.id, '3')" src="/img/icone_timeline.svg" alt="Timeline" />
+            <img
+              class="iconeLiberar"
+              @click="openMyModal(item.id, '1')"
+              src="/img/icone_dados_clinicos_user.svg"
+              alt=""
+            />
+            <img
+              class="iconeLiberar"
+              @click="openMyModal(item.id, '3')"
+              src="/img/icone_timeline.svg"
+              alt="Timeline"
+            />
 
-            <img v-if="item.regulacao?.disparo" class="iconeLiberar" @click="openMyModal(item.id, '2')"
-              src="/img/icone_ambulancia_vermelha.svg" alt="" />
-            <img v-else class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
+            <img
+              v-if="item.regulacao?.disparo"
+              class="iconeLiberar"
+              @click="openMyModal(item.id, '2')"
+              src="/img/icone_ambulancia_vermelha.svg"
+              alt=""
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_ambulancia_cinza.svg"
+              alt=""
+            />
 
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7" class="iconeLiberar"
-              @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
-            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
+            <img
+              class="iconeLiberar"
+              src="/img/SistemaAmbulancias-Icones_icone09.svg"
+              alt=""
+            />
+            <img
+              v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
+              class="iconeLiberar"
+              @click="openModalCancelarTb(item)"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação"
+            />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality class="regular" ref="regular" title="" centered width="55%" hide-footer @hide="delBloqueio()">
+    <vue-modality
+      class="regular"
+      ref="regular"
+      title=""
+      centered
+      width="55%"
+      hide-footer
+      @hide="delBloqueio()"
+    >
       <Regular :item="itemSelecionado" @close="closeModalRegular" />
     </vue-modality>
 
-    <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
-      @ok="myRef.hide()">
+    <vue-modality
+      class="dadosClinicos"
+      ref="myRef"
+      centered
+      width="890px"
+      title=""
+      hide-cancel
+      ok-title="Fechar"
+      @ok="myRef.hide()"
+    >
       <DadosClinicos :item="itemSelecionado" />
     </vue-modality>
 
-    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
+    <vue-modality
+      class="cancelarSolicitacao"
+      ref="cancelarSol"
+      title="Cancelar Solicitação"
+      hide-cancel
+      centered
+      width="38%"
+      ok-title="Confirmar"
+      @ok="setCancelarTb()"
+    >
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea name="motivo" ref="motivoTextarea" class="form-control text-uppercase" v-model="motivoCancelamento"
-          rows="5"></textarea>
+        <textarea
+          name="motivo"
+          ref="motivoTextarea"
+          class="form-control text-uppercase"
+          v-model="motivoCancelamento"
+          rows="5"
+        ></textarea>
+      </div>
+    </vue-modality>
+    <vue-modality ref="modalChat" title="Chat" hide-footer>
+      <!-- Chat Interface -->
+      <div class="chat-container">
+        <div
+          v-for="message in messages"
+          :key="message.id"
+          :class="{
+            'message-right': isUserMessage(message),
+            'message-left': !isUserMessage(message),
+          }"
+          class="chat-message"
+        >
+          <p>
+            <strong>{{ message.user }}:</strong> {{ message.text }}
+          </p>
+          <span class="timestamp">{{ message.timestamp }}</span>
+        </div>
+      </div>
+
+      <!-- Message Input -->
+      <div class="input-group mt-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Digite uma mensagem..."
+          v-model="newMessage"
+          @keyup.enter="sendMessage"
+        />
+        <button class="btn btn-primary" @click="sendMessage">Enviar</button>
       </div>
     </vue-modality>
   </div>
@@ -169,6 +304,9 @@ import moment from "moment";
 const regulacaoStore = useRegulacaoStore();
 
 const myRef = ref(null);
+const idChat = ref(123);
+const newMessage = ref(null);
+const modalChat = ref(null);
 const regular = ref(null);
 const cancelarSol = ref(null);
 const motivoCancelamento = ref(null);
@@ -176,6 +314,55 @@ const motivoCancelamento = ref(null);
 const itemSelecionado = ref(null);
 const baseStore = useBaseStore();
 const dados = computed(() => regulacaoStore.selects);
+
+const currentUser = "Você"; // Example for current user (could be dynamic)
+
+let socket;
+
+onMounted(() => {
+  // Initialize WebSocket connection
+  socket = new WebSocket(`ws://localhost:8080/chat/${idChat.value}`);
+
+  // Listen for incoming messages
+  socket.addEventListener("message", (event) => {
+    const receivedMessage = JSON.parse(event.data);
+    messages.value.push(receivedMessage);
+  });
+});
+
+// onUnmounted(() => {
+//   // Close WebSocket connection when component is destroyed
+//   if (socket) {
+//     socket.close();
+//   }
+// });
+
+// Function to check if the message is from the current user
+const isUserMessage = (message) => {
+  return message.user === currentUser;
+};
+
+const sendMessage = () => {
+  if (newMessage.value.trim()) {
+    const messageData = {
+      idChat: idChat.value,
+      user: currentUser,
+      text: newMessage.value,
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+
+    // Send the message to the server via WebSocket
+    socket.send(JSON.stringify(messageData));
+
+    // Optionally, add the message locally to the chat
+    messages.value.push(messageData);
+
+    newMessage.value = ""; // Clear input field
+  }
+};
 
 const openModalCancelarTb = (item) => {
   itemSelecionado.value = null;
@@ -357,8 +544,9 @@ const formattedDate = (dateString) => {
 
 const getFormattedTime = (item) => {
   if (item.status_sol.cod > 2 && item.status_sol.cod != 8) {
+    const tempoEstimado = item?.regulacao?.disparo?.tempoEstimado ?? 0;
     return moment(item.dhSolicitacao)
-      .add(item.regulacao.disparo?.tempoEstimado, "minute")
+      .add(tempoEstimado, "minute")
       .format("HH:mm");
   } else {
     return "-";
@@ -457,6 +645,67 @@ const toggleFilterStatus = (status) => {
     canceladoActive.value = true;
   }
 };
+
+const openModalChat = () => {
+  modalChat.value.open();
+};
+
+const messages = ref([
+  {
+    id: 1,
+    user: "Dr. Silva",
+    text: "Olá, equipe. Precisamos discutir a transferência do paciente João, que está em estado crítico.",
+    timestamp: "10:30 AM",
+  },
+  {
+    id: 2,
+    user: "Enfermeira Ana",
+    text: "Sim, Dr. Silva. Recebi a notificação sobre a situação dele. Quais são os próximos passos?",
+    timestamp: "10:32 AM",
+  },
+  {
+    id: 3,
+    user: "Dr. Silva",
+    text: "A equipe de emergência recomenda a transferência imediata para a unidade de terapia intensiva.",
+    timestamp: "10:33 AM",
+  },
+  {
+    id: 4,
+    user: "Técnico Pedro",
+    text: "Estou pronto para ajudar. Temos ambulância disponível para a transferência?",
+    timestamp: "10:35 AM",
+  },
+  {
+    id: 5,
+    user: "Enfermeira Ana",
+    text: "Sim, já confirmei com a central. A ambulância pode chegar em 15 minutos.",
+    timestamp: "10:36 AM",
+  },
+  {
+    id: 6,
+    user: "Dr. Silva",
+    text: "Ótimo! Vamos preparar o paciente e reunir toda a documentação necessária para a transferência.",
+    timestamp: "10:38 AM",
+  },
+  {
+    id: 7,
+    user: "Enfermeira Ana",
+    text: "Entendido. Vou verificar se todos os exames e laudos estão prontos.",
+    timestamp: "10:40 AM",
+  },
+  {
+    id: 8,
+    user: "Técnico Pedro",
+    text: "Estou na sala de emergência, prontos para iniciar o transporte assim que tudo estiver em ordem.",
+    timestamp: "10:42 AM",
+  },
+  {
+    id: 9,
+    user: "Dr. Silva",
+    text: "Perfeito! Vamos garantir que o paciente seja transferido com segurança.",
+    timestamp: "10:45 AM",
+  },
+]);
 </script>
 
 
@@ -565,5 +814,45 @@ td {
 .iconeInativo {
   height: 40px;
   cursor: default;
+}
+
+.chat-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+}
+
+.chat-message {
+  max-width: 70%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.message-left {
+  background-color: #e0e0e0;
+  text-align: left;
+  border-bottom-left-radius: 0;
+  margin-right: auto;
+}
+
+.message-right {
+  background-color: #d1f7c4;
+  text-align: right;
+  border-bottom-right-radius: 0;
+  margin-left: auto;
+}
+
+.timestamp {
+  font-size: 0.8em;
+  color: #888;
+  position: absolute;
+  bottom: 5px;
+  right: 10px;
 }
 </style>

@@ -159,7 +159,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 idSMS: '',
             },
                 this.solicitacao = {
-                    unidade: '',
+                    unidadeSelecionada: ref(baseStore.usuario.unidade),
                     idOpcaoIdadeGestacional: '',
                     cnesSolicitante: baseStore.usuario.cnes,
                     pa: '',

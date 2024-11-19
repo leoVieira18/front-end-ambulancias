@@ -327,9 +327,10 @@ const formattedDate = (dateString) => {
 };
 
 const getFormattedTime = (item) => {
-  if (item.statusSolicitacao > 2) {
+  if (item.status_sol.cod > 2 && item.status_sol.cod != 8) {
+    const tempoEstimado = item?.regulacao?.disparo?.tempoEstimado ?? 0;
     return moment(item.dhSolicitacao)
-      .add(item.regulacao.disparo.tempoEstimado, "minute")
+      .add(tempoEstimado, "minute")
       .format("HH:mm");
   } else {
     return "-";
