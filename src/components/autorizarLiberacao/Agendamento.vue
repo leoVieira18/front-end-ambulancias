@@ -1,36 +1,21 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(0)">
         Cancelados ({{ countCancelados }} )
       </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: naoAutorizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(3)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(3)">
         Não Autorizado ( {{ countNaoAutorizado }})
       </button>
     </div>
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Filtro"
-          aria-label="Recipient's username"
-          aria-describedby="basic-addon2"
-        />
-        <span class="input-group-text" id="basic-addon2"
-          ><i class="bi bi-search"></i
-        ></span>
+        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
+          aria-describedby="basic-addon2" />
+        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
       </div>
     </div>
 
@@ -59,40 +44,21 @@
       </thead>
 
       <tbody>
-        <tr
-          v-for="(item, index) in filteredDados"
-          :key="index"
-          :class="getStatusClass(item.idStatus)"
-        >
+        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.idStatus)">
           <td class="text-center">
-            <div
-              v-if="item.idStatus === 0"
-              class="acao-circulo status-cancelado"
-              @click="openModalCanceladoNA(item)"
-            >
+            <div v-if="item.idStatus === 0" class="acao-circulo status-cancelado" @click="openModalCanceladoNA(item)">
               C
             </div>
-            <div
-              v-if="item.idStatus === 1"
-              class="acao-circulo status-autorizacao"
-              @click="openModalAutorizar(item)"
-            >
+            <div v-if="item.idStatus === 1" class="acao-circulo status-autorizacao" @click="openModalAutorizar(item)">
               A
             </div>
 
-            <div
-              v-if="item.idStatus === 2"
-              class="acao-circulo status-disparo"
-              @click="openModalDisparo()"
-            >
+            <div v-if="item.idStatus === 2" class="acao-circulo status-disparo" @click="openModalDisparo()">
               D
             </div>
 
-            <div
-              v-if="item.idStatus === 3"
-              class="acao-circulo status-nao-autorizado"
-              @click="openModalCanceladoNA(item)"
-            >
+            <div v-if="item.idStatus === 3" class="acao-circulo status-nao-autorizado"
+              @click="openModalCanceladoNA(item)">
               NA
             </div>
           </td>
@@ -125,140 +91,71 @@
             {{ getStatusLabel(item.idStatus) }}
           </td>
           <td class="text-center">
-            <img
-              v-if="
-                item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
-              "
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
-            <img
-              v-else
-              class="iconeInativo"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+            <img v-if="
+              item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
+            " class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
+            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality
-      class="autorizar"
-      ref="modalAutorizar"
-      centered
-      title="Autorizar Agendamento"
-      cancel-title="Fechar"
-      ok-title="Salvar"
-      @ok="defineAutorizar()"
-      @cancel="closeModalAutorizar"
-    >
+    <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
+      ok-title="Salvar" @ok="defineAutorizar()" @cancel="closeModalAutorizar">
       <div class="text-center mb-3">Deseja autorizar o agendamento?</div>
       <div class="text-center">
-        <button
-          type="button"
-          class="btn me-2"
-          :class="
-            simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
-          "
-          @click="selecionarSim"
-        >
+        <button type="button" class="btn me-2" :class="simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
+          " @click="selecionarSim">
           Sim
         </button>
-        <button
-          type="button"
-          class="btn"
-          :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
-          @click="selecionarNao"
-        >
+        <button type="button" class="btn" :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
+          @click="selecionarNao">
           Não
         </button>
       </div>
 
       <div v-if="simSelecionado" class="mt-3">
         <!-- <span>Informe o protocolo: </span> -->
-        <input
-          type="text"
-          class="form-control"
-          v-model="protocolo"
-          placeholder="Digite o número do protocolo"
-        />
+        <input type="text" class="form-control" v-model="protocolo" placeholder="Digite o número do protocolo" />
       </div>
 
       <div v-if="!simSelecionado" class="mt-3">
-        <textarea
-          class="form-control"
-          rows="3"
-          v-model="motivoNaoAutorizar"
-          placeholder="Motivo para não autorizar"
-        ></textarea>
+        <textarea class="form-control" rows="3" v-model="motivoNaoAutorizar"
+          placeholder="Motivo para não autorizar"></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality
-      class="cancelarSolicitacao"
-      ref="cancelarSol"
-      title="Cancelar Solicitação"
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Confirmar"
-      @ok="setCancelarTb()"
-    >
+    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea
-          name="motivo"
-          ref="motivoTextarea"
-          class="cancelarSolicitacao form-control text-uppercase"
-          v-model="motivoCancelamento"
-          rows="5"
-        ></textarea>
+        <textarea name="motivo" ref="motivoTextarea" class="cancelarSolicitacao form-control text-uppercase"
+          v-model="motivoCancelamento" rows="5"></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality
-      ref="modalDisparo"
-      title=""
-      centered
-      hide-ok
-      cancel-title="Fechar"
-      @cancel="$refs.modalDisparo.hide()"
-    >
+    <vue-modality ref="modalDisparo" title="" centered hide-ok cancel-title="Fechar"
+      @cancel="$refs.modalDisparo.hide()">
       <div class="alert alert-danger" role="alert">
         <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser
         disparada na DATA do Agendamento!
       </div>
     </vue-modality>
 
-    <vue-modality
-      ref="modalCanceladoNA"
-      title=""
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Fechar"
-      @ok="$refs.modalCanceladoNA.hide()"
-    >
+    <vue-modality ref="modalCanceladoNA" title="" hide-cancel centered width="38%" ok-title="Fechar"
+      @ok="$refs.modalCanceladoNA.hide()">
       <div v-if="itemSelecionado.idStatus == '0'">
         <h4 class="mb-3">
           <strong>Cancelamento</strong>
         </h4>
         <div class="mb-3">
-          <span
-            ><strong>Responsável pelo Cancelamento: </strong
-            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
-          >
+          <span><strong>Responsável pelo Cancelamento: </strong>{{ itemSelecionado.regulacao?.nomeProfissional }}</span>
         </div>
         <div class="mb-3">
-          <span
-            ><strong>Justificativa do Cancelamento: </strong
-            >{{ itemSelecionado.regulacao?.justificativa }}</span
-          >
+          <span><strong>Justificativa do Cancelamento: </strong>{{ itemSelecionado.regulacao?.justificativa }}</span>
         </div>
       </div>
 
@@ -267,16 +164,10 @@
           <strong>Não Autorização</strong>
         </h4>
         <div class="mb-3">
-          <span
-            ><strong>Responsável por Não Autorizar: </strong
-            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
-          >
+          <span><strong>Responsável por Não Autorizar: </strong>{{ itemSelecionado.regulacao?.nomeProfissional }}</span>
         </div>
         <div class="mb-3">
-          <span
-            ><strong>Justificativa: </strong
-            >{{ itemSelecionado.regulacao?.justificativa }}</span
-          >
+          <span><strong>Justificativa: </strong>{{ itemSelecionado.regulacao?.justificativa }}</span>
         </div>
       </div>
     </vue-modality>
@@ -363,6 +254,11 @@ const openModalCanceladoNA = (item) => {
   itemSelecionado.value = item;
   modalCanceladoNA.value.open();
 };
+
+const closeModalCancelarSol = () => {
+  regulacoAgendamentoStore.getLista("Lista");
+  cancelarSol.value.hide();
+}
 
 const focusTextarea = () => {
   nextTick(() => {

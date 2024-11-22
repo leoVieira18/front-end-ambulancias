@@ -25,6 +25,7 @@
 <script setup>
 import { onMounted, reactive, ref, watch, computed } from "vue";
 import { useRouter } from "vue-router";
+import { useWebsocket } from '@/components/shared/websocket'
 import Loading from "@/components/layout/Loading.vue";
 import AppHeader from "@/components/layout/AppHeader.vue";
 import AppFooter from "@/components/layout/AppFooter.vue";
@@ -33,6 +34,8 @@ import { useBaseStore } from "@/stores/base";
 const baseStore = useBaseStore();
 
 const router = useRouter();
+
+const { startWebsocket } = useWebsocket()
 
 const fechaModalSucesso = () => {
   modalSucesso.value.hide();
@@ -43,6 +46,7 @@ const fechaModalSucesso = () => {
 
 onMounted(() => {
   console.log("bem-vindo(a) ao console.");
+  startWebsocket();
   baseStore.atualizaToken();
 
   baseStore.getOpcao("TipoAmbulancia");

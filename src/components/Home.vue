@@ -17,14 +17,13 @@
 
 <script setup>
 import { computed, onMounted } from 'vue'
-
 import { useBaseStore } from '@/stores/base'
 import { useNotificacaoStore } from '@/stores/notificacao'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-const baseStore = useBaseStore()
+// const baseStore = useBaseStore()
 const store = useNotificacaoStore()
 
 const etapa = computed(() => store.etapa)

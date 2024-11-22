@@ -43,17 +43,14 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 idTipoUnidade: "1",
                 idtipoContato: "",
                 cnesUnidadeOrigem: "",
+                unidadeSelecionadaOrigem: "",
                 numeroLaudoSisreg: "",
                 nomeContato: "",
                 telContato: "",
                 numeroLaudoSer: "",
-                enderecoUnidade: {
-
-                    endereco: "",
-                    bairro: "",
-                    municipio: ""
-
-                }
+                endereco: "",
+                bairro: "",
+                municipio: ""
             },
             destino: {
                 idTipoUnidade: "1",
@@ -63,14 +60,11 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 nomeContato: "",
                 telContato: "",
                 cnesUnidadeDestino: "",
+                unidadeSelecionadaDestino: "",
                 numeroLaudoSer: "",
-                enderecoUnidade: {
-
-                    endereco: "",
-                    bairro: "",
-                    municipio: ""
-
-                }
+                endereco: "",
+                bairro: "",
+                municipio: ""
             },
             transfProcedHospitalar: {
                 glasglow: "",
@@ -95,6 +89,20 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
                 qtdBomba: "",
                 descOutros: ""
             }],
+            glasgow: [
+                {
+                    tipo: 'motora',
+                    idGlasgow: "",
+                },
+                {
+                    tipo: 'verbal',
+                    idGlasgow: "",
+                },
+                {
+                    tipo: 'ocular',
+                    idGlasgow: "",
+                },
+            ],
             selects: {
                 tipoTransferencia: [],
                 tipoProcedimento: [],
