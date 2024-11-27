@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { useChatStore } from '@/stores/chat';
 
 export function useWebsocket() {
 
@@ -15,8 +16,6 @@ export function useWebsocket() {
             base = 'dev2.smsrio.org'
         }
 
-        // let wsUri = `wss://${base}/wss/censo/${path}/${cnes}?token=${token}`
-        // let wsUri = 'ws://dev2.smsrio.org:9040/regulador/ambulancia/principal'
         let wsUri = 'ws://dev2.smsrio.org:9040/ambulancias/regulador'
         websocket.value = new WebSocket(wsUri);
 
@@ -31,12 +30,14 @@ export function useWebsocket() {
 
         websocket.value.onmessage = (resp) => {
             let resposta = JSON.parse(resp.data)
-            let dados = JSON.parse(resposta.dados)
 
-            console.log(resposta)
-            console.log(dados)
+            const chatStore = useChatStore();
 
-            // if (resposta.op == "censo") leitosStore.updateLeito(dados)
+            if (resposta.op == "chat") {
+                chatStore.addMessage(resposta);
+                chatStore.scrollToBottom();
+            }
+
             // if (resposta.op == "AIHsInternacao") leitosStore.updateAihs(dados)
 
             // if (resposta.op == "ultimaValidacao") leitosStore.updateUltimaValidacao(dados)

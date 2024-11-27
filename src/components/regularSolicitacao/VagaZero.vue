@@ -159,8 +159,8 @@
     <vue-modality ref="modalChat" title="Chat" hide-footer>
       <!-- Chat Interface -->
       <div ref="chatContainer" class="chat-container">
-        <div v-if="messages.length > 0">
-          <div v-for="message in messages" :key="message.id" :class="{
+        <div v-if="chatStore.messages.length > 0">
+          <div v-for="message in chatStore.messages" :key="message.id" :class="{
             'message-right': isUserMessage(message),
             'message-left': !isUserMessage(message),
           }" class="chat-message">
@@ -194,11 +194,13 @@ import Regular from "./modais/Regular.vue";
 
 import { useRegulacaoStore } from "@/stores/regulacao";
 import { useBaseStore } from "@/stores/base";
+import { useChatStore } from '@/stores/chat';
 import moment from "moment";
 const regulacaoStore = useRegulacaoStore();
 
+const chatStore = useChatStore();
+
 const myRef = ref(null);
-const idChat = ref(123);
 const newMessage = ref(null);
 const modalChat = ref(null);
 const chatContainer = ref(null);
@@ -223,6 +225,7 @@ const sendMessage = async () => {
         Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
       },
     };
+
     const messageData = {
       texto: newMessage.value,
       idSolicitacao: itemSelecionado.value,
@@ -235,9 +238,9 @@ const sendMessage = async () => {
       const resp = await axios.post("chat/enviar", messageData, config);
 
       if (resp.data.success) {
-        messages.value.push(messageData);
-        newMessage.value = "";
+        console.log(messageData);
 
+        newMessage.value = "";
       } else {
         baseStore.error = { status: false, msg: resp.data.content };
       }
@@ -247,11 +250,11 @@ const sendMessage = async () => {
         msg: `Ocorreu um erro ao enviar a mensagem (${e.message})`,
       };
     } finally {
-    }
 
-    scrollToBottom();
+    }
   }
 };
+
 
 function formatToTimeChat(dateTime) {
   if (!dateTime) return "";
@@ -277,26 +280,25 @@ const focusTextarea = () => {
 };
 
 const getMessages = async () => {
-  baseStore.loading = true; // Indicate loading state
+  baseStore.loading = true;
 
   const config = {
     headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso, // Add token to headers
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
     },
     params: {
-      idSolicitacao: itemSelecionado.value, // Pass query parameters here
+      idSolicitacao: itemSelecionado.value,
     },
   };
 
   try {
-    const resp = await axios.get("chat/getMensagens", config); // Pass only config
-    console.log(resp.data); // Handle response data as needed
-
-    messages.value = resp.data;
+    const resp = await axios.get("chat/getMensagens", config);
+    console.log(resp.data);
+    chatStore.setMessages(resp.data);
   } catch (e) {
-    console.error(`Error: ${e.message}`); // Log the error for debugging
+    console.error(`Error: ${e.message}`);
   } finally {
-    baseStore.loading = false; // Reset loading state
+    baseStore.loading = false;
   }
 };
 
@@ -396,6 +398,7 @@ const openMyModal = (id, iconNumber) => {
 
 onMounted(() => {
   regulacaoStore.getLista("Lista");
+  chatStore.setChatContainer(chatContainer);
   moment().locale("pt-br");
 });
 
@@ -708,7 +711,7 @@ td {
 
 .chat-message {
   max-width: 70%;
-  margin: 10px 0;
+  margin: 10px 5px;
   padding: 10px;
   border-radius: 10px;
   word-wrap: break-word;
