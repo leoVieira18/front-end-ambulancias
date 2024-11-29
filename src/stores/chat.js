@@ -3,7 +3,7 @@ import { defineStore } from 'pinia';
 export const useChatStore = defineStore('chat', {
     state: () => ({
         messages: [],
-        chatContainer: null, // Store for the chat container reference
+        chatContainer: null,
     }),
     actions: {
         setMessages(newMessages) {

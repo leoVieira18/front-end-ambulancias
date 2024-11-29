@@ -16,7 +16,7 @@ export function useWebsocket() {
             base = 'dev2.smsrio.org'
         }
 
-        let wsUri = 'ws://dev2.smsrio.org:9040/ambulancias/regulador'
+        let wsUri = 'wss://dev2.smsrio.org/wss2/ambulancias/regulador'
         websocket.value = new WebSocket(wsUri);
 
         let self = this;
@@ -34,11 +34,11 @@ export function useWebsocket() {
             const chatStore = useChatStore();
 
             if (resposta.op == "chat") {
-                chatStore.addMessage(resposta);
+                chatStore.addMessage(resposta.dados);
                 chatStore.scrollToBottom();
             }
 
-            // if (resposta.op == "AIHsInternacao") leitosStore.updateAihs(dados)
+            // if (resposta.op == "insert") solicitacao.updateAihs(dados)
 
             // if (resposta.op == "ultimaValidacao") leitosStore.updateUltimaValidacao(dados)
             // if (resposta.op == "ultimaInternacao") leitosStore.updateUltimaInternacao(dados)
