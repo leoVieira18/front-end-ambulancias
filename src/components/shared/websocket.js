@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { useChatStore } from '@/stores/chat';
+import { useRegulacaoStore } from '@/stores/regulacao';
 
 export function useWebsocket() {
 
@@ -32,13 +33,16 @@ export function useWebsocket() {
             let resposta = JSON.parse(resp.data)
 
             const chatStore = useChatStore();
+            const regulacaoStore = useRegulacaoStore();
 
             if (resposta.op == "chat") {
                 chatStore.addMessage(resposta.dados);
                 chatStore.scrollToBottom();
             }
 
-            // if (resposta.op == "insert") solicitacao.updateAihs(dados)
+            if (resposta.op == "insert") {
+                regulacaoStore.selects.Lista.unshift(resposta.dados)
+            }
 
             // if (resposta.op == "ultimaValidacao") leitosStore.updateUltimaValidacao(dados)
             // if (resposta.op == "ultimaInternacao") leitosStore.updateUltimaInternacao(dados)

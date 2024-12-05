@@ -2,28 +2,28 @@
   <nav class="main-nav">
     <ul class="navbar_items">
       <li>
+        <!-- <router-link to="/painel">Painel SMSRio</router-link> -->
         <a href="/painel">Painel SMSRio</a>
       </li>
-      <!-- <li v-if="usuario.pamp == 2"> -->
       <li>
         <router-link to="/">Início</router-link>
       </li>
-      <li class="dropdown">
+      <li v-if="allowedRoutes.solicitar" class="dropdown">
         <span class="dropbtn">
           <router-link to="/solicitarVagaZero">Solicitar</router-link>
         </span>
         <div class="dropdown-content">
           <router-link to="/solicitarVagaZero">Vaga Zero</router-link>
-          <router-link to="/solicitarAgendamento">Agendamento</router-link>
+          <router-link v-if="usuario.pamb != 1" to="/solicitarAgendamento">Agendamento</router-link>
         </div>
       </li>
-      <li>
+      <li v-if="allowedRoutes.regular">
         <router-link to="/regular">Regular Solicitação</router-link>
       </li>
-      <li>
+      <li v-if="allowedRoutes.autorizar">
         <router-link to="/autorizar">Autorizar Liberação</router-link>
       </li>
-      <li>
+      <li v-if="allowedRoutes.acompanhar">
         <router-link to="/acompanhar/acompanharSolicitacao">Acompanhar Solicitação</router-link>
       </li>
       <!-- <li class="dropdown">
@@ -32,7 +32,7 @@
           <router-link to="/acompanhar/acompanharRemocoes">Acompanhar Remoções</router-link>
         </div>
       </li> -->
-      <li class="dropdown">
+      <li v-if="allowedRoutes.cadastro" class="dropdown">
         <a class="dropbtn">Cadastro</a>
         <div class="dropdown-content">
           <router-link to="/cadastro/ambulancia">Ambulância</router-link>
@@ -71,33 +71,48 @@
   </nav>
 </template>
 
-<script>
-import { computed } from "vue";
+<script setup>
+import { computed, onMounted, watch, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
-export default {
-  setup() {
-    const baseStore = useBaseStore();
-    const usuario = computed(() => baseStore.usuario);
 
-    const listaCpfs = [
-      "10054714796",
-      "04506498577",
-      "03347232569",
-      "12152371704",
-    ];
+const baseStore = useBaseStore();
+const usuario = computed(() => baseStore.usuario);
+const pamb = computed(() => usuario.value?.pamb);
 
-    const validaDashboard = computed(() => {
-      if (listaCpfs.includes(usuario.value.cpf)) return true;
-      else return false;
-    });
+const allowedRoutes = ref({});
 
-    return {
-      validaDashboard,
-      usuario
-    };
-  },
+const getAllowedRoutes = () => {
+  return {
+    solicitar: [1, 4, 7, 9].includes(pamb.value),
+    regular: [3, 7, 9].includes(pamb.value),
+    autorizar: pamb.value === 4,
+    acompanhar: [1, 2, 5, 6, 8, 9].includes(pamb.value),
+    cadastro: pamb.value === 4,
+    desbloquear: pamb.value === 9,
+    indicadores: true,
+    historico: true,
+  };
 };
+
+// Update allowedRoutes whenever usuario changes
+watch(usuario, (newUsuario) => {
+  if (newUsuario && newUsuario.pamb !== undefined) {
+    allowedRoutes.value = getAllowedRoutes();
+  }
+});
+
+onMounted(() => {
+  console.log("Initial pamb:", pamb.value);
+  console.log("Initial usuario:", usuario.value);
+
+  watch(usuario, (newVal) => {
+    console.log("Updated usuario:", newVal);
+    console.log("Updated pamb:", pamb.value);
+    console.log("Updated allowedRoutes:", allowedRoutes.value);
+  });
+});
 </script>
+
 
 <style>
 .navbar_items {

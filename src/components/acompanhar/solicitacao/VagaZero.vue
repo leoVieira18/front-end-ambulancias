@@ -1,20 +1,12 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-12">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(0)">
         Cancelados ({{ countCancelados }})
       </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
+        @click="toggleFilterFinalizados">
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
@@ -54,11 +46,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr
-        v-for="(item, index) in filteredDados"
-        :key="index"
-        :class="getStatusClass(item.statusSolicitacao)"
-      >
+      <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.statusSolicitacao)">
         <td class="text-center">
           {{ index + 1 }}
         </td>
@@ -69,28 +57,16 @@
           <span class="emergencia"></span>
         </td>
         <td v-else class="text-center"><span class="urgencia"></span></td>
-        <td
-          v-if="
-            item.statusSolicitacao == 1 ||
-            item.statusSolicitacao == 2 ||
-            item.statusSolicitacao == 7
-          "
-          class="text-center"
-        >
-          <img
-            class="iconeLiberar"
-            @click="openModalInfo(item.id)"
-            src="/img/SistemaAmbulancias-Icones_icone01.svg"
-            alt=""
-          />
+        <td v-if="
+          item.statusSolicitacao == 1 ||
+          item.statusSolicitacao == 2 ||
+          item.statusSolicitacao == 7
+        " class="text-center">
+          <img class="iconeLiberar" @click="openModalInfo(item.id)" src="/img/SistemaAmbulancias-Icones_icone01.svg"
+            alt="" />
         </td>
         <td v-else class="text-center">
-          <img
-            class="iconeLiberar"
-            @click="openModalInfo(item.id)"
-            src="/img/icone_ambulancia_cinza.svg"
-            alt=""
-          />
+          <img class="iconeLiberar" @click="openModalInfo(item.id)" src="/img/icone_ambulancia_cinza.svg" alt="" />
         </td>
 
         <td class="text-center">
@@ -105,10 +81,7 @@
           {{ getStatusLabel(item.statusSolicitacao) }}
         </td>
         <td class="text-center">
-          <img
-            class="iconeLiberar"
-            src="/img/SistemaAmbulancias-Icones_icone04.svg"
-          />
+          <img class="iconeLiberar" @click="openModalChat(item.id)" src="/img/SistemaAmbulancias-Icones_icone04.svg" />
         </td>
         <td v-if="item.regulacao && item.regulacao.disparo" class="text-center">
           {{ item.regulacao.disparo.tempos_disparo[0].dataHora.split(" ")[1] }}
@@ -125,53 +98,27 @@
           {{ elapsedTime[index] }}
         </td>
         <td v-else class="text-center">-</td>
-        <td
-          v-if="
-            item.regulacao &&
-            item.regulacao.disparo &&
-            item.regulacao.disparo.tempos_disparo.length > 1 &&
-            item.regulacao.disparo.tempos_disparo[0].statusSolicitacao == '3'
-          "
-          class="text-center"
-        >
+        <td v-if="
+          item.regulacao &&
+          item.regulacao.disparo &&
+          item.regulacao.disparo.tempos_disparo.length > 1 &&
+          item.regulacao.disparo.tempos_disparo[0].statusSolicitacao == '3'
+        " class="text-center">
           {{ item.regulacao.disparo.tempos_disparo[1].dataHora.split(" ")[1] }}
         </td>
         <td v-else class="text-center">-</td>
         <td class="text-center">
-          <img
-            class="iconeLiberar"
-            @click="openMyModal"
-            src="/img/icone_dados_clinicos_user.svg"
-            alt=""
-          />
+          <img class="iconeLiberar" @click="openMyModal" src="/img/icone_dados_clinicos_user.svg" alt="" />
           <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
-          <img
-            class="iconeLiberar"
-            src="/img/icone_ambulancia_vermelha.svg"
-            alt=""
-          />
-          <img
-            class="iconeLiberar"
-            src="/img/SistemaAmbulancias-Icones_icone09.svg"
-            alt=""
-          />
-          <template
-            v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0"
-          >
-            <img
-              class="iconeLiberar"
-              style="cursor: default"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+          <img class="iconeLiberar" src="/img/icone_ambulancia_vermelha.svg" alt="" />
+          <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
+          <template v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0">
+            <img class="iconeLiberar" style="cursor: default" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
           </template>
           <template v-else>
-            <img
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+            <img class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
           </template>
         </td>
       </tr>
@@ -184,39 +131,43 @@
     </li>
   </ul>
 
-  <vue-modality
-    class="info"
-    ref="info"
-    title=""
-    centered
-    width="55%"
-    hide-cancel
-    ok-title="Fechar"
-    @ok="closeModal"
-  >
+  <vue-modality class="info" ref="info" title="" centered width="55%" hide-cancel ok-title="Fechar" @ok="closeModal">
     <DadosClinicos :item="itemSelecionado" />
   </vue-modality>
 
-  <vue-modality
-    class="cancelarSolicitacao"
-    ref="cancelarSol"
-    title="Cancelar Solicitação"
-    hide-cancel
-    centered
-    width="38%"
-    ok-title="Confirmar"
-    @ok="setCancelar"
-  >
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea
-        name="motivo"
-        class="form-control"
-        v-model="motivoCancelamento"
-        rows="5"
-      ></textarea>
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
+    </div>
+  </vue-modality>
+  <vue-modality ref="modalChat" title="Chat" hide-footer>
+    <!-- Chat Interface -->
+    <div ref="chatContainer" class="chat-container">
+      <div v-if="chatStore.messages.length > 0">
+        <div v-for="message in chatStore.messages" :key="message.id" :class="{
+          'message-right': isUserMessage(message),
+          'message-left': !isUserMessage(message),
+        }" class="chat-message">
+          <p>
+            <strong>{{ isUserMessage(message) ? 'Você' : message.nomeProfissional }}: </strong> {{ message.texto }}
+          </p>
+          <span class="timestamp">{{ formatToTimeChat(message.dhEnvio) }} </span>
+        </div>
+      </div>
+      <div v-else class="no-messages">
+        <p>Sem mensagens ainda.</p>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="input-group mt-3">
+      <input type="text" class="form-control" placeholder="Digite uma mensagem..." v-model="newMessage"
+        @keyup.enter="sendMessage" />
+      <button class="btn btn-primary" @click="sendMessage">Enviar</button>
     </div>
   </vue-modality>
 </template>
@@ -225,17 +176,22 @@
 import { onMounted, onBeforeUnmount, ref, computed, nextTick } from "vue";
 import { useDisparoStore } from "@/stores/disparo";
 import { useBaseStore } from "../../../stores/base";
+import { useChatStore } from '@/stores/chat';
 import axios from "@/axios/axios-api";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import moment from "moment";
 
 const disparoStore = useDisparoStore();
 const baseStore = useBaseStore();
+const chatStore = useChatStore();
 
 const dados = computed(() => baseStore.listaAcompanhar);
 
 const emits = defineEmits(["mudaAba"]);
 
+const newMessage = ref(null);
+const modalChat = ref(null);
+const chatContainer = ref(null);
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
 const canceladoActive = ref(false);
@@ -247,7 +203,88 @@ const motivoCancelamento = ref(null);
 
 onMounted(() => {
   baseStore.getListaAcompanhar();
+  chatStore.setChatContainer(chatContainer);
 });
+
+const currentUser = baseStore.usuario.cpf
+
+const isUserMessage = (message) => {
+  return message.cpfProfissional === currentUser;
+};
+
+const sendMessage = async () => {
+  if (newMessage.value.trim()) {
+    const config = {
+      headers: {
+        Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+      },
+    };
+
+    const messageData = {
+      texto: newMessage.value,
+      idSolicitacao: itemSelecionado.value,
+      nomeProfissional: "Você",
+      cpfProfissional: baseStore.usuario.cpf,
+      dhEnvio: new Date().toLocaleString("sv-SE", { timeZone: "America/Sao_Paulo" }).replace("T", " "),
+    };
+
+    try {
+      const resp = await axios.post("chat/enviar", messageData, config);
+
+      if (resp.data.success) {
+        console.log(messageData);
+
+        newMessage.value = "";
+      } else {
+        baseStore.error = { status: false, msg: resp.data.content };
+      }
+    } catch (e) {
+      baseStore.error = {
+        status: false,
+        msg: `Ocorreu um erro ao enviar a mensagem (${e.message})`,
+      };
+    } finally {
+
+    }
+  }
+};
+
+const getMessages = async () => {
+  baseStore.loading = true;
+
+  const config = {
+    headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+    },
+    params: {
+      idSolicitacao: itemSelecionado.value,
+    },
+  };
+
+  try {
+    const resp = await axios.get("chat/getMensagens", config);
+    console.log(resp.data);
+    chatStore.setMessages(resp.data);
+  } catch (e) {
+    console.error(`Error: ${e.message}`);
+  } finally {
+    baseStore.loading = false;
+  }
+};
+
+
+function formatToTimeChat(dateTime) {
+  if (!dateTime) return "";
+  const [date, time] = dateTime.split(" ");
+  return time.slice(0, 5);
+}
+
+const openModalChat = (item) => {
+  itemSelecionado.value = null;
+  itemSelecionado.value = item;
+  getMessages();
+  modalChat.value.open();
+};
 
 const countCancelados = computed(() => {
   if (dados.value.content) {
@@ -569,5 +606,53 @@ td {
 
 .iconeLiberar {
   height: 40px;
+}
+
+.chat-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+}
+
+.chat-message {
+  max-width: 70%;
+  margin: 10px 5px;
+  padding: 10px;
+  border-radius: 10px;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.message-left {
+  background-color: #e0e0e0;
+  text-align: left;
+  border-bottom-left-radius: 0;
+  margin-right: auto;
+}
+
+.message-right {
+  background-color: #d1f7c4;
+  text-align: right;
+  border-bottom-right-radius: 0;
+  margin-left: auto;
+}
+
+.timestamp {
+  font-size: 0.8em;
+  color: #888;
+  position: absolute;
+  bottom: 5px;
+  right: 10px;
+  padding: 0;
+}
+
+.no-messages {
+  text-align: center;
+  color: gray;
+  padding: 20px;
+  font-style: italic;
 }
 </style>

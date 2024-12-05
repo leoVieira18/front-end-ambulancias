@@ -8,8 +8,6 @@ import {
 
 import axios from '@/axios/axios-api'
 
-const baseStore = useBaseStore();
-
 export const useRegulacaoStore = defineStore('regulacao', {
     state: () => ({
         id: '',
@@ -119,8 +117,9 @@ export const useRegulacaoStore = defineStore('regulacao', {
 
         },
         async desbloquearSolicitacao(id) {
-            // baseStore.loading = true
-            // baseStore.error = null
+            const baseStore = useBaseStore();
+            baseStore.loading = true
+            baseStore.error = null
 
             let dados = {
                 'idSolicitacao': id
@@ -150,7 +149,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
         },
         async bloquearSolicitacao(id) {
-
+            const baseStore = useBaseStore();
 
             // baseStore.loading = true
             baseStore.error = null
@@ -189,6 +188,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
 
         },
         async getQtdRegulacaoUnidExec(param) {
+            const baseStore = useBaseStore();
             try {
 
                 let dados = { 'idOpcaoTipoUrgencia': param }
@@ -202,6 +202,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
             }
         },
         async getHistoricoAlteracao(id) {
+            const baseStore = useBaseStore();
 
             try {
 
@@ -258,7 +259,7 @@ export const useRegulacaoStore = defineStore('regulacao', {
                 idSMS: '',
             },
                 this.solicitacao = {
-                    cnesSolicitante: baseStore.usuario.cnes,
+                    cnesSolicitante: '',
                     pa: '',
                     fr: '',
                     fc: '',

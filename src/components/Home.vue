@@ -2,13 +2,11 @@
     <div class="w-100">
         <div class="box-sistemas">
             <div class="box-sistemas-container">
-                <div v-for="(item, index) in items" :key="index" class="box-item">
+                <div v-for="(item, index) in allowedItems" :key="index" class="box-item">
                     <RouterLink :to="item.link">
                         <img class="icone" :src="item.icone" alt="">
                         <h5>{{ item.title }}</h5>
                     </RouterLink>
-                    <!-- <a :href="item.link">
-                    </a> -->
                 </div>
             </div>
         </div>
@@ -23,55 +21,61 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-// const baseStore = useBaseStore()
+const baseStore = useBaseStore()
 const store = useNotificacaoStore()
 
 const etapa = computed(() => store.etapa)
 
-const items = [
+const allItems = [
     { title: 'SOLICITAR AMBULÂNCIA', link: '/solicitarVagaZero', icone: 'img/SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
     { title: 'REGULAR SOLICITAÇÃO', link: '/regular', icone: 'img/SistemaAmbulancias-Icones_RegularSolicitacao.svg' },
     { title: 'AUTORIZAR LIBERAÇÃO', link: '/autorizar', icone: 'img/SistemaAmbulancias-Icones_AutorizarLiberacao.svg' },
-    { title: 'ACOMPANHAR REMOÇÕES', link: '/acompanhar/acompanharRemocoes', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
     { title: 'ACOMPANHAR SOLICITAÇÃO', link: '/acompanhar/acompanharSolicitacao', icone: 'img/SistemaAmbulancias-Icones_AcompanharSolicitacoes.svg' },
+    { title: 'ACOMPANHAR REMOÇÕES', link: '/acompanhar/acompanharRemocoes', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
     { title: 'HISTÓRICO GERAL', link: '#', icone: 'img/SistemaAmbulancias-Icones_HistoricoGeral.svg' },
     { title: 'CADASTRAR AMBULÂNCIA', link: '/cadastro', icone: 'img/SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
-    { title: 'CADASTRAR MOTORISTA', link: '/cadastro/motorista', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
+    // { title: 'CADASTRAR MOTORISTA', link: '/cadastro/motorista', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
     { title: 'CADASTRAR EQUIPE', link: '/cadastro/equipe', icone: 'img/SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
 ]
 
-onMounted(async () => {
-    // if (baseStore.usuario.pamp == 1) router.push('/listagem');
-
-    // baseStore.getSelect('etiologia')
-    // baseStore.getSelect('gestante')
-    // baseStore.getSelect('racaCor')
-    // baseStore.getSelect('escolaridade')
-    // baseStore.getSelect('zona')
-    // baseStore.getSelect('membrosAfetados')
-    // baseStore.getSelect('nivelAmputacaoMsd')
-    // baseStore.getSelect('nivelAmputacaoMse')
-    // baseStore.getSelect('nivelAmputacaoMid')
-    // baseStore.getSelect('nivelAmputacaoMie')
-
-    // baseStore.listaUnidades()
-})
-
-const nomeEtapa = computed(() => {
-    if (etapa.value == 1) return 'Dados Gerais'
-    if (etapa.value == 2) return 'Notificação Individual'
-    if (etapa.value == 3) return 'Dados de Residência'
-    if (etapa.value == 4) return 'Investigação'
-    return ''
-})
-
-const porcentagem = computed(() => {
-    if (etapa.value == 1) return '25'
-    if (etapa.value == 2) return '50'
-    if (etapa.value == 3) return '75'
-    if (etapa.value == 4) return '100'
-    return '0'
-})
+const allowedItems = computed(() => {
+    switch (baseStore.usuario.pamb) {
+        case 1:
+            return allItems.filter(item =>
+                ['SOLICITAR AMBULÂNCIA', 'ACOMPANHAR SOLICITAÇÃO', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 2:
+            return allItems.filter(item =>
+                ['ACOMPANHAR SOLICITAÇÃO', 'ACOMPANHAR REMOÇÕES', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 3:
+            return allItems.filter(item =>
+                ['REGULAR SOLICITAÇÃO', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 4:
+            return allItems.filter(item =>
+                ['AUTORIZAR LIBERAÇÃO', 'HISTÓRICO GERAL', 'CADASTRAR AMBULÂNCIA', 'CADASTRAR EQUIPE'].includes(item.title)
+            );
+        case 5:
+            return allItems.filter(item =>
+                ['ACOMPANHAR SOLICITAÇÃO', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 6:
+            return allItems.filter(item =>
+                ['ACOMPANHAR SOLICITAÇÃO', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 7:
+            return allItems.filter(item =>
+                ['SOLICITAR AMBULÂNCIA', 'REGULAR SOLICITAÇÃO', 'HISTÓRICO GERAL'].includes(item.title)
+            );
+        case 8:
+            return allItems.filter(item =>
+                ['SOLICITAR AMBULÂNCIA', 'ACOMPANHAR SOLICITAÇÃO', 'HISTÓRICO GERAL', 'ACOMPANHAR REMOÇÕES'].includes(item.title)
+            );
+        default:
+            return allItems;
+    }
+});
 
 </script>
 
