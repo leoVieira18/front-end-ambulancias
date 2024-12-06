@@ -7,38 +7,28 @@
     <div class="row">
       <div class="col-sm-12 text-center mb-3">
         <h5>
-          <strong>Unidade Solicitante: </strong
-          >{{ props.item.unidade_solicitante.NOME_FANTA }}
+          <strong>Unidade Solicitante: </strong>{{ props.item.unidade_solicitante.NOME_FANTA }}
         </h5>
       </div>
     </div>
     <div class="box-sol text-center">
       <div class="row mb-4">
         <div class="col">
-          <strong>Data Solicitação: </strong
-          >{{ formattedDate(props.item.dhSolicitacao) }}
+          <strong>Data Solicitação: </strong>{{ formattedDate(props.item.dhSolicitacao) }}
         </div>
 
         <div class="col">
-          <span
-            ><strong>Telefone de Contato da Unidade: </strong
-            >{{ formattedTel(props.item.unidade_solicitante.TELEFONE) }}</span
-          >
+          <span><strong>Telefone de Contato da Unidade: </strong>{{
+            formattedTel(props.item.unidade_solicitante.TELEFONE) }}</span>
         </div>
       </div>
       <div class="row">
         <div class="col">
-          <span
-            ><strong>Profissional Solicitante: </strong
-            >{{ props.item.nomeProfissional }}</span
-          >
+          <span><strong>Profissional Solicitante: </strong>{{ props.item.nomeProfissional }}</span>
         </div>
 
         <div class="col">
-          <span
-            ><strong>Telefone de Contato: </strong
-            >{{ props.item.telefoneProfissional }}</span
-          >
+          <span><strong>Telefone de Contato: </strong>{{ props.item.telefoneProfissional }}</span>
         </div>
       </div>
     </div>
@@ -55,21 +45,13 @@
     <div class="box-dadosSol">
       <div class="row mb-3">
         <div class="col-6">
-          <span
-            ><strong>Nome do Paciente: </strong
-            >{{ props.item.paciente?.nome }}</span
-          >
+          <span><strong>Nome do Paciente: </strong>{{ props.item.paciente?.nome }}</span>
         </div>
         <div v-if="!props.item.paciente?.iddMeses" class="col-2">
-          <span
-            ><strong>Idade: </strong>{{ props.item.paciente?.idade }} anos</span
-          >
+          <span><strong>Idade: </strong>{{ props.item.paciente?.idade }} anos</span>
         </div>
         <div v-else class="col-2">
-          <span
-            ><strong>Idade: </strong
-            >{{ props.item.paciente?.iddMeses }} meses</span
-          >
+          <span><strong>Idade: </strong>{{ props.item.paciente?.iddMeses }} meses</span>
         </div>
         <div class="col-2">
           <span><strong>CPF: </strong></span>
@@ -214,17 +196,9 @@
           <td>{{ item.medicoRegulador }}</td>
           <td>{{ formattedDate(item.dhAlteracao) }}</td>
           <td v-if="item.definicaoRegulador">
-            <button
-              v-if="item.definicaoRegulador"
-              type="button"
-              class="btn btn-lg"
-              data-bs-toggle="popover"
-              data-bs-trigger="focus"
-              data-bs-html="true"
-              :data-bs-content="item.definicaoRegulador"
-            >
-              <span
-                ><small>
+            <button v-if="item.definicaoRegulador" type="button" class="btn btn-lg" data-bs-toggle="popover"
+              data-bs-trigger="focus" data-bs-html="true" :data-bs-content="item.definicaoRegulador">
+              <span><small>
                   {{ item.definicaoRegulador.substring(0, 11) }}...
                 </small>
               </span>
@@ -239,18 +213,12 @@
       <div class="col">
         <strong>Unidade de Destino: </strong>
         <span>
-          <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA"
-            >Sem unidade selecionada</span
-          >
+          <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
           <span v-else>{{
             props.item.regulacao?.unidade_executante.NOME_FANTA
           }}</span>
         </span>
-        <button
-          style="margin: 0 0 0 20px"
-          class="btn btn-primary"
-          @click="openModalAterarExec"
-        >
+        <button style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
           Alterar
         </button>
       </div>
@@ -258,19 +226,15 @@
 
     <div class="alert alert-warning mt-4">
       <div class="text-center mb-2">
-        <span v-if="props.item.regulacao?.definicaoRegulador"
-          ><strong> Definição da Regulação </strong></span
-        >
+        <span v-if="props.item.regulacao?.definicaoRegulador"><strong> Definição da Regulação </strong></span>
         <span v-else><strong> Não há definição da regulação </strong></span>
       </div>
 
       <div v-if="props.item.regulacao?.definicaoRegulador">
         <div class="mb-2">
           <span>
-            <strong
-              >{{ props.item.regulacao.medicoRegulador }} -
-              {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong
-            >
+            <strong>{{ props.item.regulacao.medicoRegulador }} -
+              {{ formattedDate(props.item.regulacao.dhDefinicao) }}</strong>
           </span>
         </div>
         <div>
@@ -281,8 +245,7 @@
 
     <div class="d-grid gap-2 d-md-flex mb-3">
       <div class="col-md-3">
-        <span
-          ><strong>Tipo de Ambulância: </strong>
+        <span><strong>Tipo de Ambulância: </strong>
           {{ props.item.tipo_ambulancia.tipo }}
         </span>
       </div>
@@ -298,17 +261,9 @@
         <span><strong>Tipo de Urgência:</strong></span>
       </div>
       <div class="col-md-4">
-        <select
-          class="form-select"
-          v-model="tipoUrgenciaSelecionada"
-          @change="changeTipoUrgencia"
-        >
+        <select class="form-select" v-model="tipoUrgenciaSelecionada" @change="changeTipoUrgencia">
           <option value="0" disabled>Selecione</option>
-          <option
-            v-for="item in tipoUrgenciaFiltrado"
-            :key="item.id"
-            :value="item.id"
-          >
+          <option v-for="item in tipoUrgenciaFiltrado" :key="item.id" :value="item.id">
             {{ item.descricao }}
           </option>
         </select>
@@ -337,10 +292,7 @@
             <span><strong>Há até 30m</strong></span>
           </td>
         </tr>
-        <tr
-          v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec"
-          :key="index"
-        >
+        <tr v-for="(item, index) in regulacaoStore.QtdRegulacaoUnidExec" :key="index">
           <td colspan="3">{{ item.unidade }}</td>
           <td colspan="1">{{ item.hoje }}</td>
           <td colspan="1">{{ item.twoHours }}</td>
@@ -350,50 +302,34 @@
     </table>
 
     <div class="col-md-12">
-      <div
-        v-if="
-          props.item.regulacao?.unidade_executante.NOME_FANTA &&
-          !props.item.regulacao.regulacao_final &&
-          props.item.statusSolicitacao > 1
-        "
-        class="d-grid gap-2 d-md-flex justify-content-md-end"
-      >
-        <button
-          class="btn btn-primary me-md-1"
-          @click="temDestinoFinal = !temDestinoFinal"
-        >
+      <div v-if="
+        props.item.regulacao?.unidade_executante.NOME_FANTA &&
+        !props.item.regulacao.regulacao_final &&
+        props.item.statusSolicitacao > 1
+      " class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">
           Adicionar Destino Final
         </button>
       </div>
       <hr />
     </div>
 
-    <template
-      v-if="
-        (props.item.regulacao?.unidade_executante.NOME_FANTA &&
-          temDestinoFinal) ||
-        (props.item.regulacao && props.item.regulacao.regulacao_final)
-      "
-    >
+    <template v-if="
+      (props.item.regulacao?.unidade_executante.NOME_FANTA &&
+        temDestinoFinal) ||
+      (props.item.regulacao && props.item.regulacao.regulacao_final)
+    ">
       <div>
         <span><strong>Unidade de Destino Final: </strong></span>
         <span v-if="props.item.regulacao?.regulacao_final">{{
           props.item.regulacao?.regulacao_final.cnesExecutanteFinal
         }}</span>
         <span v-else>Não há destino final cadastrado</span>
-        <button
-          class="btn btn-primary mb-3"
-          style="margin-left: 16px !important"
-          @click="openModalAterarExecFinal"
-        >
+        <button class="btn btn-primary mb-3" style="margin-left: 16px !important" @click="openModalAterarExecFinal">
           Alterar
         </button>
         <div class="mb-2">
-          <small style="color: red"
-            ><strong
-              >(Somente preencher se houver segunda unidade.)</strong
-            ></small
-          >
+          <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
         </div>
         <div class="alert alert-warning py-2">
           <div class="row text-center mb-1">
@@ -411,19 +347,11 @@
       </div>
       <div class="row">
         <div class="col-md-2">
-          <span
-            ><strong
-              >Definição da Regulação pelo médico regulador:</strong
-            ></span
-          >
+          <span><strong>Definição da Regulação pelo médico regulador:</strong></span>
         </div>
 
         <div class="col-md-10 mb-3">
-          <textarea
-            class="form-control"
-            rows="4"
-            v-model="justDefReguladorFinal"
-          ></textarea>
+          <textarea class="form-control" rows="4" v-model="justDefReguladorFinal"></textarea>
           <!-- v-model="props.item.regulacao.regulacao_final.definicaoReguladorFinal" ???? -->
         </div>
       </div>
@@ -435,11 +363,7 @@
         <div class="col-md-4">
           <select class="form-select" v-model="tipoUrgenciaFinalSelecionada">
             <option value="0" selected disabled>Selecione</option>
-            <option
-              v-for="item in selects.TipoUrgencia"
-              :key="item.id"
-              :value="item.id"
-            >
+            <option v-for="item in selects.TipoUrgencia" :key="item.id" :value="item.id">
               {{ item.descricao }}
             </option>
           </select>
@@ -447,10 +371,7 @@
         <div class="col-md-6">
           <div class="d-grid gap-2 d-md-flex justify-content-md-end">
             <!-- <span><strong>Salvar regulação final:</strong></span> -->
-            <button
-              class="btn btn-primary me-md-1"
-              @click="salvaDefinicaoReguladorFinal"
-            >
+            <button class="btn btn-primary me-md-1" @click="salvaDefinicaoReguladorFinal">
               Salvar
             </button>
           </div>
@@ -468,118 +389,58 @@
 
   <div class="row">
     <div class="col-4">
-      <button
-        class="btn btn-warning"
-        @click="setEmRegulacao"
-        style="color: #fff !important"
-      >
+      <button class="btn btn-warning" @click="setEmRegulacao" style="color: #fff !important">
         Em Regulação
       </button>
     </div>
     <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
-      <button
-        v-if="props.item.status_sol.cod != 0 && props.item.status_sol.cod != 7"
-        class="btn btn-danger me-md-1"
-        @click="openModalCancelar"
-      >
+      <button v-if="props.item.status_sol.cod != 0 && props.item.status_sol.cod != 7" class="btn btn-danger me-md-1"
+        @click="openModalCancelar">
         Cancelar Solicitação
       </button>
-      <button
-        class="btn btn-primary"
-        @click="autorizarLiberacao"
-        :disabled="
-          !props.item.regulacao?.unidade_executante && !unidadeSelecionada
-        "
-      >
+      <button class="btn btn-primary" @click="autorizarLiberacao" :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada
+        ">
         Autorizar Liberação
       </button>
     </div>
   </div>
 
-  <vue-modality
-    class="tpAmb"
-    ref="tipoAmbulancia"
-    title="Novo tipo de Ambulância"
-    centered
-    width="48%"
-    ok-title="Salvar"
-    hide-cancel
-    @ok="changeAmbulanceType"
-  >
+  <vue-modality class="tpAmb" ref="tipoAmbulancia" title="Novo tipo de Ambulância" centered width="48%"
+    ok-title="Salvar" hide-cancel @ok="changeAmbulanceType">
     <div class="text-center">
-      <div
-        v-for="option in tipoAmbulanciaFiltrado"
-        :key="option.id"
-        class="form-check form-check-inline"
-      >
-        <input
-          class="form-check-input"
-          type="radio"
-          name="tpAmbulaNew"
-          :value="option"
-          v-model="tipoAmbulanciaSelecionada"
-        />
+      <div v-for="option in tipoAmbulanciaFiltrado" :key="option.id" class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="tpAmbulaNew" :value="option"
+          v-model="tipoAmbulanciaSelecionada" />
         <label class="form-check-label">{{ option.tipo }}</label>
       </div>
     </div>
   </vue-modality>
 
-  <vue-modality
-    class="cancelarSolicitacao"
-    ref="cancelarSol"
-    title="Cancelar Solicitação"
-    hide-cancel
-    centered
-    width="38%"
-    ok-title="Confirmar"
-    @ok="setCancelar"
-  >
+  <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+    width="38%" ok-title="Confirmar" @ok="setCancelar">
     <div class="mb-2">
       <span>Motivo</span>
     </div>
     <div class="text-center">
-      <textarea
-        name="motivo"
-        class="form-control"
-        v-model="motivoCancelamento"
-        rows="5"
-      ></textarea>
+      <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
     </div>
   </vue-modality>
 
-  <vue-modality
-    class="alterarUnidadeExecutanteFinal"
-    :class="{
-      regulacao:
-        props.item.regulacao &&
-        props.item.regulacao.statusRegulacao > 1 &&
-        props.item.regulacao.statusRegulacao != 8,
-    }"
-    ref="alterarUnidadeExecFinal"
-    title="Dados Unidade Executante"
-    centered
-    width="40%"
-    hide-cancel
-    ok-title="Salvar"
-    @ok="closeModalDestinoFinal"
-    @unidadeExecFinal="unidadeSelecionadaFinal"
-  >
+  <vue-modality class="alterarUnidadeExecutanteFinal" :class="{
+    regulacao:
+      props.item.regulacao &&
+      props.item.regulacao.statusRegulacao > 1 &&
+      props.item.regulacao.statusRegulacao != 8,
+  }" ref="alterarUnidadeExecFinal" title="Dados Unidade Executante" centered width="40%" hide-cancel ok-title="Salvar"
+    @ok="closeModalDestinoFinal" @unidadeExecFinal="unidadeSelecionadaFinal">
     <div class="row">
       <div class="col-2">
         <strong>Unidade Executante: </strong>
       </div>
       <div class="col">
-        <vue3-basic-autocomplete
-          input-class="form-control"
-          v-model="unidadeSelecionadaFinal"
-          placeholder="A definir"
-          :options="selects.UnidadesExecutantes"
-          trackby="NOME_FANTA"
-          none-find="sem resultados"
-          :minlength="3"
-          clear-btn
-          list-max-height="190"
-        />
+        <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionadaFinal" placeholder="A definir"
+          :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
+          clear-btn list-max-height="190" />
       </div>
     </div>
     <div class="row mt-4 mb-4">
@@ -595,37 +456,21 @@
     </div>
   </vue-modality>
 
-  <vue-modality
-    class="alterarUnidadeExecutante"
-    :class="{
-      regulacao:
-        props.item.regulacao &&
-        props.item.regulacao.statusRegulacao > 1 &&
-        props.item.regulacao.statusRegulacao != 8,
-    }"
-    ref="alterarUnidadeExec"
-    title="Dados Unidade Executante"
-    centered
-    width="40%"
-    hide-footer
-  >
+  <vue-modality class="alterarUnidadeExecutante" :class="{
+    regulacao:
+      props.item.regulacao &&
+      props.item.regulacao.statusRegulacao > 1 &&
+      props.item.regulacao.statusRegulacao != 8,
+  }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
     <div class="modal-regular-container">
       <div class="row">
         <div class="col-2">
           <strong>Unidade Executante: </strong>
         </div>
         <div class="col">
-          <vue3-basic-autocomplete
-            input-class="form-control"
-            v-model="unidadeSelecionada"
-            placeholder="A definir"
-            :options="selects.UnidadesExecutantes"
-            trackby="NOME_FANTA"
-            none-find="sem resultados"
-            :minlength="3"
-            clear-btn
-            list-max-height="190"
-          />
+          <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada" placeholder="A definir"
+            :options="selects.UnidadesExecutantes" trackby="NOME_FANTA" none-find="sem resultados" :minlength="3"
+            clear-btn list-max-height="190" />
         </div>
       </div>
       <div class="row mt-4 mb-4">
@@ -639,41 +484,30 @@
           <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
         </div>
       </div>
-      <div>
-        <label class="mb-3" for="justDefRegulador"
-          ><strong> Justificativa Regulador: </strong></label
-        >
-        <textarea
-          class="form-control mb-3"
-          v-model="justDefRegulador"
-          rows="4"
-          :disabled="!unidadeSelecionada"
-        ></textarea>
+
+      <div v-if="unidadeSelecionada">
+        <Map />
       </div>
 
-      <template
-        v-if="
-          props.item.regulacao &&
-          props.item.regulacao.statusRegulacao > 1 &&
-          props.item.regulacao.statusRegulacao != 8
-        "
-      >
+      <div>
+        <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
+        <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
+          :disabled="!unidadeSelecionada"></textarea>
+      </div>
+
+      <template v-if="
+        props.item.regulacao &&
+        props.item.regulacao.statusRegulacao > 1 &&
+        props.item.regulacao.statusRegulacao != 8
+      ">
         <div class="row" style="margin-top: 20px">
           <div class="col-4">
             <strong>Motivo da Recusa / Alteração: </strong>
           </div>
           <div class="col-4">
-            <select
-              v-model="idMotivo"
-              class="form-select"
-              :disabled="!unidadeSelecionada"
-            >
+            <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
               <option value="0" selected>Selecione</option>
-              <option
-                v-for="item in selects.OpcaoRecusa"
-                :key="item.id"
-                :value="item.id"
-              >
+              <option v-for="item in selects.OpcaoRecusa" :key="item.id" :value="item.id">
                 {{ item.descricao }}
               </option>
             </select>
@@ -681,22 +515,15 @@
         </div>
         <div style="margin-top: 20px">
           <strong>Outros Motivos:</strong>
-          <textarea
-            class="form-control"
-            rows="5"
-            v-model="outrosMotivosRecusa"
-            :disabled="!unidadeSelecionada"
-          ></textarea>
+          <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
+            :disabled="!unidadeSelecionada"></textarea>
         </div>
       </template>
     </div>
 
     <div class="row" style="height: 25px !important">
       <div class="col text-end">
-        <button
-          class="btn btn-primary float-end"
-          @click="changeUnidadeExecutante"
-        >
+        <button class="btn btn-primary float-end" @click="changeUnidadeExecutante">
           Salvar
         </button>
       </div>
@@ -708,6 +535,7 @@
 import { onMounted, computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
+import Map from "../../Map.vue"
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
 import popover from "../../../assets/css/js/popover";

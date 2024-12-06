@@ -85,9 +85,9 @@ const getAllowedRoutes = () => {
   return {
     solicitar: [1, 4, 7, 9].includes(pamb.value),
     regular: [3, 7, 9].includes(pamb.value),
-    autorizar: pamb.value === 4,
+    autorizar: [4, 9].includes(pamb.value),
     acompanhar: [1, 2, 5, 6, 8, 9].includes(pamb.value),
-    cadastro: pamb.value === 4,
+    cadastro: [4, 9].includes(pamb.value),
     desbloquear: pamb.value === 9,
     indicadores: true,
     historico: true,

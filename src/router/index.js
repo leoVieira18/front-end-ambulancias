@@ -20,8 +20,10 @@ const router = createRouter({
       component: () => import('@/components/autorizarLiberacao/AutorizarLiberacao.vue'),
       beforeEnter: (to, from, next) => {
         const baseStore = useBaseStore();
-        if (baseStore.usuario.pamb != 4) next({ path: '/naoautorizado' })
-        else next()
+        if (![4, 9].includes(baseStore.usuario.pamb))
+          next({ path: '/naoautorizado' });
+        else
+          next();
       }
     },
     {
@@ -60,8 +62,10 @@ const router = createRouter({
       component: () => import('@/components/cadastro/equipe/Equipe.vue'),
       beforeEnter: (to, from, next) => {
         const baseStore = useBaseStore();
-        if (baseStore.usuario.pamb != 4) next({ path: '/naoautorizado' })
-        else next()
+        if (![4, 9].includes(baseStore.usuario.pamb))
+          next({ path: '/naoautorizado' });
+        else
+          next();
       }
     },
     {
@@ -70,9 +74,16 @@ const router = createRouter({
       component: () => import('@/components/cadastro/ambulancia/Cadastro.vue'),
       beforeEnter: (to, from, next) => {
         const baseStore = useBaseStore();
-        if (baseStore.usuario.pamb != 4) next({ path: '/naoautorizado' })
-        else next()
+        if (![4, 9].includes(baseStore.usuario.pamb))
+          next({ path: '/naoautorizado' });
+        else
+          next();
       }
+    },
+    {
+      path: '/mapa',
+      name: 'mapa',
+      component: () => import('@/components/Map.vue'),
     },
     // {
     //   path: '/cadastro/motorista',
