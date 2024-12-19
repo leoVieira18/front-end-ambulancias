@@ -484,10 +484,10 @@
           <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
         </div>
       </div>
-
-      <div v-if="unidadeSelecionada">
-        <Map />
-      </div>
+      <!-- <div class="mb-3"> -->
+      <!-- <div v-if="unidadeSelecionada.NOME_FANTA" class="mb-3">
+        <Map :item="props.item" :dados="unidadeSelecionada" />
+      </div> -->
 
       <div>
         <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
@@ -754,7 +754,6 @@ const changeUnidadeExecutante = async () => {
       };
     }
   } else {
-    console.log("teste");
     baseStore.loading = false;
     baseStore.error = {
       status: false,
@@ -835,7 +834,6 @@ const changeTipoUrgencia = async (payload) => {
       props.item.tipo_urgencia = {
         id: tipoUrgenciaSelecionada.value.id,
       };
-      console.log(tipoUrgenciaSelecionada.value.id);
       regulacaoStore.getQtdRegulacaoUnidExec(tipoUrgenciaSelecionada.value);
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -962,6 +960,7 @@ const setCancelar = async () => {
 }
 
 .alterarUnidadeExecutante .vue-modality-dialog {
+  /* max-height: 80vh; */
   max-height: 45vh;
 }
 

@@ -1,23 +1,25 @@
 <template>
-    <div class="conteudo-maior-extra">
-        <!-- <div> -->
-        <div class="controls">
-            <input type="text" v-model="startCoordinates" placeholder="Enter start lat,lng (e.g., -22.908, -43.189)" />
-            <input type="text" v-model="endCoordinates" placeholder="Enter end lat,lng (e.g., -22.906, -43.180)" />
-            <button @click="traceRoute">Trace Route</button>
-        </div>
-
-        <div v-if="routeDetails">
-            <p><strong>Distância:</strong> {{ routeDetails.distance }} km</p>
-            <p><strong>Tempo Estimado de Chegada:</strong> {{ routeDetails.estimatedArrival }}</p>
-        </div>
-
-        <div id="map" style="height: 600px; width: 100%; margin-top: 10px;"></div>
+    <!-- <div class="conteudo-maior-extra"> -->
+    <!-- <div> -->
+    <div class="controls">
+        <!-- <input type="text" v-model="startCoordinates" placeholder="Enter start lat,lng (e.g., -22.908, -43.189)" />
+            <input type="text" v-model="endCoordinates" placeholder="Enter end lat,lng (e.g., -22.906, -43.180)" /> -->
+        <!-- <button @click="traceRoute">Traçar Rota</button> -->
     </div>
+
+    <div v-if="routeDetails">
+        <!-- <p><strong>A:</strong> {{ item.unidade_solicitante.NOME_FANTA }} </p>
+        <p><strong>B:</strong> {{ dados.NOME_FANTA }} </p> -->
+        <p><strong>Distância:</strong> {{ routeDetails.distance }} km</p>
+        <p><strong>Tempo Estimado de Chegada:</strong> {{ routeDetails.estimatedArrival }}</p>
+    </div>
+
+    <div id="map" style="height: 240px; width: 100%; margin-top: 10px;"></div>
+    <!-- </div> -->
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { Loader } from "@googlemaps/js-api-loader";
 
 // Sua chave da API do Google Maps
@@ -33,7 +35,16 @@ let directionsRenderer;
 // Variáveis para armazenar detalhes da rota
 const routeDetails = ref(null);
 
+const { item, dados } = defineProps({
+    dados: [String, Object],
+    item: Object
+});
+
 onMounted(() => {
+    setTimeout(() => {
+        traceRoute();
+    }, 500);
+
     const mapDiv = document.getElementById("map");
 
     // Carregar a API do Google Maps
@@ -44,10 +55,17 @@ onMounted(() => {
 
     loader.load().then(() => {
         // Inicializar o mapa
+        const lat = Number(item.unidade_solicitante.LAT);
+        const lng = Number(item.unidade_solicitante.LNG);
+
         map = new google.maps.Map(mapDiv, {
-            center: { lat: -22.9080817, lng: -43.1897734 },
-            zoom: 10,
+            center: { lat: lat, lng: lng },
+            zoom: 18,
+            disableDefaultUI: true,
+            zoomControl: true
         });
+
+
 
         // Inicializar o serviço e renderizador de direções
         directionsService = new google.maps.DirectionsService();
@@ -59,10 +77,9 @@ onMounted(() => {
 
 // Função para traçar a rota entre as coordenadas de início e fim
 const traceRoute = () => {
-    if (!startCoordinates.value || !endCoordinates.value) {
-        alert("Please enter both start and end coordinates.");
-        return;
-    }
+
+    startCoordinates.value = (item.unidade_solicitante.LAT + "," + item.unidade_solicitante.LNG)
+    endCoordinates.value = (dados.LAT + "," + dados.LNG)
 
     // Parse as coordenadas
     const [startLat, startLng] = startCoordinates.value.split(",").map(Number);

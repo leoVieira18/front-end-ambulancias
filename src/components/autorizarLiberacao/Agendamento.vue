@@ -91,6 +91,8 @@
             {{ getStatusLabel(item.idStatus) }}
           </td>
           <td class="text-center">
+            <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg"
+              alt="" />
             <img v-if="
               item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
             " class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
@@ -100,6 +102,11 @@
         </tr>
       </tbody>
     </table>
+
+    <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
+      @ok="myRef.hide()">
+      <DadosClinicos :item="itemSelecionado" />
+    </vue-modality>
 
     <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
       ok-title="Salvar" @ok="defineAutorizar()" @cancel="closeModalAutorizar">
@@ -180,8 +187,9 @@
 import { onMounted, nextTick, ref, computed } from "vue";
 import axios from "@/axios/axios-api";
 // import Disparar from "./modais/Disparar.vue";
-import DadosClinicos from "../regularSolicitacao/modais/DadosClinicos.vue";
+// import DadosClinicos from "../regularSolicitacao/modais/DadosClinicos.vue";
 // import { useDisparoStore } from "@/stores/disparo";
+import DadosClinicos from "./modais/DadosClinicos.vue";
 import { useBaseStore } from "@/stores/base";
 import { useRegulacaoAgendamentoStore } from "@/stores/agendamento/regulacao";
 import moment from "moment";
@@ -201,6 +209,7 @@ const filterStatus = ref(null);
 const filterFinalizados = ref(false);
 const naoAutorizadoActive = ref(false);
 const canceladoActive = ref(false);
+const myRef = ref(null)
 const searchQuery = ref("");
 
 const dados = computed(() => regulacoAgendamentoStore.selects);
@@ -218,6 +227,22 @@ const selecionarSim = () => {
 const selecionarNao = () => {
   motivoNaoAutorizar.value = null;
   simSelecionado.value = false;
+};
+
+const openMyModal = (id, iconNumber) => {
+  if (dados.value && dados.value.Lista.agendamento) {
+    itemSelecionado.value = null;
+    const item = dados.value.Lista.agendamento.find((item) => item.id === id);
+    if (item) {
+      itemSelecionado.value = { ...item, iconeSelect: iconNumber };
+
+      myRef.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
 };
 
 onMounted(() => {

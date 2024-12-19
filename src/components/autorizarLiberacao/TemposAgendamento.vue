@@ -2,7 +2,7 @@
   <div>
     <hr />
     <!-- <pre>
-      {{ itemTempos }}
+      {{ props.itemTempos.regulacao.disparo.tempos_disparo }}
     </pre> -->
 
     <div class="box-hora" :class="temposStatus(1)">
@@ -10,46 +10,17 @@
       <div class="row mb-3">
         <div class="col-md-3 mb-3">
           <label class="form-label">Data da Chegada:</label>
-          <input
-            v-if="temposStatus(1) == 'confirmado'"
-            type="date"
-            id="dtChdSol"
-            class="form-control"
-            :min="hoje"
-            :max="amanha"
-            v-model="dtChdSol"
-            onkeydown="return false"
-          />
-          <input
-            v-else
-            type="date"
-            id="dtChdSol"
-            class="form-control"
-            :min="hoje"
-            :max="amanha"
-            v-model="dtChdSolConfirmado"
-            onkeydown="return false"
-            disabled
-          />
+          <input v-if="temposStatus(1) == 'confirmado'" type="date" id="dtChdSol" class="form-control" :min="hoje"
+            :max="amanha" v-model="dtChdSol" onkeydown="return false" />
+          <input v-else type="date" id="dtChdSol" class="form-control" :min="hoje" :max="amanha"
+            v-model="dtChdSolConfirmado" onkeydown="return false" disabled />
         </div>
+
         <div class="col-md-2">
           <label class="form-label">Hora da Chegada:</label>
-          <input
-            v-if="temposStatus(1) == 'confirmado'"
-            type="time"
-            id="hrChdSol"
-            class="form-control"
-            v-model="hrChdSol"
-            :disabled="temposStatus(1) != 'confirmado'"
-          />
-          <input
-            v-else
-            type="time"
-            id="hrChdSol"
-            class="form-control"
-            v-model="hrChdSolConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
+            v-model="hrChdSol" :disabled="temposStatus(1) != 'confirmado'" />
+          <input v-else type="time" id="hrChdSol" class="form-control" v-model="hrChdSolConfirmado" disabled />
         </div>
       </div>
       <div class="row">
@@ -57,11 +28,8 @@
           <label class="form-label">Confirma chegada à Solicitante? </label>
         </div>
         <div class="col-md-3">
-          <button
-            class="btn btn-success"
-            @click="setTempo(dtChdSol, hrChdSol)"
-            :disabled="temposStatus(1) != 'confirmado'"
-          >
+          <button class="btn btn-success" @click="setTempo(dtChdSol, hrChdSol)"
+            :disabled="temposStatus(1) != 'confirmado'">
             Confirmar
           </button>
         </div>
@@ -73,50 +41,17 @@
       <div class="row mb-3">
         <div class="col-md-3 mb-3">
           <label class="form-label">Data da Chegada:</label>
-          <input
-            v-if="temposStatus(2) == 'confirmado'"
-            type="date"
-            id="dtSaidaSol"
-            class="form-control"
-            :min="hoje"
-            :max="amanha"
-            v-model="dtSaidaSol"
-            onkeydown="return false"
-          />
-          <input
-            v-else-if="!dtSaidaSolConfirmado"
-            type="date"
-            id="dtSaidaSol"
-            class="form-control"
-            v-model="dtSaidaSol"
-            disabled
-          />
-          <input
-            v-else
-            type="date"
-            id="dtSaidaSol"
-            class="form-control"
-            v-model="dtSaidaSolConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(2) == 'confirmado'" type="date" id="dtSaidaSol" class="form-control" :min="hoje"
+            :max="amanha" v-model="dtSaidaSol" onkeydown="return false" />
+          <input v-else-if="!dtSaidaSolConfirmado" type="date" id="dtSaidaSol" class="form-control" v-model="dtSaidaSol"
+            disabled />
+          <input v-else type="date" id="dtSaidaSol" class="form-control" v-model="dtSaidaSolConfirmado" disabled />
         </div>
         <div class="col-md-2">
           <label class="form-label">Hora da Chegada:</label>
-          <input
-            v-if="temposStatus(2) == 'confirmado'"
-            type="time"
-            id="hrSaidaSol"
-            class="form-control"
-            v-model="hrSaidaSol"
-          />
-          <input
-            v-else
-            type="time"
-            id="hrSaidaSol"
-            class="form-control"
-            v-model="hrSaidaSolConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(2) == 'confirmado'" type="time" id="hrSaidaSol" class="form-control"
+            v-model="hrSaidaSol" />
+          <input v-else type="time" id="hrSaidaSol" class="form-control" v-model="hrSaidaSolConfirmado" disabled />
         </div>
       </div>
       <div class="row">
@@ -124,11 +59,8 @@
           <label class="form-label">Confirma chegada à solicitante? </label>
         </div>
         <div class="col-md-3">
-          <button
-            class="btn btn-success"
-            :disabled="temposStatus(2) != 'confirmado'"
-            @click="setTempo(dtSaidaSol, hrSaidaSol)"
-          >
+          <button class="btn btn-success" :disabled="temposStatus(2) != 'confirmado'"
+            @click="setTempo(dtSaidaSol, hrSaidaSol)">
             Confirmar
           </button>
         </div>
@@ -148,50 +80,17 @@
       <div class="row mb-3">
         <div class="col-md-3 mb-3">
           <label class="form-label">Data da Saída:</label>
-          <input
-            v-if="temposStatus(3) == 'confirmado'"
-            type="date"
-            id="dtChdExec"
-            class="form-control"
-            :min="hoje"
-            :max="amanha"
-            v-model="dtChdExec"
-            onkeydown="return false"
-          />
-          <input
-            v-else-if="!dtChdExecConfirmado"
-            type="date"
-            id="dtSaidaSol"
-            class="form-control"
-            v-model="dtChdExec"
-            disabled
-          />
-          <input
-            v-else
-            type="date"
-            id="dtChdExec"
-            class="form-control"
-            v-model="dtChdExecConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(3) == 'confirmado'" type="date" id="dtChdExec" class="form-control" :min="hoje"
+            :max="amanha" v-model="dtChdExec" onkeydown="return false" />
+          <input v-else-if="!dtChdExecConfirmado" type="date" id="dtSaidaSol" class="form-control" v-model="dtChdExec"
+            disabled />
+          <input v-else type="date" id="dtChdExec" class="form-control" v-model="dtChdExecConfirmado" disabled />
         </div>
         <div class="col-md-2">
           <label class="form-label">Hora da Saída:</label>
-          <input
-            v-if="temposStatus(3) == 'confirmado'"
-            type="time"
-            id="hrChdExec"
-            class="form-control"
-            v-model="hrChdExec"
-          />
-          <input
-            v-else
-            type="time"
-            id="hrChdExec"
-            class="form-control"
-            v-model="hrChdExecConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(3) == 'confirmado'" type="time" id="hrChdExec" class="form-control"
+            v-model="hrChdExec" />
+          <input v-else type="time" id="hrChdExec" class="form-control" v-model="hrChdExecConfirmado" disabled />
         </div>
       </div>
       <div class="row">
@@ -199,11 +98,8 @@
           <label class="form-label">Confirma saída da solicitante? </label>
         </div>
         <div class="col-md-3">
-          <button
-            class="btn btn-success"
-            :disabled="temposStatus(3) != 'confirmado'"
-            @click="setTempo(dtChdExec, hrChdExec)"
-          >
+          <button class="btn btn-success" :disabled="temposStatus(3) != 'confirmado'"
+            @click="setTempo(dtChdExec, hrChdExec)">
             Confirmar
           </button>
         </div>
@@ -215,50 +111,17 @@
       <div class="row mb-3">
         <div class="col-md-3 mb-3">
           <label class="form-label">Data da Saída:</label>
-          <input
-            v-if="temposStatus(4) == 'confirmado'"
-            type="date"
-            id="dtSaidaExec"
-            class="form-control"
-            :min="hoje"
-            :max="amanha"
-            v-model="dtSaidaExec"
-            onkeydown="return false"
-          />
-          <input
-            v-else-if="!dtSaidaExecConfirmado"
-            type="date"
-            id="dtSaidaSol"
-            class="form-control"
-            v-model="dtChdExec"
-            disabled
-          />
-          <input
-            v-else
-            type="date"
-            id="dtSaidaExec"
-            class="form-control"
-            v-model="dtSaidaExecConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(4) == 'confirmado'" type="date" id="dtSaidaExec" class="form-control" :min="hoje"
+            :max="amanha" v-model="dtSaidaExec" onkeydown="return false" />
+          <input v-else-if="!dtSaidaExecConfirmado" type="date" id="dtSaidaSol" class="form-control" v-model="dtChdExec"
+            disabled />
+          <input v-else type="date" id="dtSaidaExec" class="form-control" v-model="dtSaidaExecConfirmado" disabled />
         </div>
         <div class="col-md-2">
           <label class="form-label">Hora da Saída:</label>
-          <input
-            v-if="temposStatus(4) == 'confirmado'"
-            type="time"
-            id="hrSaidaExec"
-            class="form-control"
-            v-model="hrSaidaExec"
-          />
-          <input
-            v-else
-            type="time"
-            id="hrChdExec"
-            class="form-control"
-            v-model="hrSaidaExecConfirmado"
-            disabled
-          />
+          <input v-if="temposStatus(4) == 'confirmado'" type="time" id="hrSaidaExec" class="form-control"
+            v-model="hrSaidaExec" />
+          <input v-else type="time" id="hrChdExec" class="form-control" v-model="hrSaidaExecConfirmado" disabled />
         </div>
       </div>
 
@@ -267,11 +130,8 @@
           <label class="form-label">Confirma saída do destino? </label>
         </div>
         <div class="col-md-3">
-          <button
-            class="btn btn-success"
-            :disabled="temposStatus(4) != 'confirmado'"
-            @click="setTempo(dtSaidaExec, hrSaidaExec)"
-          >
+          <button class="btn btn-success" :disabled="temposStatus(4) != 'confirmado'"
+            @click="setTempo(dtSaidaExec, hrSaidaExec)">
             Confirmar
           </button>
         </div>

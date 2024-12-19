@@ -1,28 +1,16 @@
 <template>
   <div class="row my-4 p-2">
     <div class="col-md-10">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(0)">
         Cancelados ({{ countCancelados }} )
       </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: naoAutorizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(3)"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }" style="margin-right: 5px"
+        @click="toggleFilterStatus(3)">
         Não Autorizado ( {{ countNaoAutorizado }})
       </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
+      <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
+        @click="toggleFilterFinalizados">
         Finalizados ({{ countFinalizados }})
       </button>
       <!-- <button class="btn btn-outline-secondary" :class="{ active: finalizadoActive }" style="margin-right: 5px"
@@ -33,16 +21,9 @@
 
     <div class="col-md-2">
       <div class="input-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Filtro"
-          aria-label="Recipient's username"
-          aria-describedby="basic-addon2"
-        />
-        <span class="input-group-text" id="basic-addon2"
-          ><i class="bi bi-search"></i
-        ></span>
+        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
+          aria-describedby="basic-addon2" />
+        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
       </div>
     </div>
 
@@ -71,17 +52,9 @@
       </thead>
 
       <tbody>
-        <tr
-          v-for="(item, index) in filteredDadosAgendamento"
-          :key="index"
-          :class="getStatusClass(item.idStatus)"
-        >
+        <tr v-for="(item, index) in filteredDadosAgendamento" :key="index" :class="getStatusClass(item.idStatus)">
           <td class="text-center">
-            <div
-              class="acao-circulo"
-              :class="getStatusIconeClass(item.idStatus)"
-              @click="handleClick(item)"
-            >
+            <div class="acao-circulo" :class="getStatusIconeClass(item.idStatus)" @click="handleClick(item)">
               {{ getInitials(getStatusLabel(item.idStatus)) }}
             </div>
           </td>
@@ -98,23 +71,12 @@
           <td class="text-center">
             {{ getTipoAmbulancia(item.idTipoAmbulancia) }}
           </td>
-          <td
-            v-if="item.idStatus > 3 && item.idStatus <= 7"
-            class="text-center"
-          >
-            <img
-              class="iconeLiberar"
-              @click="openModalDadosAmbulancia(item)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg"
-              alt=""
-            />
+          <td v-if="item.idStatus > 3 && item.idStatus <= 7" class="text-center">
+            <img class="iconeLiberar" @click="openModalDadosAmbulancia(item)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
           <td v-else class="text-center">
-            <img
-              class="iconeInativo"
-              src="/img/icone_ambulancia_cinza.svg"
-              alt=""
-            />
+            <img class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
           </td>
           <td v-if="item.destino" class="text-center">
             {{ item.destino.unidade?.NOME_FANTA }}
@@ -125,155 +87,76 @@
             {{ getStatusLabel(item.idStatus) }}
           </td>
           <td class="text-center">
-            <img
-              v-if="
-                item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
-              "
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
-            <img
-              v-else
-              class="iconeInativo"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+            <img v-if="
+              item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
+            " class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
+              alt="Cancelar Solicitação" />
+            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality
-      class="autorizar"
-      ref="modalAutorizar"
-      centered
-      title="Autorizar Agendamento"
-      cancel-title="Fechar"
-      ok-title="Salvar"
-      @ok="defineAutorizar()"
-      @cancel="closeModalAutorizar"
-    >
+    <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
+      ok-title="Salvar" @ok="defineAutorizar()" @cancel="closeModalAutorizar">
       <div class="text-center mb-3">Deseja autorizar o agendamento?</div>
       <div class="text-center">
-        <button
-          type="button"
-          class="btn me-2"
-          :class="
-            simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
-          "
-          @click="selecionarSim"
-        >
+        <button type="button" class="btn me-2" :class="simSelecionado ? 'btn-success clicked' : 'btn-outline-success'
+          " @click="selecionarSim">
           Sim
         </button>
-        <button
-          type="button"
-          class="btn"
-          :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
-          @click="selecionarNao"
-        >
+        <button type="button" class="btn" :class="!simSelecionado ? 'btn-danger clicked' : 'btn-outline-danger'"
+          @click="selecionarNao">
           Não
         </button>
       </div>
 
       <div v-if="simSelecionado" class="mt-3">
         <!-- <span>Informe o protocolo: </span> -->
-        <input
-          type="text"
-          class="form-control"
-          v-model="protocolo"
-          placeholder="Digite o número do protocolo"
-        />
+        <input type="text" class="form-control" v-model="protocolo" placeholder="Digite o número do protocolo" />
       </div>
 
       <div v-if="!simSelecionado" class="mt-3">
-        <textarea
-          class="form-control"
-          rows="3"
-          v-model="motivoNaoAutorizar"
-          placeholder="Motivo para não autorizar"
-        ></textarea>
+        <textarea class="form-control" rows="3" v-model="motivoNaoAutorizar"
+          placeholder="Motivo para não autorizar"></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality
-      class="cancelarSolicitacao"
-      ref="cancelarSol"
-      title="Cancelar Solicitação"
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Confirmar"
-      @ok="setCancelarTb()"
-    >
+    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea
-          name="motivo"
-          ref="motivoTextarea"
-          class="cancelarSolicitacao form-control text-uppercase"
-          v-model="motivoCancelamento"
-          rows="5"
-        ></textarea>
+        <textarea name="motivo" ref="motivoTextarea" class="cancelarSolicitacao form-control text-uppercase"
+          v-model="motivoCancelamento" rows="5"></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality
-      ref="modalDisparo"
-      title=""
-      centered
-      hide-ok
-      cancel-title="Fechar"
-      @cancel="$refs.modalDisparo.hide()"
-    >
+    <vue-modality ref="modalDisparo" title="" centered hide-ok cancel-title="Fechar"
+      @cancel="$refs.modalDisparo.hide()">
       <div class="alert alert-danger" role="alert">
         <i class="bi bi-exclamation-circle-fill"></i> Solicitação só pode ser
         disparada na DATA do Agendamento!
       </div>
     </vue-modality>
 
-    <vue-modality
-      class="disparar"
-      ref="modalDisparoAgendamento"
-      title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE"
-      centered
-      width="55%"
-      hide-footer
-      @hide="refresh()"
-    >
-      <DispararAgendamento
-        :item="itemSelecionado"
-        @close="closeModalDisparar"
-      />
+    <vue-modality class="disparar" ref="modalDisparoAgendamento"
+      title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered width="55%" hide-footer @hide="refresh()">
+      <DispararAgendamento :item="itemSelecionado" @close="closeModalDisparar" />
     </vue-modality>
 
-    <vue-modality
-      ref="modalCanceladoNA"
-      title=""
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Fechar"
-      @ok="$refs.modalCanceladoNA.hide()"
-    >
+    <vue-modality ref="modalCanceladoNA" title="" hide-cancel centered width="38%" ok-title="Fechar"
+      @ok="$refs.modalCanceladoNA.hide()">
       <div v-if="itemSelecionado.idStatus == '0'">
         <h4 class="mb-3">
           <strong>Cancelamento</strong>
         </h4>
         <div class="mb-3">
-          <span
-            ><strong>Responsável pelo Cancelamento: </strong
-            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
-          >
+          <span><strong>Responsável pelo Cancelamento: </strong>{{ itemSelecionado.regulacao?.nomeProfissional }}</span>
         </div>
         <div class="mb-3">
-          <span
-            ><strong>Justificativa do Cancelamento: </strong
-            >{{ itemSelecionado.regulacao?.justificativa }}</span
-          >
+          <span><strong>Justificativa do Cancelamento: </strong>{{ itemSelecionado.regulacao?.justificativa }}</span>
         </div>
       </div>
 
@@ -282,42 +165,23 @@
           <strong>Não Autorização</strong>
         </h4>
         <div class="mb-3">
-          <span
-            ><strong>Responsável por Não Autorizar: </strong
-            >{{ itemSelecionado.regulacao?.nomeProfissional }}</span
-          >
+          <span><strong>Responsável por Não Autorizar: </strong>{{ itemSelecionado.regulacao?.nomeProfissional }}</span>
         </div>
         <div class="mb-3">
-          <span
-            ><strong>Justificativa: </strong
-            >{{ itemSelecionado.regulacao?.justificativa }}</span
-          >
+          <span><strong>Justificativa: </strong>{{ itemSelecionado.regulacao?.justificativa }}</span>
         </div>
       </div>
     </vue-modality>
 
-    <vue-modality
-      ref="modalDadosAmbulancia"
-      title="Dados da Ambulancia"
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Fechar"
-      @ok="$refs.modalDadosAmbulancia.hide()"
-    >
+    <vue-modality ref="modalDadosAmbulancia" title="Dados da Ambulancia" hide-cancel centered width="38%"
+      ok-title="Fechar" @ok="$refs.modalDadosAmbulancia.hide()">
       <div class="mb-3">
-        <span
-          ><strong>Hora do Disparo: </strong
-          >{{
-            itemSelecionado.regulacao?.disparo?.timestamp.split(" ")[1]
-          }}</span
-        >
+        <span><strong>Hora do Disparo: </strong>{{
+          itemSelecionado.regulacao?.disparo?.timestamp.split(" ")[1]
+        }}</span>
       </div>
       <div class="mb-3">
-        <span
-          ><strong>Responsável pelo Disparo: </strong
-          >{{ itemSelecionado.regulacao.nomeProfissional }}</span
-        >
+        <span><strong>Responsável pelo Disparo: </strong>{{ itemSelecionado.regulacao.nomeProfissional }}</span>
       </div>
       <div class="row">
         <div class="col">
@@ -326,8 +190,7 @@
         </div>
         <div class="col">
           <span><strong>Identificação da Frota: </strong></span>
-          T-601
-          <!-- {{ itemSelecionado }} -->
+          T-601 -- BACK NÃO ESTÁ ENVIANDO
         </div>
       </div>
 
@@ -335,25 +198,35 @@
 
       <h5 class="mb-3"><strong>Dados da Equipe</strong></h5>
 
-      <div class="row mb-2">
+      <div class="row mb-2"
+        v-if="itemSelecionado.regulacao.disparo.dadosEquipe.profissional.some(p => p.idOpcaoCargo === 1)">
         <div class="col">
           <span><strong>Motorista: </strong></span>
-          Zehhhh
+
+          {{ itemSelecionado.regulacao.disparo.dadosEquipe.profissional.find(p => p.idOpcaoCargo === 1).nome }}
+
         </div>
+
         <div class="col">
           <span><strong>Telefone do Motorista: </strong></span>
-          (21) 99666-5522
+          {{ itemSelecionado.regulacao.disparo.dadosEquipe.profissional.find(p => p.idOpcaoCargo === 1).telefone }}
         </div>
       </div>
 
-      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+      <div class="mb-2"
+        v-if="itemSelecionado.regulacao.disparo.dadosEquipe.profissional.some(p => p.idOpcaoCargo === 2)">
         <span><strong>Médico(a):</strong></span>
+        {{ itemSelecionado.regulacao.disparo.dadosEquipe.profissional.find(p => p.idOpcaoCargo === 2).nome }}
       </div>
-      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+      <div class="mb-2"
+        v-if="itemSelecionado.regulacao.disparo.dadosEquipe.profissional.some(p => p.idOpcaoCargo === 3)">
         <span><strong>Enfermeiro(a):</strong></span>
+        {{ itemSelecionado.regulacao.disparo.dadosEquipe.profissional.find(p => p.idOpcaoCargo === 3).nome }}
       </div>
-      <div class="mb-2" v-if="itemSelecionado.regulacao.disparo">
+      <div class="mb-2"
+        v-if="itemSelecionado.regulacao.disparo.dadosEquipe.profissional.some(p => p.idOpcaoCargo === 4)">
         <span><strong>Técnico(a) de Enfermagem:</strong></span>
+        {{ itemSelecionado.regulacao.disparo.dadosEquipe.profissional.find(p => p.idOpcaoCargo === 4).nome }}
       </div>
 
       <hr />
@@ -889,6 +762,7 @@ const getTipoTransferencia = (id) => {
 .status-default {
   color: #1890ff;
 }
+
 .btn {
   transition: transform 0.1s ease, background-color 0.3s ease;
 }
