@@ -6,10 +6,10 @@
           <tr>
             <th scope="col" class="text-center">Empresa</th>
             <th scope="col" class="text-center">Tipo de Ambulância</th>
-            <th scope="col" class="text-center">Frota</th>
+            <th scope="col" class="text-center" style="width: 10px;">Frota</th>
             <th scope="col" class="text-center">Telefone Frota</th>
             <th scope="col" class="text-center">Ambulância disponível</th>
-            <th scope="col" class="text-center">Base</th>
+            <th scope="col" class="text-center" style="width: 10%;">Base</th>
             <th scope="col" class="text-center">Turno</th>
             <th scope="col" class="text-center" style="width: 15%">
               Vincular Motorista
@@ -435,6 +435,7 @@ const cancelEditing = (index) => {
   medicoSelecionado.value = null;
   editableIndices.value.splice(editableIndices.value.indexOf(index), 1);
   cadastroAmbulanciaStore.getLista("Lista");
+  cadastroProfissionalStore.getLista("Lista");
 };
 
 const filteredProfissionais = computed(

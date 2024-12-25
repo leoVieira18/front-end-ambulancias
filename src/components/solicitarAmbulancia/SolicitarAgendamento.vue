@@ -40,8 +40,10 @@
             <label class="form-label">Data no destino: </label>
           </div>
           <div class="col-sm-3 mb-3">
-            <input type="date" class="form-control" :min="hoje" v-model="dataSolicitacao" onkeydown="return false"
+            <input type="date" class="form-control" v-model="dataSolicitacao" onkeydown="return false"
               :disabled="storeAgendamento.solicitacao.idTipoTransferencia == 2" />
+            <!-- <input type="date" class="form-control" :min="hoje" v-model="dataSolicitacao" onkeydown="return false"
+              :disabled="storeAgendamento.solicitacao.idTipoTransferencia == 2" /> -->
           </div>
           <div class="col-sm-1 mb-3">
             <label class="form-label">Até </label>
@@ -1094,7 +1096,7 @@ const rules = {
 };
 
 const rulesOrigem = {
-  cnesUnidadeOrigem: { required: requiredIf(() => storeAgendamento.origem.idTipoUnidade == "1" || storeAgendamento.solicitacao.idTipoTransferencia <= "4") },
+  cnesUnidadeOrigem: { required: requiredIf(() => storeAgendamento.origem.idTipoUnidade == "1" || storeAgendamento.solicitacao.idTipoTransferencia < "4") },
   unidadeSelecionadaOrigem: {
     required: requiredIf(() => storeAgendamento.origem.idTipoUnidade == "2")
   },
@@ -1114,7 +1116,7 @@ const rulesOrigem = {
 const rulesDestino = {
   cnesUnidadeDestino: { required: requiredIf(() => storeAgendamento.destino.idTipoUnidade == "1") },
   unidadeSelecionadaDestino: {
-    required: requiredIf(() => storeAgendamento.destino.idtipoContato == "2" || storeAgendamento.destino.idTipoUnidade == "2"),
+    required: requiredIf(() => (storeAgendamento.destino.idtipoContato == "2" && storeAgendamento.destino.idTipoUnidade == "2") || storeAgendamento.destino.idTipoUnidade == "2"),
   },
   nomeContato: {
     required: requiredIf(() => storeAgendamento.destino.idtipoContato == "2"),
@@ -1141,8 +1143,8 @@ const rulesDestino = {
 
 const rulesTransfProcedHospitalar = {
   idProcedimento: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia == "2") },
-  enfermariaOrigem: { required },
-  leitoOrigem: { required },
+  enfermariaOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "4") },
+  leitoOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "4") },
   medicoAssistenteOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
   crmMedicoAsstOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
   telContatoOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },

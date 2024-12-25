@@ -16,6 +16,8 @@
             v-model="dtChdSolConfirmado" onkeydown="return false" disabled />
         </div>
 
+        <!-- {{itemTempos.regulacao.disparo.tempos_disparo[1]  }} -->
+
         <div class="col-md-2">
           <label class="form-label">Hora da Chegada:</label>
           <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
@@ -141,12 +143,12 @@
 </template>
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import { useDisparoStore } from "@/stores/disparo";
+import { useRegulacaoAgendamentoHojeStore } from "@/stores/agendamento/regulacaoHoje";
 import { useBaseStore } from "@/stores/base";
 import axios from "@/axios/axios-api";
 
 const baseStore = useBaseStore();
-const disparoStore = useDisparoStore();
+const regulacoAgendamentoHojeStore = useRegulacaoAgendamentoHojeStore();
 const props = defineProps(["itemTempos"]);
 
 const hoje = computed(() => {
@@ -210,7 +212,7 @@ const temposStatus = (divNumber) => {
 const dtChdSolConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[1]?.idStatus == "4"
+    props.itemTempos.regulacao.disparo.tempos_disparo[1]?.status == "5"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[1]?.dataHora.split(
       " "
@@ -221,7 +223,7 @@ const dtChdSolConfirmado = computed(() => {
 const hrChdSolConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[1]?.idStatus == "4"
+    props.itemTempos.regulacao.disparo.tempos_disparo[1]?.status == "5"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[1]?.dataHora
       .split(" ")[1]
@@ -232,7 +234,7 @@ const hrChdSolConfirmado = computed(() => {
 const dtSaidaSolConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[2]?.idStatus == "5"
+    props.itemTempos.regulacao.disparo.tempos_disparo[2]?.status == "6"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[2]?.dataHora.split(
       " "
@@ -243,7 +245,7 @@ const dtSaidaSolConfirmado = computed(() => {
 const hrSaidaSolConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 1 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[2]?.idStatus == "5"
+    props.itemTempos.regulacao.disparo.tempos_disparo[2]?.status == "6"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[2]?.dataHora.split(
       " "
@@ -254,7 +256,7 @@ const hrSaidaSolConfirmado = computed(() => {
 const dtChdExecConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 2 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[3]?.idStatus == "6"
+    props.itemTempos.regulacao.disparo.tempos_disparo[3]?.status == "7"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[3]?.dataHora.split(
       " "
@@ -265,7 +267,7 @@ const dtChdExecConfirmado = computed(() => {
 const hrChdExecConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 2 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[3]?.idStatus == "6"
+    props.itemTempos.regulacao.disparo.tempos_disparo[3]?.status == "7"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[3]?.dataHora.split(
       " "
@@ -276,7 +278,7 @@ const hrChdExecConfirmado = computed(() => {
 const dtSaidaExecConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 3 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[4]?.idStatus == "7"
+    props.itemTempos.regulacao.disparo.tempos_disparo[4]?.status == "8"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[4]?.dataHora.split(
       " "
@@ -287,7 +289,7 @@ const dtSaidaExecConfirmado = computed(() => {
 const hrSaidaExecConfirmado = computed(() => {
   if (
     props.itemTempos.regulacao.disparo.tempos_disparo.length > 3 &&
-    props.itemTempos.regulacao.disparo.tempos_disparo[4]?.idStatus == "7"
+    props.itemTempos.regulacao.disparo.tempos_disparo[4]?.status == "8"
   ) {
     return props.itemTempos.regulacao.disparo.tempos_disparo[4]?.dataHora.split(
       " "
@@ -299,6 +301,7 @@ const setTempo = async (data, time) => {
   const authorizedDateTime = new Date(
     props.itemTempos.regulacao.disparo.tempos_disparo[0].dataHora
   );
+
 
   const receivingDateTime = new Date(`${data} ${time}`);
 
@@ -360,7 +363,7 @@ const setTempo = async (data, time) => {
     );
     baseStore.loading = false;
     if (resp.data.success) {
-      disparoStore.getLista("Lista");
+      regulacoAgendamentoHojeStore.getLista("ListaHoje");
       baseStore.error = {
         status: true,
         msg: `Solicitação Disparada com sucesso!`,

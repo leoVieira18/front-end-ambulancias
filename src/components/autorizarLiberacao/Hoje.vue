@@ -143,8 +143,13 @@
 
     <vue-modality class="disparar" ref="modalDisparoAgendamento"
       title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered width="55%" hide-footer @hide="refresh()">
-      <DispararAgendamento :item="itemSelecionado" @close="closeModalDisparar" />
-    </vue-modality>
+      <!-- <DispararAgendamento :item="dados.ListaHoje.hoje.find((item) => item.id === itemSelecionadoId)" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado?.idTipoAmbulancia)" @close="closeModalDisparar" /> -->
+        <DispararAgendamento
+      :item="selectedItem"
+      :tipoAmbulancia="getTipoAmbulancia(selectedItem?.idTipoAmbulancia)"
+      @close="closeModalDisparar"
+    />
+      </vue-modality> 
 
     <vue-modality ref="modalCanceladoNA" title="" hide-cancel centered width="38%" ok-title="Fechar"
       @ok="$refs.modalCanceladoNA.hide()">
@@ -190,7 +195,7 @@
         </div>
         <div class="col">
           <span><strong>Identificação da Frota: </strong></span>
-          T-601 -- BACK NÃO ESTÁ ENVIANDO
+          {{ itemSelecionado.regulacao?.disparo?.dadosEquipe?.frota }}
         </div>
       </div>
 
@@ -322,17 +327,26 @@ const closeModalAutorizar = () => {
   modalAutorizar.value.hide();
 };
 
-const openModalDisparo = (item) => {
-  itemSelecionado.value = null;
-  itemSelecionado.value = {
-    ...item,
-    tipoAmbulancia: {
-      id: item.idTipoAmbulancia,
-      tipo: getTipoAmbulancia(item.idTipoAmbulancia),
-    },
-  };
+const openModalDisparo = (id) => {
+  // itemSelecionado.value = null;
+  itemSelecionadoId.value = id;
+  console.log('itemSelecionadoId:', itemSelecionadoId.value);
+  // console.log('dados.ListaHoje.hoje:', dados.ListaHoje.hoje);
+  // itemSelecionado.value = {
+  //   ...item,
+  //   tipoAmbulancia: {
+  //     id: item.idTipoAmbulancia,
+  //     tipo: getTipoAmbulancia(item.idTipoAmbulancia),
+  //   },
+  // };
   modalDisparoAgendamento.value.open();
 };
+
+const selectedItem = computed(() => {
+  console.log("Searching for ID:", itemSelecionadoId.value);
+  console.log("Available items:", dados.value.ListaHoje.hoje);
+  return dados.value.ListaHoje.hoje.find((item) => item.id === itemSelecionadoId.value.id);
+});
 
 const closeModalDisparar = () => {
   regulacoAgendamentoHojeStore.getLista("ListaHoje");

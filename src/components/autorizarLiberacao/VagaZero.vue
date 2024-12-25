@@ -397,6 +397,8 @@ const getStatusClass = (statusCode) => {
 
 const openModalDisparar = (id) => {
   itemSelecionadoId.value = id;
+  console.log('itemSelecionadoId:', itemSelecionadoId.value);
+  
   disparar.value.open();
 };
 </script>

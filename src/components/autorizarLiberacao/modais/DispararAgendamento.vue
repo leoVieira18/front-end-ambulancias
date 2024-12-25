@@ -30,7 +30,7 @@
       <template v-if="props.item.idStatus == '2'">
         <div class="row mb-3">
           <div class="col-md-3">
-            <strong>Tipo de Ambulância: </strong>{{ item.tipoAmbulancia.tipo }}
+            <strong>Tipo de Ambulância: </strong>{{ props.tipoAmbulancia }}
           </div>
           <div class="col-md-3">
             <button class="btn btn-primary me-md-1" @click="openModal">
@@ -122,7 +122,7 @@
       <div class="row mb-3">
         <div class="col-md">
           <strong>Unidade Solicitante: </strong>
-          {{ item.origem.unidade.NOME_FANTA }}
+          {{ item.origem.unidade?.NOME_FANTA }}
         </div>
       </div>
 
@@ -133,7 +133,7 @@
       <div class="row mb-3">
         <div class="col-md-7">
           <strong>Unidade de Origem:</strong>
-          {{ item.origem.unidade.NOME_FANTA }}
+          {{ item.origem.unidade?.NOME_FANTA }}
         </div>
         <div class="col-md-3">
           <strong>Nome do Contato:</strong>
@@ -174,7 +174,7 @@
       <div class="row mb-3">
         <div class="col-md-7">
           <strong>Unidade de Destino:</strong>
-          {{ item.destino.unidade.NOME_FANTA }}
+          {{ item.destino.unidade?.NOME_FANTA }}
         </div>
 
         <div v-if="item.destino.numeroLaudoSisreg" class="col-md">
@@ -217,7 +217,7 @@
             <span>
               <strong>Ambulância: </strong>
             </span>
-            {{ props.item.tipoAmbulancia.tipo }}
+            {{ props.tipoAmbulancia }}
           </div>
           <div class="col-md-4">
             <span>
@@ -243,11 +243,7 @@
         <TemposAgendamento :itemTempos="item" />
       </template>
 
-      <div class="d-flex justify-content-between">
-        <button v-if="!props.item.idStatus == 0 || !props.item.idStatus == 7" class="btn btn-danger"
-          @click="openModalCancelar">
-          Cancelar Solicitação
-        </button>
+      <div class="d-flex justify-content-end">
         <button v-if="props.item.idStatus == 2" class="btn btn-primary" @click="setDisparo">
           Autorizar Liberação
         </button>
@@ -315,7 +311,8 @@ const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
 
-const props = defineProps(["item"]);
+// const props = defineProps(["item"]);
+const props = defineProps(['item', 'tipoAmbulancia']);
 const emit = defineEmits(["close"]);
 
 const motivoCancelamento = ref(null);
@@ -331,7 +328,7 @@ const dhLiberacao = ref(null);
 const dateIsInvalid = ref(false);
 const timeIsInvalid = ref(false);
 
-const tipoAmbulanciaSelecionada = ref(props.item.tipoAmbulancia);
+const tipoAmbulanciaSelecionada = ref(props.tipoAmbulancia);
 
 const formatTimeSol = computed(() => {
   // const time = new Date(props.item.dhSolicitacao);
