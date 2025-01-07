@@ -1,5 +1,5 @@
 <template>
-  <div class="col-sm-11">
+  <div id="modalContent" class="col-sm-11">
     <div class="box-timeline">
       <div class="timeline-title text-center mb-2">
         Solicitação de Ambulância
@@ -89,24 +89,24 @@
           <div>
             <span><strong> Motorista: </strong> </span>
             <span v-if="
-              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
-                .profissional[0].idOpcaoCargo == '1'
+              itemTimeline.regulacao.disparo.equipe.profissional[0].idOpcaoCargo == '1'
             ">
-            </span>{{
-              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
-                .profissional[0].nome
+            {{
+              itemTimeline.regulacao.disparo.equipe.profissional[0].nome
             }}
+            </span>
           </div>
           <div>
             <span><strong> Telefone: </strong> </span>
             <span v-if="
-              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
+              itemTimeline.regulacao.disparo.equipe
                 .profissional[0].idOpcaoCargo == '1'
             ">
-            </span>{{
-              itemTimeline.regulacao.disparo.equipe.ambulancia.equipe
-                .profissional[0].telefone
+            {{
+              itemTimeline.regulacao.disparo.equipe.
+                profissional[0].telefone
             }}
+            </span>
           </div>
           <div>
             <span><strong> Frota: </strong> </span>
@@ -191,14 +191,54 @@
       </div>
     </div>
   </div>
+  <div class="row">
+    <div class="col-1">
+
+    </div>
+    <div class="col-2">
+      <button class="btn btn-danger mt-3" @click="exportToPDF"><i class="bi bi-file-pdf"></i> Exportar</button>
+    </div>
+  </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
 import Titulo from "../../layout/Titulo.vue";
 import moment from "moment";
+import jsPDF from 'jspdf'
+import html2canvas from 'html2canvas'
 
 const props = defineProps(["itemTimeline"]);
+
+const exportToPDF = async () => {
+  const modalContent = document.getElementById('modalContent')
+  if (modalContent) {
+    const canvas = await html2canvas(modalContent)
+    const imgData = canvas.toDataURL('image/png')
+    const pdf = new jsPDF()
+    const pageWidth = pdf.internal.pageSize.getWidth()
+    const pageHeight = pdf.internal.pageSize.getHeight()
+
+    const margin = 15
+    const contentWidth = pageWidth - margin * 2
+    const contentHeight = (canvas.height * contentWidth) / canvas.width
+
+    pdf.setTextColor(0, 73, 128)
+    pdf.setFontSize(20)
+    pdf.text('Timeline', pageWidth / 2, margin, { align: 'center' })
+    
+    pdf.setDrawColor(0, 73, 128)
+
+    pdf.setLineWidth(0.7)
+    pdf.line(margin, margin + 5, pageWidth - margin, margin + 5)
+
+    pdf.addImage(imgData, 'PNG', margin, margin + 10, contentWidth, contentHeight)
+
+    const fileName = `Histórico - ${props.itemTimeline.paciente.nome}.pdf`
+
+    pdf.save(fileName)
+  }
+}
 
 const formattedDate = (dateString) => {
   const date = new Date(dateString.replace(/-/g, "/"));
