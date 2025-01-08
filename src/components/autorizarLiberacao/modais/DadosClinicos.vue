@@ -4,21 +4,27 @@
   </div>
 
   <div class="row">
-    <div class="col-sm-11">
+    <div class="col-sm-12">
       <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <tr v-if="item.regulacao">
+          <td class="text-start label">Nº do Protocolo</td>
+          <td>{{ item.regulacao.protocolo }}</td>
+        </tr>
+        <tr v-else>
+          <td class="text-start label">Nº do Protocolo</td>
+          <td>Não disponível</td>
+        </tr>
         <tr>
-          <td class="text-start label">Nº da Solicitação</td>
-          <td>{{ item.id }}</td>
+          <td class="text-start label">Tipo de Transferência</td>
+          <td>
+            {{ tipoTransferencia }}
+          </td>
         </tr>
         <tr>
           <td class="text-start label">Data/hora no Destino</td>
           <td>
             {{ item.dhDestino }}
           </td>
-        </tr>
-        <tr>
-          <td class="text-start label">Nome</td>
-          <td>{{ item.paciente.nome }}</td>
         </tr>
         <tr>
           <td class="text-start label">Tipo de ambulância</td>
@@ -30,6 +36,12 @@
           <td class="text-start label">Número da Frota</td>
           <td>
             Setar número da frota
+          </td>
+        </tr>
+        <tr v-else>
+          <td class="text-start label">Número da Frota</td>
+          <td>
+            Não disponível
           </td>
         </tr>
         <tr>
@@ -44,16 +56,31 @@
             Setar autorizador
           </td>
         </tr>
+        <tr v-else>
+          <td class="text-start label">Número da Frota</td>
+          <td>
+            Não disponível
+          </td>
+        </tr>
       </table>
     </div>
     <div>
       <Titulo nome="Informações do Paciente" />
     </div>
     <div class="row">
-
-      <div class="col-sm-11">
+      <div class="col-sm-12">
         <table class="table-dados-clinicos table table-vaga-zero text-start">
-          <!-- <template v-for="(item, index) in props" :key="index"> -->
+
+          <tr>
+            <td class="text-start label" colspan="1">Tipo de Procedimento</td>
+            <td colspan="5">{{ item.paciente.nome }}</td>
+          </tr>
+
+          <tr>
+            <td class="text-start label" colspan="1">Nome</td>
+            <td colspan="5">{{ item.paciente.nome }}</td>
+          </tr>
+
           <tr>
             <td class="text-start label-clinico" colspan="1">PA</td>
             <td colspan="1">{{ item.pa }} mmHg</td>
@@ -133,7 +160,7 @@
 import Titulo from "../../layout/Titulo.vue";
 
 // const props = defineProps(["item"]);
-const props = defineProps(['item', 'tipoAmbulancia']);
+const props = defineProps(['item', 'tipoAmbulancia', 'tipoTransferencia']);
 
 </script>
 

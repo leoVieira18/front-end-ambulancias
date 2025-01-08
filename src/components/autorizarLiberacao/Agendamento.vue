@@ -105,7 +105,9 @@
 
     <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
       @ok="myRef.hide()">
-      <DadosClinicos :item="itemSelecionado" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado.idTipoAmbulancia)" />
+      <DadosClinicos :item="itemSelecionado" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado.idTipoAmbulancia)"
+        :tipoTransferencia="getTipoTransferencia(itemSelecionado.idTipoTransferencia)"
+        :tipoProcedimento="getTipoTransferencia(itemSelecionado.idTipoTransferencia)" />
     </vue-modality>
 
     <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
