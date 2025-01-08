@@ -105,7 +105,7 @@
 
     <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
       @ok="myRef.hide()">
-      <DadosClinicos :item="itemSelecionado" />
+      <DadosClinicos :item="itemSelecionado" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado.idTipoAmbulancia)" />
     </vue-modality>
 
     <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
@@ -231,10 +231,12 @@ const selecionarNao = () => {
 
 const openMyModal = (id, iconNumber) => {
   if (dados.value && dados.value.Lista.agendamento) {
+
     itemSelecionado.value = null;
     const item = dados.value.Lista.agendamento.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = { ...item, iconeSelect: iconNumber };
+      console.log(itemSelecionado.value);
 
       myRef.value.open();
     } else {
