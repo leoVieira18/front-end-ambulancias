@@ -64,21 +64,44 @@
         </tr>
       </table>
     </div>
+    
     <div>
       <Titulo nome="Informações do Paciente" />
     </div>
+    
     <div class="row">
       <div class="col-sm-12">
         <table class="table-dados-clinicos table table-vaga-zero text-start">
 
-          <tr>
+          <tr v-if="item.transf_proced_hospitalar.idProcedimento">
             <td class="text-start label" colspan="1">Tipo de Procedimento</td>
-            <td colspan="5">{{ item.paciente.nome }}</td>
+            <td colspan="5">{{ tipoProcedimento }}</td>
           </tr>
 
           <tr>
             <td class="text-start label" colspan="1">Nome</td>
-            <td colspan="5">{{ item.paciente.nome }}</td>
+            <td colspan="3">{{ item.paciente.nome }}</td>
+            <td class="text-start label" colspan="1">Idade</td>
+            <td v-if="item.paciente.idade > 0" colspan="1">{{ item.paciente.idade }} anos</td>
+            <td v-if="item.paciente.iddMeses == '1'" colspan="1">{{ item.paciente.iddMeses }} mês</td>
+            <td v-if="item.paciente.iddMeses" colspan="1">{{ item.paciente.iddMeses }} meses</td>
+          </tr>
+
+          <tr>
+            <td class="text-start label" colspan="1">Sexo</td>
+            <td v-if="item.paciente.sexo =='1'" colspan="1">Masculino</td>
+            <td v-if="item.paciente.sexo =='2'" colspan="1">Feminino</td>
+
+            <template v-if="item.paciente.cpfPaciente">
+              <td class="text-start label" colspan="1">CPF</td>
+              <td colspan="3">{{ item.paciente.cpfPaciente }}</td>  
+            </template>
+            <template v-else>
+              <td class="text-start label" colspan="2">Justificativa de ausência de CPF</td>
+              <td colspan="2">{{ item.paciente.justificativa }}</td>
+            </template>
+            <!-- <td class="text-start label">CNS</td>
+            <td></td> -->
           </tr>
 
           <tr>
@@ -142,15 +165,13 @@
             </td>
             <td v-else colspan="4">Sem observações</td>
           </tr>
-          <!-- </template> -->
         </table>
       </div>
     </div>
-    <!-- </template> -->
-    <pre>
 
-  {{ item }}
-</pre>
+    <pre>
+      {{ item }}
+    </pre>
 
 
   </div>
@@ -160,7 +181,7 @@
 import Titulo from "../../layout/Titulo.vue";
 
 // const props = defineProps(["item"]);
-const props = defineProps(['item', 'tipoAmbulancia', 'tipoTransferencia']);
+const props = defineProps(['item', 'tipoAmbulancia', 'tipoTransferencia', 'tipoProcedimento']);
 
 </script>
 

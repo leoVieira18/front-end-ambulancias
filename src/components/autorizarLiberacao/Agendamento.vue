@@ -106,8 +106,8 @@
     <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
       @ok="myRef.hide()">
       <DadosClinicos :item="itemSelecionado" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado.idTipoAmbulancia)"
-        :tipoTransferencia="getTipoTransferencia(itemSelecionado.idTipoTransferencia)"
-        :tipoProcedimento="getTipoTransferencia(itemSelecionado.idTipoTransferencia)" />
+        :tipoTransferencia="getTipoTransferencia(itemSelecionado.idTipoTransferencia)"  
+        :tipoProcedimento="getTipoProcedimento(itemSelecionado.transf_proced_hospitalar.idProcedimento)" />
     </vue-modality>
 
     <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
@@ -219,6 +219,10 @@ const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia);
 const tipoTransferencia = computed(
   () => regulacoAgendamentoStore.selects.itemFormulario.tipoTransferencia
 );
+const tipoProcedimento = computed(
+  () => regulacoAgendamentoStore.selects.itemFormulario.tipoProcedimento
+);
+
 const simSelecionado = ref(true);
 
 const selecionarSim = () => {
@@ -497,6 +501,11 @@ const getTipoAmbulancia = (id) => {
 const getTipoTransferencia = (id) => {
   return tipoTransferencia?.value?.find(
     (idTipoTransferencia) => idTipoTransferencia.id == id
+  )?.tipo;
+};
+
+const getTipoProcedimento = (id) => {
+  return tipoProcedimento?.value?.find((idTipoProcedimento) => idTipoProcedimento.id == id
   )?.tipo;
 };
 </script>

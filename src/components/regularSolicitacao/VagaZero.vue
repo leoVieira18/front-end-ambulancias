@@ -165,7 +165,7 @@
             'message-left': !isUserMessage(message),
           }" class="chat-message">
             <p>
-              <strong>{{ isUserMessage(message) ? 'Você' : message.nomeProfissional }}: </strong> {{ message.texto }}
+              <strong>Formatar isso ---- {{ message.unidade }} - {{ isUserMessage(message) ? 'Você' : message.nomeProfissional }}: </strong> {{ message.texto }}
             </p>
             <span class="timestamp">{{ formatToTimeChat(message.dhEnvio) }} </span>
           </div>
