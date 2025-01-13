@@ -41,7 +41,6 @@
           <th scope="col" class="text-center">Dados da ambulância</th>
           <th scope="col" class="text-center">Unidade de Sestino</th>
           <th scope="col" class="text-center">Status</th>
-          <!-- <th scope="col" class="text-center">Hora Prevista Chegar</th> -->
           <th scope="col" class="text-center">Cancelar</th>
         </tr>
       </thead>

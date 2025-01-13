@@ -39,7 +39,7 @@
             Unidade de destino
           </th>
           <th scope="col" class="text-center">Status</th>
-          <th style="width: 5%" scope="col" class="text-center">Cancelar</th>
+          <th style="width: 5%" scope="col" class="text-center">Ações</th>
         </tr>
       </thead>
 
@@ -90,15 +90,24 @@
           <td class="text-center">
             {{ getStatusLabel(item.idStatus) }}
           </td>
-          <td class="text-center">
-            <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg"
-              alt="" />
-            <img v-if="
-              item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3
-            " class="iconeLiberar" @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação" />
-            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
+
+          <td class="text-center d-flex justify-content-center align-items-center">
+              <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="" />
+              <img 
+                v-if="item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3" 
+                class="iconeLiberar" 
+                @click="openModalCancelarTb(item)" 
+                src="/img/icone_cancelar_vermelho.svg" 
+                alt="Cancelar Solicitação" 
+              />
+              <img 
+                v-else 
+                class="iconeInativo" 
+                src="/img/icone_cancelar_vermelho.svg" 
+                alt="Cancelar Solicitação" 
+              />
           </td>
+          
         </tr>
       </tbody>
     </table>
@@ -107,7 +116,10 @@
       @ok="myRef.hide()">
       <DadosClinicos :item="itemSelecionado" :tipoAmbulancia="getTipoAmbulancia(itemSelecionado.idTipoAmbulancia)"
         :tipoTransferencia="getTipoTransferencia(itemSelecionado.idTipoTransferencia)"  
-        :tipoProcedimento="getTipoProcedimento(itemSelecionado.transf_proced_hospitalar.idProcedimento)" />
+        :tipoProcedimento="getTipoProcedimento(itemSelecionado.transf_proced_hospitalar.idProcedimento)"
+        :opcaoVentilacao="getOpcaoVentilacao(itemSelecionado.idVentilacao)"
+        :tipoUnidadeOrigem="getTipoUnidade(itemSelecionado.origem.idTipoUnidade)"
+        :tipoUnidadeDestino="getTipoUnidade(itemSelecionado.destino.idTipoUnidade)" />
     </vue-modality>
 
     <vue-modality class="autorizar" ref="modalAutorizar" centered title="Autorizar Agendamento" cancel-title="Fechar"
@@ -125,7 +137,6 @@
       </div>
 
       <div v-if="simSelecionado" class="mt-3">
-        <!-- <span>Informe o protocolo: </span> -->
         <input type="text" class="form-control" v-model="protocolo" placeholder="Digite o número do protocolo" />
       </div>
 
@@ -188,13 +199,9 @@
 <script setup>
 import { onMounted, nextTick, ref, computed } from "vue";
 import axios from "@/axios/axios-api";
-// import Disparar from "./modais/Disparar.vue";
-// import DadosClinicos from "../regularSolicitacao/modais/DadosClinicos.vue";
-// import { useDisparoStore } from "@/stores/disparo";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import { useBaseStore } from "@/stores/base";
 import { useRegulacaoAgendamentoStore } from "@/stores/agendamento/regulacao";
-import moment from "moment";
 
 const regulacoAgendamentoStore = useRegulacaoAgendamentoStore();
 const baseStore = useBaseStore();
@@ -215,6 +222,7 @@ const myRef = ref(null)
 const searchQuery = ref("");
 
 const dados = computed(() => regulacoAgendamentoStore.selects);
+const opcaoVentilacao = computed(() => baseStore.selects.OpcaoVentilacao); 
 const tipoAmbulancia = computed(() => baseStore.selects.TipoAmbulancia);
 const tipoTransferencia = computed(
   () => regulacoAgendamentoStore.selects.itemFormulario.tipoTransferencia
@@ -222,6 +230,12 @@ const tipoTransferencia = computed(
 const tipoProcedimento = computed(
   () => regulacoAgendamentoStore.selects.itemFormulario.tipoProcedimento
 );
+
+const tipoUnidade = computed(
+  () => regulacoAgendamentoStore.selects.itemFormulario.tipoUnidade
+);
+
+
 
 const simSelecionado = ref(true);
 
@@ -242,8 +256,7 @@ const openMyModal = (id, iconNumber) => {
     const item = dados.value.Lista.agendamento.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = { ...item, iconeSelect: iconNumber };
-      console.log(itemSelecionado.value);
-
+      
       myRef.value.open();
     } else {
       console.error(`Item with id ${id} not found`);
@@ -331,14 +344,6 @@ const filteredDados = computed(() => {
       (item) => ![0, 3, 7, 8, 9, 10].includes(item.idStatus)
     );
   }
-
-  // if (searchQuery.value) {
-  //   const searchValue = searchQuery.value.toUpperCase();
-  //   return filteredData.filter((item) => {
-  //     const pacienteNome = item.paciente?.nome?.toUpperCase() || "";
-  //     return pacienteNome.includes(searchValue);
-  //   });
-  // }
 
   return filteredData;
 });
@@ -461,10 +466,6 @@ const getStatusLabel = (cod) => {
       return "Chegou no Destino";
     case 7:
       return "Finalizado";
-    // case 8:
-    //   return "Em regulação";
-    // case 9:
-    //   return "Ambulância própria";
     default:
       return "Unknown";
   }
@@ -498,9 +499,22 @@ const getTipoAmbulancia = (id) => {
   )?.tipo;
 };
 
+const getOpcaoVentilacao = (id) => {
+  return opcaoVentilacao.value.find(
+    (opcao) => opcao.id === id
+  )?.descricao || "Descrição não encontrada";
+};
+
+
 const getTipoTransferencia = (id) => {
   return tipoTransferencia?.value?.find(
     (idTipoTransferencia) => idTipoTransferencia.id == id
+  )?.tipo;
+};
+
+const getTipoUnidade = (id) => {
+  return tipoUnidade?.value?.find(
+    (idTipoUnidade) => idTipoUnidade.id == id
   )?.tipo;
 };
 

@@ -130,14 +130,6 @@
           </button>
         </div>
       </div>
-      <!-- <div class="row">
-                <div class="col-md-3">
-                    <label class="form-label">Distância Estimada: </label>
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label">Hora estimada de chegada: </label>
-                </div>
-            </div> -->
     </div>
 
     <div class="box-hora" :class="temposStatus(3)">

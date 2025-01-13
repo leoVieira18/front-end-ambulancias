@@ -311,7 +311,6 @@ const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
 
-// const props = defineProps(["item"]);
 const props = defineProps(['item', 'tipoAmbulancia']);
 const emit = defineEmits(["close"]);
 
@@ -331,14 +330,12 @@ const timeIsInvalid = ref(false);
 const tipoAmbulanciaSelecionada = ref(props.tipoAmbulancia);
 
 const formatTimeSol = computed(() => {
-  // const time = new Date(props.item.dhSolicitacao);
   const time = new Date();
   return time.toLocaleTimeString().slice(0, 5);
 });
 
 const formatDateSol = computed(() => {
   const date = new Date();
-  // const date = new Date(props.item.dhSolicitacao);
   return date.toLocaleDateString();
 });
 
@@ -395,8 +392,6 @@ const buscaEquipe = async () => {
 const setDisparo = async () => {
   vForm.value.$touch();
   if (vForm.value.$invalid) {
-    console.log("teste");
-
     return;
   } else {
     baseStore.loading = true;
@@ -498,11 +493,6 @@ const changeAmbulanceType = async () => {
         msg: `Tipo de Ambulância alterado com sucesso!`,
       };
       disparoStore.equipe = [];
-      // props.item.tipo_ambulancia = {
-      //   id: tipoAmbulanciaSelecionada.value.id,
-      //   tipo: tipoAmbulanciaSelecionada.value.tipo,
-      // };
-      // disparoStore.getFrota(tipoAmbulanciaSelecionada.value.id);
       frotaAmbulancia.value = 0;
     } else {
       baseStore.error = { status: false, msg: resp.data.content };
@@ -552,13 +542,8 @@ const closeModalAltDhLiberacao = () => {
   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`;
   dateIsInvalid.value = false;
   timeIsInvalid.value = false;
-  alterarDataHora.value.hide(); // Close modal if valid
+  alterarDataHora.value.hide();
 };
-
-// const closeModalAltDhLiberacao = () => {
-//   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
-//   alterarDataHora.value.hide()
-// };
 
 const openModalAlterarDataHora = () => {
   dataLiberacao.value = moment().format("YYYY-MM-DD");
@@ -571,16 +556,6 @@ const openModalAlterarDataHora = () => {
 const openModalCancelar = () => {
   cancelarSol.value.open();
 };
-
-// const formatPhoneNumber = (phoneNumber) => {
-//   return phoneNumber
-//     .replace(/\D/g, "")
-//     .replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-// };
-
-// const formatCAP = (cap) => {
-//   return cap.replace(/\D/g, "").replace(/^(\d{1})(\d{1})$/, "$1.$2");
-// };
 
 const formatCPF = (cpf) => {
   return cpf

@@ -70,7 +70,6 @@ const enviar = () => {
     .replaceAll("-", "");
   dados.idOpcaoCargo = tipoProfissional.value;
 
-  // console.log(dados);
   store.salvar(dados);
   emit("emitAba", 1);
   // }

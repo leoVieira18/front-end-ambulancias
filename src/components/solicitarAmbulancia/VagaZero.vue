@@ -627,8 +627,6 @@ onMounted(() => {
 
   dataSolicitacao.value = moment().format("YYYY-MM-DD");
 
-  console.log(ontem.value);
-
   let hora =
     new Date().getHours() < 10
       ? `0${new Date().getHours()}`
@@ -752,7 +750,6 @@ const checkHour = () => {
 
   const formattedFutureDateTime = formatDateTime(futureDateTime);
   const formattedInputDateTime = formatDateTime(inputDateTime);
-  // const formattedNow = formatDateTime(now);
 
   return formattedInputDateTime <= formattedFutureDateTime;
 };
@@ -795,10 +792,6 @@ const rules = {
   },
   historico: { required, minLength: minLength(10) },
   hipoteseDiagnostica: { required, minLength: minLength(10) },
-
-  // Deixei como exemplo do projeto de Victor Pereira
-  // data_procedimento: { required, minLength: minLength(10, limiteData) },
-  // data_ocorrencia: { validaDataOcorrencia },
 };
 
 const rulesGlasgow = {

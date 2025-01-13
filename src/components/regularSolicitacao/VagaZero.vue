@@ -43,7 +43,6 @@
           <th scope="col" class="text-center">Regular</th>
           <th scope="col" class="text-center">Status</th>
           <th scope="col" class="text-center">Chat</th>
-          <!-- <th scope="col" class="text-center">Hora Prevista Chegar</th> -->
           <th scope="col" class="text-center">HEC</th>
           <th scope="col" class="text-center">Tempo decorrido</th>
           <th style="width: 14%" scope="col" class="text-center">
@@ -156,7 +155,29 @@
       </div>
     </vue-modality>
 
-    <vue-modality ref="modalChat" title="Chat" hide-footer>
+    <vue-modality ref="modalChat" title="Chat" width="700px" hide-footer>
+      <!-- Chat Interface -->
+      <!-- <div ref="chatContainer" class="chat-container">
+        <div v-if="chatStore.messages.length > 0">
+          <div v-for="message in chatStore.messages" :key="message.id" :class="{
+            'message-right': isUserMessage(message),
+            'message-left': !isUserMessage(message),
+          }" class="chat-message">
+            <p>
+              <strong> {{ message.unidade }} <br> {{ isUserMessage(message) ?  'Você ' + message.texto : message.nomeProfissional }}
+              </strong>
+            </p>
+            <p v-if="!isUserMessage(message)">
+              {{ message.texto }}
+            </p>
+            <span class="timestamp">{{ formatToTimeChat(message.dhEnvio) }} </span>
+          </div>
+        </div>
+        <div v-else class="no-messages">
+          <p>Sem mensagens ainda.</p>
+        </div>
+      </div> -->
+
       <!-- Chat Interface -->
       <div ref="chatContainer" class="chat-container">
         <div v-if="chatStore.messages.length > 0">
@@ -164,12 +185,9 @@
             'message-right': isUserMessage(message),
             'message-left': !isUserMessage(message),
           }" class="chat-message">
+          <p class="unidade">{{message.unidade}}</p>
             <p>
-              <strong> {{ message.unidade }} - {{ isUserMessage(message) ? 'Você' : message.nomeProfissional }}
-              </strong>
-            </p>
-            <p>
-              {{ message.texto }}
+              <strong>{{ isUserMessage(message) ? 'Você' : message.nomeProfissional }}: </strong> {{ message.texto }}
             </p>
             <span class="timestamp">{{ formatToTimeChat(message.dhEnvio) }} </span>
           </div>
@@ -297,7 +315,6 @@ const getMessages = async () => {
 
   try {
     const resp = await axios.get("chat/getMensagens", config);
-    console.log(resp.data);
     chatStore.setMessages(resp.data);
   } catch (e) {
     console.error(`Error: ${e.message}`);
@@ -681,6 +698,12 @@ td {
   font-weight: 500;
   padding: 6px !important;
   /* cursor: default; */
+}
+
+.unidade {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 
 .table-vaga-zero tbody td {

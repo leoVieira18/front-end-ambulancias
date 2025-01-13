@@ -1,10 +1,6 @@
 <template>
   <div>
     <hr />
-    <!-- <pre>
-      {{ props.itemTempos.regulacao.disparo.tempos_disparo }}
-    </pre> -->
-
     <div class="box-hora" :class="temposStatus(1)">
       <h5 class="mb-3"><strong>Chegada a Solicitante</strong></h5>
       <div class="row mb-3">
@@ -15,8 +11,6 @@
           <input v-else type="date" id="dtChdSol" class="form-control" :min="hoje" :max="amanha"
             v-model="dtChdSolConfirmado" onkeydown="return false" disabled />
         </div>
-
-        <!-- {{itemTempos.regulacao.disparo.tempos_disparo[1]  }} -->
 
         <div class="col-md-2">
           <label class="form-label">Hora da Chegada:</label>
@@ -67,14 +61,6 @@
           </button>
         </div>
       </div>
-      <!-- <div class="row">
-                <div class="col-md-3">
-                    <label class="form-label">Distância Estimada: </label>
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label">Hora estimada de chegada: </label>
-                </div>
-            </div> -->
     </div>
 
     <div class="box-hora" :class="temposStatus(3)">

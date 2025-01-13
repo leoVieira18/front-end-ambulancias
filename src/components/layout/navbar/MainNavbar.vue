@@ -94,23 +94,12 @@ const getAllowedRoutes = () => {
   };
 };
 
-// Update allowedRoutes whenever usuario changes
 watch(usuario, (newUsuario) => {
   if (newUsuario && newUsuario.pamb !== undefined) {
     allowedRoutes.value = getAllowedRoutes();
   }
 });
 
-onMounted(() => {
-  console.log("Initial pamb:", pamb.value);
-  console.log("Initial usuario:", usuario.value);
-
-  watch(usuario, (newVal) => {
-    console.log("Updated usuario:", newVal);
-    console.log("Updated pamb:", pamb.value);
-    console.log("Updated allowedRoutes:", allowedRoutes.value);
-  });
-});
 </script>
 
 

@@ -143,7 +143,6 @@
           </div>
           <div>
             <span><strong> HEC: Como fazer?</strong> </span>
-            <!-- {{calculaHoraEstimada(itemTimeline.regulacao.disparo.tempos_disparo[1].dataHora) }}  -->
           </div>
         </div>
       </div>

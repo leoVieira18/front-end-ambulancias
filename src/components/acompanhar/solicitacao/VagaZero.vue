@@ -10,14 +10,6 @@
         Finalizados ({{ countFinalizados }})
       </button>
     </div>
-
-    <!-- <div class="col-md-2">
-                <div class="input-group mb-3">
-                    <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-                        aria-describedby="basic-addon2" />
-                    <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
-                </div>
-            </div> -->
   </div>
 
   <table class="table table-acompanhar">
@@ -91,7 +83,6 @@
           <span v-if="item.statusSolicitacao > 2">{{
             getFormattedTime(item)
           }}</span>
-          <!-- <span v-else>-</span> -->
         </td>
         <td v-else class="text-center">-</td>
         <td v-if="item.regulacao && item.regulacao.disparo" class="text-center">
@@ -232,8 +223,6 @@ const sendMessage = async () => {
       const resp = await axios.post("chat/enviar", messageData, config);
 
       if (resp.data.success) {
-        console.log(messageData);
-
         newMessage.value = "";
       } else {
         baseStore.error = { status: false, msg: resp.data.content };
@@ -263,7 +252,6 @@ const getMessages = async () => {
 
   try {
     const resp = await axios.get("chat/getMensagens", config);
-    console.log(resp.data);
     chatStore.setMessages(resp.data);
   } catch (e) {
     console.error(`Error: ${e.message}`);
@@ -457,7 +445,6 @@ const openModalInfo = (id) => {
     const item = dados.value.content.find((item) => item.id === id);
     if (item) {
       itemSelecionado.value = item;
-      console.log(itemSelecionado);
       info.value.open();
     } else {
       console.error(`Item with id ${id} not found`);

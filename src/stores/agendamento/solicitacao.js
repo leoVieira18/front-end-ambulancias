@@ -270,7 +270,6 @@ export const useSolicitacaoAgendamentoStore = defineStore('SolicitacaoAgendament
             baseStore.setLoading(true);
             try {
                 let resp = await axios.get(`/opcao/agendamento/itemFormulario`)
-                console.log(resp.data.content)
                 this.selects.tipoAmbulancia = resp.data.content.tipoAmbulancia
                 this.selects.tipoProcedimento = resp.data.content.tipoProcedimento
                 this.selects.tipoTransferencia = resp.data.content.tipoTransferencia

@@ -43,9 +43,6 @@ export function useWebsocket() {
             if (resposta.op == "insert") {
                 regulacaoStore.selects.Lista.unshift(resposta.dados)
             }
-
-            // if (resposta.op == "ultimaValidacao") leitosStore.updateUltimaValidacao(dados)
-            // if (resposta.op == "ultimaInternacao") leitosStore.updateUltimaInternacao(dados)
         };
     }
 

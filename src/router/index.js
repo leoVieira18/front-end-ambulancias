@@ -85,11 +85,6 @@ const router = createRouter({
       name: 'mapa',
       component: () => import('@/components/Map.vue'),
     },
-    // {
-    //   path: '/cadastro/motorista',
-    //   name: 'motorista',
-    //   component: () => import('@/components/cadastro/motorista/Motorista.vue'),
-    // },
     {
       path: '/cadastro/desbloquear',
       name: 'desbloquear',
@@ -110,11 +105,6 @@ const router = createRouter({
         else next()
       }
     },
-    // {
-    //   path: '/acompanhar/acompanharRemocoes',
-    //   name: 'acompanharRemocoes',
-    //   component: () => import('@/components/acompanhar/AcompanharRemocao.vue'),
-    // },
     {
       path: '/naoautorizado',
       name: 'naoautorizado',

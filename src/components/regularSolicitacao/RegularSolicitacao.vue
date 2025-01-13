@@ -5,28 +5,17 @@
         <i class="fa fa-hospital-o mr-2"></i>
         <span class="texto-mobile">VAGA ZERO</span>
       </li>
-      <!-- <li :class="aba == 2 ? 'liativa' : ''" @click="mudaAba(2)">
-        <i class="fa fa-cog mr-2"></i>
-        <span class="texto-mobile"> AGENDAMENTO </span>
-      </li> -->
     </ul>
     <VagaZero v-if="aba == 1" @mudaAba="mudaAba" />
-    <!-- <Agendamento v-if="aba == 2" @mudaAba="mudaAba" /> -->
   </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
 
-import Agendamento from "./Agendamento.vue";
 import VagaZero from "./VagaZero.vue";
 
 const aba = ref(1);
-
-// const mudaAba = (v) => {
-//   console.log("ok");
-//   data.aba = v;
-// };
 
 const mudaAba = (novaAba) => {
   aba.value = novaAba;

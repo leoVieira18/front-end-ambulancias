@@ -310,7 +310,6 @@ const openModalEditar = (id) => {
 
 
       item = array.find((item) => item.id === id);
-      console.log(item);
       if (item) break;
     }
     if (item) {

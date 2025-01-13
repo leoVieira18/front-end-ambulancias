@@ -100,8 +100,31 @@
               <td class="text-start label" colspan="2">Justificativa de ausência de CPF</td>
               <td colspan="2">{{ item.paciente.justificativa }}</td>
             </template>
-            <!-- <td class="text-start label">CNS</td>
-            <td></td> -->
+          </tr>
+          <tr>
+            <td class="text-start label" colspan="2">
+              Ventilação
+            </td>
+            <td colspan="4" style="white-space: pre-line">
+              {{ opcaoVentilacao }}
+            </td>
+          </tr>
+          
+          <tr>
+            <td class="text-start label" colspan="1">
+              Equipamentos
+            </td>
+            <td colspan="5" style="white-space: pre-line">
+              {{ item.equipamento?.filter(equip => [1, 2, 3, 4].includes(equip.idOpEquipamento))
+                .map(equip => {
+                switch (equip.idOpEquipamento) {
+                  case 1: return 'Oxímetro';
+                  case 2: return `Bombas de Infusão (${equip.qtdBomba})`;
+                  case 3: return 'Incubadora';
+                  case 4: return `Outros (${equip.descOutros})`;
+                }
+              }).join(' / ') }}
+            </td>
           </tr>
 
           <tr>
@@ -123,33 +146,28 @@
 
             <td class="text-start label-clinico" colspan="1">Glasgow</td>
             <td colspan="1">
-              {{ item.glasgowValor }}
+              {{ item.transf_proced_hospitalar.glasglow }}
             </td>
 
             <td class="text-start label-clinico" colspan="1">Peso</td>
             <td>{{ item.peso }} Kg</td>
           </tr>
-          <tr>
-            <td class="text-start label" colspan="2">
-              Telefone Unidade Solicitante
-            </td>
-            <!-- <td colspan="4">{{ item.unidade_solicitante.TELEFONE }}</td> -->
-          </tr>
-          <tr>
-            <td class="text-start label" colspan="2">
-              Definição da Regulação pelo Médico Regulador
-            </td>
-            <td v-if="item.regulacao?.definicaoRegulador" colspan="4">
-              {{ item.regulacao.definicaoRegulador }}
-            </td>
-            <td v-else colspan="4">-</td>
-          </tr>
+          
           <tr>
             <td class="text-start label" colspan="2">
               Hipótese diagnóstica
             </td>
             <td colspan="4" style="white-space: pre-line">
-              {{ item.hipoteseDiagnostica }}
+              {{ item.diagnostico }}
+            </td>
+          </tr>
+          
+          <!-- <tr>
+            <td class="text-start label" colspan="2">
+              Telefone Unidade Solicitante
+            </td>
+            <td>
+              {{ item.origem.unidade?.TELEFONE }}
             </td>
           </tr>
           <tr>
@@ -164,24 +182,142 @@
               {{ item.observacao }}
             </td>
             <td v-else colspan="4">Sem observações</td>
-          </tr>
+          </tr> -->
         </table>
       </div>
     </div>
 
-    <pre>
-      {{ item }}
-    </pre>
+    <Titulo nome="Informações da Origem" />
 
+    <div class="row">
+    <div class="col-sm-12">
+      <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <tr>
+          <td class="text-start label" colspan="2">Tipo Unidade</td>
+          <td colspan="2">{{ tipoUnidadeOrigem }}</td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="2">Unidade de Origem</td>
+          <td colspan="2">
+            {{ item.origem.nomeUnidade }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="2">Endereço</td>
+          <td colspan="2">
+            {{ item.origem.endereco_unidade.endereco }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Bairro</td>
+          <td colspan="1">
+            {{ item.origem.endereco_unidade.endereco }}
+          </td>
+          <td class="text-start label" colspan="1">Município</td>
+          <td colspan="1">
+            {{ item.origem.endereco_unidade.endereco }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Enfermaria</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.enfermariaOrigem }}
+          </td>
+          <td class="text-start label" colspan="1">Número do Leito</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.leitoOrigem }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Médico Assistente</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.medicoAssistenteOrigem }}
+          </td>
+          <td class="text-start label" colspan="1">CRM</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.crmMedicoAsstOrigem }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Contato</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.nomeContatoOrigem }}
+          </td>
+          <td class="text-start label" colspan="1">Telefone Contato</td>
+          <td colspan="1">
+            {{ item.transf_proced_hospitalar.telContatoOrigem }}
+          </td>
+        </tr>
+      </table>
+    </div>
+    </div>
 
+    <Titulo nome="Informações do Destino" />
+
+    <div class="row">
+    <div class="col-sm-12">
+      <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <tr>
+          <td class="text-start label" colspan="2">Tipo Unidade</td>
+          <td colspan="2">{{ tipoUnidadeDestino }}</td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="2">Unidade de Origem</td>
+          <td colspan="2">
+            {{ item.destino.nomeUnidade }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="2">Endereço</td>
+          <td colspan="2">
+            {{ item.destino.endereco_unidade.endereco }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Bairro</td>
+          <td colspan="1">
+            {{ item.destino.endereco_unidade.endereco }}
+          </td>
+          <td class="text-start label" colspan="1">Município</td>
+          <td colspan="1">
+            {{ item.destino.endereco_unidade.endereco }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-start label" colspan="1">Tipo de Contato</td>
+          <td colspan="1">
+            {{ item.destino.endereco_unidade.endereco }}
+          </td>
+          <td class="text-start label" colspan="1">Número Solicitação</td>
+          <td colspan="1">
+            {{ item.destino.endereco_unidade.endereco }}
+          </td>
+        </tr>
+        
+        
+      </table>
+    </div>
+    </div>
+
+    <Titulo nome="Observações" />
+
+    <div class="row">
+    <div class="col-sm-12">
+      <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+        <tr>
+          <td v-if="item.observacoes">{{ item.observacoes }}</td>
+          <td v-else class="text-center">Sem observações registrada</td>
+        </tr>
+      </table>
+    </div>
+  </div>
   </div>
 </template>
 
 <script setup>
 import Titulo from "../../layout/Titulo.vue";
 
-// const props = defineProps(["item"]);
-const props = defineProps(['item', 'tipoAmbulancia', 'tipoTransferencia', 'tipoProcedimento']);
+const props = defineProps(['item', 'tipoAmbulancia', 'tipoTransferencia', 'tipoProcedimento', 'opcaoVentilacao', 'itemSelecionado', 'tipoUnidadeOrigem', 'tipoUnidadeDestino']);
 
 </script>
 

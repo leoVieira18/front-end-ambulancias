@@ -75,17 +75,7 @@
         </option>
       </select>
     </div>
-
-    <!-- <div>
-            <label for="status" class="form-label">Status ambulância</label>
-            <select class="form-select mb-3" id="status" v-model="statusAmbulancia">
-                <option selected disabled value="">
-                    Selecione
-                </option>
-                <option value="1">Disponível</option>
-                <option value="0">Inoperante</option>
-            </select>
-        </div> -->
+    
     <div>
       <button class="btn btn-primary float-end" @click="enviar()">
         Cadastrar
@@ -128,7 +118,6 @@ const vForm = useVuelidate(rules, form);
 const enviar = () => {
   vForm.value.$touch();
   if (vForm.value.$invalid) {
-    console.log("inválido");
   } else {
     let dados = {
       ...store.ambulancia,

@@ -44,7 +44,6 @@
               <div class="text-center" v-for="profissional in filteredProfissionais(
                 item.equipe.profissional
               )" :key="profissional.id">
-                <!-- {{ item.equipe.profissional.filter(e => e.idOpcaoCargo != 1)[0].nome }} -->
                 {{ profissional.nome }} - {{ profissional.cargo }}
               </div>
             </div>

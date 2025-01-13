@@ -1,7 +1,6 @@
 <template>
   <div>
     <div class="container">
-      <!-- Alterar depois color h5 -->
       <h5 class="mb-4"><strong>Dados da Solicitação</strong></h5>
 
       <div class="row mb-3">
@@ -110,7 +109,6 @@
             <strong>Número da Frota: </strong>
           </div>
           <div class="col-md-3">
-            <!-- getListaAmbulancia/Equipe -->
             <select
               class="form-select"
               id="slcFrota"
@@ -138,8 +136,6 @@
             <div class="spinner-border text-secondary" role="status"></div>
           </div>
         </div>
-
-        <!-- v-if com table equipe ? -->
 
         <div
           class="row"
@@ -658,13 +654,8 @@ const closeModalAltDhLiberacao = () => {
   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`;
   dateIsInvalid.value = false;
   timeIsInvalid.value = false;
-  alterarDataHora.value.hide(); // Close modal if valid
+  alterarDataHora.value.hide();
 };
-
-// const closeModalAltDhLiberacao = () => {
-//   dhLiberacao.value = `${dataLiberacao.value} ${horaLiberacao.value}`
-//   alterarDataHora.value.hide()
-// };
 
 const openModalAlterarDataHora = () => {
   dataLiberacao.value = moment().format("YYYY-MM-DD");

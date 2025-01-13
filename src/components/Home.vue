@@ -16,15 +16,11 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useBaseStore } from '@/stores/base'
-import { useNotificacaoStore } from '@/stores/notificacao'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
 const baseStore = useBaseStore()
-const store = useNotificacaoStore()
-
-const etapa = computed(() => store.etapa)
 
 const allItems = [
     { title: 'SOLICITAR AMBULÂNCIA', link: '/solicitarVagaZero', icone: 'img/SistemaAmbulancias-Icones_SolicitarAmbulancia.svg' },
@@ -34,7 +30,6 @@ const allItems = [
     { title: 'ACOMPANHAR REMOÇÕES', link: '/acompanhar/acompanharRemocoes', icone: 'img/SistemaAmbulancias-Icones_AcompanharRemocoes.svg' },
     { title: 'HISTÓRICO GERAL', link: '#', icone: 'img/SistemaAmbulancias-Icones_HistoricoGeral.svg' },
     { title: 'CADASTRAR AMBULÂNCIA', link: '/cadastro', icone: 'img/SistemaAmbulancias-Icones_CadastrarAmbulancia.svg' },
-    // { title: 'CADASTRAR MOTORISTA', link: '/cadastro/motorista', icone: 'img/SistemaAmbulancias-Icones_CadastrarMotorista.svg' },
     { title: 'CADASTRAR EQUIPE', link: '/cadastro/equipe', icone: 'img/SistemaAmbulancias-Icones_CadastrarEquipe.svg' },
 ]
 

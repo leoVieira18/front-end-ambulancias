@@ -74,14 +74,12 @@
         </div>
       </div>
       <div class="row mb-3">
-        <!-- v-if CEGONHA-->
         <div v-if="props.item.tipoAmbulancia == 'CEGONHA'" class="col-6">
           <span><strong>Unidade de Referencia Cegonha Carioca: </strong></span>
           <span>H da mulher mariska ribeiro</span>
           <span> {{ props.item.unidadeCegonhaCarioca }}</span>
         </div>
 
-        <!-- v-if -->
         <div v-if="props.item.paciente?.justificativa" class="col-6">
           <span><strong>Idade Gestacional: </strong></span>
           <span> Entre 20 e 35 semanas </span>
@@ -352,7 +350,6 @@
 
         <div class="col-md-10 mb-3">
           <textarea class="form-control" rows="4" v-model="justDefReguladorFinal"></textarea>
-          <!-- v-model="props.item.regulacao.regulacao_final.definicaoReguladorFinal" ???? -->
         </div>
       </div>
       <div class="row mb-5">
@@ -370,19 +367,11 @@
         </div>
         <div class="col-md-6">
           <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-            <!-- <span><strong>Salvar regulação final:</strong></span> -->
             <button class="btn btn-primary me-md-1" @click="salvaDefinicaoReguladorFinal">
               Salvar
             </button>
           </div>
         </div>
-
-        <!-- <div class="col-md-6">
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-          <span><strong>Alterar DATA e HORA da regulação:</strong></span>
-          <button class="btn btn-primary me-md-1">Alterar</button>
-        </div>
-      </div> -->
       </div>
     </template>
   </div>
@@ -484,10 +473,6 @@
           <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
         </div>
       </div>
-      <!-- <div class="mb-3"> -->
-      <!-- <div v-if="unidadeSelecionada.NOME_FANTA" class="mb-3">
-        <Map :item="props.item" :dados="unidadeSelecionada" />
-      </div> -->
 
       <div>
         <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
@@ -535,7 +520,6 @@
 import { onMounted, computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
-import Map from "../../Map.vue"
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
 import popover from "../../../assets/css/js/popover";
@@ -601,9 +585,6 @@ const unidadeSelecionada = ref(
 const unidadeSelecionadaFinal = ref(
   props.item.regulacao?.regulacao_final?.cnesExecutanteFinal || null
 );
-// const unidadeSelecionadaFinal = ref(
-//   props.item.regulacao || null
-// );
 
 const openModal = () => {
   tipoAmbulancia.value.open();
@@ -877,10 +858,8 @@ const autorizarLiberacao = async (payload) => {
       msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
     };
   }
-  // baseStore.desbloquearSolicitacao(props.item.id)
 };
 
-// adicionar confirmação
 const setEmRegulacao = async () => {
   baseStore.loading = true;
   baseStore.error = null;
@@ -897,7 +876,6 @@ const setEmRegulacao = async () => {
     baseStore.loading = false;
     if (resp.data.success) {
       emit("close");
-      // baseStore.desbloquearSolicitacao(props.item.id)
       baseStore.error = {
         status: true,
         msg: `Solicitação regulada com sucesso!`,
@@ -912,7 +890,6 @@ const setEmRegulacao = async () => {
       msg: `Ocorreu um erro ao realizar a regulação (${e.message})`,
     };
   }
-  // emit("close");
 };
 
 const setCancelar = async () => {

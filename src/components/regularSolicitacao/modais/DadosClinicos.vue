@@ -45,12 +45,6 @@
                 {{ item.classificacaoRisco }}
               </td>
             </tr>
-            <!-- <tr>
-                            <td class="text-start label">CNS</td>
-                            <td>
-                                {{ item }}
-                            </td>
-                        </tr> -->
             <tr>
               <td class="text-start label">Tipo de urgência</td>
               <td>
@@ -172,16 +166,9 @@
     </template>
 
     <template v-if="item.iconeSelect == 2">
-      <!-- {{ item }} -->
-
       <div class="col-sm-11">
         <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
-          <!-- <template v-for="(item, index) in props.item.regulacao.disparo" :key="index" -->
           <template v-for="(item, index) in props" :key="index">
-            <pre>
-                            <!-- {{ item.regulacao.disparo.equipe.ambulancia.equipe.profissional }} -->
-                              <!-- {{ item }} -->
-                        </pre>
             <tr>
               <td class="text-start label">Frota</td>
               <td>{{ item.regulacao.disparo.equipe.ambulancia.frota }}</td>

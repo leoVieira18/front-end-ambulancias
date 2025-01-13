@@ -40,10 +40,7 @@
             <label class="form-label">Data no destino: </label>
           </div>
           <div class="col-sm-3 mb-3">
-            <input type="date" class="form-control" v-model="dataSolicitacao" onkeydown="return false"
-              :disabled="storeAgendamento.solicitacao.idTipoTransferencia == 2" />
-            <!-- <input type="date" class="form-control" :min="hoje" v-model="dataSolicitacao" onkeydown="return false"
-              :disabled="storeAgendamento.solicitacao.idTipoTransferencia == 2" /> -->
+            <input type="date" class="form-control" v-model="dataSolicitacao" onkeydown="return false" />
           </div>
           <div class="col-sm-1 mb-3">
             <label class="form-label">Até </label>
@@ -469,8 +466,6 @@
           </div>
         </template>
 
-        <!-- VALIDADO ATE AQUI -->
-
         <template v-else-if="storeAgendamento.solicitacao.idTipoTransferencia == 4">
           <div class="row align-items-end mb-3">
             <div class="col-sm-6">
@@ -752,8 +747,6 @@
           <div class="col mb-3">
             <label for="tipoContato" class="form-label mb-3" style="margin-right: 10px">Tipo Contato:
             </label>
-            <!-- <div class="row mb-3">
-            <div class="col"> -->
             <div v-for="item in storeAgendamento.selects.tipoContato" :key="item.id"
               class="form-check form-check-inline">
               <input class="form-check-input" type="radio" :name="`tipoContato${item.id}`" :value="item.id"
@@ -766,8 +759,6 @@
               </label>
             </div>
           </div>
-          <!-- </div>          
-          </div> -->
         </div>
 
         <div v-if="storeAgendamento.destino.idtipoContato == '1'" class="row align-items-end mb-3">
@@ -873,18 +864,11 @@ const form = computed(() => ({
   destino: destino.value,
   transfProcedHospitalar: transfProcedHospitalar.value,
   glasgow: glasgowParams.value,
-  // horaSolicitacao: horaSolicitacao.value,
 }));
 
 const hoje = computed(() => {
   return new Date().toISOString().split("T")[0];
 });
-
-// const amanha = computed(() => {
-//   const amanha = new Date();
-//   amanha.setDate(amanha.getDate() + 1);
-//   return amanha.toISOString().split("T")[0];
-// });
 
 const possuiCPF = computed(() => {
   if (cpf.value == 1) return true;
@@ -1063,15 +1047,8 @@ const rulesPaciente = {
 };
 
 const rules = {
-  // unidadeSelecionada: { required },
-  // classificacaoRisco: { required },
   idTipoAmbulancia: { required },
   idTipoTransferencia: { required },
-  // idOpcaoTipoUrgencia: { required },
-  // idOpcaoProfSolicitacao: { required },
-  // conselhoProfissional: { required },
-  // nomeProfissional: { required },
-  // telefoneProfissional: { required },
   diagnostico: { required },
   pa: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "3") },
   fc: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "3") },
@@ -1089,10 +1066,6 @@ const rules = {
   idOpcaoIdadeGestacional: {
     required: requiredIf(() => store.solicitacao.idOpcaoTipoUrgencia == "14"),
   },
-
-  // Deixei como exemplo do projeto de Victor Pereira
-  // data_procedimento: { required, minLength: minLength(10, limiteData) },
-  // data_ocorrencia: { validaDataOcorrencia },
 };
 
 const rulesOrigem = {
@@ -1164,7 +1137,6 @@ const rulesForm = {
   destino: rulesDestino,
   transfProcedHospitalar: rulesTransfProcedHospitalar,
   glasgow: rulesGlasgow,
-  // horaSolicitacao: { required, checkHour },
 };
 
 const vForm = useVuelidate(rulesForm, form);
@@ -1172,8 +1144,6 @@ const vForm = useVuelidate(rulesForm, form);
 const enviar = () => {
   vForm.value.$touch();
   if (vForm.value.$invalid) {
-    console.log(vForm.value.$errors);
-    console.log("inválido");
     scrollToLabel();
   } else {
     let dados = {
@@ -1217,7 +1187,6 @@ const enviar = () => {
     dados.transfProcedHospitalar.cnesOrigem = dados.origem.cnesUnidadeOrigem;
     dados.solicitacao.diagnostico = dados.solicitacao.diagnostico.cid;
 
-    console.log(dados);
     storeAgendamento.salvar(dados);
   }
 };

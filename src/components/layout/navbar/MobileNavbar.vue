@@ -8,9 +8,6 @@
             <li>
                 <a href="/painel">Painel SMSRio</a>
             </li>
-            <!-- <li @click="$emit('fechaNavbar')" v-if="usuario.pamp == 2">
-                <router-link to="/">Notificação</router-link>
-            </li> -->
             <li @click="$emit('fechaNavbar')">
                 <router-link to="/">Início</router-link>
             </li>
