@@ -17,6 +17,7 @@
           <input v-if="temposStatus(1) == 'confirmado'" type="time" id="hrChdSol" class="form-control"
             v-model="hrChdSol" :disabled="temposStatus(1) != 'confirmado'" />
           <input v-else type="time" id="hrChdSol" class="form-control" v-model="hrChdSolConfirmado" disabled />
+          {{ hrChdSol }}
         </div>
       </div>
       <div class="row">

@@ -205,17 +205,17 @@
         <tr>
           <td class="text-start label" colspan="2">Endereço</td>
           <td colspan="2">
-            {{ item.origem.endereco_unidade.endereco }}
+            {{ item.origem.endereco_unidade?.endereco }}
           </td>
         </tr>
         <tr>
           <td class="text-start label" colspan="1">Bairro</td>
           <td colspan="1">
-            {{ item.origem.endereco_unidade.endereco }}
+            {{ item.origem.endereco_unidade?.endereco }}
           </td>
           <td class="text-start label" colspan="1">Município</td>
           <td colspan="1">
-            {{ item.origem.endereco_unidade.endereco }}
+            {{ item.origem.endereco_unidade?.endereco }}
           </td>
         </tr>
         <tr>
@@ -270,27 +270,27 @@
         <tr>
           <td class="text-start label" colspan="2">Endereço</td>
           <td colspan="2">
-            {{ item.destino.endereco_unidade.endereco }}
+            {{ item.destino.endereco_unidade?.endereco }}
           </td>
         </tr>
         <tr>
           <td class="text-start label" colspan="1">Bairro</td>
           <td colspan="1">
-            {{ item.destino.endereco_unidade.endereco }}
+            {{ item.destino.endereco_unidade?.endereco }}
           </td>
           <td class="text-start label" colspan="1">Município</td>
           <td colspan="1">
-            {{ item.destino.endereco_unidade.endereco }}
+            {{ item.destino.endereco_unidade?.endereco }}
           </td>
         </tr>
         <tr>
           <td class="text-start label" colspan="1">Tipo de Contato</td>
           <td colspan="1">
-            {{ item.destino.endereco_unidade.endereco }}
+            {{ item.destino.endereco_unidade?.endereco }}
           </td>
           <td class="text-start label" colspan="1">Número Solicitação</td>
           <td colspan="1">
-            {{ item.destino.endereco_unidade.endereco }}
+            {{ item.destino.endereco_unidade?.endereco }}
           </td>
         </tr>
         
@@ -305,7 +305,7 @@
     <div class="col-sm-12">
       <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
         <tr>
-          <td v-if="item.observacoes">{{ item.observacoes }}</td>
+          <td v-if="item.observacoes" style="white-space: pre-line;">{{ item.observacoes }}</td>
           <td v-else class="text-center">Sem observações registrada</td>
         </tr>
       </table>

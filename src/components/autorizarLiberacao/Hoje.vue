@@ -504,7 +504,6 @@ const defineAutorizar = async () => {
 
     if (resp.data.success) {
       closeModalAutorizar();
-      regulacoAgendamentoHojeStore.getLista("ListaHoje");
       baseStore.error = {
         status: true,
         msg: simSelecionado.value
