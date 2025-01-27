@@ -50,14 +50,51 @@ export const useCadastroAmbulanciaStore = defineStore('cadastroAmbulancia', {
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
+
+            const config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+
             try {
-                const resp = await axios.get(`/solicitacao/get${param}`)
+                const resp = await axios.get(`/solicitacao/get${param}`, config)
                 baseStore.loading = false
-                this.selects[param] = resp.data
+                this.selects[param] = resp.data.content
             }
             catch (e) {
                 baseStore.loading = false
                 console.error(e.message)
+            }
+        },
+        async desbloquearSolicitacao(id) {
+            const baseStore = useBaseStore();
+            baseStore.loading = true
+            baseStore.error = null
+
+            let dados = {
+                'idSolicitacao': id
+            }
+
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            try {
+                let respBloqueio = await axios.post('solicitacao/delBloqueio', dados, config);
+                baseStore.loading = false;
+
+                if (respBloqueio.data.success) {
+                    baseStore.error = { status: true, msg: 'Desbloqueio realizado com sucesso!' };
+                    return false;
+                } else {
+                    baseStore.error = { status: false, msg: respBloqueio.data.content };
+                    return true;
+                }
+            } catch (e) {
+                baseStore.loading = false;
+                console.error(e.message || 'An error occurred');
             }
         },
         async salvar(payload) {

@@ -13,12 +13,12 @@
                 </thead>
 
                 <tbody>
-                    <tr v-for="(item, index) in dados.ListaBloqueio.content" :key="index">
+                    <tr v-for="(item, index) in dados.ListaBloqueio" :key="index">
                         <td class="text-center">{{ item.idSolicitacao }}</td>
                         <td class="text-center">{{ item.solicitacao.paciente.nome }}</td>
                         <td class="text-center">{{ item.nomeProfissional }}</td>
                         <td class="text-center">{{ getStatusLabel(item.solicitacao.statusSolicitacao) }}</td>
-                        <td class="text-center"><button type="button" class="btn btn-danger">Desbloquear</button>
+                        <td class="text-center"><button type="button" class="btn btn-danger" @click="delBloqueio(item.id)">Desbloquear</button>
                         </td>
                     </tr>
                 </tbody>
@@ -28,9 +28,11 @@
 </template>
 
 <script setup>
-import { onMounted, computed } from "vue";
+import { onMounted, computed, ref } from "vue";
 
 import { useCadastroAmbulanciaStore } from "@/stores/cadastroAmbulancia";
+
+const itemSelecionado = ref(null);
 
 const cadastroAmbulanciaStore = useCadastroAmbulanciaStore();
 
@@ -39,6 +41,18 @@ const dados = computed(() => cadastroAmbulanciaStore.selects);
 onMounted(() => {
     cadastroAmbulanciaStore.getListaBloqueio("ListaBloqueio");
 });
+
+const delBloqueio = (id) => {
+  itemSelecionado.value = null;
+  
+  const item = dados.value.ListaBloqueio.find((item) => item.id === id);
+  
+  if (item) {
+    itemSelecionado.value = { ...item };
+  }
+  cadastroAmbulanciaStore.desbloquearSolicitacao(itemSelecionado.value.idSolicitacao);
+  cadastroAmbulanciaStore.getListaBloqueio("ListaBloqueio");
+};
 
 const getStatusLabel = (cod) => {
     switch (cod) {
