@@ -216,8 +216,11 @@
             props.item.regulacao?.unidade_executante.NOME_FANTA
           }}</span>
         </span>
-        <button style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
+        <button v-if="props.item.regulacao?.unidade_executante.NOME_FANTA" style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
           Alterar
+        </button>
+        <button v-else style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
+          Selecionar
         </button>
       </div>
     </div>
@@ -448,7 +451,7 @@
   <vue-modality class="alterarUnidadeExecutante" :class="{
     regulacao:
       props.item.regulacao &&
-      props.item.regulacao.statusRegulacao > 1 &&
+      props.item.regulacao.unidade_executante &&
       props.item.regulacao.statusRegulacao != 8,
   }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
     <div class="modal-regular-container">
@@ -477,12 +480,12 @@
       <div>
         <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
         <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
-          :disabled="!unidadeSelecionada"></textarea>
+          :disabled="!unidadeSelecionada.NOME_FANTA"></textarea>
       </div>
 
       <template v-if="
         props.item.regulacao &&
-        props.item.regulacao.statusRegulacao > 1 &&
+        props.item.regulacao.unidade_executante &&
         props.item.regulacao.statusRegulacao != 8
       ">
         <div class="row" style="margin-top: 20px">
@@ -490,7 +493,7 @@
             <strong>Motivo da Recusa / Alteração: </strong>
           </div>
           <div class="col-4">
-            <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada">
+            <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada.NOME_FANTA">
               <option value="0" selected>Selecione</option>
               <option v-for="item in selects.OpcaoRecusa" :key="item.id" :value="item.id">
                 {{ item.descricao }}
@@ -501,7 +504,7 @@
         <div style="margin-top: 20px">
           <strong>Outros Motivos:</strong>
           <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
-            :disabled="!unidadeSelecionada"></textarea>
+            :disabled="!unidadeSelecionada.NOME_FANTA"></textarea>
         </div>
       </template>
     </div>
@@ -720,7 +723,7 @@ const changeUnidadeExecutante = async () => {
 
         baseStore.error = {
           status: true,
-          msg: `Solicitação registrada com sucesso!`,
+          msg: `Unidade selecionada com sucesso!`,
         };
         regulacaoStore.getHistoricoAlteracao(props.item.id);
         alterarUnidadeExec.value.hide();

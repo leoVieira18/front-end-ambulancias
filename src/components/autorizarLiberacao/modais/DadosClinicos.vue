@@ -64,6 +64,7 @@
         </tr>
       </table>
     </div>
+  </div>
     
     <div>
       <Titulo nome="Informações do Paciente" />
@@ -114,7 +115,7 @@
             <td class="text-start label" colspan="1">
               Equipamentos
             </td>
-            <td colspan="5" style="white-space: pre-line">
+            <td v-if="item.equipamento[0].idOpEquipamento" colspan="5" style="white-space: pre-line">
               {{ item.equipamento?.filter(equip => [1, 2, 3, 4].includes(equip.idOpEquipamento))
                 .map(equip => {
                 switch (equip.idOpEquipamento) {
@@ -124,6 +125,9 @@
                   case 4: return `Outros (${equip.descOutros})`;
                 }
               }).join(' / ') }}
+            </td>
+            <td v-else colspan="5" style="white-space: pre-line">
+              Sem equipamentos
             </td>
           </tr>
 
@@ -187,7 +191,10 @@
       </div>
     </div>
 
-    <Titulo nome="Informações da Origem" />
+    <div>
+      <Titulo nome="Informações da Origem" />
+    </div>
+
 
     <div class="row">
     <div class="col-sm-12">
@@ -202,22 +209,26 @@
             {{ item.origem.nomeUnidade }}
           </td>
         </tr>
-        <tr>
-          <td class="text-start label" colspan="2">Endereço</td>
-          <td colspan="2">
-            {{ item.origem.endereco_unidade?.endereco }}
-          </td>
-        </tr>
-        <tr>
-          <td class="text-start label" colspan="1">Bairro</td>
-          <td colspan="1">
-            {{ item.origem.endereco_unidade?.endereco }}
-          </td>
-          <td class="text-start label" colspan="1">Município</td>
-          <td colspan="1">
-            {{ item.origem.endereco_unidade?.endereco }}
-          </td>
-        </tr>
+        
+        <template v-if="item.origem.idTipoUnidade != 1">
+          <tr>
+            <td class="text-start label" colspan="2">Endereço</td>
+            <td colspan="2">
+              {{ item.origem.endereco_unidade?.endereco }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-start label" colspan="1">Bairro</td>
+            <td colspan="1">
+              {{ item.origem.endereco_unidade?.bairro }}
+            </td>
+            <td class="text-start label" colspan="1">Município</td>
+            <td colspan="1">
+              {{ item.origem.endereco_unidade?.municipio }}
+            </td>
+          </tr>
+        </template>
+
         <tr>
           <td class="text-start label" colspan="1">Enfermaria</td>
           <td colspan="1">
@@ -252,7 +263,10 @@
     </div>
     </div>
 
-    <Titulo nome="Informações do Destino" />
+    <div>
+      <Titulo nome="Informações do Destino" />
+    </div>
+
 
     <div class="row">
     <div class="col-sm-12">
@@ -262,38 +276,40 @@
           <td colspan="2">{{ tipoUnidadeDestino }}</td>
         </tr>
         <tr>
-          <td class="text-start label" colspan="2">Unidade de Origem</td>
+          <td class="text-start label" colspan="2">Unidade de Destino</td>
           <td colspan="2">
             {{ item.destino.nomeUnidade }}
           </td>
         </tr>
-        <tr>
-          <td class="text-start label" colspan="2">Endereço</td>
-          <td colspan="2">
-            {{ item.destino.endereco_unidade?.endereco }}
-          </td>
-        </tr>
-        <tr>
-          <td class="text-start label" colspan="1">Bairro</td>
-          <td colspan="1">
-            {{ item.destino.endereco_unidade?.endereco }}
-          </td>
-          <td class="text-start label" colspan="1">Município</td>
-          <td colspan="1">
-            {{ item.destino.endereco_unidade?.endereco }}
-          </td>
-        </tr>
-        <tr>
-          <td class="text-start label" colspan="1">Tipo de Contato</td>
-          <td colspan="1">
-            {{ item.destino.endereco_unidade?.endereco }}
-          </td>
-          <td class="text-start label" colspan="1">Número Solicitação</td>
-          <td colspan="1">
-            {{ item.destino.endereco_unidade?.endereco }}
-          </td>
-        </tr>
         
+        <template v-if="item.destino.idTipoUnidade != 1">
+          <tr>
+            <td class="text-start label" colspan="2">Endereço</td>
+            <td colspan="2">
+              {{ item.destino.endereco_unidade?.endereco }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-start label" colspan="1">Bairro</td>
+            <td colspan="1">
+              {{ item.destino.endereco_unidade?.bairro }}
+            </td>
+            <td class="text-start label" colspan="1">Município</td>
+            <td colspan="1">
+              {{ item.destino.endereco_unidade?.municipio }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-start label" colspan="1">Tipo de Contato</td>
+            <td colspan="1">
+              {{ item.destino.endereco_unidade?.endereco }}
+            </td>
+            <td class="text-start label" colspan="1">Número Solicitação</td>
+            <td colspan="1">
+              {{ item.destino.endereco_unidade?.endereco }}
+            </td>
+          </tr>
+        </template>
         
       </table>
     </div>
@@ -311,7 +327,7 @@
       </table>
     </div>
   </div>
-  </div>
+
 </template>
 
 <script setup>

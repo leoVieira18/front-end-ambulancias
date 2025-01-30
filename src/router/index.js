@@ -81,11 +81,6 @@ const router = createRouter({
       }
     },
     {
-      path: '/mapa',
-      name: 'mapa',
-      component: () => import('@/components/Map.vue'),
-    },
-    {
       path: '/cadastro/desbloquear',
       name: 'desbloquear',
       component: () => import('@/components/cadastro/desbloquear/DesbloquearSolicitacao.vue'),

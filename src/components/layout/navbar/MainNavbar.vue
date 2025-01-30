@@ -26,18 +26,11 @@
       <li v-if="allowedRoutes.acompanhar">
         <router-link to="/acompanhar/acompanharSolicitacao">Acompanhar Solicitação</router-link>
       </li>
-      <!-- <li class="dropdown">
-        <a class="dropbtn">Acompanhamento</a>
-        <div class="dropdown-content">
-          <router-link to="/acompanhar/acompanharRemocoes">Acompanhar Remoções</router-link>
-        </div>
-      </li> -->
       <li v-if="allowedRoutes.cadastro" class="dropdown">
         <a class="dropbtn">Cadastro</a>
         <div class="dropdown-content">
           <router-link to="/cadastro/ambulancia">Ambulância</router-link>
           <router-link to="/cadastro/equipe">Equipe</router-link>
-          <!-- <router-link to="/cadastro/motorista">Motorista</router-link> -->
           <router-link v-if="usuario.pamb === 9" to="/cadastro/desbloquear">Desbloquear
             Solicitação</router-link>
         </div>
