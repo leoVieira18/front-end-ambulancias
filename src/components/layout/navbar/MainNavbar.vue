@@ -49,8 +49,8 @@
       <li class="dropdown">
         <a class="dropbtn">Histórico</a>
         <div class="dropdown-content">
-          <router-link to="/naoautorizado">Histórico - Vaga-Zero</router-link>
-          <router-link to="/naoautorizado">Histórico Agendamento</router-link>
+          <router-link to="/historico/vagazero">Histórico - Vaga-Zero</router-link>
+          <router-link to="/historico/agendamento">Histórico Agendamento</router-link>
           <router-link to="/naoautorizado">Histórico Simplificado</router-link>
         </div>
       </li>

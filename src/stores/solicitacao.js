@@ -73,6 +73,23 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         dadosCadsus: ''
     }),
     actions: {
+        getHistorico(param){
+            const baseStore = useBaseStore()
+            baseStore.loading = true
+            baseStore.error = null
+            let config = {
+                headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
+            }
+            axios.get(`/solicitacao/getHistoricoGeral`, config)
+            .then(resp => {
+                baseStore.loading = false
+               
+            .catch(e => {
+                baseStore.loading = false
+               
+        }
         async consultarCadweb() {
             const baseStore = useBaseStore()
             baseStore.loading = true

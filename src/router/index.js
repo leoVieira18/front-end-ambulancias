@@ -91,6 +91,26 @@ const router = createRouter({
       }
     },
     {
+      path: '/historico/vagazero',
+      name: 'historicoVagaZero',
+      component: () => import('@/components/historico/vagaZero/historicoVagazero.vue'),
+      beforeEnter: (to, from, next) => {
+        const baseStore = useBaseStore();
+        if (baseStore.usuario.pamb != 9) next({ path: '/naoautorizado' })
+        else next()
+      }
+    },
+    {
+      path: '/historico/agendamento',
+      name: 'historicoAgendamento',
+      component: () => import('@/components/historico/agendamento/historicoAgendamento.vue'),
+      beforeEnter: (to, from, next) => {
+        const baseStore = useBaseStore();
+        if (baseStore.usuario.pamb != 9) next({ path: '/naoautorizado' })
+        else next()
+      }
+    },
+    {
       path: '/acompanhar/acompanharSolicitacao',
       name: 'acompanharSolicitacao',
       component: () => import('@/components/acompanhar/Acompanhar.vue'),
