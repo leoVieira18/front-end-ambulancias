@@ -17,6 +17,7 @@ const baseStore = useBaseStore();
 
 export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
+        historico: [],
         paciente: {
             nome: '',
             cpfPaciente: '',
@@ -73,7 +74,7 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
         dadosCadsus: ''
     }),
     actions: {
-        getHistorico(param){
+        async getHistorico(param){
             const baseStore = useBaseStore()
             baseStore.loading = true
             baseStore.error = null
@@ -82,14 +83,25 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                     Authorization: "Bearer " + baseStore.usuario.tokenAcesso
                 },
             }
-            axios.get(`/solicitacao/getHistoricoGeral`, config)
-            .then(resp => {
+            try {
+                const resp = await axios.post(`/solicitacao/getHistoricoGeral`, param,config)
+                console.log(resp)
+                if (resp.data.success) {
+                    this.historico = resp.data.content
+                    baseStore.loading = false
+                }else{
+                    baseStore.error = { status: false, msg: resp.data.content }
+                    baseStore.loading = false
+                }
+                
+            } catch (e) {
                 baseStore.loading = false
-               
-            .catch(e => {
-                baseStore.loading = false
-               
-        }
+                baseStore.error = { status: false, msg: `Ocorreu um erro ao realizar a consulta (${e.message})` }
+            }
+            
+            
+        
+         },
         async consultarCadweb() {
             const baseStore = useBaseStore()
             baseStore.loading = true
