@@ -48,16 +48,18 @@ onMounted(() => {
   console.log("bem-vindo(a) ao console.");
   startWebsocket();
   baseStore.atualizaToken();
+  console.log(router.currentRoute.value.name);
+ 
+    baseStore.getOpcao("TipoAmbulancia");
+    baseStore.getOpcao("Cargo");
+    baseStore.getOpcao("Glasgow");
+    baseStore.getOpcao("TipoUrgencia");
+    baseStore.getOpcao("OpcaoVentilacao");
+    baseStore.getOpcao("Unidades");
+    baseStore.getOpcao("EmpresaAmbulancia");
+    baseStore.getOpcao("Cid");
+    baseStore.getOpcao("base");
 
-  baseStore.getOpcao("TipoAmbulancia");
-  baseStore.getOpcao("Cargo");
-  baseStore.getOpcao("Glasgow");
-  baseStore.getOpcao("TipoUrgencia");
-  baseStore.getOpcao("OpcaoVentilacao");
-  baseStore.getOpcao("Unidades");
-  baseStore.getOpcao("EmpresaAmbulancia");
-  baseStore.getOpcao("Cid");
-  baseStore.getOpcao("base");
 });
 
 const dados = reactive({
