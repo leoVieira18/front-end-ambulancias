@@ -4,7 +4,7 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 
-import {VueModalityV3} from 'vue-modality-v3'
+import VueModalityV3 from 'vue-modality-v3'
 import Vue3BasicAutocomplete from 'vue3-basic-autocomplete'
 
 import 'bootstrap/dist/css/bootstrap.css'
