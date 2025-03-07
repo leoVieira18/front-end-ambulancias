@@ -53,10 +53,7 @@
   </div>
 </template>
 <script setup>
-import {  onMounted,
-
-  ref
- } from "vue";
+import {onMounted,ref} from "vue";
 import { useSolicitacaoStore } from '@/stores/solicitacao'
 import DadosClinicos from "../../regularSolicitacao/modais/DadosClinicos.vue";
 const solicitacaoStore = useSolicitacaoStore();
@@ -79,17 +76,7 @@ const openMyModal = (modal, id, iconNumber) => {
    
     modal.open();
   }
-  //   const item = dados.value.Lista.find((item) => item.id === id);
-  //   if (item) {
-  //     itemSelecionado.value = { ...item, iconeSelect: iconNumber };
 
-  //     myRef.value.open();
-  //   } else {
-  //     console.error(`Item with id ${id} not found`);
-  //   }
-  // } else {
-  //   console.error("dados or dados.Lista is undefined");
-  // }
 };
 </script>
 <style>
