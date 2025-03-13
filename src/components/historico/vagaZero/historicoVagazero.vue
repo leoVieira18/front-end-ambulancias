@@ -20,7 +20,7 @@
         </thead>
         <tbody>
           <tr v-for="(item, index) in solicitacaoStore.historico" :key="index">
-            <td >imagem Exportar</td>
+            <td ><img class="iconeLiberar" src="/img/ico-pdf.png" alt="PDF" /></td>
             <td >{{ item.paciente.nome }}</td>
             <td >
               <img class="iconeLiberar" @click="openMyModal($refs.modalDadosClinicos,item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="Dados Clinicos" />
