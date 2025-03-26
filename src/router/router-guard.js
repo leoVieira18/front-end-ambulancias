@@ -2,13 +2,12 @@ import router from './index'
 import { useBaseStore } from '@/stores/base'
 import axiosRoot from '@/axios/axios-root'
 import { jsonToFormData } from '@/utils/formdata.js'
-import {jwt_decode} from "jwt-decode";
+import jwtDecode from "jwt-decode";
 
 export default async (to, from, next) => {
   if (to.path !== '/naoautorizado') {
     let autenticacao = (process.env.NODE_ENV == 'development') ? await local() : await servidor();
-    if (!autenticacao) 
-        router.push('/naoautorizado');
+    if (!autenticacao) router.push('/naoautorizado');
   }
 
   next();
@@ -16,7 +15,6 @@ export default async (to, from, next) => {
 
 async function local() {
   let aprovado = false;
-  const baseStore = useBaseStore();
 
   const url = import.meta.env.VITE_URL;
   const cpf = import.meta.env.VITE_CPF;
@@ -33,13 +31,13 @@ async function local() {
     senha: senha,
     cnes: cnes
   });
-console.log(formData)
+
   await axiosRoot.post(url, formData).then(resp => {
-    var decoded = jwt_decode(resp.data.dados);
-    console.log(resp.data)
-    baseStore.usuario = resp.data
-    
-    aprovado = true;
+    var decoded = jwtDecode(resp.data.dados);
+    aprovado = validaUsuario({
+      ...decoded.dadosUsuario,
+      tokenAcesso: resp.data.dados
+    }, true)
   }).catch(e => {
     console.log(e.message)
   });
@@ -49,16 +47,23 @@ console.log(formData)
 
 async function servidor() {
   let aprovado = false;
-  const baseStore = useBaseStore();
 
   await axiosRoot.get("publico/controller/listarSessao.php").then(resp => {
-    if (resp.data.status) {
-      baseStore.usuario = resp.data
-      aprovado = true;
-    } else window.location.href = "/login/"
+    aprovado = validaUsuario(resp.data)
   }).catch(e => {
     console.log(e.message)
   });
 
   return aprovado;
+}
+
+function validaUsuario(user, local = false) {
+  if (!user.status && !local) window.location.href = "/login"
+  
+  useBaseStore().usuario = user
+  useBaseStore().usuarioGestao = (
+    user.tipo_unidade == 7 || user.cnes == '5462886' || user.cnes == '7106513'
+  )
+
+  return (!user.pamb && to.name !== 'naoautorizado') ? false : true;
 }
