@@ -4,6 +4,7 @@ import {
   useBaseStore
 } from '@/stores/base'
 import axiosRoot from '@/axios/axios-root'
+import RouterGuard from "./router-guard"
 
 
 const router = createRouter({
@@ -128,25 +129,27 @@ const router = createRouter({
   ]
 })
 
-router.beforeEach((to, from, next) => {
-  const baseStore = useBaseStore()
+router.beforeEach(RouterGuard)
 
-  axiosRoot.get("publico/controller/listarSessao.php")
-    .then(resp => {
-      if (resp.data.status) {
-        baseStore.usuario = resp.data
+// router.beforeEach((to, from, next) => {
+//   const baseStore = useBaseStore()
 
-        if (resp.data.tipo_unidade == 7 || resp.data.cnes == '5462886' || resp.data.cnes == '7106513') {
-          baseStore.usuarioGestao = true
-        }
+//   axiosRoot.get("publico/controller/listarSessao.php")
+//     .then(resp => {
+//       if (resp.data.status) {
+//         baseStore.usuario = resp.data
 
-        if (!resp.data.pamb && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
-        else next()
-      } else window.location.href = "/login"
-    })
-    .catch(e => {
-      console.log(e.message)
-    })
-})
+//         if (resp.data.tipo_unidade == 7 || resp.data.cnes == '5462886' || resp.data.cnes == '7106513') {
+//           baseStore.usuarioGestao = true
+//         }
+
+//         if (!resp.data.pamb && to.name !== 'naoautorizado') next({ name: 'naoautorizado' })
+//         else next()
+//       } else window.location.href = "/login"
+//     })
+//     .catch(e => {
+//       console.log(e.message)
+//     })
+// })
 
 export default router
