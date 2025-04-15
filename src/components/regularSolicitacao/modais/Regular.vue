@@ -530,6 +530,8 @@ import popover from "../../../assets/css/js/popover";
 const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
 
+const props = defineProps(["item"]);
+
 const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
@@ -544,7 +546,7 @@ const tipoUrgenciaSelecionada = ref(props.item.tipo_urgencia.id);
 const tipoUrgenciaFinalSelecionada = ref(
   props.item.regulacao?.regulacao_final?.tipoUrgenciaFinal || 0
 );
-const props = defineProps(["item"]);
+
 const selects = computed(() => baseStore.selects);
 const store = computed(() => regulacaoStore.regulacao);
 const temDestinoFinal = ref(false);
