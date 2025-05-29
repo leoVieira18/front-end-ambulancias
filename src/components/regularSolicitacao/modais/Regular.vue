@@ -525,6 +525,7 @@ import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
+
 import popover from "../../../assets/css/js/popover";
 
 const regulacaoStore = useRegulacaoStore();
@@ -549,6 +550,7 @@ const tipoUrgenciaFinalSelecionada = ref(
 
 const selects = computed(() => baseStore.selects);
 const store = computed(() => regulacaoStore.regulacao);
+
 const temDestinoFinal = ref(false);
 const emit = defineEmits(["close", "unidadeExecFinal"]);
 
@@ -558,6 +560,7 @@ onMounted(async () => {
     regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id),
     baseStore.getOpcao("UnidadesExecutantes"),
     regulacaoStore.getHistoricoAlteracao(props.item.id),
+
   ]);
   popover();
 });

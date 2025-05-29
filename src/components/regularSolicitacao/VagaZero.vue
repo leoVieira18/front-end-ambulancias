@@ -62,7 +62,7 @@
           </th>
           <th scope="col" class="text-center">Regular</th>
           <th scope="col" class="text-center">Status</th>
-          <th scope="col" class="text-center">Chat</th>
+          <th scope="col" class="text-center">Chat<span class="infoTtChat" v-if="chatStore.msgList.length > 0">{{ chatStore.msgList.length }}</span></th>
           <th scope="col" class="text-center">HEC</th>
           <th scope="col" class="text-center">Tempo decorrido</th>
           <th style="width: 14%" scope="col" class="text-center">
@@ -132,6 +132,11 @@
               @click="openModalChat(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone04.svg"
             />
+            <span v-if="chatStore.msgList.filter(message => message.idSolicitacao == item.id).length > 0" 
+            class="infoTtChat" 
+            style="margin:-10px; position: absolute;color: white">{{
+              chatStore.msgList.filter(message => message.idSolicitacao == item.id).length
+              }}</span>
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
@@ -376,10 +381,9 @@ const sendMessage = async () => {
         status: false,
         msg: `Ocorreu um erro ao enviar a mensagem (${e.message})`,
       };
-    } finally {
-    }
-  }
-};
+    } 
+}};
+
 
 function formatToTimeChat(dateTime) {
   if (!dateTime) return "";
@@ -521,6 +525,7 @@ const openMyModal = (id, iconNumber) => {
 onMounted(() => {
   regulacaoStore.getLista("Lista");
   chatStore.setChatContainer(chatContainer);
+  chatStore.getTotalNaoLida();
   moment().locale("pt-br");
 });
 
@@ -709,6 +714,7 @@ const openModalChat = (item) => {
 };
 
 const messages = ref([]);
+
 </script>
 
 <style>
@@ -870,5 +876,11 @@ td {
   color: gray;
   padding: 20px;
   font-style: italic;
+}
+span.infoTtChat{
+    background-color: red;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+    /* margin: 5px 0 5px 0; */
 }
 </style>
