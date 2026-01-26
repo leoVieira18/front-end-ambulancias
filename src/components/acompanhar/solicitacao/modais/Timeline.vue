@@ -24,13 +24,13 @@
           {{ itemTimeline.conselhoProfissional }}
         </div>
         <div>
-          <span><strong> Tipo de urgência: </strong></span>{{ itemTimeline.tipo_urgencia.descricao }}
+          <span><strong> Tipo de urgência: </strong></span>{{ itemTimeline.tipo_urgencia }}
         </div>
         <div>
           <span><strong> Prioridade: </strong></span>{{ itemTimeline.classificacaoRisco }}
         </div>
         <div>
-          <span><strong> Tipo de Ambulância: </strong></span>{{ itemTimeline.tipo_ambulancia.tipo }}
+          <span><strong> Tipo de Ambulância: </strong></span>{{ itemTimeline.tipoAmbulancia }}
         </div>
       </div>
     </div>
@@ -208,7 +208,7 @@ import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 
 const props = defineProps(["itemTimeline"]);
-
+console.log(props.itemTimeline);
 const exportToPDF = async () => {
   const modalContent = document.getElementById('modalContent')
   if (modalContent) {
@@ -240,6 +240,7 @@ const exportToPDF = async () => {
 }
 
 const formattedDate = (dateString) => {
+   if (!dateString) return " - ";
   const date = new Date(dateString.replace(/-/g, "/"));
   const day = String(date.getDate()).padStart(2, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
