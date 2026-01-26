@@ -38,7 +38,13 @@
     <div class="row">
       <div class="col-sm-12 text-center mb-3">
         <h5 style="color: #004a80">
-          <strong>Dados do Paciente</strong>
+          <strong>Dados do Paciente 
+            <img 
+              v-if="props.item.paciente.idade < 12"
+              src="/img/Icone-PacienteInfantil.svg" 
+              style="height: 40px;margin: 0 0 10px 0;"
+            />
+          </strong>
         </h5>
       </div>
     </div>
@@ -189,7 +195,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(item, i) in regulacaoStore.historicoRecusa" :key="i.id">
+        <tr v-for="(item) in regulacaoStore.historicoRecusa" :key="item.id">
           <td>{{ item.unidadeAlterada }}</td>
           <td>{{ item.medicoRegulador }}</td>
           <td>{{ formattedDate(item.dhAlteracao) }}</td>
@@ -504,7 +510,7 @@
         <div style="margin-top: 20px">
           <strong>Outros Motivos:</strong>
           <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
-            :disabled="!unidadeSelecionada.NOME_FANTA"></textarea>
+            :disabled="idMotivo !=3"></textarea>
         </div>
       </template>
     </div>
@@ -575,6 +581,7 @@ const formattedTel = (num) => {
 };
 
 const formattedDate = (dateString) => {
+  if (!dateString) return " - ";
   const date = new Date(dateString.replace(/-/g, "/"));
   const day = String(date.getDate()).padStart(2, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -886,7 +893,7 @@ const setEmRegulacao = async () => {
       emit("close");
       baseStore.error = {
         status: true,
-        msg: `Solicitação regulada com sucesso!`,
+        msg: `Status alterado com sucesso!`,
       };
     } else {
       baseStore.error = { status: false, msg: resp.data.content };

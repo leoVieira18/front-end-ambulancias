@@ -1,221 +1,298 @@
 <template>
   <div>
-    <Titulo nome="Liberação ambulância da central para a solicitante" />
-  </div>
-
-  <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5>
-        <strong>Unidade Solicitante: </strong>
-        {{ props.item.unidade_solicitante.NOME_FANTA }}
-      </h5>
-    </div>
-  </div>
-  <div class="box-sol text-center">
-    <div class="row mb-4">
-      <div class="col">
-        <strong>Data Solicitação: </strong>
-        {{ formattedDate(props.item.dhSolicitacao) }}
-      </div>
-
-      <div class="col">
-        <span
-          ><strong>Telefone de Contato da Unidade: </strong>
-          {{ formattedTel(props.item.unidade_solicitante.TELEFONE) }}
-        </span>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        <span
-          ><strong>Profissional Solicitante: </strong>
-          {{ props.item.nomeProfissional }}
-        </span>
-      </div>
-
-      <div class="col">
-        <span
-          ><strong>Telefone de Contato: </strong>
-          {{ props.item.telefoneProfissional }}
-        </span>
-      </div>
-    </div>
-  </div>
-  <div>
-    <Titulo nome="Informações do Paciente" />
+    <Titulo v-if="item.iconeSelect == 1" nome="Dados da Solicitação" />
+    <Titulo v-if="item.iconeSelect == 2" nome="Dados da Ambulância" />
+    <Titulo v-if="item.iconeSelect == 3" nome="Timeline" />
   </div>
   <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5 style="color: #004a80">
-        <strong>Dados do Paciente</strong>
-      </h5>
-    </div>
-  </div>
-  <div class="box-sol">
-    <div class="row mb-3">
-      <div class="col-6">
-        <span
-          ><strong>Nome do Paciente: </strong>
-          {{ props.item.paciente.nome }}
-        </span>
+    <div class="col-sm-1 p-0">
+      <div style="cursor: pointer">
+        <img src="/img/icone_dados_clinicos_user.svg" alt="" @click="item.iconeSelect = 1" />
+        <div v-if="item.iconeSelect == 1" class="linha-azul-1"></div>
       </div>
-      <div class="col-1">
-        <span
-          ><strong>Idade: </strong>
-          {{ props.item.paciente.idade }}
-        </span>
+      <div v-if="props.item.regulacao?.disparo" style="cursor: pointer">
+        <img src="/img/icone_ambulancia_vermelha.svg" alt="" @click="item.iconeSelect = 2" />
+        <div v-if="item.iconeSelect == 2" class="linha-azul-2"></div>
       </div>
-      <div class="col-2">
-        <span
-          ><strong>CPF: </strong>
-          {{ props.item.paciente.cpfPaciente }}
-        </span>
-      </div>
-      <div class="col-3">
-        <span><strong>Sexo: </strong></span>
-        <span v-if="props.item.paciente.sexo == '1'">Masculino</span>
-        <span v-else-if="props.item.paciente.sexo == '2'">Feminino</span>
-        <span v-else>Outros</span>
+      <div v-else><img src="/img/icone_ambulancia_cinza.svg" alt="" /></div>
+      <div style="cursor: pointer">
+        <img src="/img/icone_timeline.svg" alt="" @click="item.iconeSelect = 3" />
+        <div v-if="item.iconeSelect == 3" class="linha-azul-3"></div>
       </div>
     </div>
+
+    <template v-if="item.iconeSelect == 1">
+      <div class="col-sm-11">
+        <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+          <template v-for="(item, index) in props" :key="index">
+            <tr>
+              <td class="text-start label">Nº da Solicitação</td>
+              <td>{{ item.id }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Data/hora solicitação</td>
+              <td>
+                {{ item.dhSolicitacao }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Nome</td>
+              <td>{{ item.paciente.nome }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Classificação de Risco</td>
+              <td>
+                {{ item.classificacaoRisco }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Tipo de urgência</td>
+              <td>
+                {{ item.tipoUrgencia }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">CPF / DNV</td>
+              <td>
+                {{ item.paciente.cpfPaciente }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">CID-10</td>
+              <td>
+                {{ item.cid10 }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Idade</td>
+              <td v-if="item.paciente.iddMeses">
+                {{ item.paciente.iddMeses + " meses" }}
+              </td>
+              <td v-else>
+                {{ item.paciente.idade + " anos" }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Sexo</td>
+              <td v-if="item.paciente.sexo == '1'">Masculino</td>
+              <td v-else>Feminino</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Nome do Médico</td>
+              <td>
+                {{ item.nomeProfissional }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Telefone do Médico</td>
+              <td>{{ item.telefoneProfissional }}</td>
+            </tr>
+          </template>
+        </table>
+      </div>
+      <div>
+        <Titulo nome="Dados Clinicos do Paciente" />
+      </div>
+      <div class="row">
+        <div class="col-sm-1 p-0"></div>
+        <div class="col-sm-11">
+          <table class="table-dados-clinicos table table-vaga-zero text-start">
+            <template v-for="(item, index) in props" :key="index">
+              <tr>
+                <td class="text-start label-clinico" colspan="1">PA</td>
+                <td colspan="1">{{ item.pa }} mmHg</td>
+
+                <td class="text-start label-clinico" colspan="1">FC</td>
+                <td colspan="1">{{ item.fc }} bpm</td>
+
+                <td class="text-start label-clinico" colspan="1">FR</td>
+                <td colspan="1">{{ item.fr }} irpm</td>
+              </tr>
+
+              <tr>
+                <td class="text-start label-clinico" colspan="1">
+                  Temperatura
+                </td>
+                <td>{{ item.temp }} ºC</td>
+
+                <td class="text-start label-clinico" colspan="1">Glasgow</td>
+                <td colspan="1">
+                  {{ item.glasgowValor }}
+                </td>
+
+                <td class="text-start label-clinico" colspan="1">Peso</td>
+                <td>{{ item.peso }} Kg</td>
+              </tr>
+              <tr>
+                <td class="text-start label" colspan="2">
+                  Telefone Unidade Solicitante
+                </td>
+                <td colspan="4">{{ item.unidade_solicitante.TELEFONE }}</td>
+              </tr>
+              <tr>
+                <td class="text-start label" colspan="2">
+                  Definição da Regulação pelo Médico Regulador
+                </td>
+                <td v-if="item.regulacao?.definicaoRegulador" colspan="4">
+                  {{ item.regulacao.definicaoRegulador }}
+                </td>
+                <td v-else colspan="4">-</td>
+              </tr>
+              <tr>
+                <td class="text-start label" colspan="2">
+                  Hipótese diagnóstica
+                </td>
+                <td colspan="4" style="white-space: pre-line">
+                  {{ item.hipoteseDiagnostica }}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-start label" colspan="2">Histórico</td>
+                <td colspan="4">
+                  {{ item.historico }}
+                </td>
+              </tr>
+              <tr>
+                <td class="text-start label" colspan="2">Observações</td>
+                <td v-if="item.observações" colspan="4">
+                  {{ item.observacao }}
+                </td>
+                <td v-else colspan="4">Sem observações</td>
+              </tr>
+            </template>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="item.iconeSelect == 2">
+      <div class="col-sm-11">
+        <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
+          <template v-for="(item, index) in props" :key="index">
+            <tr>
+              <td class="text-start label">Frota</td>
+              <td>{{ item.regulacao.disparo.equipe.ambulancia.frota }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Placa</td>
+              <td>
+                {{ item.regulacao.disparo.equipe.ambulancia.placa }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Tipo de Ambulância</td>
+              <td>{{ item.regulacao.disparo.equipe.ambulancia.tipo }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Hora da Liberação</td>
+              <td>
+                {{ item.regulacao.disparo.tempos_disparo[0].dataHora }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Classificação de Risco</td>
+              <td>{{ item.classificacaoRisco }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Motorista</td>
+              <td>
+                {{ getDetailsByOpcaoCargo(item, 1)[0].nome }}
+              </td>
+            </tr>
+            <tr>
+              <td class="text-start label">Telefone Motorista</td>
+              <td>{{ getDetailsByOpcaoCargo(item, 1)[0].telefone }}</td>
+            </tr>
+            <tr v-if="getDetailsByOpcaoCargo(item, 2)[0]">
+              <td class="text-start label">Médico</td>
+              <td>
+                {{ getDetailsByOpcaoCargo(item, 2)[0].nome }}
+              </td>
+            </tr>
+            <tr v-if="getDetailsByOpcaoCargo(item, 3)[0]">
+              <td class="text-start label">Enfermeiro</td>
+              <td>{{ getDetailsByOpcaoCargo(item, 3)[0].nome }}</td>
+            </tr>
+            <tr v-if="getDetailsByOpcaoCargo(item, 4)[0]">
+              <td class="text-start label">Técnico de Enfermagem</td>
+              <td>{{ getDetailsByOpcaoCargo(item, 4)[0].nome }}</td>
+            </tr>
+            <tr>
+              <td class="text-start label">Telefone Técnico(a)</td>
+              <td>{{ getDetailsByOpcaoCargo(item, 4)[0].telefone }}</td>
+            </tr>
+          </template>
+        </table>
+      </div>
+    </template>
+
+    <template v-if="item.iconeSelect == 3">
+      <Timeline :itemTimeline="item" />
+    </template>
   </div>
-  <div class="row">
-    <div class="col-sm-12 text-center mb-3">
-      <h5 style="color: #004a80">
-        <strong>Dados Clínicos</strong>
-      </h5>
-    </div>
-  </div>
-  <div>
-    <table class="table table-bordered text-center">
-      <thead>
-        <tr class="table-secondary">
-          <th>PA</th>
-          <th>FC</th>
-          <th>FR</th>
-          <th>TEMP</th>
-          <th>GLASGOW</th>
-          <th>PESO</th>
-          <th>VENTILAÇÃO</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>{{ props.item.pa }} mmHg</td>
-          <td>{{ props.item.fc }} bpm</td>
-          <td>{{ props.item.fr }} irpm</td>
-          <td>{{ props.item.temp }} ºC</td>
-          <td>{{ props.item.glasgowValor }}</td>
-          <td>{{ props.item.peso }} kg</td>
-          <td>{{ props.item.ventilacao }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <strong> Classificação de Risco:   </strong>
-    {{ props.item.classificacaoRisco }}
-  </div>
-  <div>
-    <strong> CID Diagnóstico:  </strong>
-    {{ props.item.cid10 }}
-  </div>
-  <div>
-    <strong> Teste de antígeno para COVID:  </strong>
-    <span v-if="props.item.testeAntigeno == 1">Sem Informação</span>
-    <span v-else-if="props.item.testeAntigeno == 2">Positivo</span>
-    <span v-else>Negativo</span>
-  </div>
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Histórico</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  {{ props.item.historico }}
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Hipótese Diagnóstica</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  {{ props.item.hipoteseDiagnostica }}
-  <div class="row mt-4">
-    <div class="col-sm-12 text-start">
-      <h5 style="color: #004a80">
-        <strong>Observações</strong>
-      </h5>
-    </div>
-  </div>
-  <hr />
-  <span v-if="props.item.observacao">
-    {{ props.item.observacao }}
-  </span>
-  <span v-else>Sem observações</span>
 </template>
 
 <script setup>
+import { ref } from "vue";
+
 import Titulo from "../../../layout/Titulo.vue";
+import Timeline from "./Timeline.vue";
+
 const props = defineProps(["item"]);
 
-const formattedTel = (num) => {
-  if (num.length === 9) {
-    return num.slice(0, 5) + "-" + num.slice(5);
-  } else if (num.length === 8) {
-    return num.slice(0, 4) + "-" + num.slice(4);
-  }
-  return num;
-};
-
-const formattedDate = (dateString) => {
-  const date = new Date(dateString.replace(/-/g, "/"));
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  const seconds = String(date.getSeconds()).padStart(2, "0");
-
-  return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-};
-
-const setCancelar = async () => {
-  baseStore.loading = true;
-  baseStore.error = null;
-  const config = {
-    headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
-  };
-  const dados = {
-    idSolicitacao: props.item.id,
-    justificativa: motivoCancelamento.value,
-  };
-  try {
-    const resp = await axios.post("solicitacao/setCancelar", dados, config);
-    baseStore.loading = false;
-    regulacaoStore.desbloquearSolicitacao(props.item.id);
-    if (resp.data.success) {
-      emit("close");
-      baseStore.error = {
-        status: true,
-        msg: `Solicitação cancelada com sucesso!`,
-      };
-    } else {
-      baseStore.error = { status: false, msg: resp.data.content };
-    }
-  } catch (e) {
-    baseStore.loading = false;
-    baseStore.error = {
-      status: false,
-      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
-    };
-  }
+const getDetailsByOpcaoCargo = (props, idOpcaoCargo) => {
+  return props.regulacao.disparo.equipe.profissional
+    .filter((item) => item.idOpcaoCargo === idOpcaoCargo)
+    .map((item) => ({ nome: item.nome, telefone: item.telefone }));
 };
 </script>
 
-<style></style>
+<style>
+.table-dados-clinicos td {
+  background-color: #d9d9d9;
+  padding: auto;
+  cursor: default !important;
+}
+
+.bg-transparent {
+  background-color: transparent !important;
+}
+
+.label {
+  color: #000;
+  font-weight: 600;
+  width: 170px;
+}
+
+.label-clinico {
+  color: #000;
+  font-weight: 600;
+}
+
+.linha-azul-1 {
+  position: absolute;
+  top: 128px;
+  left: 53px;
+  width: 38px;
+  height: 20px;
+  background-color: #004980;
+}
+
+.linha-azul-2 {
+  position: absolute;
+  top: 200px;
+  left: 58px;
+  width: 35px;
+  height: 20px;
+  background-color: #004980;
+}
+
+.linha-azul-3 {
+  position: absolute;
+  top: 275px;
+  left: 58px;
+  width: 35px;
+  height: 20px;
+  background-color: #004980;
+}
+</style>

@@ -190,12 +190,12 @@
               src="/img/icone_ambulancia_cinza.svg"
               alt=""
             />
-
-            <img
+<!-- Icone retirado, habilitar somente quando implementar o gps -->
+            <!-- <img
               class="iconeLiberar"
               src="/img/SistemaAmbulancias-Icones_icone09.svg"
               alt=""
-            />
+            /> -->
             <img
               v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
               class="iconeLiberar"

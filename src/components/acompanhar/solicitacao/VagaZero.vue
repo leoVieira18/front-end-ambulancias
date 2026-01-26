@@ -132,21 +132,33 @@
         <td class="text-center">
           <img
             class="iconeLiberar"
-            @click="openMyModal"
+            @click="openMyModal(item.id, 1)"
             src="/img/icone_dados_clinicos_user.svg"
-            alt=""
+            alt="Dadops Clínicos"
           />
-          <img class="iconeLiberar" src="/img/icone_timeline.svg" alt="" />
+          <img class="iconeLiberar" 
+           @click="openMyModal(item.id, 3)"
+           src="/img/icone_timeline.svg" 
+           alt="Timeline" />
           <img
-            class="iconeLiberar"
-            src="/img/icone_ambulancia_vermelha.svg"
-            alt=""
-          />
-          <img
+              v-if="item.regulacao?.disparo"
+              class="iconeLiberar"
+              @click="openMyModal(item.id, 2)"
+              src="/img/icone_ambulancia_vermelha.svg"
+              alt="Dados Ambulância"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_ambulancia_cinza.svg"
+              alt="Dados Ambulância"
+            />
+            <!-- FUTURAMENTE QUANDO TIVER GPS -->
+          <!-- <img
             class="iconeLiberar"
             src="/img/SistemaAmbulancias-Icones_icone09.svg"
-            alt=""
-          />
+            alt="GPS"
+          /> -->
           <template
             v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0"
           >
@@ -178,7 +190,7 @@
 
   <vue-modality
     class="info"
-    ref="info"
+    ref="myRef"
     title=""
     centered
     width="55%"
@@ -282,9 +294,11 @@ const itemSelecionado = ref(null);
 const info = ref(null);
 const cancelarSol = ref(null);
 const motivoCancelamento = ref(null);
+const myRef = ref(null);
 
 onMounted(() => {
   baseStore.getListaAcompanhar();
+
   chatStore.setChatContainer(chatContainer);
 });
 
@@ -441,9 +455,28 @@ const formattedDate = (dateString) => {
 
   return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
+const openMyModal = (id, iconNumber) => {
+  console.log(dados.value.content);
+  console.log(id);
+  if (dados.value && dados.value.content.length > 0) {
+    itemSelecionado.value = null;
+    const item = dados.value.content.find(item => item.id === id);
+    if (item) {
+      itemSelecionado.value = { ...item, iconeSelect: iconNumber };
+
+      myRef.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
+};
+
 
 const getFormattedTime = (item) => {
-  if (item.status_sol.cod > 2 && item.status_sol.cod != 8) {
+  
+  if (item.statusSolicitacao > 2 && item.statusSolicitacao != 8) {
     const tempoEstimado = item?.regulacao?.disparo?.tempoEstimado ?? 0;
     return moment(item.dhSolicitacao)
       .add(tempoEstimado, "minute")
