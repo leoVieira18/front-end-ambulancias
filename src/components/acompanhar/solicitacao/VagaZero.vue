@@ -1,24 +1,21 @@
 <template>
-  <div class="row my-4 p-2">
-    <div class="col-md-12">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
-        Cancelados ({{ countCancelados }})
-      </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
-        Finalizados ({{ countFinalizados }})
-      </button>
-    </div>
-  </div>
+  <FilterButtons
+    :emRegulacaoActive="emRegulacaoActive"
+    :canceladoActive="canceladoActive"
+    :finalizadoActive="finalizadoActive"
+    :andamentoActive="andamentoActive"
+    :countEmRegulacao="countEmRegulacao"
+    :countCancelados="countCancelados"
+    :countFinalizados="countFinalizados"
+    :countAndamento="countAndamento"
+    :searchQuery="searchQuery"
+    :showEmRegulacao="false"
+    @toggleEmRegulacao="toggleFilterStatus(8)"
+    @toggleCancelados="toggleFilterStatus(0)"
+    @toggleFinalizados="toggleFilterFinalizados"
+    @toggleAndamento="toggleAndamento"
+    @update:searchQuery="searchQuery = $event"
+  />
 
   <table class="table table-acompanhar">
     <thead>
@@ -274,12 +271,32 @@ import { useChatStore } from "@/stores/chat";
 import axios from "@/axios/axios-api";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import moment from "moment";
+import FilterButtons from "@/components/shared/FilterButtons.vue";
+import { useFilters } from "@/utils/userFilter";
 
 const disparoStore = useDisparoStore();
 const baseStore = useBaseStore();
 const chatStore = useChatStore();
 
 const dados = computed(() => baseStore.listaAcompanhar);
+
+
+const {
+  emRegulacaoActive,
+  canceladoActive,
+  finalizadoActive,
+  andamentoActive,
+  searchQuery,
+  countCancelados,
+  countEmRegulacao,
+  countFinalizados,
+  countAndamento,
+  filteredDados,
+  toggleFilterFinalizados,
+  toggleFilterStatus,
+  toggleAndamento,
+} = useFilters(dados,{ page: "acompanhar" });
+
 
 const emits = defineEmits(["mudaAba"]);
 
@@ -288,8 +305,8 @@ const modalChat = ref(null);
 const chatContainer = ref(null);
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
-const canceladoActive = ref(false);
-const finalizadoActive = ref(false);
+// const canceladoActive = ref(false);
+// const finalizadoActive = ref(false);
 const itemSelecionado = ref(null);
 const info = ref(null);
 const cancelarSol = ref(null);
@@ -379,20 +396,20 @@ const openModalChat = (item) => {
   modalChat.value.open();
 };
 
-const countCancelados = computed(() => {
-  if (dados.value.content) {
-    return dados.value.content.filter((item) => item.statusSolicitacao === 0)
-      .length;
-  }
-});
+// const countCancelados = computed(() => {
+//   if (dados.value.content) {
+//     return dados.value.content.filter((item) => item.statusSolicitacao === 0)
+//       .length;
+//   }
+// });
 
-const countFinalizados = computed(() => {
-  if (dados.value.content) {
-    return dados.value.content.filter(
-      (item) => item.statusSolicitacao === 7 || item.statusSolicitacao === 9
-    ).length;
-  }
-});
+// const countFinalizados = computed(() => {
+//   if (dados.value.content) {
+//     return dados.value.content.filter(
+//       (item) => item.statusSolicitacao === 7 || item.statusSolicitacao === 9
+//     ).length;
+//   }
+// });
 
 const focusTextarea = () => {
   nextTick(() => {
@@ -486,28 +503,28 @@ const getFormattedTime = (item) => {
   }
 };
 
-const filteredDados = computed(() => {
-  if (dados.value.content) {
-    let filteredData = dados.value.content;
+// const filteredDados = computed(() => {
+//   if (dados.value.content) {
+//     let filteredData = dados.value.content;
 
-    if (filterStatus.value === 0) {
-      filteredData = filteredData.filter(
-        (item) => item.statusSolicitacao === 0
-      );
-    } else if (filterFinalizados.value) {
-      filteredData = filteredData.filter((item) =>
-        [7, 9, 10].includes(item.statusSolicitacao)
-      );
-    } else {
-      filteredData = filteredData.filter(
-        (item) => ![0, 7, 8, 9, 10].includes(item.statusSolicitacao)
-      );
-      return filteredData;
-    }
+//     if (filterStatus.value === 0) {
+//       filteredData = filteredData.filter(
+//         (item) => item.statusSolicitacao === 0
+//       );
+//     } else if (filterFinalizados.value) {
+//       filteredData = filteredData.filter((item) =>
+//         [7, 9, 10].includes(item.statusSolicitacao)
+//       );
+//     } else {
+//       filteredData = filteredData.filter(
+//         (item) => ![0, 7, 8, 9, 10].includes(item.statusSolicitacao)
+//       );
+//       return filteredData;
+//     }
 
-    return filteredData;
-  }
-});
+//     return filteredData;
+//   }
+// });
 
 const getStatusLabel = (cod) => {
   switch (cod) {
@@ -536,21 +553,21 @@ const getStatusLabel = (cod) => {
   }
 };
 
-const toggleFilterFinalizados = () => {
-  canceladoActive.value = false;
-  filterFinalizados.value = !filterFinalizados.value;
-  finalizadoActive.value = !finalizadoActive.value;
-  filterStatus.value = null;
-};
+// const toggleFilterFinalizados = () => {
+//   canceladoActive.value = false;
+//   filterFinalizados.value = !filterFinalizados.value;
+//   finalizadoActive.value = !finalizadoActive.value;
+//   filterStatus.value = null;
+// };
 
-const toggleFilterStatus = (status) => {
-  filterStatus.value = filterStatus.value === status ? null : status;
+// const toggleFilterStatus = (status) => {
+//   filterStatus.value = filterStatus.value === status ? null : status;
 
-  canceladoActive.value = false;
-  finalizadoActive.value = false;
+//   canceladoActive.value = false;
+//   finalizadoActive.value = false;
 
-  if (filterStatus.value === 0) canceladoActive.value = true;
-};
+//   if (filterStatus.value === 0) canceladoActive.value = true;
+// };
 
 const getStatusClass = (statusCode) => {
   const statusStr = String(statusCode);
@@ -715,7 +732,8 @@ td {
   display: inline-block;
 }
 
-.iconeLiberar {
+.iconeLiberar,
+.iconeInativo {
   height: 40px;
 }
 

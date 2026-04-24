@@ -329,7 +329,7 @@
       <div>
         <span><strong>Unidade de Destino Final: </strong></span>
         <span v-if="props.item.regulacao?.regulacao_final">{{
-          props.item.regulacao?.regulacao_final.cnesExecutanteFinal
+          props.item.regulacao?.regulacao_final.unidade.NOME_FANTA
         }}</span>
         <span v-else>Não há destino final cadastrado</span>
         <button class="btn btn-primary mb-3" style="margin-left: 16px !important" @click="openModalAterarExecFinal">
@@ -338,19 +338,24 @@
         <div class="mb-2">
           <small style="color: red"><strong>(Somente preencher se houver segunda unidade.)</strong></small>
         </div>
-        <div class="alert alert-warning py-2">
-          <div class="row text-center mb-1">
-            <div class="col-md-6">
-              <span><strong> Definição da Regulação </strong></span>
-            </div>
-            <div class="col-md-6">
-              <span v-if="unidadeSelecionadaFinal.NOME_FANTA">{{
-                unidadeSelecionadaFinal.NOME_FANTA
-              }}</span>
-              <span v-else>Não há definição da regulação</span>
-            </div>
-          </div>
+  <div class="alert alert-warning mt-4">
+      <div class="text-center mb-2">
+        <span v-if="props.item.regulacao?.regulacao_final"><strong> Definição da Regulação </strong></span>
+        <span v-else><strong> Não há definição da regulação </strong></span>
+      </div>
+
+      <div v-if="props.item.regulacao?.regulacao_final">
+        <div class="mb-2">
+          <span>
+            <strong>{{ props.item.regulacao.regulacao_final.profissional }} -
+              {{ formattedDate(props.item.regulacao.regulacao_final.timestamp) }}</strong>
+          </span>
         </div>
+        <div>
+          {{ props.item.regulacao.regulacao_final.definicaoReguladorFinal }}
+        </div>
+      </div>
+    </div>
       </div>
       <div class="row">
         <div class="col-md-2">
@@ -363,7 +368,7 @@
       </div>
       <div class="row mb-5">
         <div class="col-md-2">
-          <span><strong>Tipo de Urgência: (Destino Final)</strong></span>
+          <span><strong>Tipo de Urgência: (Destino Final)</strong>{{  }}</span>
         </div>
 
         <div class="col-md-4">
@@ -452,6 +457,7 @@
         <strong>Telefone: </strong> {{ unidadeSelecionadaFinal?.TELEFONE }}
       </div>
     </div>
+    
   </vue-modality>
 
   <vue-modality class="alterarUnidadeExecutante" :class="{
@@ -471,6 +477,7 @@
             clear-btn list-max-height="190" />
         </div>
       </div>
+  
       <div class="row mt-4 mb-4">
         <div class="col">
           <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
@@ -482,7 +489,38 @@
           <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
         </div>
       </div>
-
+<div class="row mb-3">
+  <div v-if="ready" style="height: 300px; width: 100%; position: relative;">
+    <l-map 
+      ref="map"
+      :zoom="zoom" 
+      :center="unidadeSolicitante" 
+      :use-global-leaflet="false"
+    >
+      <l-tile-layer 
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="http://osm.org">OpenStreetMap</a> contributors'
+      ></l-tile-layer>
+      <l-marker :lat-lng="unidadeSolicitante">
+        <l-popup :options="{ autoClose: false, closeOnClick: false }">
+          <span>{{ unidadeSolicitanteNome }}</span>
+        </l-popup>
+      </l-marker>
+      <l-marker v-if="unidadeSelecionada?.LAT && unidadeSelecionada?.LNG" :lat-lng="[unidadeSelecionada.LAT,unidadeSelecionada.LNG]">
+        <l-popup :options="{ autoClose: false, closeOnClick: false }">
+          <span>{{ unidadeSelecionada.NOME_FANTA }}</span>
+        </l-popup>
+      </l-marker>
+      <l-polyline 
+        v-if="rotaCalculada.length > 0" 
+        :lat-lngs="rotaCalculada" 
+        color="#004a80" 
+        :weight="6" 
+        :opacity="0.8" 
+    />
+    </l-map>
+  </div>
+</div>
       <div>
         <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
         <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
@@ -526,13 +564,20 @@
 </template>
 
 <script setup>
-import { onMounted, computed, ref } from "vue";
+
+
+import { LMap, LTileLayer, LMarker, LPolyline,LPopup } from "@vue-leaflet/vue-leaflet";
+import L from 'leaflet';
+import 'leaflet-routing-machine';
+import { onMounted, computed, ref,watch,nextTick } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
 
 import popover from "../../../assets/css/js/popover";
+import { start } from "@popperjs/core";
+
 
 const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
@@ -560,7 +605,71 @@ const store = computed(() => regulacaoStore.regulacao);
 const temDestinoFinal = ref(false);
 const emit = defineEmits(["close", "unidadeExecFinal"]);
 
+// configurações do mapa
+const zoom = ref(15);
+const unidadeSolicitante = ref([props.item.unidade_solicitante.LAT,props.item.unidade_solicitante.LNG]); // Rio de Janeiro como padrão
+const map = ref(null);
+const ready = ref(false);
+const unidadeSolicitanteNome = ref(props.item.unidade_solicitante.NOME_FANTA);
+
+const ORS_API_KEY = "5b3ce3597851110001cf6248706b33ef07bc47fcb126c5cd2742b6d0";
+
+
+const rotaCalculada = ref([]); // Onde guardaremos os pontos da rua
+const dadosResumo = ref(null); // Para km e tempo
+
+const traçarRotaORS = async () => {
+    if (!unidadeSelecionada.value?.LAT) return;
+
+    const sol = [parseFloat(props.item.unidade_solicitante.LNG), parseFloat(props.item.unidade_solicitante.LAT)];
+    const dest = [parseFloat(unidadeSelecionada.value.LNG), parseFloat(unidadeSelecionada.value.LAT)];
+
+    try {
+        const response = await fetch(`https://api.openrouteservice.org/v2/directions/driving-car?api_key=${ORS_API_KEY}&start=${sol[0]},${sol[1]}&end=${dest[0]},${dest[1]}`);
+        const data = await response.json();
+
+        if (data.features && data.features.length > 0) {
+            const feature = data.features[0];
+            // Inverte para [Lat, Lng] para o Leaflet
+            rotaCalculada.value = feature.geometry.coordinates.map(c => [c[1], c[0]]);
+            
+            // Guarda km e min
+            dadosResumo.value = {
+                distancia: (feature.properties.summary.distance / 1000).toFixed(1),
+                tempo: Math.round(feature.properties.summary.duration / 60)
+            };
+
+            // Ajusta o zoom do mapa para focar na rota
+            if (map.value?.leafletObject) {
+                const bounds = L.latLngBounds(rotaCalculada.value);
+                map.value.leafletObject.fitBounds(bounds, { padding: [50, 50] });
+            }
+        }
+    } catch (err) {
+        console.error("Erro na busca da rota:", err);
+    }
+};
+
+
+const ajustarZoom = () => {
+  if (!map.value || !unidadeSelecionada.value) return;
+
+  const latLngs = [
+    [parseFloat(props.item.unidade_solicitante.LAT), parseFloat(props.item.unidade_solicitante.LNG)],
+    [parseFloat(unidadeSelecionada.value.LAT), parseFloat(unidadeSelecionada.value.LNG)]
+  ];
+  // Aplica o ajuste com um pouco de padding (margem) para os pins não colarem na borda
+  map.value.leafletObject.fitBounds(latLngs, { padding: [5, 5] });
+};
+
+
 onMounted(async () => {
+delete L.Icon.Default.prototype._getIconUrl;
+  L.Icon.Default.mergeOptions({
+    iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+    iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+  });
   await Promise.all([
     baseStore.getOpcao("OpcaoRecusa"),
     regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id),
@@ -568,6 +677,22 @@ onMounted(async () => {
     regulacaoStore.getHistoricoAlteracao(props.item.id),
 
   ]);
+  setTimeout(() => {
+    ready.value = true;
+   
+  }, 500);
+watch(unidadeSelecionada, (newVal) => {
+ if (newVal && typeof newVal === 'object' && (newVal.LAT || newVal.lat)) {
+        nextTick(() => ajustarZoom()).then(() => {
+            traçarRotaORS();
+        }) ;
+        
+    } else {
+        // Se a seleção foi limpa, volta o foco para a unidade solicitante
+        zoom.value = 15;
+        // O center já está vinculado ao unidadeSolicitante no seu template
+    }
+});
   popover();
 });
 
@@ -598,7 +723,7 @@ const unidadeSelecionada = ref(
 );
 
 const unidadeSelecionadaFinal = ref(
-  props.item.regulacao?.regulacao_final?.cnesExecutanteFinal || null
+  props.item.regulacao?.regulacao_final?.unidade || null
 );
 
 const openModal = () => {
@@ -1019,4 +1144,7 @@ const setCancelar = async () => {
 .popover {
   --bs-popover-zindex: 10000;
 }
+
+.leaflet-pane { z-index: 1 !important; }
+.leaflet-top, .leaflet-bottom { z-index: 1 !important; }
 </style>

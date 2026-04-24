@@ -1,46 +1,14 @@
 <template>
   <div class="row my-4 p-2">
-    <div class="col-md-10">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: emRegulacaoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(8)"
-      >
-        Em Regulação ({{ countEmRegulacao }})
-      </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
-        Cancelados ({{ countCancelados }} )
-      </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
-        Finalizados ({{ countFinalizados }})
-      </button>
-    </div>
 
-    <div class="col-md-2">
-      <div class="input-group mb-3">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Filtro"
-          aria-label="Recipient's username"
-          aria-describedby="basic-addon2"
-        />
-        <span class="input-group-text" id="basic-addon2"
-          ><i class="bi bi-search"></i
-        ></span>
-      </div>
-    </div>
+
+    <FilterButtons :emRegulacaoActive="emRegulacaoActive" :canceladoActive="canceladoActive"
+      :finalizadoActive="finalizadoActive" :andamentoActive="andamentoActive" :countEmRegulacao="countEmRegulacao"
+      :countCancelados="countCancelados" :countFinalizados="countFinalizados" :countAndamento="countAndamento"
+      :searchQuery="searchQuery" @toggleEmRegulacao="toggleFilterStatus(8)" @toggleCancelados="toggleFilterStatus(0)"
+      @toggleFinalizados="toggleFilterFinalizados" @toggleAndamento="toggleAndamento"
+      @update:searchQuery="searchQuery = $event" />
+
 
     <table class="table table-autorizar">
       <thead>
@@ -69,11 +37,7 @@
       </thead>
 
       <tbody>
-        <tr
-          v-for="(item, index) in filteredDados"
-          :key="index"
-          :class="getStatusClass(item.status_sol.cod)"
-        >
+        <tr v-for="(item, index) in filteredDados" :key="index" :class="getStatusClass(item.status_sol.cod)">
           <td class="text-center">{{ formattedDate(item.dhSolicitacao) }}</td>
           <td class="text-center">{{ item.paciente.nome }}</td>
           <td class="text-center">
@@ -86,43 +50,27 @@
             {{ item.unidade_solicitante.NOME_FANTA }}
           </td>
           <td class="text-center">
-            <template
-              v-if="
-                item.regulacao != null &&
-                item.regulacao.unidade_executante &&
-                item.regulacao.unidade_executante.NOME_FANTA
-              "
-            >
+            <template v-if="
+              item.regulacao != null &&
+              item.regulacao.unidade_executante &&
+              item.regulacao.unidade_executante.NOME_FANTA
+            ">
               {{ item.regulacao.unidade_executante.NOME_FANTA }}
             </template>
           </td>
-          <td
-            v-if="item.status_sol.cod >= 2 && item.status_sol.cod <= 7"
-            class="text-center"
-          >
-            <img
-              class="iconeLiberar"
-              @click="openModalDisparar(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone01.svg"
-              alt=""
-            />
+          <td v-if="item.status_sol.cod >= 2 && item.status_sol.cod <= 7" class="text-center">
+            <img class="iconeLiberar" @click="openModalDisparar(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone01.svg" alt="" />
           </td>
           <td v-else class="text-center">
-            <img
-              class="iconeInativo"
-              src="/img/icone_ambulancia_cinza.svg"
-              alt=""
-            />
+            <img class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
           </td>
           <td class="text-center">
             {{ getStatusLabel(item.status_sol.cod) }}
           </td>
           <td class="text-center">
-            <img
-              class="iconeLiberar"
-              @click="openModalChat(item.id)"
-              src="/img/SistemaAmbulancias-Icones_icone04.svg"
-            />
+            <img class="iconeLiberar" @click="openModalChat(item.id)"
+              src="/img/SistemaAmbulancias-Icones_icone04.svg" />
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
@@ -134,129 +82,59 @@
             {{ elapsedTime[index] }}
           </td>
           <td class="text-center">
-            <img
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '1')"
-              src="/img/icone_dados_clinicos_user.svg"
-              alt=""
-            />
-            <img
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '3')"
-              src="/img/icone_timeline.svg"
-              alt="timeline"
-            />
-            <img
-              v-if="item.regulacao?.disparo"
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '2')"
-              src="/img/icone_ambulancia_vermelha.svg"
-              alt=""
-            />
-            <img
-              v-else
-              class="iconeInativo"
-              src="/img/icone_ambulancia_cinza.svg"
-              alt=""
-            />
-            <img
-              class="iconeLiberar"
-              src="/img/SistemaAmbulancias-Icones_icone09.svg"
-              alt=""
-            />
-            <img
-              v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
-            <img
-              v-else
-              class="iconeInativo"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+            <img class="iconeLiberar" @click="openModalActions(item.id, '1')" src="/img/icone_dados_clinicos_user.svg"
+              alt="" />
+            <img class="iconeLiberar" @click="openModalActions(item.id, '3')" src="/img/icone_timeline.svg"
+              alt="timeline" />
+            <img v-if="item.regulacao?.disparo" class="iconeLiberar" @click="openModalActions(item.id, '2')"
+              src="/img/icone_ambulancia_vermelha.svg" alt="" />
+            <img v-else class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
+            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
+            <img v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7" class="iconeLiberar"
+              @click="openModalCancelarTb(item)" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
+            <img v-else class="iconeInativo" src="/img/icone_cancelar_vermelho.svg" alt="Cancelar Solicitação" />
           </td>
         </tr>
       </tbody>
     </table>
 
-    <vue-modality
-      class="dadosClinicos"
-      ref="modalDadosClinicos"
-      centered
-      width="890px"
-      title=""
-      hide-cancel
-      ok-title="Fechar"
-      @ok="modalDadosClinicos.hide()"
-    >
+    <vue-modality class="dadosClinicos" ref="modalDadosClinicos" centered width="890px" title="" hide-cancel
+      ok-title="Fechar" @ok="modalDadosClinicos.hide()">
       <DadosClinicos :item="itemSelecionado" />
     </vue-modality>
 
-    <vue-modality
-      class="cancelarSolicitacao"
-      ref="cancelarSol"
-      title="Cancelar Solicitação"
-      hide-cancel
-      centered
-      width="38%"
-      ok-title="Confirmar"
-      @ok="setCancelarTb()"
-    >
+    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
+      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
       <div class="mb-2">
         <span>Motivo</span>
       </div>
       <div class="text-center">
-        <textarea
-          name="motivo"
-          ref="motivoTextarea"
-          class="form-control text-uppercase"
-          v-model="motivoCancelamento"
-          rows="5"
-        ></textarea>
+        <textarea name="motivo" ref="motivoTextarea" class="form-control text-uppercase" v-model="motivoCancelamento"
+          rows="5"></textarea>
       </div>
     </vue-modality>
 
-    <vue-modality
-      class="disparar"
-      ref="disparar"
-      title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE"
-      centered
-      width="55%"
-      hide-footer
-      @hide="refresh()"
-    >
-      <Disparar
-        :item="dados.Lista.find((item) => item.id === itemSelecionadoId)"
-        @close="closeModalDisparar"
-      />
+    <vue-modality class="disparar" ref="disparar" title="LIBERAÇÃO AMBULANCIA DA CENTRAL PARA A SOLICITANTE" centered
+      width="55%" hide-footer @hide="refresh()">
+      <Disparar :item="dados.Lista.find((item) => item.id === itemSelecionadoId)" @close="closeModalDisparar" />
     </vue-modality>
 
     <vue-modality ref="modalChat" title="Chat" width="700px" hide-footer>
       <div ref="chatContainer" class="chat-container">
         <div v-if="chatStore.messages.length > 0">
-          <div
-            v-for="message in chatStore.messages"
-            :key="message.id"
-            :class="{
-              'message-right': isUserMessage(message),
-              'message-left': !isUserMessage(message),
-            }"
-            class="chat-message"
-          >
+          <div v-for="message in chatStore.messages" :key="message.id" :class="{
+            'message-right': isUserMessage(message),
+            'message-left': !isUserMessage(message),
+          }" class="chat-message">
             <p class="unidade">{{ message.unidade }}</p>
             <p>
-              <strong
-                >{{
-                  isUserMessage(message) ? "Você" : message.nomeProfissional
-                }}:
+              <strong>{{
+                isUserMessage(message) ? "Você" : message.nomeProfissional
+              }}:
               </strong>
               {{ message.texto }}
             </p>
-            <span class="timestamp"
-              >{{ formatToTimeChat(message.dhEnvio) }}
+            <span class="timestamp">{{ formatToTimeChat(message.dhEnvio) }}
             </span>
           </div>
         </div>
@@ -266,13 +144,8 @@
       </div>
 
       <div class="input-group mt-3">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Digite uma mensagem..."
-          v-model="newMessage"
-          @keyup.enter="sendMessage"
-        />
+        <input type="text" class="form-control" placeholder="Digite uma mensagem..." v-model="newMessage"
+          @keyup.enter="sendMessage" />
         <button class="btn btn-primary" @click="sendMessage">Enviar</button>
       </div>
     </vue-modality>
@@ -280,7 +153,7 @@
 </template>
 
 <script setup>
-import { onMounted, nextTick, onBeforeUnmount, ref, computed } from "vue";
+import { onMounted, nextTick, onBeforeUnmount, ref, computed, watch } from "vue";
 import axios from "@/axios/axios-api";
 import Disparar from "./modais/Disparar.vue";
 import DadosClinicos from "../regularSolicitacao/modais/DadosClinicos.vue";
@@ -289,17 +162,23 @@ import { useBaseStore } from "@/stores/base";
 import { useChatStore } from "@/stores/chat";
 import moment from "moment";
 
+import FilterButtons from "@/components/shared/FilterButtons.vue";
+import { useFilters } from "@/utils/userFilter";
+
+
+
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const chatStore = useChatStore();
 
+
 const emits = defineEmits(["mudaAba"]);
 
-const filterStatus = ref(null);
-const filterFinalizados = ref(false);
-const emRegulacaoActive = ref(false);
-const canceladoActive = ref(false);
-const finalizadoActive = ref(false);
+// const filterStatus = ref(null);
+// const filterFinalizados = ref(false);
+// const emRegulacaoActive = ref(false);
+// const canceladoActive = ref(false);
+// const finalizadoActive = ref(false);
 const itemSelecionadoId = ref(null);
 const itemSelecionado = ref(null);
 const disparar = ref(null);
@@ -309,21 +188,37 @@ const motivoCancelamento = ref(null);
 const newMessage = ref(null);
 const modalChat = ref(null);
 const chatContainer = ref(null);
-
 const dados = computed(() => disparoStore.selects);
 
-const countCancelados = computed(
-  () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
-);
-const countEmRegulacao = computed(
-  () => dados.value.Lista.filter((item) => item.status_sol.cod == "8").length
-);
-const countFinalizados = computed(
-  () =>
-    dados.value.Lista.filter(
-      (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
-    ).length
-);
+const {
+  emRegulacaoActive,
+  canceladoActive,
+  finalizadoActive,
+  andamentoActive,
+  searchQuery,
+  countCancelados,
+  countEmRegulacao,
+  countFinalizados,
+  countAndamento,
+  filteredDados,
+  toggleFilterFinalizados,
+  toggleFilterStatus,
+  toggleAndamento,
+} = useFilters(dados);
+
+
+// const countCancelados = computed(
+//   () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
+// );
+// const countEmRegulacao = computed(
+//   () => dados.value.Lista.filter((item) => item.status_sol.cod == "8").length
+// );
+// const countFinalizados = computed(
+//   () =>
+//     dados.value.Lista.filter(
+//       (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
+//     ).length
+// );
 
 const currentUser = baseStore.usuario.cpf;
 
@@ -430,6 +325,11 @@ const openModalCancelarTb = (item) => {
 const setCancelarTb = async () => {
   baseStore.loading = true;
   baseStore.error = null;
+  if (!motivoCancelamento.value) {
+    baseStore.loading = false;
+    baseStore.error = { status: false, msg: "Motivo Cancelamento não pode ser vazio" };
+    return;
+  }
   const config = {
     headers: {
       Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
@@ -485,6 +385,7 @@ const closeModalDisparar = () => {
 
 onMounted(() => {
   disparoStore.getLista("Lista");
+
   updateElapsedTimes();
 });
 
@@ -544,25 +445,25 @@ const getFormattedTime = (item) => {
   }
 };
 
-const filteredDados = computed(() => {
-  let filteredData = dados.value.Lista;
+// const filteredDados = computed(() => {
+//   let filteredData = dados.value.Lista;
 
-  if (filterStatus.value == "8") {
-    filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
-  } else if (filterStatus.value === 0) {
-    filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
-  } else if (filterFinalizados.value) {
-    filteredData = filteredData.filter((item) =>
-      [7, 9, 10].includes(item.status_sol.cod)
-    );
-  } else {
-    filteredData = filteredData.filter(
-      (item) => ![0, 7, 8, 9, 10].includes(item.status_sol.cod)
-    );
-  }
+//   if (filterStatus.value == "8") {
+//     filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
+//   } else if (filterStatus.value === 0) {
+//     filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
+//   } else if (filterFinalizados.value) {
+//     filteredData = filteredData.filter((item) =>
+//       [7, 9, 10].includes(item.status_sol.cod)
+//     );
+//   } else {
+//     filteredData = filteredData.filter(
+//       (item) => ![0, 7, 8, 9, 10].includes(item.status_sol.cod)
+//     );
+//   }
 
-  return filteredData;
-});
+//   return filteredData;
+// });
 
 const getStatusLabel = (cod) => {
   switch (cod) {
@@ -591,28 +492,28 @@ const getStatusLabel = (cod) => {
   }
 };
 
-const toggleFilterFinalizados = () => {
-  emRegulacaoActive.value = false;
-  canceladoActive.value = false;
-  filterFinalizados.value = !filterFinalizados.value;
-  finalizadoActive.value = !finalizadoActive.value;
-  filterStatus.value = null;
-};
+// const toggleFilterFinalizados = () => {
+//   emRegulacaoActive.value = false;
+//   canceladoActive.value = false;
+//   filterFinalizados.value = !filterFinalizados.value;
+//   finalizadoActive.value = !finalizadoActive.value;
+//   filterStatus.value = null;
+// };
 
-const toggleFilterStatus = (status) => {
-  filterStatus.value = filterStatus.value === status ? null : status;
+// const toggleFilterStatus = (status) => {
+//   filterStatus.value = filterStatus.value === status ? null : status;
 
-  filterFinalizados.value = false;
-  emRegulacaoActive.value = false;
-  canceladoActive.value = false;
-  finalizadoActive.value = false;
+//   filterFinalizados.value = false;
+//   emRegulacaoActive.value = false;
+//   canceladoActive.value = false;
+//   finalizadoActive.value = false;
 
-  if (filterStatus.value === 8) {
-    emRegulacaoActive.value = true;
-  } else if (filterStatus.value === 0) {
-    canceladoActive.value = true;
-  }
-};
+//   if (filterStatus.value === 8) {
+//     emRegulacaoActive.value = true;
+//   } else if (filterStatus.value === 0) {
+//     canceladoActive.value = true;
+//   }
+// };
 
 const getStatusClass = (statusCode) => {
   const statusStr = String(statusCode);
@@ -722,6 +623,7 @@ td {
   height: 40px;
   cursor: pointer;
 }
+
 .chat-container {
   max-height: 400px;
   overflow-y: auto;

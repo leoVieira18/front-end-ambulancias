@@ -211,13 +211,15 @@
               >Tempo estimado para a chegada à unidade solicitante:
             </strong>
           </div>
-          <div class="col-2">
+          <div class="col-md-2">
             <div class="input-tempo-estimado input-group">
               <input
                 type="text"
                 class="form-control"
                 id="etaSolicitante"
                 v-model="tempoEstimado"
+                v-maska
+                data-maska="###"
                 :class="
                   vForm.tempoEstimado.$error
                     ? 'form-control is-invalid'
@@ -394,6 +396,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
+import { vMaska } from "maska";
 import { useBaseStore } from "@/stores/base";
 import { useDisparoStore } from "@/stores/disparo";
 import axios from "@/axios/axios-api";
@@ -401,7 +404,7 @@ import { onMounted } from "vue";
 import moment from "moment/moment";
 import Tempos from "@/components/autorizarLiberacao/Tempos.vue";
 import { useVuelidate } from "@vuelidate/core";
-import { required } from "@vuelidate/validators";
+import { required,numeric } from "@vuelidate/validators";
 const baseStore = useBaseStore();
 const disparoStore = useDisparoStore();
 const selects = computed(() => baseStore.selects);
@@ -452,11 +455,13 @@ const formDataHora = {
 const form = {
   frotaAmbulancia,
   tempoEstimado,
+  motivoCancelamento
 };
 
 const rules = {
   frotaAmbulancia: { required },
-  tempoEstimado: { required },
+  tempoEstimado: { required ,numeric},
+  motivoCancelamento: { required }
 };
 
 const rulesDataHora = {
@@ -546,6 +551,12 @@ const setDisparo = async () => {
 const setCancelar = async () => {
   baseStore.loading = true;
   baseStore.error = null;
+
+  if (!motivoCancelamento.value) {
+    baseStore.loading = false;
+    baseStore.error = { status: false, msg: "Motivo Cancelamento não pode ser vazio" };
+    return;
+  }
   const config = {
     headers: {
       Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
@@ -759,3 +770,14 @@ h2 {
   overflow: hidden;
 }
 </style>
+/* Esconde as setas do input type=number em navegadores Webkit (Chrome, Safari, Edge) */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Esconde as setas do input type=number no Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}

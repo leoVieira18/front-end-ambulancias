@@ -1,48 +1,22 @@
 <template>
-  <div class="row my-4 p-2">
-    <div class="col-md-10">
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: emRegulacaoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(8)"
-      >
-        Em Regulação ({{ countEmRegulacao }})
-      </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: canceladoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterStatus(0)"
-      >
-        Cancelados ({{ countCancelados }} )
-      </button>
-      <button
-        class="btn btn-outline-secondary"
-        :class="{ active: finalizadoActive }"
-        style="margin-right: 5px"
-        @click="toggleFilterFinalizados"
-      >
-        Finalizados ({{ countFinalizados }})
-      </button>
-    </div>
+  <FilterButtons
+    :emRegulacaoActive="emRegulacaoActive"
+    :canceladoActive="canceladoActive"
+    :finalizadoActive="finalizadoActive"
+    :andamentoActive="andamentoActive"
+    :countEmRegulacao="countEmRegulacao"
+    :countCancelados="countCancelados"
+    :countFinalizados="countFinalizados"
+    :countAndamento="countAndamento"
+    :searchQuery="searchQuery"
+    @toggleEmRegulacao="toggleFilterStatus(8)"
+    @toggleCancelados="toggleFilterStatus(0)"
+    @toggleFinalizados="toggleFilterFinalizados"
+    @toggleAndamento="toggleAndamento"
+    @update:searchQuery="searchQuery = $event"
+  />
 
-    <div class="col-md-2">
-      <div class="input-group mb-3">
-        <input
-          type="text"
-          v-model="searchQuery"
-          class="form-control"
-          placeholder="Filtro"
-          aria-label="Recipient's username"
-          aria-describedby="basic-addon2"
-        />
-        <span class="input-group-text" id="basic-addon2"
-          ><i class="bi bi-search"></i
-        ></span>
-      </div>
-    </div>
-  </div>
+
 
   <div :class="{ 'table-responsive': true, 'table-hover': true }">
     <table class="table table-vaga-zero">
@@ -321,10 +295,14 @@ import axios from "@/axios/axios-api";
 import DadosClinicos from "./modais/DadosClinicos.vue";
 import Regular from "./modais/Regular.vue";
 
+
 import { useRegulacaoStore } from "@/stores/regulacao";
 import { useBaseStore } from "@/stores/base";
 import { useChatStore } from "@/stores/chat";
 import moment from "moment";
+
+import FilterButtons from "@/components/shared/FilterButtons.vue";
+import { useFilters } from "@/utils/userFilter";
 
 const regulacaoStore = useRegulacaoStore();
 
@@ -347,6 +325,22 @@ const currentUser = baseStore.usuario.cpf;
 const isUserMessage = (message) => {
   return message.cpfProfissional === currentUser;
 };
+const {
+  emRegulacaoActive,
+  canceladoActive,
+  finalizadoActive,
+  andamentoActive,
+  searchQuery,
+  countCancelados,
+  countEmRegulacao,
+  countFinalizados,
+  countAndamento,
+
+  filteredDados,
+  toggleFilterFinalizados,
+  toggleFilterStatus,
+  toggleAndamento,
+} = useFilters(dados,{page:'regular'});
 
 const sendMessage = async () => {
   if (newMessage.value.trim()) {
@@ -430,8 +424,14 @@ const getMessages = async () => {
 };
 
 const setCancelarTb = async () => {
+
   baseStore.loading = true;
   baseStore.error = null;
+    if (!motivoCancelamento.value) {
+    baseStore.loading = false;
+    baseStore.error = { status: false, msg: "Motivo Cancelamento não pode ser vazio" };
+    return;
+  }
   const config = {
     headers: {
       Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
@@ -531,10 +531,10 @@ onMounted(() => {
 
 const filterStatus = ref(null);
 const filterFinalizados = ref(false);
-const emRegulacaoActive = ref(false);
-const canceladoActive = ref(false);
-const finalizadoActive = ref(false);
-const searchQuery = ref("");
+// const emRegulacaoActive = ref(false);
+// const canceladoActive = ref(false);
+// const finalizadoActive = ref(false);
+// const searchQuery = ref("");
 
 const elapsedTime = ref([]);
 
@@ -615,46 +615,46 @@ const getFormattedTime = (item) => {
 
 const { emit } = defineEmits(["mudaAba"]);
 
-const countCancelados = computed(
-  () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
-);
-const countEmRegulacao = computed(
-  () => dados.value.Lista.filter((item) => item.status_sol.cod == "8").length
-);
-const countFinalizados = computed(
-  () =>
-    dados.value.Lista.filter(
-      (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
-    ).length
-);
+// const countCancelados = computed(
+//   () => dados.value.Lista.filter((item) => item.status_sol.cod == "0").length
+// );
+// const countEmRegulacao = computed(
+//   () => dados.value.Lista.filter((item) => item.status_sol.cod == "8").length
+// );
+// const countFinalizados = computed(
+//   () =>
+//     dados.value.Lista.filter(
+//       (item) => item.status_sol.cod == "7" || item.status_sol.cod == "9"
+//     ).length
+// );
 
-const filteredDados = computed(() => {
-  let filteredData = dados.value.Lista;
+// const filteredDados = computed(() => {
+//   let filteredData = dados.value.Lista;
 
-  if (filterStatus.value == "8") {
-    filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
-  } else if (filterStatus.value === 0) {
-    filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
-  } else if (filterFinalizados.value === true) {
-    filteredData = filteredData.filter((item) =>
-      [7, 9, 10].includes(item.status_sol.cod)
-    );
-  } else {
-    filteredData = filteredData.filter(
-      (item) => ![0, 7, 8, 9, 10].includes(item.status_sol.cod)
-    );
-  }
+//   if (filterStatus.value == "8") {
+//     filteredData = filteredData.filter((item) => item.status_sol.cod == "8");
+//   } else if (filterStatus.value === 0) {
+//     filteredData = filteredData.filter((item) => item.status_sol.cod == "0");
+//   } else if (filterFinalizados.value === true) {
+//     filteredData = filteredData.filter((item) =>
+//       [7, 9, 10].includes(item.status_sol.cod)
+//     );
+//   } else {
+//     filteredData = filteredData.filter(
+//       (item) => ![0, 7, 8, 9, 10].includes(item.status_sol.cod)
+//     );
+//   }
 
-  if (searchQuery.value) {
-    const searchValue = searchQuery.value.toUpperCase();
-    return filteredData.filter((item) => {
-      const pacienteNome = item.paciente?.nome?.toUpperCase() || "";
-      return pacienteNome.includes(searchValue);
-    });
-  }
+//   if (searchQuery.value) {
+//     const searchValue = searchQuery.value.toUpperCase();
+//     return filteredData.filter((item) => {
+//       const pacienteNome = item.paciente?.nome?.toUpperCase() || "";
+//       return pacienteNome.includes(searchValue);
+//     });
+//   }
 
-  return filteredData;
-});
+//   return filteredData;
+// });
 
 const getStatusLabel = (cod) => {
   switch (cod) {
@@ -683,28 +683,28 @@ const getStatusLabel = (cod) => {
   }
 };
 
-const toggleFilterFinalizados = () => {
-  emRegulacaoActive.value = false;
-  canceladoActive.value = false;
-  filterFinalizados.value = !filterFinalizados.value;
-  finalizadoActive.value = !finalizadoActive.value;
-  filterStatus.value = null;
-};
+// const toggleFilterFinalizados = () => {
+//   emRegulacaoActive.value = false;
+//   canceladoActive.value = false;
+//   filterFinalizados.value = !filterFinalizados.value;
+//   finalizadoActive.value = !finalizadoActive.value;
+//   filterStatus.value = null;
+// };
 
-const toggleFilterStatus = (status) => {
-  filterStatus.value = filterStatus.value === status ? null : status;
+// const toggleFilterStatus = (status) => {
+//   filterStatus.value = filterStatus.value === status ? null : status;
 
-  filterFinalizados.value = false;
-  emRegulacaoActive.value = false;
-  canceladoActive.value = false;
-  finalizadoActive.value = false;
+//   filterFinalizados.value = false;
+//   emRegulacaoActive.value = false;
+//   canceladoActive.value = false;
+//   finalizadoActive.value = false;
 
-  if (filterStatus.value === 8) {
-    emRegulacaoActive.value = true;
-  } else if (filterStatus.value === 0) {
-    canceladoActive.value = true;
-  }
-};
+//   if (filterStatus.value === 8) {
+//     emRegulacaoActive.value = true;
+//   } else if (filterStatus.value === 0) {
+//     canceladoActive.value = true;
+//   }
+// };
 
 const openModalChat = (item) => {
   itemSelecionado.value = null;
