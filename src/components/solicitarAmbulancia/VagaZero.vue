@@ -84,9 +84,9 @@
 
       <div class="row align-items-end mb-3">
         <div class="col-sm-4">
-          <label class="form-label">CPF do Paciente: </label>
+          <label class="form-label">CPF / CNS do Paciente: </label>
           <div class="input-group">
-            <input type="text" v-model="store.paciente.cpfPaciente" v-maska data-maska="###.###.###-##" :class="vForm.paciente.cpfPaciente.$error
+            <input type="text" v-model="store.paciente.cpfPaciente" v-maska data-maska="['###.###.###-##', '###.####.####.####']" :class="vForm.paciente.cpfPaciente.$error
               ? 'form-control is-invalid'
               : 'form-control'
               " :disabled="cpf == 0" />

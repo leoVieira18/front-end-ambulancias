@@ -684,7 +684,7 @@ const changeAmbulanceType = async () => {
 
 //REVER NESCESSIDADE
 const clearUnidadeSelecionada = () => {
-    if (!unidadeSelecionada) unidadeSelecionada.value = "";
+    if (!unidadeSelecionada.value) unidadeSelecionada.value = "";
     idMotivo.value = "";
     outrosMotivosRecusa.value = "";
 };
@@ -700,7 +700,7 @@ const changeUnidadeExecutante = async () => {
         },
     };
 
-    if (unidadeSelecionada) {
+    if (unidadeSelecionada.value) {
         const dados = {
             idSolicitacao: props.item.id,
             cnesExecutante: unidadeSelecionada.value.COD_UB,

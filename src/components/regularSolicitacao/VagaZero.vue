@@ -106,12 +106,17 @@
               @click="openModalChat(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone04.svg"
             />
-            <span v-if="chatStore.msgList.filter(message => message.idSolicitacao == item.id).length > 0" 
+            <span v-if="chatStore.msgList.filter(message => message.idSolicitacao == item.id && message.lida == 0 && message.cnes != baseStore.usuario.cnes).length > 0" 
             class="infoTtChat" 
             style="margin:-10px; position: absolute;color: white">{{
               chatStore.msgList.filter(message => message.idSolicitacao == item.id).length
               }}</span>
-              
+              <span v-else
+            class="infoTtChatTotal" 
+            style="margin:-10px; position: absolute;color: white">{{
+              chatStore.msgList.filter(message => message.idSolicitacao == item.id).length
+              }}</span>
+             
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
@@ -417,6 +422,8 @@ const getMessages = async () => {
   try {
     const resp = await axios.get("chat/getMensagens", config);
     chatStore.setMessages(resp.data);
+    const msgLida = await axios.post("chat/setLida",config);
+    console.log(msgLida);
   } catch (e) {
     console.error(`Error: ${e.message}`);
   } finally {
@@ -880,6 +887,12 @@ td {
 }
 span.infoTtChat{
     background-color: red;
+    padding: 5px 5px 5px 5px;
+    border-radius: 10px;
+    /* margin: 5px 0 5px 0; */
+}
+span.infoTtChatTotal{
+    background-color: rgb(187, 187, 187);
     padding: 5px 5px 5px 5px;
     border-radius: 10px;
     /* margin: 5px 0 5px 0; */
