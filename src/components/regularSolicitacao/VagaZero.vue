@@ -111,6 +111,7 @@
             style="margin:-10px; position: absolute;color: white">{{
               chatStore.msgList.filter(message => message.idSolicitacao == item.id).length
               }}</span>
+              
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
