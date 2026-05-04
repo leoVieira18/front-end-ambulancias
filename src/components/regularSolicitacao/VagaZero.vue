@@ -411,9 +411,9 @@ const getMessages = async () => {
   baseStore.loading = true;
 
   const config = {
-    headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
+          headers: {
+                    Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+                },
     params: {
       idSolicitacao: itemSelecionado.value,
     },
@@ -426,6 +426,14 @@ const getMessages = async () => {
       }});
           const resp = await axios.get("chat/getMensagens", config);
     chatStore.setMessages(resp.data);
+<<<<<<< HEAD
+=======
+    const msgLida = await axios.post("chat/setLida", { idSolicitacao: itemSelecionado.value,}, {
+      headers: {
+        Authorization: "Bearer " + baseStore.usuario.tokenAcesso
+      }
+    });
+>>>>>>> 700bc2c (acertos no chat)
     console.log(msgLida);
   } catch (e) {
     console.error(`Error: ${e.message}`);

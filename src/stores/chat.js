@@ -47,6 +47,7 @@ export const useChatStore = defineStore('chat', {
             }
             
         },
+        
         setMessages(newMessages) {
             this.messages = newMessages;
             
