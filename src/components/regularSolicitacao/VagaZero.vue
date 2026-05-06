@@ -420,9 +420,12 @@ const getMessages = async () => {
   };
 
   try {
-    const resp = await axios.get("chat/getMensagens", config);
+
+    const msgLida = await axios.post("chat/setLida",{idSolicitacao: itemSelecionado.value},{headers: {
+      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
+      }});
+          const resp = await axios.get("chat/getMensagens", config);
     chatStore.setMessages(resp.data);
-    const msgLida = await axios.post("chat/setLida",config);
     console.log(msgLida);
   } catch (e) {
     console.error(`Error: ${e.message}`);
