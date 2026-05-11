@@ -3,7 +3,7 @@
     <Titulo nome="Liberação ambulância da central para a solicitante" />
   </div>
 
-  <div v-tooltip="'teste'">teste</div>
+
 
   <div class="modal-regular-container">
     <div class="row">
@@ -202,7 +202,7 @@
           <td>{{ item.medicoRegulador }}</td>
           <td>{{ formattedDate(item.dhAlteracao) }}</td>
           <td v-if="item.definicaoRegulador">
-            <button type="button" class="btn btn-lg" v-tooltip="'fdsfds'">
+            <button type="button" class="btn btn-lg" v-tooltip="item.definicaoRegulador">
               <span>
                 <small>
                   {{ item.definicaoRegulador.substring(0, 11) }}...

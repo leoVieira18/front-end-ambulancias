@@ -36,7 +36,11 @@
           </th>
           <th scope="col" class="text-center">Regular</th>
           <th scope="col" class="text-center">Status</th>
-          <th scope="col" class="text-center">Chat<span class="infoTtChat" v-if="chatStore.msgList.length > 0">{{ chatStore.msgList.length }}</span></th>
+          <th scope="col" class="text-center">Chat
+            <span class="infoTtChat" v-if="chatStore.msgList.length > 0">
+              {{ chatStore.msgList.length }}
+            </span>
+          </th>
           <th scope="col" class="text-center">HEC</th>
           <th scope="col" class="text-center">Tempo decorrido</th>
           <th style="width: 14%" scope="col" class="text-center">
@@ -121,18 +125,18 @@
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
               getFormattedTime(item)
-            }}</span>
+            }} </span>
             <span v-else>-</span>
           </td>
-          <td v-if="item.status_sol.cod == 0" class="text-center">
+          <!-- <td v-if="item.status_sol.cod == 0" class="text-center">
             {{
               calculateFinalElapsedTime(
                 item.dhSolicitacao,
                 item.dadosCancelamento.timestamp
               )
             }}
-          </td>
-          <td v-else-if="item.status_sol.cod == 7" class="text-center">
+          </td> -->
+          <td v-if="item.status_sol.cod == 7" class="text-center">
             {{
               calculateFinalElapsedTime(
                 item.dhSolicitacao,
@@ -141,7 +145,7 @@
             }}
           </td>
           <td v-else class="text-center">
-            {{ elapsedTime[index] }}
+            {{ elapsedTime[index] }} 
           </td>
           <td class="text-center">
             <img
@@ -326,9 +330,10 @@ const itemSelecionado = ref(null);
 const baseStore = useBaseStore();
 const dados = computed(() => regulacaoStore.selects);
 
-const currentUser = baseStore.usuario.cpf;
+const currentUser = baseStore.usuario.cpfProfissional;
 
 const isUserMessage = (message) => {
+
   return message.cpfProfissional === currentUser;
 };
 const {
@@ -360,7 +365,7 @@ const sendMessage = async () => {
       texto: newMessage.value,
       idSolicitacao: itemSelecionado.value,
       nomeProfissional: "Você",
-      cpfProfissional: baseStore.usuario.cpf,
+      cpfProfissional: baseStore.usuario.cpfProfissional,
       dhEnvio: new Date()
         .toLocaleString("sv-SE", { timeZone: "America/Sao_Paulo" })
         .replace("T", " "),
