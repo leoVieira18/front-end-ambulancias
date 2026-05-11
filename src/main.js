@@ -14,6 +14,7 @@ import '@/assets/css/base.css'
 import 'vue-modality-v3/dist/style.css'
 import 'leaflet/dist/leaflet.css';
 import 'leaflet-routing-machine/dist/leaflet-routing-machine.css'; // CSS da rota
+import VTooltip from 'v-tooltip'
 import moment from 'moment/moment'
 import L from 'leaflet';
 const app = createApp(App)
@@ -62,5 +63,6 @@ app.use(createPinia())
 app.use(router)
 app.component('VueModality', VueModalityV3)
 app.use(Vue3BasicAutocomplete)
+app.use(VTooltip)
 
 app.mount('#app')

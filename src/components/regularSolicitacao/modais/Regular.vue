@@ -3,6 +3,8 @@
     <Titulo nome="Liberação ambulância da central para a solicitante" />
   </div>
 
+  <div v-tooltip="'teste'">teste</div>
+
   <div class="modal-regular-container">
     <div class="row">
       <div class="col-sm-12 text-center mb-3">
@@ -200,13 +202,20 @@
           <td>{{ item.medicoRegulador }}</td>
           <td>{{ formattedDate(item.dhAlteracao) }}</td>
           <td v-if="item.definicaoRegulador">
-            <button v-if="item.definicaoRegulador" type="button" class="btn btn-lg" data-bs-toggle="popover"
+            <button type="button" class="btn btn-lg" v-tooltip="'fdsfds'">
+              <span>
+                <small>
+                  {{ item.definicaoRegulador.substring(0, 11) }}...
+                </small>
+              </span>
+            </button>
+            <!-- <button v-if="item.definicaoRegulador" type="button" class="btn btn-lg" data-bs-toggle="popover"
               data-bs-trigger="focus" data-bs-html="true" :data-bs-content="item.definicaoRegulador">
               <span><small>
                   {{ item.definicaoRegulador.substring(0, 11) }}...
                 </small>
               </span>
-            </button>
+            </button> -->
           </td>
           <td v-else>-</td>
         </tr>
@@ -574,9 +583,9 @@ import { useBaseStore } from "@/stores/base";
 import Titulo from "../../layout/Titulo.vue";
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
-
-import popover from "../../../assets/css/js/popover";
-import { start } from "@popperjs/core";
+// import vTooltip from 'v-tooltip';
+// import popover from "../../../assets/css/js/popover";
+// import { start } from "@popperjs/core";
 
 
 const regulacaoStore = useRegulacaoStore();
@@ -693,7 +702,7 @@ watch(unidadeSelecionada, (newVal) => {
         // O center já está vinculado ao unidadeSolicitante no seu template
     }
 });
-  popover();
+  // popover();
 });
 
 const formattedTel = (num) => {
