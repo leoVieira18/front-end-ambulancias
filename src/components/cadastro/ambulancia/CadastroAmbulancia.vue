@@ -88,7 +88,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useBaseStore } from "@/stores/base";
-import { useCadastroAmbulanciaStore } from "@/stores/CadastroAmbulancia";
+import { useCadastroAmbulanciaStore } from "@/stores/cadastroAmbulancia";
 import { vMaska } from "maska";
 
 import useVuelidate from "@vuelidate/core";

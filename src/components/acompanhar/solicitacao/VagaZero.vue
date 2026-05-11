@@ -319,7 +319,7 @@ onMounted(() => {
   chatStore.setChatContainer(chatContainer);
 });
 
-const currentUser = baseStore.usuario.cpf;
+const currentUser = baseStore.usuario.cpfProfissional;
 
 const isUserMessage = (message) => {
   return message.cpfProfissional === currentUser;
@@ -337,7 +337,7 @@ const sendMessage = async () => {
       texto: newMessage.value,
       idSolicitacao: itemSelecionado.value,
       nomeProfissional: "Você",
-      cpfProfissional: baseStore.usuario.cpf,
+      cpfProfissional: baseStore.usuario.cpfProfissional,
       dhEnvio: new Date()
         .toLocaleString("sv-SE", { timeZone: "America/Sao_Paulo" })
         .replace("T", " "),
