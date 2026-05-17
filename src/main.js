@@ -6,7 +6,8 @@ import router from './router'
 
 import VueModalityV3 from 'vue-modality-v3'
 import Vue3BasicAutocomplete from 'vue3-basic-autocomplete'
-
+import  {VueDatePicker}  from "@vuepic/vue-datepicker";
+import '@vuepic/vue-datepicker/dist/main.css';
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap/dist/js/bootstrap'
 import 'bootstrap-icons/font/bootstrap-icons.css'
@@ -63,6 +64,7 @@ app.use(moment)
 app.use(createPinia())
 app.use(router)
 app.component('VueModality', VueModalityV3)
+app.component('VueDatePicker', VueDatePicker)
 app.use(Vue3BasicAutocomplete)
 app.use(FloatingVue)
 

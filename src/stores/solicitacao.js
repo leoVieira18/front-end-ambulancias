@@ -18,6 +18,10 @@ const baseStore = useBaseStore();
 export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
         historico: [],
+        historicoGeral: {
+            de:'',
+            para:''
+        },
         paciente: {
             nome: '',
             cpfPaciente: '',

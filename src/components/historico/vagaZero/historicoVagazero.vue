@@ -1,6 +1,36 @@
 <template>
 
   <div class="conteudo-maior-extra">
+    <div class="row">
+      <div class="col-md-2">
+        <label for="de">De</label>
+        <VueDatePicker 
+          v-model="dInicial" 
+         :formats="{ input: 'dd/MM/yyyy' }"
+         :locale="ptBR"
+         :time-config="{ enableTimePicker: false }"
+         :auto-apply="true"
+        :min-date="dataMinimaDe"
+        :max-date="dataMaximaDe"
+        />
+      </div>
+      <div class="col-md-2">  
+        <label for="para">Para</label>
+        <VueDatePicker 
+          v-model="dFinal" 
+         :formats="{ input: 'dd/MM/yyyy' }"
+         :locale="ptBR"
+         :time-config="{ enableTimePicker: false }"
+          :auto-apply="true"
+         :max-date="hoje" 
+        />
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary btn-sm mt-4 w-100" @click="filtrar">
+          <i class="fas fa-search"></i> Filtrar
+      </button>
+      </div>
+    </div>
     <div :class="{ 'table-responsive': true, 'table-hover': true }">
       <table class="table table-vaga-zero">
         <thead>
@@ -53,18 +83,68 @@
   </div>
 </template>
 <script setup>
-import {onMounted,ref} from "vue";
+import {computed, onMounted,ref,watch} from "vue";
 import { useSolicitacaoStore } from '@/stores/solicitacao'
 import DadosClinicos from "../../regularSolicitacao/modais/DadosClinicos.vue";
+
+import { format,startOfMonth, parseISO, addMonths, subMonths } from 'date-fns';
+import {ptBR} from 'date-fns/locale';
+
+
+
+const hoje = new Date();
+const dFinal = ref(hoje);
+const dInicial = ref(startOfMonth(hoje));
+
 const solicitacaoStore = useSolicitacaoStore();
 const myRef = ref(null);
 const itemSelecionado = ref(null);
 
+
+const dataMinimaDe = computed(() => {
+
+     return subMonths(dFinal.value, 3);
+});
+
+const dataMaximaDe = computed(() => {
+  return dFinal.value ? dFinal.value : hoje;
+});
+
+
+watch(dFinal, (novaDataPara) => {
+  if (!novaDataPara || !dFinal.value) {
+    return dFinal = startOfMonth(hoje);
+  }
+  if (novaDataPara < dInicial.value) {
+    dInicial.value =  startOfMonth(novaDataPara);
+    return;
+  }
+  if (novaDataPara && dFinal.value) {
+    const dataPara = novaDataPara;
+    const dataDe = dFinal;
+    const limiteMinimo = subMonths(dataPara, 3);
+    
+    // Se a data "De" ficou menor que o limite de 3 meses para trás ou maior que a data "Para"
+    if (dataDe < limiteMinimo || dataDe > dataPara) {
+      dFinal.value = format(limiteMinimo, 'yyyy-MM-dd');
+    }
+  }
+});
 onMounted(() => {
-  let param = {}
+  let param = { dataInicio: format(dInicial.value,'yyyy-MM-dd'),
+    dataFim: format(dFinal.value,'yyyy-MM-dd')}
   solicitacaoStore.getHistorico(param)
 
 })
+
+const filtrar = () => {
+  let param = {
+    dataInicio: format(dInicial.value,'yyyy-MM-dd'),
+    dataFim: format(dFinal.value,'yyyy-MM-dd')
+  }
+  solicitacaoStore.getHistorico(param)
+}
+
 const openMyModal = (modal, id, iconNumber) => {
   
   let solicitacao = solicitacaoStore.historico.find((item) => item.id === id);
