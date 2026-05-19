@@ -17,6 +17,12 @@ const baseStore = useBaseStore();
 
 export const useSolicitacaoStore = defineStore('solicitacao', {
     state: () => ({
+        historicoPaginacao: {
+            current_page: 1,
+            last_page: 1,
+            data: [],
+            total: 0
+        },
         historico: [],
         historicoGeral: {
             de:'',

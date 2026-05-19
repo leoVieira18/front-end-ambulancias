@@ -21,6 +21,7 @@ export function jsonToFormData(data) {
 }
 
 export function formatToAmericanDate(brDate, format = 'date') { //date or datetime
+
     if(!brDate) return ""
     if(format == 'date') {
         brDate = moment(brDate, 'DD/MM/YYYY');

@@ -31,8 +31,8 @@
       </button>
       </div>
     </div>
-    <div :class="{ 'table-responsive': true, 'table-hover': true }">
-      <table class="table table-vaga-zero">
+    <div class="card p-4 shadow-sm table-responsive">
+      <table class="table table-vaga-zero table-hover ">
         <thead>
           <tr>
             <td scope="col">Exportar</td>
@@ -49,7 +49,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(item, index) in solicitacaoStore.historico" :key="index">
+          <tr v-for="(item, index) in solicitacaoStore.historico.data" :key="item.id">
             <td ><img class="iconeLiberar" src="/img/ico-pdf.png" alt="PDF" /></td>
             <td >{{ item.paciente.nome }}</td>
             <td >
@@ -61,11 +61,14 @@
             <td >{{ item.unidade_solicitante.NOME_FANTA }}</td>
             <td >{{ item.regulacao?.unidade_executante.DIST_SANIT }}</td>
             <td >{{ item.regulacao?.unidade_executante.NOME_FANTA }}</td>
-            <td >{{ item.dhSolicitacao }}</td>
+          <td >{{ format(item.dhSolicitacao, "dd/MM/yyyy HH:ii:ss") }}</td>
             <td >{{ item.status_sol.descricao }}</td>
           </tr>
         </tbody>
       </table>
+
+      <Paginate :pagination="solicitacaoStore.historico" :fetch-action="solicitacaoStore.getHistorico" :param-filter="{dInicial: dInicial, dFinal: dFinal}" />
+
       <vue-modality
       class="dadosClinicos"
       ref="modalDadosClinicos"
@@ -86,6 +89,7 @@
 import {computed, onMounted,ref,watch} from "vue";
 import { useSolicitacaoStore } from '@/stores/solicitacao'
 import DadosClinicos from "../../regularSolicitacao/modais/DadosClinicos.vue";
+import Paginate from "@/components/shared/Paginate.vue";
 
 import { format,startOfMonth, parseISO, addMonths, subMonths } from 'date-fns';
 import {ptBR} from 'date-fns/locale';
@@ -99,6 +103,7 @@ const dInicial = ref(startOfMonth(hoje));
 const solicitacaoStore = useSolicitacaoStore();
 const myRef = ref(null);
 const itemSelecionado = ref(null);
+
 
 
 const dataMinimaDe = computed(() => {
@@ -132,7 +137,9 @@ watch(dFinal, (novaDataPara) => {
 });
 onMounted(() => {
   let param = { dataInicio: format(dInicial.value,'yyyy-MM-dd'),
-    dataFim: format(dFinal.value,'yyyy-MM-dd')}
+    dataFim: format(dFinal.value,'yyyy-MM-dd'),
+    totalPorPagina: "20"
+  }
   solicitacaoStore.getHistorico(param)
 
 })
@@ -140,7 +147,9 @@ onMounted(() => {
 const filtrar = () => {
   let param = {
     dataInicio: format(dInicial.value,'yyyy-MM-dd'),
-    dataFim: format(dFinal.value,'yyyy-MM-dd')
+    dataFim: format(dFinal.value,'yyyy-MM-dd'),
+    totalPorPagina: "20",
+    page:1
   }
   solicitacaoStore.getHistorico(param)
 }
