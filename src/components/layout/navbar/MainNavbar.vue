@@ -173,4 +173,7 @@ watch(usuario, (newUsuario) => {
 .dropdown-item {
   color: black !important;
 }
+ li:has(.router-link-active) {
+  border-bottom: 1px solid black;
+}
 </style>
