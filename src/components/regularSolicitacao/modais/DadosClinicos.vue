@@ -171,17 +171,17 @@
           <template v-for="(item, index) in props" :key="index">
             <tr>
               <td class="text-start label">Frota</td>
-              <td>{{ item.regulacao.disparo.equipe.ambulancia.frota }}</td>
+              <td>{{ item.regulacao.disparo?.equipe?.ambulancia.frota }}</td>
             </tr>
             <tr>
               <td class="text-start label">Placa</td>
               <td>
-                {{ item.regulacao.disparo.equipe.ambulancia.placa }}
+                {{ item.regulacao.disparo?.equipe?.ambulancia.placa }}
               </td>
             </tr>
             <tr>
               <td class="text-start label">Tipo de Ambulância</td>
-              <td>{{ item.regulacao.disparo.equipe.ambulancia.tipo }}</td>
+              <td>{{ item.regulacao.disparo?.equipe?.ambulancia.tipo }}</td>
             </tr>
             <tr>
               <td class="text-start label">Hora da Liberação</td>
@@ -227,24 +227,33 @@
     </template>
 
     <template v-if="item.iconeSelect == 3">
-      <Timeline :itemTimeline="item" />
+      <Timeline :itemTimeline="props.item" />
     </template>
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 
 import Titulo from "../../layout/Titulo.vue";
 import Timeline from "./Timeline.vue";
 
 const props = defineProps(["item"]);
 
+
+console.log(props.item);
 const getDetailsByOpcaoCargo = (props, idOpcaoCargo) => {
-  return props.regulacao.disparo.equipe.profissional
+  if (!props.regulacao?.disparo?.equipe?.profissional) {
+    return [{ nome: "", telefone: "" }];
+  }
+
+  return props.item.regulacao.disparo.equipe.profissional
     .filter((item) => item.idOpcaoCargo === idOpcaoCargo)
     .map((item) => ({ nome: item.nome, telefone: item.telefone }));
 };
+
+
+
 </script>
 
 <style>
