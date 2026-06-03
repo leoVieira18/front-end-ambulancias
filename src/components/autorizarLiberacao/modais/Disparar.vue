@@ -455,13 +455,11 @@ const formDataHora = {
 const form = {
   frotaAmbulancia,
   tempoEstimado,
-  motivoCancelamento
 };
 
 const rules = {
   frotaAmbulancia: { required },
   tempoEstimado: { required ,numeric},
-  motivoCancelamento: { required }
 };
 
 const rulesDataHora = {
@@ -492,8 +490,13 @@ const buscaEquipe = async () => {
 };
 
 const setDisparo = async () => {
+
   vForm.value.$touch();
   if (vForm.value.$invalid) {
+    // Para depurar e ver quais campos estão inválidos, você pode usar:
+    console.log("Erros de validação:", vForm.value.$errors);
+    // Ou para ver o estado de cada campo:
+    console.log("Estado da validação:", vForm.value);
     return;
   } else {
     baseStore.loading = true;
@@ -524,7 +527,7 @@ const setDisparo = async () => {
       tempoEstimado: tempoEstimado.value,
       dhLiberacao: dhLiberacao.value,
     };
-
+console.log("Dados para disparo:", dados);
     try {
       const resp = await axios.post("disparo/setDisparo", dados, config);
 

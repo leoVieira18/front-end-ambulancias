@@ -70,7 +70,7 @@
           >
             <img
               class="iconeLiberar"
-              @click="$emit('openModalRegular', item.id)"
+              @click="openModalRegular(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone01.svg"
               alt=""
             />
@@ -78,7 +78,7 @@
           <td v-else class="text-center">
             <img
               class="iconeLiberar"
-              @click="$emit('openModalRegular', item.id)"
+              @click="openModalRegular(item.id)"
               src="/img/icone_ambulancia_cinza.svg"
               alt=""
             />
@@ -183,25 +183,27 @@
       </tbody>
     </table>
   </div>
+  <modalRegular ref="regular" :item="itemSelecionado" @close="closeModalRegular" /> 
 </template>
 <script setup>
 
-const delBloqueio = () => {
-  regulacaoStore.getLista("Lista");
-  regulacaoStore.desbloquearSolicitacao(itemSelecionado.value.id);
-};
 
-const closeModalRegular = () => {
-  regular.value.hide();
-};
+
 import {defineProps, onMounted, ref} from 'vue';
 import { useChatStore } from "@/stores/chat";
+import { useRegulacaoStore } from "@/stores/regulacao";
+import { useBaseStore } from "@/stores/base";
 import moment from "moment";
+import modalRegular from '../modals/modalRegular.vue';
+
+const regular = ref();
 const chatStore = useChatStore();
+const regulacaoStore = useRegulacaoStore();
+const baseStore = useBaseStore();
 
 const chatContainer = ref(null);
 const elapsedTime = ref([]);
-
+const itemSelecionado = ref([]);
     const props = defineProps({
         listSolicitacao: {
             type: Array,
@@ -215,6 +217,39 @@ onMounted(() => {
     chatStore.getTotalNaoLida();
     console.log("Lista de solicitações:", props.listSolicitacao);
 });
+
+
+
+const openModalRegular = async (id) => {
+  let retBloquear = await regulacaoStore.bloquearSolicitacao(id);
+
+  if (!retBloquear) return;
+
+  if (props.listSolicitacao) {
+    itemSelecionado.value = null;
+    const item = props.listSolicitacao.find((item) => item.id === id);
+    if (item) {
+      itemSelecionado.value = item;
+
+      regular.value.open();
+    } else {
+      console.error(`Item with id ${id} not found`);
+    }
+  } else {
+    console.error("dados or dados.Lista is undefined");
+  }
+};
+
+
+const delBloqueio = () => {
+  regulacaoStore.getLista("Lista");
+  regulacaoStore.desbloquearSolicitacao(itemSelecionado.value.id);
+};
+
+const closeModalRegular = () => {
+  regular.value.hide();
+};
+
 
 const calculateFinalElapsedTime = (dhSolicitacao, cancelTime) => {
   const startTime = new Date(dhSolicitacao);
@@ -261,8 +296,8 @@ const updateElapsedTimes = () => {
   });
 };
 
-defineEmits([
-    'openModalRegular', 
+
+defineEmits([ 
     'openModalChat',
     'openMyModal', 
     'openModalCancelarTb'
@@ -271,7 +306,7 @@ defineEmits([
 
 
 const getStatusClass = (statusCode) => {
-  const statusStr = String(statusCode);statusCode
+  const statusStr = String(statusCode);
   return {
     trCancelado: statusStr === "0",
     trAguardando: statusStr === "1",
@@ -302,6 +337,11 @@ const getFormattedTime = (item) => {
     return "-";
   }
 };
+
+
+// FUNÇÃO CHAT
+
+
 </script>
 <style>
 .trCancelado {

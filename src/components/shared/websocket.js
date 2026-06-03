@@ -31,7 +31,7 @@ export function useWebsocket() {
 
         websocket.value.onmessage = (resp) => {
             let resposta = JSON.parse(resp.data)
-
+            console.log("websocket: ",resposta);
             const chatStore = useChatStore();
             const regulacaoStore = useRegulacaoStore();
 

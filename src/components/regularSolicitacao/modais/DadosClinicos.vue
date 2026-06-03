@@ -247,7 +247,7 @@ const getDetailsByOpcaoCargo = (props, idOpcaoCargo) => {
     return [{ nome: "", telefone: "" }];
   }
 
-  return props.item.regulacao.disparo.equipe.profissional
+  return props.regulacao.disparo.equipe.profissional
     .filter((item) => item.idOpcaoCargo === idOpcaoCargo)
     .map((item) => ({ nome: item.nome, telefone: item.telefone }));
 };

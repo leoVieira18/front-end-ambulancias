@@ -142,7 +142,7 @@
             </span>
           </div>
           <div>
-            <span><strong> HEC: Como fazer?</strong> </span>
+            <span><strong> HEC: </strong> </span>
           </div>
         </div>
       </div>

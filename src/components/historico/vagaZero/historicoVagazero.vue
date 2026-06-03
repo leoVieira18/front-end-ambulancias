@@ -118,7 +118,7 @@ const dataMaximaDe = computed(() => {
 
 watch(dFinal, (novaDataPara) => {
   if (!novaDataPara || !dFinal.value) {
-    return dFinal = startOfMonth(hoje);
+    return dFinal.value = startOfMonth(hoje);
   }
   if (novaDataPara < dInicial.value) {
     dInicial.value =  startOfMonth(novaDataPara);
