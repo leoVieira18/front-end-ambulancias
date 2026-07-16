@@ -183,7 +183,7 @@
       </tbody>
     </table>
   </div>
-  <modalRegular ref="regular" :item="itemSelecionado" @close="closeModalRegular" /> 
+  <modalRegular ref="regular" :item="itemSelecionado" @close="closeModalRegular"  /> 
 </template>
 <script setup>
 

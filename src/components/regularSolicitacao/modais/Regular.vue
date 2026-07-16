@@ -321,7 +321,7 @@
       <div v-if="
         props.item.regulacao?.unidade_executante.NOME_FANTA &&
         !props.item.regulacao.regulacao_final &&
-        props.item.statusSolicitacao > 1
+        props.item.statusSolicitacao >= 1
       " class="d-grid gap-2 d-md-flex justify-content-md-end">
         <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">
           Adicionar Destino Final

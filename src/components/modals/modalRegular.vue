@@ -1,5 +1,5 @@
 <template>
-    <vue-modality ref="regular" class="regular" title="" centered width="55%" hide-footer @hide="delBloqueio()">
+    <vue-modality ref="regular" class="regular" title="" centered width="80%" hide-footer @hide="delBloqueio()">
        
 
 
@@ -234,7 +234,7 @@
                             }}</span>
                     </span>
                     <button v-if="props.item.regulacao?.unidade_executante.NOME_FANTA" style="margin: 0 0 0 20px"
-                        class="btn btn-primary" @click="openModalAterarExec">
+                        class="btn btn-primary" @click="openModalAterarExec()">
                         Alterar
                     </button>
                     <button v-else style="margin: 0 0 0 20px" class="btn btn-primary" @click="openModalAterarExec">
@@ -325,7 +325,7 @@
                 <div v-if="
                     props.item.regulacao?.unidade_executante.NOME_FANTA &&
                     !props.item.regulacao.regulacao_final &&
-                    props.item.statusSolicitacao > 1
+                    props.item.statusSolicitacao >= 1
                 " class="d-grid gap-2 d-md-flex justify-content-md-end">
                     <button class="btn btn-primary me-md-1" @click="temDestinoFinal = !temDestinoFinal">
                         Adicionar Destino Final
@@ -481,7 +481,7 @@
                 props.item.regulacao &&
                 props.item.regulacao.unidade_executante &&
                 props.item.regulacao.statusRegulacao != 8,
-        }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
+        }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="55%" hide-footer>
             <div class="modal-regular-container">
                 <div class="row">
                     <div class="col-2">
@@ -698,7 +698,7 @@ const ajustarZoom = () => {
 
 onMounted(async () => {
     console.log("Item recebido no modal:", props.item);
-     tipoUrgenciaSelecionada.value = props.item.tipo_urgencia.id;
+    tipoUrgenciaSelecionada.value = props.item.tipo_urgencia.id;
     tipoAmbulanciaSelecionada.value = props.item.tipo_ambulancia;
     unidadeSolicitante.value = [props.item.unidade_solicitante.LAT, props.item.unidade_solicitante.LNG];
     unidadeSolicitanteNome.value = props.item.unidade_solicitante.NOME_FANTA;
@@ -776,6 +776,7 @@ const openModalCancelar = () => {
 const openModalAterarExec = () => {
     unidadeSelecionada.value = "";
     justDefRegulador.value = "";
+    console.log(unidadeSelecionada.value);
     alterarUnidadeExec.value.open();
 };
 const openModalAterarExecFinal = () => {
