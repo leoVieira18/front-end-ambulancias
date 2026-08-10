@@ -474,7 +474,7 @@
       props.item.regulacao &&
       props.item.regulacao.unidade_executante &&
       props.item.regulacao.statusRegulacao != 8,
-  }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="40%" hide-footer>
+  }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="60%" hide-footer>
     <div class="modal-regular-container">
       <div class="row">
         <div class="col-2">

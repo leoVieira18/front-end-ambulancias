@@ -105,7 +105,7 @@ export const useBaseStore = defineStore('base', {
           Authorization: "Bearer " + this.usuario.tokenAcesso
         },
       }
-
+      console.log(`select/${payload}`);
       axios.get(`select/${payload}`, config)
         .then(resp => {
           if (resp.data.success) this.selects[payload] = resp.data.content

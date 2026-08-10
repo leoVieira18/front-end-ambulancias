@@ -481,7 +481,7 @@
                 props.item.regulacao &&
                 props.item.regulacao.unidade_executante &&
                 props.item.regulacao.statusRegulacao != 8,
-        }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="55%" hide-footer>
+        }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="60%" height="60%" hide-footer>
             <div class="modal-regular-container">
                 <div class="row">
                     <div class="col-2">
@@ -507,23 +507,29 @@
                 </div>
                 <div class="row mb-3">
                     <div v-if="ready" style="height: 300px; width: 100%; position: relative;">
-                        <l-map ref="map" :zoom="zoom" :center="unidadeSolicitante" :use-global-leaflet="false">
-                            <l-tile-layer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                                attribution='&copy; <a href="http://osm.org">OpenStreetMap</a> contributors'></l-tile-layer>
-                            <l-marker :lat-lng="unidadeSolicitante">
-                                <l-popup :options="{ autoClose: false, closeOnClick: false }">
-                                    <span>{{ unidadeSolicitanteNome }}</span>
-                                </l-popup>
-                            </l-marker>
-                            <l-marker v-if="unidadeSelecionada?.LAT && unidadeSelecionada?.LNG"
-                                :lat-lng="[unidadeSelecionada.LAT, unidadeSelecionada.LNG]">
-                                <l-popup :options="{ autoClose: false, closeOnClick: false }">
-                                    <span>{{ unidadeSelecionada.NOME_FANTA }}</span>
-                                </l-popup>
-                            </l-marker>
-                            <l-polyline v-if="rotaCalculada.length > 0" :lat-lngs="rotaCalculada" color="#004a80"
-                                :weight="6" :opacity="0.8" />
-                        </l-map>
+
+                    <GoogleMap
+                       ref="mapRef"
+                        v-if="apiKey"
+                        :api-key="apiKey"
+                        style="width: 100%; height: 100%"
+                        :center="latLngSol"
+                        :zoom="13"
+                    >
+                    <Marker 
+                        v-if="props.item.regulacao?.unidade_executante" 
+                        :key="props.item.regulacao.unidade_executante.COD_UB" 
+                        :options="{ position: 
+                            { 
+                                lat: parseFloat(props.item.regulacao.unidade_executante.LAT), 
+                                lng: parseFloat(props.item.regulacao.unidade_executante.LNG )
+                                }, title:props.item.regulacao.unidade_executante.NOME_FANTA }" 
+                    />
+                        <!-- Marcador no centro do mapa -->
+                        <!-- <Marker :options="markerOptions" /> -->
+                    </GoogleMap>
+
+
                     </div>
                 </div>
                 <div>
@@ -572,9 +578,9 @@
 <script setup>
 
 
-import { LMap, LTileLayer, LMarker, LPolyline, LPopup } from "@vue-leaflet/vue-leaflet";
-import L from 'leaflet';
-import 'leaflet-routing-machine';
+// import { LMap, LTileLayer, LMarker, LPolyline, LPopup } from "@vue-leaflet/vue-leaflet";
+// import L from 'leaflet';
+// import 'leaflet-routing-machine';
 import { onMounted, computed, ref, watch, nextTick,defineExpose } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "@/components/layout/Titulo.vue";
@@ -583,7 +589,82 @@ import { useRegulacaoStore } from "@/stores/regulacao";
 // import vTooltip from 'v-tooltip';
 // import popover from "../../../assets/css/js/popover";
 // import { start } from "@popperjs/core";
+import { GoogleMap, Marker} from 'vue3-google-map'
+const props = defineProps({
+    "item":{
+        type: Object,
+        required: true,
+        default: () => ({})
+    }
+});
 
+// Acessa a variável de ambiente no Vite
+const apiKey = import.meta.env.VITE_GMAPS_API_KEY
+
+// Coordenadas (Exemplo: Rio de Janeiro)
+
+
+// // Configuração do marcador
+// const markerOptions = ref({
+//   position: center.value,
+//   title: 'Localização Atual'
+// })
+const mapRef = ref(null)
+const latLngSol = ref()
+// 3. O Vue vai "vigiar" até a biblioteca avisar que o mapa está 'ready' (pronto)
+watch(() => mapRef.value?.ready, (isReady) => {
+  if (isReady) {
+   // Coordenadas (Exemplo: Rio de Janeiro)
+// const center = ref({ lat: -22.9068, lng: -43.1729 })
+    latLngSol.value = {
+   
+    lat: parseFloat(props.item.unidade_solicitante?.LAT), 
+    lng: parseFloat(props.item.unidade_solicitante?.LNG) 
+     
+}
+
+    const trafficLayer = new window.google.maps.TrafficLayer();
+    
+    trafficLayer.setMap(mapRef.value.map);
+
+    new window.google.maps.Marker({
+      position: { lat: parseFloat(props.item.unidade_solicitante.LAT), lng: parseFloat(props.item.unidade_solicitante.LNG) },
+      map: mapRef.value.map,
+      title: props.item.unidade_solicitante?.NOME_FANTA
+    });
+
+    const directionsService = new window.google.maps.DirectionsService();
+    const directionsRenderer = new window.google.maps.DirectionsRenderer();
+    
+    directionsRenderer.setMap(mapRef.value.map);
+
+    const request = {
+      origin: latLngSol.value,
+      destination:  {lat: parseFloat(props.item.regulacao.unidade_executante.LAT), 
+                                lng: parseFloat(props.item.regulacao.unidade_executante.LNG )
+                                },
+      travelMode: window.google.maps.TravelMode.DRIVING // Pode ser WALKING, BICYCLING ou TRANSIT
+    };
+
+
+    directionsService.route(request, (result, status) => {
+      if (status === window.google.maps.DirectionsStatus.OK) {
+        // Se deu tudo certo, o Google devolve a linha azul e nós desenhamos
+        directionsRenderer.setDirections(result);
+        
+        // BÔNUS: Você pode pegar o tempo e a distância da rota aqui:
+        const distancia = result.routes[0].legs[0].distance.text;
+        const tempo = result.routes[0].legs[0].duration.text;
+        console.log(`Distância: ${distancia} | Tempo estimado: ${tempo}`);
+      } else {
+        console.error('Falha ao calcular a rota:', status);
+      }
+    });
+
+
+  }
+})
+///////////////////////////////////////////////////////////////////////
 
 const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
@@ -593,13 +674,6 @@ const delBloqueio = () => {
   regulacaoStore.desbloquearSolicitacao(props.item.id);
 };
 
-const props = defineProps({
-    "item":{
-        type: Object,
-        required: true,
-        default: () => ({})
-    }
-});
 
 
 // const closeModalRegular = () => {
@@ -633,84 +707,81 @@ const tipoUrgenciaFinalSelecionada = ref(
 );
 
 const selects = computed(() => baseStore.selects);
-const store = computed(() => regulacaoStore.regulacao);
+// const store = computed(() => regulacaoStore.regulacao);
 
 const temDestinoFinal = ref(false);
 const emit = defineEmits(["close", "unidadeExecFinal"]);
 
 // configurações do mapa
-const zoom = ref(15);
+// const zoom = ref(15);
 const unidadeSolicitante = ref(); // Rio de Janeiro como padrão
-const map = ref(null);
+// const map = ref(null);
 const ready = ref(false);
 const unidadeSolicitanteNome = ref();
 
-const ORS_API_KEY = "5b3ce3597851110001cf6248706b33ef07bc47fcb126c5cd2742b6d0";
+// const ORS_API_KEY = "5b3ce3597851110001cf6248706b33ef07bc47fcb126c5cd2742b6d0";
    
 
-const rotaCalculada = ref([]); // Onde guardaremos os pontos da rua
-const dadosResumo = ref(null); // Para km e tempo
+// const rotaCalculada = ref([]); // Onde guardaremos os pontos da rua
+// const dadosResumo = ref(null); // Para km e tempo
 
-const traçarRotaORS = async () => {
-    if (!unidadeSelecionada.value?.LAT) return;
+// const traçarRotaORS = async () => {
+//     if (!unidadeSelecionada.value?.LAT) return;
 
-    const sol = [parseFloat(props.item.unidade_solicitante.LNG), parseFloat(props.item.unidade_solicitante.LAT)];
-    const dest = [parseFloat(unidadeSelecionada.value.LNG), parseFloat(unidadeSelecionada.value.LAT)];
+//     const sol = [parseFloat(props.item.unidade_solicitante.LNG), parseFloat(props.item.unidade_solicitante.LAT)];
+//     const dest = [parseFloat(unidadeSelecionada.value.LNG), parseFloat(unidadeSelecionada.value.LAT)];
 
-    try {
-        const response = await fetch(`https://api.openrouteservice.org/v2/directions/driving-car?api_key=${ORS_API_KEY}&start=${sol[0]},${sol[1]}&end=${dest[0]},${dest[1]}`);
-        const data = await response.json();
+//     try {
+//         const response = await fetch(`https://api.openrouteservice.org/v2/directions/driving-car?api_key=${ORS_API_KEY}&start=${sol[0]},${sol[1]}&end=${dest[0]},${dest[1]}`);
+//         const data = await response.json();
 
-        if (data.features && data.features.length > 0) {
-            const feature = data.features[0];
-            // Inverte para [Lat, Lng] para o Leaflet
-            rotaCalculada.value = feature.geometry.coordinates.map(c => [c[1], c[0]]);
+//         if (data.features && data.features.length > 0) {
+//             const feature = data.features[0];
+//             // Inverte para [Lat, Lng] para o Leaflet
+//             rotaCalculada.value = feature.geometry.coordinates.map(c => [c[1], c[0]]);
 
-            // Guarda km e min
-            dadosResumo.value = {
-                distancia: (feature.properties.summary.distance / 1000).toFixed(1),
-                tempo: Math.round(feature.properties.summary.duration / 60)
-            };
+//             // Guarda km e min
+//             dadosResumo.value = {
+//                 distancia: (feature.properties.summary.distance / 1000).toFixed(1),
+//                 tempo: Math.round(feature.properties.summary.duration / 60)
+//             };
 
-            // Ajusta o zoom do mapa para focar na rota
-            if (map.value?.leafletObject) {
-                const bounds = L.latLngBounds(rotaCalculada.value);
-                map.value.leafletObject.fitBounds(bounds, { padding: [50, 50] });
-            }
-        }
-    } catch (err) {
-        console.error("Erro na busca da rota:", err);
-    }
-};
+//             // Ajusta o zoom do mapa para focar na rota
+//             if (map.value?.leafletObject) {
+//                 const bounds = L.latLngBounds(rotaCalculada.value);
+//                 map.value.leafletObject.fitBounds(bounds, { padding: [50, 50] });
+//             }
+//         }
+//     } catch (err) {
+//         console.error("Erro na busca da rota:", err);
+//     }
+// };
 
 
-const ajustarZoom = () => {
-    if (!map.value || !unidadeSelecionada.value) return;
+// const ajustarZoom = () => {
+//     if (!map.value || !unidadeSelecionada.value) return;
 
-    const latLngs = [
-        [parseFloat(props.item.unidade_solicitante.LAT), parseFloat(props.item.unidade_solicitante.LNG)],
-        [parseFloat(unidadeSelecionada.value.LAT), parseFloat(unidadeSelecionada.value.LNG)]
-    ];
-    // Aplica o ajuste com um pouco de padding (margem) para os pins não colarem na borda
-    map.value.leafletObject.fitBounds(latLngs, { padding: [5, 5] });
-};
+//     const latLngs = [
+//         [parseFloat(props.item.unidade_solicitante.LAT), parseFloat(props.item.unidade_solicitante.LNG)],
+//         [parseFloat(unidadeSelecionada.value.LAT), parseFloat(unidadeSelecionada.value.LNG)]
+//     ];
+//     // Aplica o ajuste com um pouco de padding (margem) para os pins não colarem na borda
+//     map.value.leafletObject.fitBounds(latLngs, { padding: [5, 5] });
+// };
 
 
 onMounted(async () => {
-    console.log("Item recebido no modal:", props.item);
-    tipoUrgenciaSelecionada.value = props.item.tipo_urgencia.id;
+
+
+
+    tipoUrgenciaSelecionada.value = props.item.tipo_urgencia?.id;
     tipoAmbulanciaSelecionada.value = props.item.tipo_ambulancia;
-    unidadeSolicitante.value = [props.item.unidade_solicitante.LAT, props.item.unidade_solicitante.LNG];
-    unidadeSolicitanteNome.value = props.item.unidade_solicitante.NOME_FANTA;
-    delete L.Icon.Default.prototype._getIconUrl;
-    L.Icon.Default.mergeOptions({
-        iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-        iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-    });
+    unidadeSolicitante.value = [props.item.unidade_solicitante?.LAT, props.item.unidade_solicitante?.LNG];
+    unidadeSolicitanteNome.value = props.item.unidade_solicitante?.NOME_FANTA;
+    
     await Promise.all([
         baseStore.getOpcao("OpcaoRecusa"),
-        regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia.id),
+        regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia?.id),
         baseStore.getOpcao("UnidadesExecutantes"),
         regulacaoStore.getHistoricoAlteracao(props.item.id),
 
@@ -721,16 +792,16 @@ onMounted(async () => {
 
     }, 500);
     watch(unidadeSelecionada, (newVal) => {
-        if (newVal && typeof newVal === 'object' && (newVal.LAT || newVal.lat)) {
-            nextTick(() => ajustarZoom()).then(() => {
-                traçarRotaORS();
-            });
+        // if (newVal && typeof newVal === 'object' && (newVal.LAT || newVal.lat)) {
+        //     nextTick(() => ajustarZoom()).then(() => {
+        //         traçarRotaORS();
+        //     });
 
-        } else {
-            // Se a seleção foi limpa, volta o foco para a unidade solicitante
-            zoom.value = 15;
-            // O center já está vinculado ao unidadeSolicitante no seu template
-        }
+        // } else {
+        //     // Se a seleção foi limpa, volta o foco para a unidade solicitante
+        //     zoom.value = 15;
+        //     // O center já está vinculado ao unidadeSolicitante no seu template
+        // }
     });
     // popover();
 });
@@ -861,11 +932,11 @@ const changeAmbulanceType = async () => {
 };
 
 //REVER NESCESSIDADE
-const clearUnidadeSelecionada = () => {
-    if (!unidadeSelecionada.value) unidadeSelecionada.value = "";
-    idMotivo.value = "";
-    outrosMotivosRecusa.value = "";
-};
+// const clearUnidadeSelecionada = () => {
+//     if (!unidadeSelecionada.value) unidadeSelecionada.value = "";
+//     idMotivo.value = "";
+//     outrosMotivosRecusa.value = "";
+// };
 
 // popover só funciona quando fecha a modal principal
 const changeUnidadeExecutante = async () => {
@@ -1118,16 +1189,16 @@ const setCancelar = async () => {
 
 .alterarUnidadeExecutante .vue-modality-dialog {
     /* max-height: 80vh; */
-    max-height: 45vh;
+    /* max-height: 45vh; */
 }
 
 .alterarUnidadeExecFinal .vue-modality-dialog {
-    max-height: 38vh;
+    /* max-height: 38vh; */
 }
 
-.alterarUnidadeExecutante.regulacao .vue-modality-dialog {
+/* .alterarUnidadeExecutante.regulacao .vue-modality-dialog {
     max-height: 65vh;
-}
+} */
 
 .alterarUnidadeExecutante.regular .vue-modality-dialog {
     height: 41vh;
