@@ -488,9 +488,16 @@
                         <strong>Unidade Executante: </strong>
                     </div>
                     <div class="col">
-                        <vue3-basic-autocomplete input-class="form-control" v-model="unidadeSelecionada"
-                            placeholder="A definir" :options="selects.UnidadesExecutantes" trackby="NOME_FANTA"
-                            none-find="sem resultados" :minlength="3" clear-btn list-max-height="190" />
+                        <vue3-basic-autocomplete input-class="form-control" 
+                        v-model="unidadeSelecionada"
+                            placeholder="A definir" 
+                            :options="selects.UnidadesExecutantes" 
+                            trackby="NOME_FANTA"
+                            none-find="sem resultados" 
+                            :minlength="3" 
+                            clear-btn 
+                            list-max-height="190" 
+                             />
                     </div>
                 </div>
 
@@ -601,27 +608,33 @@ const props = defineProps({
 // Acessa a variável de ambiente no Vite
 const apiKey = import.meta.env.VITE_GMAPS_API_KEY
 
-// Coordenadas (Exemplo: Rio de Janeiro)
-
-
-// // Configuração do marcador
-// const markerOptions = ref({
-//   position: center.value,
-//   title: 'Localização Atual'
-// })
 const mapRef = ref(null)
 const latLngSol = ref()
-// 3. O Vue vai "vigiar" até a biblioteca avisar que o mapa está 'ready' (pronto)
+
+const unidadeSelecionada = ref(
+    props.item.regulacao?.unidade_executante || null
+);
+
+
+watch(() => unidadeSelecionada.value, (u) => {
+    if (typeof u === 'object'){
+        console.log(u);
+    }
+   });
+
+
 watch(() => mapRef.value?.ready, (isReady) => {
   if (isReady) {
    // Coordenadas (Exemplo: Rio de Janeiro)
 // const center = ref({ lat: -22.9068, lng: -43.1729 })
     latLngSol.value = {
    
-    lat: parseFloat(props.item.unidade_solicitante?.LAT), 
-    lng: parseFloat(props.item.unidade_solicitante?.LNG) 
+        lat: parseFloat(props.item.unidade_solicitante?.LAT), 
+        lng: parseFloat(props.item.unidade_solicitante?.LNG) 
      
-}
+    }   
+
+
 
     const trafficLayer = new window.google.maps.TrafficLayer();
     
@@ -638,6 +651,7 @@ watch(() => mapRef.value?.ready, (isReady) => {
     
     directionsRenderer.setMap(mapRef.value.map);
 
+    if (props.item.regulacao){
     const request = {
       origin: latLngSol.value,
       destination:  {lat: parseFloat(props.item.regulacao.unidade_executante.LAT), 
@@ -660,10 +674,13 @@ watch(() => mapRef.value?.ready, (isReady) => {
         console.error('Falha ao calcular a rota:', status);
       }
     });
+}
 
 
   }
 })
+
+
 ///////////////////////////////////////////////////////////////////////
 
 const regulacaoStore = useRegulacaoStore();
@@ -707,67 +724,18 @@ const tipoUrgenciaFinalSelecionada = ref(
 );
 
 const selects = computed(() => baseStore.selects);
-// const store = computed(() => regulacaoStore.regulacao);
+
 
 const temDestinoFinal = ref(false);
 const emit = defineEmits(["close", "unidadeExecFinal"]);
 
-// configurações do mapa
-// const zoom = ref(15);
+
 const unidadeSolicitante = ref(); // Rio de Janeiro como padrão
-// const map = ref(null);
+
 const ready = ref(false);
 const unidadeSolicitanteNome = ref();
 
-// const ORS_API_KEY = "5b3ce3597851110001cf6248706b33ef07bc47fcb126c5cd2742b6d0";
-   
 
-// const rotaCalculada = ref([]); // Onde guardaremos os pontos da rua
-// const dadosResumo = ref(null); // Para km e tempo
-
-// const traçarRotaORS = async () => {
-//     if (!unidadeSelecionada.value?.LAT) return;
-
-//     const sol = [parseFloat(props.item.unidade_solicitante.LNG), parseFloat(props.item.unidade_solicitante.LAT)];
-//     const dest = [parseFloat(unidadeSelecionada.value.LNG), parseFloat(unidadeSelecionada.value.LAT)];
-
-//     try {
-//         const response = await fetch(`https://api.openrouteservice.org/v2/directions/driving-car?api_key=${ORS_API_KEY}&start=${sol[0]},${sol[1]}&end=${dest[0]},${dest[1]}`);
-//         const data = await response.json();
-
-//         if (data.features && data.features.length > 0) {
-//             const feature = data.features[0];
-//             // Inverte para [Lat, Lng] para o Leaflet
-//             rotaCalculada.value = feature.geometry.coordinates.map(c => [c[1], c[0]]);
-
-//             // Guarda km e min
-//             dadosResumo.value = {
-//                 distancia: (feature.properties.summary.distance / 1000).toFixed(1),
-//                 tempo: Math.round(feature.properties.summary.duration / 60)
-//             };
-
-//             // Ajusta o zoom do mapa para focar na rota
-//             if (map.value?.leafletObject) {
-//                 const bounds = L.latLngBounds(rotaCalculada.value);
-//                 map.value.leafletObject.fitBounds(bounds, { padding: [50, 50] });
-//             }
-//         }
-//     } catch (err) {
-//         console.error("Erro na busca da rota:", err);
-//     }
-// };
-
-
-// const ajustarZoom = () => {
-//     if (!map.value || !unidadeSelecionada.value) return;
-
-//     const latLngs = [
-//         [parseFloat(props.item.unidade_solicitante.LAT), parseFloat(props.item.unidade_solicitante.LNG)],
-//         [parseFloat(unidadeSelecionada.value.LAT), parseFloat(unidadeSelecionada.value.LNG)]
-//     ];
-//     // Aplica o ajuste com um pouco de padding (margem) para os pins não colarem na borda
-//     map.value.leafletObject.fitBounds(latLngs, { padding: [5, 5] });
-// };
 
 
 onMounted(async () => {
@@ -791,18 +759,8 @@ onMounted(async () => {
         ready.value = true;
 
     }, 500);
-    watch(unidadeSelecionada, (newVal) => {
-        // if (newVal && typeof newVal === 'object' && (newVal.LAT || newVal.lat)) {
-        //     nextTick(() => ajustarZoom()).then(() => {
-        //         traçarRotaORS();
-        //     });
 
-        // } else {
-        //     // Se a seleção foi limpa, volta o foco para a unidade solicitante
-        //     zoom.value = 15;
-        //     // O center já está vinculado ao unidadeSolicitante no seu template
-        // }
-    });
+
     // popover();
 });
 
@@ -828,9 +786,7 @@ const formattedDate = (dateString) => {
     return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
 };
 
-const unidadeSelecionada = ref(
-    props.item.regulacao?.unidade_executante || null
-);
+
 
 const unidadeSelecionadaFinal = ref(
     props.item.regulacao?.regulacao_final?.unidade || null
