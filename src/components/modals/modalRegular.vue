@@ -503,13 +503,17 @@
 
                 <div class="row mt-4 mb-4">
                     <div class="col">
-                        <strong>AP: </strong>{{ unidadeSelecionada?.DIST_SANIT }}
+                        <strong>AP: </strong>{{unidadeSelecionada?.DIST_SANIT}}
                     </div>
                     <div class="col">
-                        <strong>CNES: </strong> {{ unidadeSelecionada?.COD_UB }}
+                        <strong>CNES: </strong> {{ 
+                          unidadeSelecionada?.COD_UB 
+                             }}
                     </div>
                     <div class="col">
-                        <strong>Telefone: </strong> {{ unidadeSelecionada?.TELEFONE }}
+                        <strong>Telefone: </strong> {{ 
+                          unidadeSelecionada?.TELEFONE 
+                             }}
                     </div>
                 </div>
                 <div class="row mb-3">
@@ -611,16 +615,73 @@ const apiKey = import.meta.env.VITE_GMAPS_API_KEY
 const mapRef = ref(null)
 const latLngSol = ref()
 
-const unidadeSelecionada = ref(
-    props.item.regulacao?.unidade_executante || null
-);
+const unidadeSelecionada = ref(null);
 
+const markerUnidadeExecutante = ref(null);
+const directionsService =  ref(null);
+const directionsRenderer =  ref(null);
 
 watch(() => unidadeSelecionada.value, (u) => {
+
     if (typeof u === 'object'){
+
+        if (!directionsService.value) {
+            directionsService.value = new window.google.maps.DirectionsService();
+        }
+        if (!directionsRenderer.value) {
+            directionsRenderer.value = new window.google.maps.DirectionsRenderer({
+                suppressMarkers: true
+            });
+        }
+
+        
         console.log(u);
+        console.log(latLngSol.value);
+        markerUnidadeExecutante.value?.setMap(null);
+        directionsRenderer.value.setMap(null);
+
+        // Remove o marcador anterior, se existir
+        const request = {
+            origin: latLngSol.value,
+            destination:  {
+                lat: parseFloat(u.LAT), 
+                lng: parseFloat(u.LNG )
+            },
+            travelMode: window.google.maps.TravelMode.DRIVING 
+        };
+
+    
+     
+        directionsRenderer.value.setMap(mapRef.value.map);
+
+        markerUnidadeExecutante.value = new window.google.maps.Marker({
+            position:  {
+                lat: parseFloat(u.LAT), 
+                lng: parseFloat(u.LNG )
+        },
+            map: mapRef.value.map,
+            title: u.NOME_FANTA
+        });
+
+        directionsService.value.route(request, (result, status) => {
+            console.log(status);
+            if (status === window.google.maps.DirectionsStatus.OK) {
+                // Se deu tudo certo, o Google devolve a linha azul e nós desenhamos
+                directionsRenderer.value.setDirections(result);
+                
+                // BÔNUS: Você pode pegar o tempo e a distância da rota aqui:
+                const distancia = result.routes[0].legs[0].distance.text
+                const tempo = result.routes[0].legs[0].duration.text;
+                console.log(`Distância: ${distancia} | Tempo estimado: ${tempo}`);
+            } else {
+                console.error('Falha ao calcular a rota:', status);
+            }
+        
+        });
+
     }
-   });
+
+});
 
 
 watch(() => mapRef.value?.ready, (isReady) => {
@@ -647,7 +708,7 @@ watch(() => mapRef.value?.ready, (isReady) => {
     });
 
     const directionsService = new window.google.maps.DirectionsService();
-    const directionsRenderer = new window.google.maps.DirectionsRenderer();
+    const directionsRenderer = new window.google.maps.DirectionsRenderer({suppressMarkers: true});
     
     directionsRenderer.setMap(mapRef.value.map);
 
@@ -740,7 +801,8 @@ const unidadeSolicitanteNome = ref();
 
 onMounted(async () => {
 
-
+   
+    unidadeSelecionada.value = props.item.regulacao?.unidade_executante || null;
 
     tipoUrgenciaSelecionada.value = props.item.tipo_urgencia?.id;
     tipoAmbulanciaSelecionada.value = props.item.tipo_ambulancia;
@@ -801,9 +863,10 @@ const openModalCancelar = () => {
 };
 
 const openModalAterarExec = () => {
-    unidadeSelecionada.value = "";
-    justDefRegulador.value = "";
-    console.log(unidadeSelecionada.value);
+    // unidadeSelecionada.value = "";
+    // justDefRegulador.value = "";
+
+    
     alterarUnidadeExec.value.open();
 };
 const openModalAterarExecFinal = () => {
