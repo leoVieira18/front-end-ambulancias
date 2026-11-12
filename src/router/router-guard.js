@@ -20,7 +20,8 @@ async function local() {
   const cpf = import.meta.env.VITE_CPF;
   const senha = import.meta.env.VITE_SENHA;
   const cnes = import.meta.env.VITE_CNES;
-
+  const tipoCaptcha = import.meta.env.VITE_TIPO_CAPTCHA;
+  const turnstileV2Key = import.meta.env.VITE_TURNSTILE_V2_KEY;
   if (!url || !cpf || !senha || !cnes) {
     console.error('Falha no arquivo ".env" ou arquivo não encontrado');
     return false;
@@ -29,7 +30,9 @@ async function local() {
   let formData = jsonToFormData({
     cpf: cpf,
     senha: senha,
-    cnes: cnes
+    cnes: cnes,
+    tipoCaptcha: tipoCaptcha,
+     "cf-turnstile-response": turnstileV2Key
   });
 
   await axiosRoot.post(url, formData).then(resp => {

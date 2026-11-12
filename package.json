@@ -50,7 +50,7 @@
   "allowScripts": {
     "vue-demi@0.13.11": true,
     "vue-demi@0.14.10": true,
-    "core-js@3.49.0": true,
-    "esbuild@0.25.12": true
+    "esbuild@0.25.12": true,
+    "core-js@3.50.0": true
   }
 }
