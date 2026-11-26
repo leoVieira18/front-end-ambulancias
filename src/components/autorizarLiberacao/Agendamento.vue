@@ -146,16 +146,12 @@
       </div>
     </vue-modality>
 
-    <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-      width="38%" ok-title="Confirmar" @ok="setCancelarTb()">
-      <div class="mb-2">
-        <span>Motivo</span>
-      </div>
-      <div class="text-center">
-        <textarea name="motivo" ref="motivoTextarea" class="cancelarSolicitacao form-control text-uppercase"
-          v-model="motivoCancelamento" rows="5"></textarea>
-      </div>
-    </vue-modality>
+    <ModalCancelarSolicitacao
+      ref="cancelarSol"
+      endpoint="regulacao/agendamento/setCancelar"
+      :requireMotivo="false"
+      @cancelled="regulacoAgendamentoStore.getLista('Lista')"
+    />
 
     <vue-modality ref="modalDisparo" title="" centered hide-ok cancel-title="Fechar"
       @cancel="$refs.modalDisparo.hide()">
@@ -197,11 +193,13 @@
 
 
 <script setup>
-import { onMounted, nextTick, ref, computed } from "vue";
+import { onMounted, ref, computed } from "vue";
 import axios from "@/axios/axios-api";
 import DadosClinicos from "./modais/DadosClinicos.vue";
+import ModalCancelarSolicitacao from "@/components/shared/ModalCancelarSolicitacao.vue";
 import { useBaseStore } from "@/stores/base";
 import { useRegulacaoAgendamentoStore } from "@/stores/agendamento/regulacao";
+import { getStatusClass as getSharedStatusClass, getStatusLabel as getSharedStatusLabel } from "@/utils/formatters";
 
 const regulacoAgendamentoStore = useRegulacaoAgendamentoStore();
 const baseStore = useBaseStore();
@@ -289,42 +287,15 @@ const openModalDisparo = () => {
 };
 
 const openModalCancelarTb = (item) => {
-  itemSelecionado.value = null;
-  itemSelecionado.value = item;
-  cancelarSol.value.open();
-  focusTextarea();
+  cancelarSol.value?.open(item);
 };
 
 const openModalCanceladoNA = (item) => {
-  itemSelecionado.value = null;
   itemSelecionado.value = item;
   modalCanceladoNA.value.open();
 };
 
-const closeModalCancelarSol = () => {
-  regulacoAgendamentoStore.getLista("Lista");
-  cancelarSol.value.hide();
-}
-
-const focusTextarea = () => {
-  nextTick(() => {
-    const textarea = document.querySelector(".cancelarSolicitacao textarea");
-    if (textarea) {
-      textarea.focus();
-    }
-  });
-};
-
-const getStatusClass = (statusCode) => {
-  const statusStr = String(statusCode);
-  return {
-    trCancelado: statusStr === "0",
-    trAguardandoLiberacao: statusStr === "2",
-    trNormal: ["1", "3", "4", "5", "6"].includes(statusStr),
-    trFinalizado: ["7", "9", "10"].includes(statusStr),
-    trEmRegula: statusStr === "8",
-  };
-};
+const getStatusClass = (statusCode) => getSharedStatusClass(statusCode, "autorizar");
 
 const filteredDados = computed(() => {
   let filteredData = dados.value.Lista.agendamento;
@@ -411,65 +382,7 @@ const defineAutorizar = async () => {
   }
 };
 
-const setCancelarTb = async () => {
-  baseStore.loading = true;
-  baseStore.error = null;
-  const config = {
-    headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
-  };
-  const dados = {
-    idSolicitacao: itemSelecionado.value.id,
-    justificativa: motivoCancelamento.value,
-  };
-  try {
-    const resp = await axios.post(
-      "regulacao/agendamento/setCancelar",
-      dados,
-      config
-    );
-    baseStore.loading = false;
-    if (resp.data.success) {
-      closeModalCancelarSol();
-      baseStore.error = {
-        status: true,
-        msg: `Solicitação cancelada com sucesso!`,
-      };
-    } else {
-      baseStore.error = { status: false, msg: resp.data.content };
-    }
-  } catch (e) {
-    baseStore.loading = false;
-    baseStore.error = {
-      status: false,
-      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
-    };
-  }
-};
-
-const getStatusLabel = (cod) => {
-  switch (cod) {
-    case 0:
-      return "Cancelado";
-    case 1:
-      return "Aguardando Autorização";
-    case 2:
-      return "Disponivel para Disparo";
-    case 3:
-      return "Não Autorizado";
-    case 4:
-      return "Chegou na Solicitante";
-    case 5:
-      return "Saiu da Solicitante";
-    case 6:
-      return "Chegou no Destino";
-    case 7:
-      return "Finalizado";
-    default:
-      return "Unknown";
-  }
-};
+const getStatusLabel = (cod) => getSharedStatusLabel(cod, "agendamento");
 
 const toggleFilterStatus = (status) => {
   filterStatus.value = filterStatus.value === status ? null : status;

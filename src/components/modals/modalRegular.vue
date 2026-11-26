@@ -228,12 +228,12 @@
                 <div class="col">
                     <strong>Unidade de Destino: </strong>
                     <span>
-                        <span v-if="!props.item.regulacao?.unidade_executante.NOME_FANTA">Sem unidade selecionada</span>
+                        <span v-if="!props.item.regulacao?.unidade_executante?.NOME_FANTA">Sem unidade selecionada</span>
                         <span v-else>{{
-                            props.item.regulacao?.unidade_executante.NOME_FANTA
+                            props.item.regulacao?.unidade_executante?.NOME_FANTA
                             }}</span>
                     </span>
-                    <button v-if="props.item.regulacao?.unidade_executante.NOME_FANTA" style="margin: 0 0 0 20px"
+                    <button v-if="props.item.regulacao?.unidade_executante?.NOME_FANTA" style="margin: 0 0 0 20px"
                         class="btn btn-primary" @click="openModalAterarExec()">
                         Alterar
                     </button>
@@ -323,7 +323,7 @@
 
             <div class="col-md-12">
                 <div v-if="
-                    props.item.regulacao?.unidade_executante.NOME_FANTA &&
+                    props.item.regulacao?.unidade_executante?.NOME_FANTA &&
                     !props.item.regulacao.regulacao_final &&
                     props.item.statusSolicitacao >= 1
                 " class="d-grid gap-2 d-md-flex justify-content-md-end">
@@ -335,14 +335,14 @@
             </div>
 
             <template v-if="
-                (props.item.regulacao?.unidade_executante.NOME_FANTA &&
+                (props.item.regulacao?.unidade_executante?.NOME_FANTA &&
                     temDestinoFinal) ||
                 (props.item.regulacao && props.item.regulacao.regulacao_final)
             ">
                 <div>
                     <span><strong>Unidade de Destino Final: </strong></span>
                     <span v-if="props.item.regulacao?.regulacao_final">{{
-                        props.item.regulacao?.regulacao_final.unidade.NOME_FANTA
+                        props.item.regulacao?.regulacao_final?.unidade?.NOME_FANTA
                         }}</span>
                     <span v-else>Não há destino final cadastrado</span>
                     <button class="btn btn-primary mb-3" style="margin-left: 16px !important"
@@ -477,27 +477,27 @@
         </vue-modality>
 
         <vue-modality class="alterarUnidadeExecutante" :class="{
-            regulacao:
-                props.item.regulacao &&
-                props.item.regulacao.unidade_executante &&
-                props.item.regulacao.statusRegulacao != 8,
+            regulacao: exibeMotivoRecusa,
         }" ref="alterarUnidadeExec" title="Dados Unidade Executante" centered width="60%" height="60%" hide-footer>
             <div class="modal-regular-container">
                 <div class="row">
                     <div class="col-2">
-                        <strong>Unidade Executante: </strong>
+                        <strong>Unidade Executante: <span class="text-danger">*</span></strong>
                     </div>
                     <div class="col">
-                        <vue3-basic-autocomplete input-class="form-control" 
+                        <vue3-basic-autocomplete :input-class="erroUnidadeSelecionada ? 'form-control is-invalid' : 'form-control'"
                         v-model="unidadeSelecionada"
-                            placeholder="A definir" 
-                            :options="selects.UnidadesExecutantes" 
+                            placeholder="A definir"
+                            :options="selects.UnidadesExecutantes"
                             trackby="NOME_FANTA"
-                            none-find="sem resultados" 
-                            :minlength="3" 
-                            clear-btn 
-                            list-max-height="190" 
+                            none-find="sem resultados"
+                            :minlength="3"
+                            clear-btn
+                            list-max-height="190"
                              />
+                        <div v-if="erroUnidadeSelecionada" class="invalid-feedback d-block">
+                            Selecione uma unidade executante.
+                        </div>
                     </div>
                 </div>
 
@@ -516,6 +516,14 @@
                              }}
                     </div>
                 </div>
+                <div v-if="distanciaRota || tempoEstimadoRota" class="row mb-3">
+                    <div class="col">
+                        <div class="alert alert-info py-2 px-3 mb-0 d-flex flex-wrap gap-4 align-items-center">
+                            <span><strong>Distância: </strong>{{ distanciaRota }}</span>
+                            <span><strong>Tempo estimado: </strong>{{ tempoEstimadoRota }}</span>
+                        </div>
+                    </div>
+                </div>
                 <div class="row mb-3">
                     <div v-if="ready" style="height: 300px; width: 100%; position: relative;">
 
@@ -526,51 +534,53 @@
                         style="width: 100%; height: 100%"
                         :center="latLngSol"
                         :zoom="13"
-                    >
-                    <Marker 
-                        v-if="props.item.regulacao?.unidade_executante" 
-                        :key="props.item.regulacao.unidade_executante.COD_UB" 
-                        :options="{ position: 
-                            { 
-                                lat: parseFloat(props.item.regulacao.unidade_executante.LAT), 
-                                lng: parseFloat(props.item.regulacao.unidade_executante.LNG )
-                                }, title:props.item.regulacao.unidade_executante.NOME_FANTA }" 
                     />
-                        <!-- Marcador no centro do mapa -->
-                        <!-- <Marker :options="markerOptions" /> -->
-                    </GoogleMap>
-
 
                     </div>
                 </div>
                 <div>
-                    <label class="mb-3" for="justDefRegulador"><strong> Justificativa Regulador: </strong></label>
-                    <textarea class="form-control mb-3" v-model="justDefRegulador" rows="4"
-                        :disabled="!unidadeSelecionada.NOME_FANTA"></textarea>
+                    <label class="mb-3" for="justDefRegulador">
+                        <strong>Justificativa Regulador: <span v-if="unidadeSelecionada?.NOME_FANTA" class="text-danger">*</span></strong>
+                    </label>
+                    <textarea id="justDefRegulador" class="form-control"
+                        :class="{ 'is-invalid': erroJustDefRegulador, 'mb-3': !erroJustDefRegulador }"
+                        v-model="justDefRegulador" rows="4"
+                        :disabled="!unidadeSelecionada?.NOME_FANTA"
+                        :required="Boolean(unidadeSelecionada?.NOME_FANTA)"></textarea>
+                    <div v-if="erroJustDefRegulador" class="invalid-feedback d-block mb-3">
+                        Informe a justificativa do regulador.
+                    </div>
                 </div>
 
-                <template v-if="
-                    props.item.regulacao &&
-                    props.item.regulacao.unidade_executante &&
-                    props.item.regulacao.statusRegulacao != 8
-                ">
+                <template v-if="exibeMotivoRecusa">
                     <div class="row" style="margin-top: 20px">
                         <div class="col-4">
-                            <strong>Motivo da Recusa / Alteração: </strong>
+                            <strong>Motivo da Recusa / Alteração: <span class="text-danger">*</span></strong>
                         </div>
                         <div class="col-4">
-                            <select v-model="idMotivo" class="form-select" :disabled="!unidadeSelecionada.NOME_FANTA">
-                                <option value="0" selected>Selecione</option>
+                            <select v-model="idMotivo" class="form-select"
+                                :class="{ 'is-invalid': erroIdMotivo }"
+                                :disabled="!unidadeSelecionada?.NOME_FANTA"
+                                required>
+                                <option :value="0">Selecione</option>
                                 <option v-for="item in selects.OpcaoRecusa" :key="item.id" :value="item.id">
                                     {{ item.descricao }}
                                 </option>
                             </select>
+                            <div v-if="erroIdMotivo" class="invalid-feedback d-block">
+                                Selecione o motivo da recusa/alteração.
+                            </div>
                         </div>
                     </div>
                     <div style="margin-top: 20px">
-                        <strong>Outros Motivos:</strong>
-                        <textarea class="form-control" rows="5" v-model="outrosMotivosRecusa"
-                            :disabled="idMotivo != 3"></textarea>
+                        <strong>Outros Motivos: <span v-if="exigeOutrosMotivos" class="text-danger">*</span></strong>
+                        <textarea class="form-control" :class="{ 'is-invalid': erroOutrosMotivos }"
+                            rows="5" v-model="outrosMotivosRecusa"
+                            :disabled="!exigeOutrosMotivos"
+                            :required="exigeOutrosMotivos"></textarea>
+                        <div v-if="erroOutrosMotivos" class="invalid-feedback d-block">
+                            Informe os outros motivos da recusa/alteração.
+                        </div>
                     </div>
                 </template>
             </div>
@@ -592,7 +602,7 @@
 // import { LMap, LTileLayer, LMarker, LPolyline, LPopup } from "@vue-leaflet/vue-leaflet";
 // import L from 'leaflet';
 // import 'leaflet-routing-machine';
-import { onMounted, computed, ref, watch, nextTick,defineExpose } from "vue";
+import { onMounted, computed, ref, watch, nextTick } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "@/components/layout/Titulo.vue";
 import axios from "@/axios/axios-api";
@@ -600,7 +610,7 @@ import { useRegulacaoStore } from "@/stores/regulacao";
 // import vTooltip from 'v-tooltip';
 // import popover from "../../../assets/css/js/popover";
 // import { start } from "@popperjs/core";
-import { GoogleMap, Marker} from 'vue3-google-map'
+import { GoogleMap } from 'vue3-google-map'
 const props = defineProps({
     "item":{
         type: Object,
@@ -613,131 +623,135 @@ const props = defineProps({
 const apiKey = import.meta.env.VITE_GMAPS_API_KEY
 
 const mapRef = ref(null)
-const latLngSol = ref()
+const latLngSol = ref({
+    lat: parseFloat(props.item.unidade_solicitante?.LAT) || -22.9068,
+    lng: parseFloat(props.item.unidade_solicitante?.LNG) || -43.1729,
+})
 
 const unidadeSelecionada = ref(null);
+const distanciaRota = ref(null);
+const tempoEstimadoRota = ref(null);
 
-const markerUnidadeExecutante = ref(null);
-const directionsService =  ref(null);
-const directionsRenderer =  ref(null);
+// Instâncias nativas do Google Maps fora de ref() para evitar Proxy do Vue 3
+let markerSolicitante = null;
+let markerUnidadeExecutante = null;
+let directionsService = null;
+let directionsRenderer = null;
+let trafficLayer = null;
+let rotaRequestId = 0;
 
-watch(() => unidadeSelecionada.value, (u) => {
+const limparDestinoMapa = () => {
+    if (markerUnidadeExecutante) {
+        markerUnidadeExecutante.setMap(null);
+        markerUnidadeExecutante = null;
+    }
+    if (directionsRenderer) {
+        directionsRenderer.setMap(null);
+    }
+    distanciaRota.value = null;
+    tempoEstimadoRota.value = null;
+};
 
-    if (typeof u === 'object'){
+const atualizarRotaEMarcador = (u) => {
+    if (!mapRef.value?.map || !window.google?.maps) return;
 
-        if (!directionsService.value) {
-            directionsService.value = new window.google.maps.DirectionsService();
-        }
-        if (!directionsRenderer.value) {
-            directionsRenderer.value = new window.google.maps.DirectionsRenderer({
-                suppressMarkers: true
-            });
-        }
+    limparDestinoMapa();
 
-        
-        console.log(u);
-        console.log(latLngSol.value);
-        markerUnidadeExecutante.value?.setMap(null);
-        directionsRenderer.value.setMap(null);
-
-        // Remove o marcador anterior, se existir
-        const request = {
-            origin: latLngSol.value,
-            destination:  {
-                lat: parseFloat(u.LAT), 
-                lng: parseFloat(u.LNG )
-            },
-            travelMode: window.google.maps.TravelMode.DRIVING 
-        };
-
-    
-     
-        directionsRenderer.value.setMap(mapRef.value.map);
-
-        markerUnidadeExecutante.value = new window.google.maps.Marker({
-            position:  {
-                lat: parseFloat(u.LAT), 
-                lng: parseFloat(u.LNG )
-        },
-            map: mapRef.value.map,
-            title: u.NOME_FANTA
-        });
-
-        directionsService.value.route(request, (result, status) => {
-            console.log(status);
-            if (status === window.google.maps.DirectionsStatus.OK) {
-                // Se deu tudo certo, o Google devolve a linha azul e nós desenhamos
-                directionsRenderer.value.setDirections(result);
-                
-                // BÔNUS: Você pode pegar o tempo e a distância da rota aqui:
-                const distancia = result.routes[0].legs[0].distance.text
-                const tempo = result.routes[0].legs[0].duration.text;
-                console.log(`Distância: ${distancia} | Tempo estimado: ${tempo}`);
-            } else {
-                console.error('Falha ao calcular a rota:', status);
-            }
-        
-        });
-
+    if (!u || typeof u !== 'object' || !u.LAT || !u.LNG) {
+        return;
     }
 
+    const lat = parseFloat(u.LAT);
+    const lng = parseFloat(u.LNG);
+    if (Number.isNaN(lat) || Number.isNaN(lng)) {
+        return;
+    }
+
+    if (!directionsService) {
+        directionsService = new window.google.maps.DirectionsService();
+    }
+    if (!directionsRenderer) {
+        directionsRenderer = new window.google.maps.DirectionsRenderer({
+            suppressMarkers: true
+        });
+    }
+
+    const destino = { lat, lng };
+    directionsRenderer.setMap(mapRef.value.map);
+
+    markerUnidadeExecutante = new window.google.maps.Marker({
+        position: destino,
+        map: mapRef.value.map,
+        title: u.NOME_FANTA
+    });
+
+    const requestId = ++rotaRequestId;
+    const request = {
+        origin: latLngSol.value,
+        destination: destino,
+        travelMode: window.google.maps.TravelMode.DRIVING,
+        drivingOptions: {
+            departureTime: new Date(),
+        },
+    };
+
+    directionsService.route(request, (result, status) => {
+        if (requestId !== rotaRequestId) return;
+
+        if (status === window.google.maps.DirectionsStatus.OK) {
+            directionsRenderer.setDirections(result);
+            const leg = result.routes[0]?.legs[0];
+            distanciaRota.value = leg?.distance?.text || null;
+            tempoEstimadoRota.value = leg?.duration_in_traffic?.text || leg?.duration?.text || null;
+        } else {
+            distanciaRota.value = null;
+            tempoEstimadoRota.value = null;
+            console.error('Falha ao calcular a rota:', status);
+        }
+    });
+};
+
+watch(() => unidadeSelecionada.value, (u) => {
+    atualizarRotaEMarcador(u);
 });
 
 
 watch(() => mapRef.value?.ready, (isReady) => {
-  if (isReady) {
-   // Coordenadas (Exemplo: Rio de Janeiro)
-// const center = ref({ lat: -22.9068, lng: -43.1729 })
-    latLngSol.value = {
-   
-        lat: parseFloat(props.item.unidade_solicitante?.LAT), 
-        lng: parseFloat(props.item.unidade_solicitante?.LNG) 
-     
-    }   
+  if (!isReady) {
+    limparDestinoMapa();
+    if (markerSolicitante) {
+        markerSolicitante.setMap(null);
+        markerSolicitante = null;
+    }
+    if (trafficLayer) {
+        trafficLayer.setMap(null);
+        trafficLayer = null;
+    }
+    directionsService = null;
+    directionsRenderer = null;
+    return;
+  }
 
+  latLngSol.value = {
+      lat: parseFloat(props.item.unidade_solicitante?.LAT),
+      lng: parseFloat(props.item.unidade_solicitante?.LNG)
+  };
 
+  trafficLayer = new window.google.maps.TrafficLayer();
+  trafficLayer.setMap(mapRef.value.map);
 
-    const trafficLayer = new window.google.maps.TrafficLayer();
-    
-    trafficLayer.setMap(mapRef.value.map);
+  markerSolicitante = new window.google.maps.Marker({
+    position: latLngSol.value,
+    map: mapRef.value.map,
+    title: props.item.unidade_solicitante?.NOME_FANTA
+  });
 
-    new window.google.maps.Marker({
-      position: { lat: parseFloat(props.item.unidade_solicitante.LAT), lng: parseFloat(props.item.unidade_solicitante.LNG) },
-      map: mapRef.value.map,
-      title: props.item.unidade_solicitante?.NOME_FANTA
-    });
+  directionsService = new window.google.maps.DirectionsService();
+  directionsRenderer = new window.google.maps.DirectionsRenderer({ suppressMarkers: true });
 
-    const directionsService = new window.google.maps.DirectionsService();
-    const directionsRenderer = new window.google.maps.DirectionsRenderer({suppressMarkers: true});
-    
-    directionsRenderer.setMap(mapRef.value.map);
-
-    if (props.item.regulacao){
-    const request = {
-      origin: latLngSol.value,
-      destination:  {lat: parseFloat(props.item.regulacao.unidade_executante.LAT), 
-                                lng: parseFloat(props.item.regulacao.unidade_executante.LNG )
-                                },
-      travelMode: window.google.maps.TravelMode.DRIVING // Pode ser WALKING, BICYCLING ou TRANSIT
-    };
-
-
-    directionsService.route(request, (result, status) => {
-      if (status === window.google.maps.DirectionsStatus.OK) {
-        // Se deu tudo certo, o Google devolve a linha azul e nós desenhamos
-        directionsRenderer.setDirections(result);
-        
-        // BÔNUS: Você pode pegar o tempo e a distância da rota aqui:
-        const distancia = result.routes[0].legs[0].distance.text;
-        const tempo = result.routes[0].legs[0].duration.text;
-        console.log(`Distância: ${distancia} | Tempo estimado: ${tempo}`);
-      } else {
-        console.error('Falha ao calcular a rota:', status);
-      }
-    });
-}
-
-
+  const unidadeInicial = unidadeSelecionada.value || props.item.regulacao?.unidade_executante;
+  if (unidadeInicial) {
+    atualizarRotaEMarcador(unidadeInicial);
   }
 })
 
@@ -772,12 +786,60 @@ const regular = ref(null);
 const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
-const justDefRegulador = ref(null);
+const justDefRegulador = ref("");
 const justDefReguladorFinal = ref(null);
 const alterarUnidadeExec = ref(null);
 const alterarUnidadeExecFinal = ref(null);
-const idMotivo = ref(null);
-const outrosMotivosRecusa = ref(null);
+const idMotivo = ref(0);
+const outrosMotivosRecusa = ref("");
+const tentouSalvarUnidadeExec = ref(false);
+
+const exibeMotivoRecusa = computed(() =>
+    Boolean(
+        props.item.regulacao &&
+        props.item.regulacao.unidade_executante &&
+        props.item.regulacao.statusRegulacao != 8
+    )
+);
+
+const exigeOutrosMotivos = computed(
+    () =>
+        exibeMotivoRecusa.value &&
+        Boolean(unidadeSelecionada.value?.NOME_FANTA) &&
+        Number(idMotivo.value) === 3
+);
+
+const erroUnidadeSelecionada = computed(
+    () => tentouSalvarUnidadeExec.value && !unidadeSelecionada.value?.COD_UB
+);
+
+const erroJustDefRegulador = computed(
+    () =>
+        tentouSalvarUnidadeExec.value &&
+        Boolean(unidadeSelecionada.value?.NOME_FANTA) &&
+        !String(justDefRegulador.value || "").trim()
+);
+
+const erroIdMotivo = computed(
+    () =>
+        tentouSalvarUnidadeExec.value &&
+        exibeMotivoRecusa.value &&
+        Boolean(unidadeSelecionada.value?.NOME_FANTA) &&
+        (!idMotivo.value || Number(idMotivo.value) === 0)
+);
+
+const erroOutrosMotivos = computed(
+    () =>
+        tentouSalvarUnidadeExec.value &&
+        exigeOutrosMotivos.value &&
+        !String(outrosMotivosRecusa.value || "").trim()
+);
+
+watch(idMotivo, (novoValor) => {
+    if (Number(novoValor) !== 3) {
+        outrosMotivosRecusa.value = "";
+    }
+});
 const tipoAmbulanciaSelecionada = ref();
 const tipoUrgenciaSelecionada = ref();
 const tipoUrgenciaFinalSelecionada = ref(
@@ -863,10 +925,7 @@ const openModalCancelar = () => {
 };
 
 const openModalAterarExec = () => {
-    // unidadeSelecionada.value = "";
-    // justDefRegulador.value = "";
-
-    
+    tentouSalvarUnidadeExec.value = false;
     alterarUnidadeExec.value.open();
 };
 const openModalAterarExecFinal = () => {
@@ -882,7 +941,7 @@ const salvaDefinicaoReguladorFinal = async () => {
 
     let dados = {
         definicaoReguladorFinal: justDefReguladorFinal.value,
-        cnesExecutanteFinal: unidadeSelecionadaFinal.value.COD_UB,
+        cnesExecutanteFinal: unidadeSelecionadaFinal.value?.COD_UB,
         idSolicitacao: props.item.id,
         tipoUrgenciaFinal: tipoUrgenciaFinalSelecionada.value,
     };
@@ -959,6 +1018,17 @@ const changeAmbulanceType = async () => {
 
 // popover só funciona quando fecha a modal principal
 const changeUnidadeExecutante = async () => {
+    tentouSalvarUnidadeExec.value = true;
+
+    if (
+        erroUnidadeSelecionada.value ||
+        erroJustDefRegulador.value ||
+        erroIdMotivo.value ||
+        erroOutrosMotivos.value
+    ) {
+        return;
+    }
+
     baseStore.loading = true;
     baseStore.error = null;
 
@@ -968,53 +1038,50 @@ const changeUnidadeExecutante = async () => {
         },
     };
 
-    if (unidadeSelecionada.value) {
-        const dados = {
-            idSolicitacao: props.item.id,
-            cnesExecutante: unidadeSelecionada.value.COD_UB,
-            justificativa: justDefRegulador.value,
-            idMotivo: idMotivo.value,
-            outrosMotivos: outrosMotivosRecusa.value,
-        };
+    const dados = {
+        idSolicitacao: props.item.id,
+        cnesExecutante: unidadeSelecionada.value.COD_UB,
+        justificativa: justDefRegulador.value.trim(),
+        idMotivo: exibeMotivoRecusa.value ? idMotivo.value : null,
+        outrosMotivos: exigeOutrosMotivos.value ? outrosMotivosRecusa.value.trim() : null,
+    };
 
-        try {
-            const resp = await axios.post(
-                "regulacao/setUnidadeExecutante",
-                dados,
-                config
-            );
+    try {
+        const resp = await axios.post(
+            "regulacao/setUnidadeExecutante",
+            dados,
+            config
+        );
 
-            baseStore.loading = false;
-            if (resp.data.success && unidadeSelecionada.value.COD_UB) {
-                props.item.regulacao = resp.data.content;
-
-                baseStore.error = {
-                    status: true,
-                    msg: `Unidade selecionada com sucesso!`,
+        baseStore.loading = false;
+        if (resp.data.success && unidadeSelecionada.value?.COD_UB) {
+            props.item.regulacao = resp.data.content;
+            if (props.item.regulacao) {
+                props.item.regulacao.unidade_executante = {
+                    ...props.item.regulacao.unidade_executante,
+                    ...unidadeSelecionada.value,
                 };
-                regulacaoStore.getHistoricoAlteracao(props.item.id);
-                alterarUnidadeExec.value.hide();
-            } else {
-                baseStore.error = { status: false, msg: resp.data.content };
             }
-        } catch (e) {
-            baseStore.loading = false;
+
+            tentouSalvarUnidadeExec.value = false;
+            justDefRegulador.value = "";
+            idMotivo.value = 0;
+            outrosMotivosRecusa.value = "";
+
             baseStore.error = {
-                status: false,
-                msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
+                status: true,
+                msg: `Unidade selecionada com sucesso!`,
             };
+            regulacaoStore.getHistoricoAlteracao(props.item.id);
+            alterarUnidadeExec.value.hide();
+        } else {
+            baseStore.error = { status: false, msg: resp.data.content };
         }
-    } else {
+    } catch (e) {
         baseStore.loading = false;
         baseStore.error = {
             status: false,
             msg: `Ocorreu um erro ao realizar a solicitação (${e.message})`,
-        };
-    }
-
-    if (props.item.regulacao && props.item.regulacao) {
-        props.item.regulacao.unidade_executante = {
-            NOME_FANTA: unidadeSelecionada.value.NOME_FANTA,
         };
     }
 };

@@ -68,7 +68,7 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from "vue";
+// defineProps and defineEmits are compiler macros
 
 const props = defineProps({
   showEmRegulacao: { type: Boolean, default: true },

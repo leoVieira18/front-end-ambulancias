@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "ssh",
+      "args": [
+        "-o",
+        "BatchMode=yes",
+        "developer@10.8.0.1",
+        "php /home/smsrio/public_html/regulador/ambulancia/server/artisan boost:mcp"
+      ]
+    }
+  }
+}

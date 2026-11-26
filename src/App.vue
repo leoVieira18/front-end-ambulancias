@@ -23,7 +23,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref, watch, computed } from "vue";
+import { onMounted, onUnmounted, reactive, ref, watch, computed } from "vue";
 import { useRouter } from "vue-router";
 import { useWebsocket } from '@/components/shared/websocket'
 import Loading from "@/components/layout/Loading.vue";
@@ -35,7 +35,7 @@ const baseStore = useBaseStore();
 
 const router = useRouter();
 
-const { startWebsocket } = useWebsocket()
+const { startWebsocket, desconectaWebsocket } = useWebsocket()
 
 const fechaModalSucesso = () => {
   modalSucesso.value.hide();
@@ -60,6 +60,10 @@ onMounted(() => {
     baseStore.getOpcao("Cid");
     baseStore.getOpcao("base");
 
+});
+
+onUnmounted(() => {
+  desconectaWebsocket();
 });
 
 const dados = reactive({

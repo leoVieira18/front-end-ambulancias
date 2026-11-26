@@ -92,7 +92,7 @@
 </template>
 <script setup>
 
-import { onMounted, computed, ref, watch, nextTick,defineExpose } from "vue";
+import { onMounted, computed, ref, watch, nextTick } from "vue";
 import { useBaseStore } from "@/stores/base";
 
 
