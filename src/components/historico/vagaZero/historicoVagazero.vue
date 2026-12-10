@@ -1,7 +1,7 @@
 <template>
 
   <div class="conteudo-maior-extra">
-    <div class="row">
+    <div class="row align-items-end mb-3">
       <div class="col-md-2">
         <label for="de">De</label>
         <VueDatePicker 
@@ -26,7 +26,21 @@
         />
       </div>
       <div class="col-md-2">
-        <button class="btn btn-primary btn-sm mt-4 w-100" @click="filtrar">
+        <label for="totalPorPagina">Itens por página</label>
+        <select
+          id="totalPorPagina"
+          v-model.number="totalPorPagina"
+          class="form-select"
+          @change="filtrar"
+        >
+          <option :value="10">10</option>
+          <option :value="20">20</option>
+          <option :value="50">50</option>
+          <option :value="100">100</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary btn-sm w-100" @click="filtrar">
           <i class="fas fa-search"></i> Filtrar
       </button>
       </div>
@@ -35,39 +49,48 @@
       <table class="table table-vaga-zero table-hover ">
         <thead>
           <tr>
-            <td scope="col">Exportar</td>
-            <td scope="col">Nome do Paciente</td>
-            <td scope="col">Dados clínicos</td>
-            <td scope="col">Tipo de Ambulancia</td>
-            <td scope="col">Tipo de Urgência</td>
-            <td scope="col">AP Solicitante</td>
-            <td scope="col">Unidade Solicitante</td>
-            <td scope="col">AP Destino</td>
-            <td scope="col">Unidade Destino</td>
-            <td scope="col">Data de Solicitação</td>
-            <td scope="col">Status</td>
+            <th scope="col">Exportar</th>
+            <th scope="col">Nome do Paciente</th>
+            <th scope="col">Dados clínicos</th>
+            <th scope="col">Tipo de Ambulancia</th>
+            <th scope="col">Tipo de Urgência</th>
+            <th scope="col">AP Solicitante</th>
+            <th scope="col">Unidade Solicitante</th>
+            <th scope="col">AP Destino</th>
+            <th scope="col">Unidade Destino</th>
+            <th scope="col">Data de Solicitação</th>
+            <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(item, index) in solicitacaoStore.historico.data" :key="item.id">
-            <td ><img class="iconeLiberar" src="/img/ico-pdf.png" alt="PDF" /></td>
-            <td >{{ item.paciente.nome }}</td>
-            <td >
-              <img class="iconeLiberar" @click="openMyModal($refs.modalDadosClinicos,item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="Dados Clinicos" />
-            </td>
-            <td >{{ item.tipo_ambulancia.tipo }}</td>
-            <td >{{ item.tipoUrgencia }}</td>
-            <td >{{ item.unidade_solicitante.DIST_SANIT }}</td>
-            <td >{{ item.unidade_solicitante.NOME_FANTA }}</td>
-            <td >{{ item.regulacao?.unidade_executante.DIST_SANIT }}</td>
-            <td >{{ item.regulacao?.unidade_executante.NOME_FANTA }}</td>
-          <td >{{ format(item.dhSolicitacao, "dd/MM/yyyy HH:ii:ss") }}</td>
-            <td >{{ item.status_sol.descricao }}</td>
+          <template v-if="solicitacaoStore.historico?.data?.length > 0">
+            <tr v-for="item in solicitacaoStore.historico.data" :key="item.id">
+              <td><img class="iconeLiberar" src="/img/ico-pdf.png" alt="PDF" /></td>
+              <td>{{ item.paciente?.nome }}</td>
+              <td>
+                <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="Dados Clinicos" />
+              </td>
+              <td>{{ item.tipo_ambulancia?.tipo ?? item.tipoAmbulancia }}</td>
+              <td>{{ item.tipoUrgencia ?? item.tipo_urgencia?.descricao }}</td>
+              <td>{{ item.unidade_solicitante?.DIST_SANIT }}</td>
+              <td>{{ item.unidade_solicitante?.NOME_FANTA }}</td>
+              <td>{{ item.regulacao?.unidade_executante?.DIST_SANIT }}</td>
+              <td>{{ item.regulacao?.unidade_executante?.NOME_FANTA }}</td>
+              <td>{{ formattedDate(item.dhSolicitacao) }}</td>
+              <td>{{ item.status_sol?.descricao }}</td>
+            </tr>
+          </template>
+          <tr v-else>
+            <td colspan="11" class="text-center">Nenhuma solicitação encontrada no período.</td>
           </tr>
         </tbody>
       </table>
 
-      <Paginate :pagination="solicitacaoStore.historico" :fetch-action="solicitacaoStore.getHistorico" :param-filter="{dInicial: dInicial, dFinal: dFinal}" />
+      <Paginate
+        :pagination="solicitacaoStore.historico"
+        :fetch-action="solicitacaoStore.getHistorico"
+        :param-filter="filtrosAtivos"
+      />
 
       <vue-modality
       class="dadosClinicos"
@@ -77,7 +100,7 @@
       title=""
       hide-cancel
       ok-title="Fechar"
-      @ok="myRef.hide()"
+      @ok="modalDadosClinicos?.hide()"
     >
       <DadosClinicos :item="itemSelecionado" />
     </vue-modality>
@@ -86,86 +109,76 @@
   </div>
 </template>
 <script setup>
-import {computed, onMounted,ref,watch} from "vue";
-import { useSolicitacaoStore } from '@/stores/solicitacao'
+import { computed, onMounted, ref, watch } from "vue";
+import { useSolicitacaoStore } from "@/stores/solicitacao";
 import DadosClinicos from "../../regularSolicitacao/modais/DadosClinicos.vue";
 import Paginate from "@/components/shared/Paginate.vue";
+import { formattedDate } from "@/utils/formatters";
 
-import { format,startOfMonth, parseISO, addMonths, subMonths } from 'date-fns';
-import {ptBR} from 'date-fns/locale';
-
-
+import { format, startOfMonth, subMonths } from "date-fns";
+import { ptBR } from "date-fns/locale";
 
 const hoje = new Date();
 const dFinal = ref(hoje);
 const dInicial = ref(startOfMonth(hoje));
+const totalPorPagina = ref(20);
 
 const solicitacaoStore = useSolicitacaoStore();
-const myRef = ref(null);
+const modalDadosClinicos = ref(null);
 const itemSelecionado = ref(null);
 
+const montarFiltros = () => ({
+  dataInicio: format(dInicial.value || startOfMonth(hoje), "yyyy-MM-dd"),
+  dataFim: format(dFinal.value || hoje, "yyyy-MM-dd"),
+  totalPorPagina: totalPorPagina.value,
+});
 
+const filtrosAtivos = ref(montarFiltros());
 
 const dataMinimaDe = computed(() => {
-
-     return subMonths(dFinal.value, 3);
+  return dFinal.value ? subMonths(dFinal.value, 3) : subMonths(hoje, 3);
 });
 
 const dataMaximaDe = computed(() => {
   return dFinal.value ? dFinal.value : hoje;
 });
 
-
 watch(dFinal, (novaDataPara) => {
-  if (!novaDataPara || !dFinal.value) {
-    return dFinal.value = startOfMonth(hoje);
-  }
-  if (novaDataPara < dInicial.value) {
-    dInicial.value =  startOfMonth(novaDataPara);
+  if (!novaDataPara) {
+    dFinal.value = hoje;
     return;
   }
-  if (novaDataPara && dFinal.value) {
-    const dataPara = novaDataPara;
-    const dataDe = dFinal;
-    const limiteMinimo = subMonths(dataPara, 3);
-    
-    // Se a data "De" ficou menor que o limite de 3 meses para trás ou maior que a data "Para"
-    if (dataDe < limiteMinimo || dataDe > dataPara) {
-      dFinal.value = format(limiteMinimo, 'yyyy-MM-dd');
-    }
+
+  const limiteMinimo = subMonths(novaDataPara, 3);
+
+  if (!dInicial.value || dInicial.value > novaDataPara) {
+    dInicial.value = startOfMonth(novaDataPara);
+  } else if (dInicial.value < limiteMinimo) {
+    dInicial.value = limiteMinimo;
   }
 });
-onMounted(() => {
-  let param = { dataInicio: format(dInicial.value,'yyyy-MM-dd'),
-    dataFim: format(dFinal.value,'yyyy-MM-dd'),
-    totalPorPagina: "20"
-  }
-  solicitacaoStore.getHistorico(param)
-
-})
 
 const filtrar = () => {
-  let param = {
-    dataInicio: format(dInicial.value,'yyyy-MM-dd'),
-    dataFim: format(dFinal.value,'yyyy-MM-dd'),
-    totalPorPagina: "20",
-    page:1
-  }
-  solicitacaoStore.getHistorico(param)
-}
+  filtrosAtivos.value = montarFiltros();
+  solicitacaoStore.getHistorico({
+    ...filtrosAtivos.value,
+    page: 1,
+  });
+};
 
-const openMyModal = (modal, id, iconNumber) => {
-  
-  let solicitacao = solicitacaoStore.historico.find((item) => item.id === id);
+onMounted(() => {
+  filtrar();
+});
 
- 
+const openMyModal = (id, iconNumber) => {
+  const lista = solicitacaoStore.historico?.data || [];
+  const solicitacao = lista.find((item) => item.id === id);
+
   itemSelecionado.value = null;
   if (solicitacao) {
     itemSelecionado.value = { ...solicitacao, iconeSelect: iconNumber };
-   
-    modal.open();
+    modalDadosClinicos.value?.open();
   }
-
 };
 </script>
 <style>

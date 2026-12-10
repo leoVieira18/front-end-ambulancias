@@ -23,7 +23,15 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
             data: [],
             total: 0
         },
-        historico: [],
+        historico: {
+            current_page: 1,
+            last_page: 1,
+            per_page: 20,
+            from: 0,
+            to: 0,
+            total: 0,
+            data: []
+        },
         historicoGeral: {
             de:'',
             para:''
@@ -94,10 +102,17 @@ export const useSolicitacaoStore = defineStore('solicitacao', {
                 },
             }
             try {
-                const resp = await axios.post(`/solicitacao/getHistoricoGeral`, param,config)
-                console.log(resp)
+                const resp = await axios.post(`/solicitacao/getHistoricoGeral`, param, config)
                 if (resp.data.success) {
-                    this.historico = resp.data.content
+                    this.historico = resp.data.content || {
+                        current_page: 1,
+                        last_page: 1,
+                        per_page: Number(param?.totalPorPagina) || 20,
+                        from: 0,
+                        to: 0,
+                        total: 0,
+                        data: []
+                    }
                     baseStore.loading = false
                 }else{
                     baseStore.error = { status: false, msg: resp.data.content }

@@ -1,6 +1,12 @@
 <template>
-  <nav v-if="pagination.last_page > 1" aria-label="Navegação de páginas" class="my-3">
-    <ul class="pagination justify-content-center">
+  <div v-if="pagination && pagination.total > 0" class="d-flex flex-column align-items-center my-3">
+    <small class="text-muted mb-2">
+      Mostrando {{ pagination.from || 0 }} a {{ pagination.to || 0 }} de {{ pagination.total }} registros
+      (Página {{ pagination.current_page }} de {{ pagination.last_page }})
+    </small>
+
+    <nav v-if="pagination.last_page > 1" aria-label="Navegação de páginas">
+      <ul class="pagination justify-content-center mb-0">
       
       <!-- Botão Voltar para o Início (Opcional, bom para muitas páginas) -->
       <li class="page-item" :class="{ disabled: pagination.current_page === 1 }">
@@ -18,8 +24,8 @@
 
       <!-- Números das Páginas Dinâmicos -->
       <li 
-        v-for="page in pagesToShow" 
-        :key="page" 
+        v-for="(page, index) in pagesToShow" 
+        :key="`page-${index}-${page}`" 
         class="page-item" 
         :class="{ active: pagination.current_page === page, disabled: page === '...' }"
       >
@@ -46,8 +52,9 @@
         </button>
       </li>
 
-    </ul>
-  </nav>
+      </ul>
+    </nav>
+  </div>
 </template>
 
 <script setup>
@@ -81,12 +88,15 @@ const props = defineProps({
 
 const changePage = (page) => {
   if (
-    page >= 1 && 
-    page <= props.pagination.last_page && 
+    props.pagination &&
+    page >= 1 &&
+    page <= props.pagination.last_page &&
     page !== props.pagination.current_page
   ) {
-    props.paramFilter.page = page;
-    props.fetchAction(props.paramFilter);
+    props.fetchAction({
+      ...props.paramFilter,
+      page,
+    });
   }
 };
 
