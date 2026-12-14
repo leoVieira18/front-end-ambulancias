@@ -559,7 +559,9 @@ const cpf = ref("1");
 const menorUmAno = ref("");
 
 const tipoAmbulanciaFiltrado = computed(() => {
-  let lista = selects.value.TipoAmbulancia;
+  let lista = Array.isArray(selects.value.TipoAmbulancia)
+    ? selects.value.TipoAmbulancia
+    : [];
 
   if (store.paciente.sexo == "1") {
     if (store.paciente.idade >= 15) {
@@ -581,7 +583,9 @@ const tipoAmbulanciaFiltrado = computed(() => {
 });
 
 const tipoUrgenciaFiltrado = computed(() => {
-  let lista = selects.value.TipoUrgencia;
+  let lista = Array.isArray(selects.value.TipoUrgencia)
+    ? selects.value.TipoUrgencia
+    : [];
 
   lista = lista.filter((i) => i.sexo == store.paciente.sexo || i.sexo == 3);
 

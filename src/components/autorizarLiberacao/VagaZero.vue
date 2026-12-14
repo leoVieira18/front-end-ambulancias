@@ -34,7 +34,12 @@
           </th>
           <th scope="col" class="text-center">Liberar</th>
           <th scope="col" class="text-center">Status</th>
-          <th scope="col" class="text-center">Chat</th>
+          <th scope="col" class="text-center">
+            Chat
+            <span class="infoTtChat" v-if="totalMensagensNaoLidas > 0">
+              {{ totalMensagensNaoLidas }}
+            </span>
+          </th>
           <th scope="col" class="text-center">Hora Prevista Chegar</th>
           <th scope="col" class="text-center">Tempo decorrido</th>
           <th style="width: 14%" scope="col" class="text-center">
@@ -85,6 +90,16 @@
               @click="openModalChat(item.id)"
               src="/img/SistemaAmbulancias-Icones_icone04.svg"
             />
+            <span
+              v-if="getTotalNaoLidas(item.id) > 0"
+              class="infoTtChat"
+              style="margin: -10px; position: absolute; color: white"
+            >{{ getTotalNaoLidas(item.id) }}</span>
+            <span
+              v-else
+              class="infoTtChatTotal"
+              style="margin: -10px; position: absolute; color: white"
+            >{{ getTotalMensagens(item.id) }}</span>
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{ getFormattedTime(item) }}</span>
@@ -167,7 +182,7 @@
       />
     </vue-modality>
 
-    <ModalChat ref="modalChat" :markAsRead="false" />
+    <ModalChat ref="modalChat" :markAsRead="true" />
   </div>
 </template>
 
@@ -179,6 +194,8 @@ import ModalCancelarSolicitacao from "@/components/shared/ModalCancelarSolicitac
 import ModalChat from "@/components/shared/ModalChat.vue";
 import FilterButtons from "@/components/shared/FilterButtons.vue";
 import { useDisparoStore } from "@/stores/disparo";
+import { useBaseStore } from "@/stores/base";
+import { useChatStore } from "@/stores/chat";
 import { useFilters } from "@/utils/userFilter";
 import {
   formattedDate,
@@ -189,6 +206,8 @@ import {
 } from "@/utils/formatters";
 
 const disparoStore = useDisparoStore();
+const baseStore = useBaseStore();
+const chatStore = useChatStore();
 
 defineEmits(["mudaAba"]);
 
@@ -254,8 +273,19 @@ const updateElapsedTimes = () => {
 
 const intervalId = setInterval(updateElapsedTimes, 1000);
 
+const getTotalNaoLidas = (idSolicitacao) =>
+  chatStore.getTotalNaoLidasPorSolicitacao(idSolicitacao, baseStore.usuario?.cnes);
+
+const getTotalMensagens = (idSolicitacao) =>
+  chatStore.getTotalMensagensPorSolicitacao(idSolicitacao);
+
+const totalMensagensNaoLidas = computed(() =>
+  chatStore.getTotalNaoLidasLista(filteredDados.value, baseStore.usuario?.cnes)
+);
+
 onMounted(() => {
   disparoStore.getLista("Lista");
+  chatStore.getTotalNaoLida();
   updateElapsedTimes();
 });
 
@@ -339,5 +369,17 @@ td {
 .iconeInativo {
   height: 40px;
   cursor: pointer;
+}
+
+span.infoTtChat {
+  background-color: red;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+span.infoTtChatTotal {
+  background-color: rgb(187, 187, 187);
+  padding: 5px;
+  border-radius: 10px;
 }
 </style>

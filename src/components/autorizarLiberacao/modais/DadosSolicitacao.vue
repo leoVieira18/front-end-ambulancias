@@ -757,7 +757,9 @@ const closeModalDestinoFinal = () => {
 };
 
 const tipoAmbulanciaFiltrado = computed(() => {
-    let lista = selects.value.TipoAmbulancia;
+    let lista = Array.isArray(selects.value.TipoAmbulancia)
+        ? selects.value.TipoAmbulancia
+        : [];
 
     if (props.item.paciente?.sexo == "1") {
         if (props.item.paciente?.idade >= 15) {
@@ -782,13 +784,25 @@ const tipoAmbulanciaFiltrado = computed(() => {
 });
 
 const tipoUrgenciaFiltrado = computed(() => {
-    return selects.value.TipoUrgencia.filter((item) => {
-        if (item.descricao === "Pediátrica") {
-            return props.item.paciente?.idade <= item.idadeMin;
-        } else {
-            return props.item.paciente?.idade >= item.idadeMin;
-        }
-    }).sort((a, b) => a.descricao.localeCompare(b.descricao));
+    const lista = Array.isArray(selects.value.TipoUrgencia)
+        ? selects.value.TipoUrgencia
+        : [];
+    const idade = Number(props.item.paciente?.idade ?? 0);
+    const sexo = props.item.paciente?.sexo;
+
+    return lista
+        .filter((item) => {
+            const matchSexo =
+                item.sexo == null ||
+                String(item.sexo) === "3" ||
+                !sexo ||
+                String(item.sexo) === String(sexo);
+            const idadeMin = item.idadeMin != null ? Number(item.idadeMin) : 0;
+            const idadeMax = item.idadeMax != null ? Number(item.idadeMax) : Infinity;
+
+            return matchSexo && idade >= idadeMin && idade <= idadeMax;
+        })
+        .sort((a, b) => a.descricao.localeCompare(b.descricao));
 });
 
 const changeTipoUrgencia = async (payload) => {

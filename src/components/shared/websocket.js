@@ -81,6 +81,7 @@ export function useWebsocket() {
 
                 if (resposta.op === "chat") {
                     chatStore.addMessage(resposta.dados);
+                    chatStore.addToMsgList(resposta.dados);
                     chatStore.scrollToBottom();
                 }
 

@@ -19,8 +19,8 @@
           <th scope="col" class="text-center">Status</th>
           <th scope="col" class="text-center">
             Chat
-            <span class="infoTtChat" v-if="chatStore.msgList.length > 0">
-              {{ chatStore.msgList.length }}
+            <span class="infoTtChat" v-if="totalMensagensNaoLidas > 0">
+              {{ totalMensagensNaoLidas }}
             </span>
           </th>
           <th scope="col" class="text-center">HEC</th>
@@ -89,28 +89,15 @@
               src="/img/SistemaAmbulancias-Icones_icone04.svg"
             />
             <span
-              v-if="
-                chatStore.msgList.filter(
-                  (message) =>
-                    message.idSolicitacao == item.id &&
-                    message.lida == 0 &&
-                    message.cnes != baseStore.usuario.cnes
-                ).length > 0
-              "
+              v-if="getTotalNaoLidas(item.id) > 0"
               class="infoTtChat"
               style="margin: -10px; position: absolute; color: white"
-            >{{
-              chatStore.msgList.filter((message) => message.idSolicitacao == item.id)
-                .length
-            }}</span>
+            >{{ getTotalNaoLidas(item.id) }}</span>
             <span
               v-else
               class="infoTtChatTotal"
               style="margin: -10px; position: absolute; color: white"
-            >{{
-              chatStore.msgList.filter((message) => message.idSolicitacao == item.id)
-                .length
-            }}</span>
+            >{{ getTotalMensagens(item.id) }}</span>
           </td>
           <td class="text-center">
             <span v-if="item.status_sol.cod > 2">{{
@@ -180,7 +167,7 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from "vue";
+import { computed, onMounted, onBeforeUnmount, ref } from "vue";
 import { useChatStore } from "@/stores/chat";
 import { useRegulacaoStore } from "@/stores/regulacao";
 import { useBaseStore } from "@/stores/base";
@@ -198,7 +185,7 @@ const regulacaoStore = useRegulacaoStore();
 const baseStore = useBaseStore();
 
 const elapsedTime = ref([]);
-const itemSelecionado = ref([]);
+const itemSelecionado = ref({});
 const props = defineProps({
   listSolicitacao: {
     type: Array,
@@ -206,6 +193,16 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const getTotalNaoLidas = (idSolicitacao) =>
+  chatStore.getTotalNaoLidasPorSolicitacao(idSolicitacao, baseStore.usuario?.cnes);
+
+const getTotalMensagens = (idSolicitacao) =>
+  chatStore.getTotalMensagensPorSolicitacao(idSolicitacao);
+
+const totalMensagensNaoLidas = computed(() =>
+  chatStore.getTotalNaoLidasLista(props.listSolicitacao, baseStore.usuario?.cnes)
+);
 
 defineEmits(["openModalChat", "openMyModal", "openModalCancelarTb"]);
 
@@ -232,7 +229,6 @@ const openModalRegular = async (id) => {
   if (!retBloquear) return;
 
   if (props.listSolicitacao) {
-    itemSelecionado.value = null;
     const item = props.listSolicitacao.find((i) => i.id === id);
     if (item) {
       itemSelecionado.value = item;

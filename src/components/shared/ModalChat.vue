@@ -80,6 +80,7 @@ const getMessages = async () => {
       await axios.post("chat/setLida", {
         idSolicitacao: activeSolicitacaoId.value,
       });
+      chatStore.marcarComoLidaLocal(activeSolicitacaoId.value);
     }
     const resp = await axios.get("chat/getMensagens", {
       params: { idSolicitacao: activeSolicitacaoId.value },

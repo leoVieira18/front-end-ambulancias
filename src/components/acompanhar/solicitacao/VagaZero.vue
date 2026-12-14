@@ -34,7 +34,12 @@
           Unidade de destino
         </th>
         <th scope="col" class="text-center">Status</th>
-        <th scope="col" class="text-center">Chat</th>
+        <th scope="col" class="text-center">
+          Chat
+          <span class="infoTtChat" v-if="totalMensagensNaoLidas > 0">
+            {{ totalMensagensNaoLidas }}
+          </span>
+        </th>
         <th scope="col" class="text-center">Hora de Liberação</th>
         <th scope="col" class="text-center">Hora Prevista Chegar</th>
         <th scope="col" class="text-center">Tempo decorrido</th>
@@ -95,6 +100,16 @@
             @click="openModalChat(item.id)"
             src="/img/SistemaAmbulancias-Icones_icone04.svg"
           />
+          <span
+            v-if="getTotalNaoLidas(item.id) > 0"
+            class="infoTtChat"
+            style="margin: -10px; position: absolute; color: white"
+          >{{ getTotalNaoLidas(item.id) }}</span>
+          <span
+            v-else
+            class="infoTtChatTotal"
+            style="margin: -10px; position: absolute; color: white"
+          >{{ getTotalMensagens(item.id) }}</span>
         </td>
         <td v-if="item.regulacao?.disparo" class="text-center">
           {{ item.regulacao.disparo.tempos_disparo?.[0]?.dataHora?.split(" ")[1] }}
@@ -187,12 +202,13 @@
     @cancelled="baseStore.getListaAcompanhar()"
   />
 
-  <ModalChat ref="modalChat" :markAsRead="false" />
+  <ModalChat ref="modalChat" :markAsRead="true" />
 </template>
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, computed } from "vue";
 import { useBaseStore } from "@/stores/base";
+import { useChatStore } from "@/stores/chat";
 import FilterButtons from "@/components/shared/FilterButtons.vue";
 import ModalDadosClinicos from "@/components/shared/ModalDadosClinicos.vue";
 import ModalCancelarSolicitacao from "@/components/shared/ModalCancelarSolicitacao.vue";
@@ -207,6 +223,7 @@ import {
 } from "@/utils/formatters";
 
 const baseStore = useBaseStore();
+const chatStore = useChatStore();
 const dados = computed(() => baseStore.listaAcompanhar);
 
 const {
@@ -248,8 +265,19 @@ const updateElapsedTimes = () => {
 
 const intervalId = setInterval(updateElapsedTimes, 1000);
 
+const getTotalNaoLidas = (idSolicitacao) =>
+  chatStore.getTotalNaoLidasPorSolicitacao(idSolicitacao, baseStore.usuario?.cnes);
+
+const getTotalMensagens = (idSolicitacao) =>
+  chatStore.getTotalMensagensPorSolicitacao(idSolicitacao);
+
+const totalMensagensNaoLidas = computed(() =>
+  chatStore.getTotalNaoLidasLista(filteredDados.value, baseStore.usuario?.cnes)
+);
+
 onMounted(() => {
   baseStore.getListaAcompanhar();
+  chatStore.getTotalNaoLida();
 });
 
 onBeforeUnmount(() => {
@@ -360,5 +388,17 @@ td {
 .iconeLiberar,
 .iconeInativo {
   height: 40px;
+}
+
+span.infoTtChat {
+  background-color: red;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+span.infoTtChatTotal {
+  background-color: rgb(187, 187, 187);
+  padding: 5px;
+  border-radius: 10px;
 }
 </style>

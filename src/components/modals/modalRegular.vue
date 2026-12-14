@@ -711,6 +711,61 @@ const atualizarRotaEMarcador = (u) => {
     });
 };
 
+const resolverUnidadeExecutante = (item) => {
+    const exec = item?.regulacao?.unidade_executante;
+    const cnesExec = exec?.COD_UB || item?.regulacao?.cnesExecutante;
+    const lista = Array.isArray(selects.value.UnidadesExecutantes)
+        ? selects.value.UnidadesExecutantes
+        : [];
+
+    if (lista.length > 0) {
+        if (cnesExec) {
+            const encontradaPorCnes = lista.find(
+                (u) => String(u.COD_UB) === String(cnesExec)
+            );
+            if (encontradaPorCnes) {
+                return { ...(exec || {}), ...encontradaPorCnes };
+            }
+        }
+        if (exec?.NOME_FANTA) {
+            const encontradaPorNome = lista.find(
+                (u) => u.NOME_FANTA === exec.NOME_FANTA
+            );
+            if (encontradaPorNome) {
+                return { ...exec, ...encontradaPorNome };
+            }
+        }
+    }
+
+    if (exec && (exec.NOME_FANTA || exec.COD_UB)) {
+        return { ...exec };
+    }
+
+    return null;
+};
+
+const atualizarSolicitanteNoMapa = () => {
+    const lat = parseFloat(props.item?.unidade_solicitante?.LAT);
+    const lng = parseFloat(props.item?.unidade_solicitante?.LNG);
+    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+        latLngSol.value = { lat, lng };
+    }
+
+    if (mapRef.value?.ready && mapRef.value?.map && window.google?.maps) {
+        if (markerSolicitante) {
+            markerSolicitante.setPosition(latLngSol.value);
+            markerSolicitante.setTitle(props.item?.unidade_solicitante?.NOME_FANTA || "");
+        } else {
+            markerSolicitante = new window.google.maps.Marker({
+                position: latLngSol.value,
+                map: mapRef.value.map,
+                title: props.item?.unidade_solicitante?.NOME_FANTA || ""
+            });
+        }
+        mapRef.value.map.setCenter(latLngSol.value);
+    }
+};
+
 watch(() => unidadeSelecionada.value, (u) => {
     atualizarRotaEMarcador(u);
 });
@@ -732,25 +787,17 @@ watch(() => mapRef.value?.ready, (isReady) => {
     return;
   }
 
-  latLngSol.value = {
-      lat: parseFloat(props.item.unidade_solicitante?.LAT),
-      lng: parseFloat(props.item.unidade_solicitante?.LNG)
-  };
+  atualizarSolicitanteNoMapa();
 
   trafficLayer = new window.google.maps.TrafficLayer();
   trafficLayer.setMap(mapRef.value.map);
 
-  markerSolicitante = new window.google.maps.Marker({
-    position: latLngSol.value,
-    map: mapRef.value.map,
-    title: props.item.unidade_solicitante?.NOME_FANTA
-  });
-
   directionsService = new window.google.maps.DirectionsService();
   directionsRenderer = new window.google.maps.DirectionsRenderer({ suppressMarkers: true });
 
-  const unidadeInicial = unidadeSelecionada.value || props.item.regulacao?.unidade_executante;
+  const unidadeInicial = unidadeSelecionada.value || resolverUnidadeExecutante(props.item);
   if (unidadeInicial) {
+    unidadeSelecionada.value = unidadeInicial;
     atualizarRotaEMarcador(unidadeInicial);
   }
 })
@@ -845,6 +892,9 @@ const tipoUrgenciaSelecionada = ref();
 const tipoUrgenciaFinalSelecionada = ref(
     props.item.regulacao?.regulacao_final?.tipoUrgenciaFinal || 0
 );
+const unidadeSelecionadaFinal = ref(
+    props.item.regulacao?.regulacao_final?.unidade || null
+);
 
 const selects = computed(() => baseStore.selects);
 
@@ -861,31 +911,69 @@ const unidadeSolicitanteNome = ref();
 
 
 
-onMounted(async () => {
+const sincronizarDadosItem = async (item) => {
+    if (!item || !item.id) {
+        unidadeSelecionada.value = null;
+        return;
+    }
 
-   
-    unidadeSelecionada.value = props.item.regulacao?.unidade_executante || null;
+    unidadeSelecionada.value = resolverUnidadeExecutante(item);
+    unidadeSelecionadaFinal.value = item.regulacao?.regulacao_final?.unidade || null;
+    tipoUrgenciaSelecionada.value = item.tipo_urgencia?.id;
+    tipoUrgenciaFinalSelecionada.value =
+        item.regulacao?.regulacao_final?.tipoUrgenciaFinal || 0;
+    tipoAmbulanciaSelecionada.value = item.tipo_ambulancia;
+    unidadeSolicitante.value = [
+        item.unidade_solicitante?.LAT,
+        item.unidade_solicitante?.LNG,
+    ];
+    unidadeSolicitanteNome.value = item.unidade_solicitante?.NOME_FANTA;
+    atualizarSolicitanteNoMapa();
 
-    tipoUrgenciaSelecionada.value = props.item.tipo_urgencia?.id;
-    tipoAmbulanciaSelecionada.value = props.item.tipo_ambulancia;
-    unidadeSolicitante.value = [props.item.unidade_solicitante?.LAT, props.item.unidade_solicitante?.LNG];
-    unidadeSolicitanteNome.value = props.item.unidade_solicitante?.NOME_FANTA;
-    
-    await Promise.all([
-        baseStore.getOpcao("OpcaoRecusa"),
-        regulacaoStore.getQtdRegulacaoUnidExec(props.item.tipo_urgencia?.id),
-        baseStore.getOpcao("UnidadesExecutantes"),
-        regulacaoStore.getHistoricoAlteracao(props.item.id),
+    const requisicoes = [
+        regulacaoStore.getQtdRegulacaoUnidExec(item.tipo_urgencia?.id),
+        regulacaoStore.getHistoricoAlteracao(item.id),
+    ];
 
+    if (!Array.isArray(selects.value.OpcaoRecusa) || selects.value.OpcaoRecusa.length === 0) {
+        requisicoes.push(baseStore.getOpcao("OpcaoRecusa"));
+    }
+    if (!Array.isArray(selects.value.UnidadesExecutantes) || selects.value.UnidadesExecutantes.length === 0) {
+        requisicoes.push(baseStore.getOpcao("UnidadesExecutantes"));
+    }
 
-    ]);
+    await Promise.all(requisicoes);
+
+    const unidadeResolvida = resolverUnidadeExecutante(item);
+    if (unidadeResolvida) {
+        unidadeSelecionada.value = unidadeResolvida;
+    }
+};
+
+watch(
+    () => props.item,
+    (novoItem) => {
+        sincronizarDadosItem(novoItem);
+    },
+    { immediate: true }
+);
+
+watch(
+    () => selects.value.UnidadesExecutantes,
+    () => {
+        if (props.item?.id && props.item?.regulacao?.unidade_executante) {
+            const unidadeResolvida = resolverUnidadeExecutante(props.item);
+            if (unidadeResolvida) {
+                unidadeSelecionada.value = unidadeResolvida;
+            }
+        }
+    }
+);
+
+onMounted(() => {
     setTimeout(() => {
         ready.value = true;
-
     }, 500);
-
-
-    // popover();
 });
 
 const formattedTel = (num) => {
@@ -912,10 +1000,6 @@ const formattedDate = (dateString) => {
 
 
 
-const unidadeSelecionadaFinal = ref(
-    props.item.regulacao?.regulacao_final?.unidade || null
-);
-
 const openModal = () => {
     tipoAmbulancia.value.open();
 };
@@ -926,7 +1010,15 @@ const openModalCancelar = () => {
 
 const openModalAterarExec = () => {
     tentouSalvarUnidadeExec.value = false;
+    unidadeSelecionada.value = resolverUnidadeExecutante(props.item);
+    atualizarSolicitanteNoMapa();
     alterarUnidadeExec.value.open();
+    nextTick(() => {
+        if (mapRef.value?.ready) {
+            atualizarSolicitanteNoMapa();
+            atualizarRotaEMarcador(unidadeSelecionada.value);
+        }
+    });
 };
 const openModalAterarExecFinal = () => {
     alterarUnidadeExecFinal.value.open();
@@ -1092,7 +1184,9 @@ const closeModalDestinoFinal = () => {
 };
 
 const tipoAmbulanciaFiltrado = computed(() => {
-    let lista = selects.value.TipoAmbulancia;
+    let lista = Array.isArray(selects.value.TipoAmbulancia)
+        ? selects.value.TipoAmbulancia
+        : [];
 
     if (props.item.paciente?.sexo == "1") {
         if (props.item.paciente?.idade >= 15) {
@@ -1117,13 +1211,25 @@ const tipoAmbulanciaFiltrado = computed(() => {
 });
 
 const tipoUrgenciaFiltrado = computed(() => {
-    return selects.value.TipoUrgencia.filter((item) => {
-        if (item.descricao === "Pediátrica") {
-            return props.item.paciente?.idade <= item.idadeMin;
-        } else {
-            return props.item.paciente?.idade >= item.idadeMin;
-        }
-    }).sort((a, b) => a.descricao.localeCompare(b.descricao));
+    const lista = Array.isArray(selects.value.TipoUrgencia)
+        ? selects.value.TipoUrgencia
+        : [];
+    const idade = Number(props.item.paciente?.idade ?? 0);
+    const sexo = props.item.paciente?.sexo;
+
+    return lista
+        .filter((item) => {
+            const matchSexo =
+                item.sexo == null ||
+                String(item.sexo) === "3" ||
+                !sexo ||
+                String(item.sexo) === String(sexo);
+            const idadeMin = item.idadeMin != null ? Number(item.idadeMin) : 0;
+            const idadeMax = item.idadeMax != null ? Number(item.idadeMax) : Infinity;
+
+            return matchSexo && idade >= idadeMin && idade <= idadeMax;
+        })
+        .sort((a, b) => a.descricao.localeCompare(b.descricao));
 });
 
 const changeTipoUrgencia = async (payload) => {

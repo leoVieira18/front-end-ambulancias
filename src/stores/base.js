@@ -39,9 +39,30 @@ export const useBaseStore = defineStore('base', {
   },
   actions: {
     async getOpcao(param) {
+      const objectOptions = ['Glasgow', 'base']
       try {
         const resp = await axios.get(`/opcao/get${param}`)
-        this.selects[param] = resp.data
+        const data = resp.data
+
+        if (!data || typeof data !== 'object' || data.success === false || data.status === false) {
+          console.error(`Falha ao carregar opção ${param}:`, data)
+          return
+        }
+
+        if (objectOptions.includes(param)) {
+          this.selects[param] = data
+          return
+        }
+
+        if (Array.isArray(data)) {
+          this.selects[param] = data
+        } else if (Array.isArray(data.content)) {
+          this.selects[param] = data.content
+        } else if (Array.isArray(data.dados)) {
+          this.selects[param] = data.dados
+        } else {
+          console.error(`Resposta inesperada para opção ${param}:`, data)
+        }
       }
       catch (e) {
         console.error(e.message)
