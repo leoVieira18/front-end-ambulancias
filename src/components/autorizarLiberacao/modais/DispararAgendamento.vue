@@ -244,7 +244,12 @@
       </template>
 
       <div class="d-flex justify-content-end">
-        <button v-if="props.item.idStatus == 2" class="btn btn-primary" @click="setDisparo">
+        <button
+          v-if="props.item.idStatus == 2"
+          class="btn btn-primary"
+          :disabled="isSolicitacaoCanceladaOuFinalizada(props.item)"
+          @click="setDisparo"
+        >
           Autorizar Liberação
         </button>
         <button v-else class="btn btn-primary" @click="closeModalDisparar()">
@@ -305,6 +310,7 @@ import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
 import TemposAgendamento from "@/components/autorizarLiberacao/TemposAgendamento.vue";
+import { isSolicitacaoCanceladaOuFinalizada } from "@/utils/formatters";
 import { useVuelidate } from "@vuelidate/core";
 import { required } from "@vuelidate/validators";
 const baseStore = useBaseStore();

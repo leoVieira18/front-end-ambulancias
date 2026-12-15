@@ -34,6 +34,7 @@ export const useBaseStore = defineStore('base', {
         Cid: [],
         base: [],
         ListaProfissionais: [],
+        MotivoCancelamento: [],
       }
     }
   },

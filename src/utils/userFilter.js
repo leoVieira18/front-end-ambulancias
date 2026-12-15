@@ -47,32 +47,43 @@ export function useFilters(dados, options = {}) {
       ).length
   );
 
+  const normalizeText = (value) =>
+    String(value ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase();
+
   const filteredDados = computed(() => {
-    let filteredData = getList();
+    const allItems = getList();
+    const trimmedSearch = String(searchQuery.value || "").trim();
 
-    if (filterStatus.value == "8") {
-      filteredData = filteredData.filter((item) => getStatus(item) == "8");
-    } else if (filterStatus.value === 0) {
-      filteredData = filteredData.filter((item) => getStatus(item) == "0");
-    } else if (filterFinalizados.value === true) {
-      filteredData = filteredData.filter((item) =>
-        [7, 9, 10].includes(Number(getStatus(item)))
-      );
-    } else {
-      filteredData = filteredData.filter(
-        (item) => ![0, 7, 8, 9, 10].includes(Number(getStatus(item)))
-      );
-    }
-
-    if (searchQuery.value) {
-      const searchValue = searchQuery.value.toUpperCase();
-      return filteredData.filter((item) => {
-        const pacienteNome = item.paciente?.nome?.toUpperCase() || "";
-        return pacienteNome.includes(searchValue);
+    if (trimmedSearch !== "") {
+      const searchValue = normalizeText(trimmedSearch);
+      return allItems.filter((item) => {
+        const camposBusca = [
+          item.paciente?.nome,
+          item.unidade_solicitante?.NOME_FANTA,
+          item.regulacao?.unidade_executante?.NOME_FANTA,
+        ];
+        return camposBusca.some((campo) =>
+          normalizeText(campo).includes(searchValue)
+        );
       });
     }
 
-    return filteredData;
+    if (filterStatus.value == "8") {
+      return allItems.filter((item) => getStatus(item) == "8");
+    } else if (filterStatus.value === 0) {
+      return allItems.filter((item) => getStatus(item) == "0");
+    } else if (filterFinalizados.value === true) {
+      return allItems.filter((item) =>
+        [7, 9, 10].includes(Number(getStatus(item)))
+      );
+    }
+
+    return allItems.filter(
+      (item) => ![0, 7, 8, 9, 10].includes(Number(getStatus(item)))
+    );
   });
 
   const toggleFilterFinalizados = () => {

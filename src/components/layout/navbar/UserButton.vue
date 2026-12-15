@@ -113,6 +113,7 @@ onUnmounted(() => document.removeEventListener("click", handleClickOutside));
   right: 0;
   margin-top: 8px;
   width: 265px;
+  max-width: calc(100vw - 24px);
   max-height: 80vh;
   overflow-y: auto;
   background: rgba(255, 255, 255, 0.94);

@@ -1,5 +1,5 @@
 <template>
-  <div class="row my-4 p-2">
+  <div class="my-3">
     <FilterButtons
       :emRegulacaoActive="emRegulacaoActive"
       :canceladoActive="canceladoActive"
@@ -21,29 +21,31 @@
     <table class="table table-autorizar">
       <thead>
         <tr>
-          <th style="width: 5%" scope="col" class="text-center">Data/hora</th>
-          <th style="width: 25%" scope="col" class="text-center">
+          <th scope="col" class="text-center col-compact">Data/hora</th>
+          <th style="width: 18%" scope="col" class="text-center">
             Nome paciente
           </th>
-          <th scope="col" class="text-center">Tipo de ambulância</th>
-          <th scope="col" class="text-center">Tipo de urgência</th>
-          <th style="width: 15%" scope="col" class="text-center">
+          <th scope="col" class="text-center col-compact">Tipo de ambulância</th>
+          <th scope="col" class="text-center col-compact">Tipo de urgência</th>
+          <th style="width: 13%" scope="col" class="text-center">
             Unidade solicitante
           </th>
-          <th style="width: 15%" scope="col" class="text-center">
+          <th style="width: 13%" scope="col" class="text-center">
             Unidade de destino
           </th>
-          <th scope="col" class="text-center">Liberar</th>
+          <th scope="col" class="text-center col-compact">Liberar</th>
           <th scope="col" class="text-center">Status</th>
-          <th scope="col" class="text-center">
+          <th scope="col" class="text-center col-compact">
             Chat
             <span class="infoTtChat" v-if="totalMensagensNaoLidas > 0">
               {{ totalMensagensNaoLidas }}
             </span>
           </th>
-          <th scope="col" class="text-center">Hora Prevista Chegar</th>
-          <th scope="col" class="text-center">Tempo decorrido</th>
-          <th style="width: 14%" scope="col" class="text-center">
+          <th scope="col" class="text-center col-hora-prevista">
+            Hora Prevista Chegar
+          </th>
+          <th scope="col" class="text-center col-compact">Tempo decorrido</th>
+          <th scope="col" class="text-center col-acoes">
             Informações
           </th>
         </tr>
@@ -102,48 +104,50 @@
               style="margin: -10px; position: absolute; color: white"
             >{{ getTotalMensagens(item.id) }}</span>
           </td>
-          <td class="text-center">
+          <td class="text-center col-hora-prevista">
             <span v-if="item.status_sol.cod > 2">{{ getFormattedTime(item) }}</span>
             <span v-else>-</span>
           </td>
-          <td class="text-center">
-            {{ elapsedTime[index] }}
+          <td class="text-center col-compact">
+            {{ getElapsedTimeSolicitacao(item, currentTime) }}
           </td>
-          <td class="text-center">
-            <img
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '1')"
-              src="/img/icone_dados_clinicos_user.svg"
-              alt=""
-            />
-            <img
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '3')"
-              src="/img/icone_timeline.svg"
-              alt="timeline"
-            />
-            <img
-              v-if="item.regulacao?.disparo"
-              class="iconeLiberar"
-              @click="openModalActions(item.id, '2')"
-              src="/img/icone_ambulancia_vermelha.svg"
-              alt=""
-            />
-            <img v-else class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="" />
-            <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="" />
-            <img
-              v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
-              class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
-            <img
-              v-else
-              class="iconeInativo"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
-            />
+          <td class="text-center col-acoes">
+            <div class="acoes-icons">
+              <img
+                class="iconeLiberar"
+                @click="openModalActions(item.id, '1')"
+                src="/img/icone_dados_clinicos_user.svg"
+                alt="Dados Clínicos"
+              />
+              <img
+                class="iconeLiberar"
+                @click="openModalActions(item.id, '3')"
+                src="/img/icone_timeline.svg"
+                alt="Timeline"
+              />
+              <img
+                v-if="item.regulacao?.disparo"
+                class="iconeLiberar"
+                @click="openModalActions(item.id, '2')"
+                src="/img/icone_ambulancia_vermelha.svg"
+                alt="Dados da Ambulância"
+              />
+              <img v-else class="iconeInativo" src="/img/icone_ambulancia_cinza.svg" alt="Dados da Ambulância" />
+              <img class="iconeLiberar" src="/img/SistemaAmbulancias-Icones_icone09.svg" alt="Localização" />
+              <img
+                v-if="item.status_sol.cod != 0 && item.status_sol.cod != 7"
+                class="iconeLiberar"
+                @click="openModalCancelarTb(item)"
+                src="/img/icone_cancelar_vermelho.svg"
+                alt="Cancelar Solicitação"
+              />
+              <img
+                v-else
+                class="iconeInativo"
+                src="/img/icone_cancelar_vermelho.svg"
+                alt="Cancelar Solicitação"
+              />
+            </div>
           </td>
         </tr>
       </tbody>
@@ -204,7 +208,7 @@ import {
   getFormattedTime,
   getStatusLabel,
   getStatusClass,
-  calculateElapsedTime,
+  getElapsedTimeSolicitacao,
 } from "@/utils/formatters";
 
 const disparoStore = useDisparoStore();
@@ -219,7 +223,7 @@ const disparar = ref(null);
 const modalDadosClinicos = ref(null);
 const cancelarSol = ref(null);
 const modalChat = ref(null);
-const elapsedTime = ref([]);
+const currentTime = ref(new Date());
 
 const dados = computed(() => disparoStore.selects);
 
@@ -266,14 +270,9 @@ const closeModalDisparar = () => {
   disparar.value.hide();
 };
 
-const updateElapsedTimes = () => {
-  const currentTime = new Date();
-  elapsedTime.value = (dados.value?.Lista || []).map((item) =>
-    calculateElapsedTime(item.dhSolicitacao, currentTime)
-  );
-};
-
-const intervalId = setInterval(updateElapsedTimes, 1000);
+const intervalId = setInterval(() => {
+  currentTime.value = new Date();
+}, 1000);
 
 const getTotalNaoLidas = (idSolicitacao) =>
   chatStore.getTotalNaoLidasPorSolicitacao(idSolicitacao, baseStore.usuario?.cnes);
@@ -288,7 +287,6 @@ const totalMensagensNaoLidas = computed(() =>
 onMounted(() => {
   disparoStore.getLista("Lista");
   chatStore.getTotalNaoLida();
-  updateElapsedTimes();
 });
 
 onBeforeUnmount(() => {

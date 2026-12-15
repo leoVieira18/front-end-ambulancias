@@ -209,8 +209,48 @@ const updateSearchQuery = (event) => {
 }
 
 .sms-filter-search {
-  min-width: 240px;
+  min-width: 220px;
   flex: 0 1 280px;
+}
+
+@media (max-width: 1100px) {
+  .sms-filter-bar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .sms-chip {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  .sms-filter-search {
+    min-width: 200px;
+    flex: 1 1 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sms-filter-bar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .sms-filter-chips {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .sms-chip {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .sms-filter-search {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
 }
 
 :global(.dark) .sms-filter-bar {

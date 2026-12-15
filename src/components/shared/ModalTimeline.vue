@@ -1,5 +1,5 @@
 <template>
-  <div id="modalContent" class="col-sm-11">
+  <div id="modalContent" class="col-md-11 col-12">
     <div class="box-timeline">
       <div class="timeline-title text-center mb-2">
         Solicitação de Ambulância
@@ -182,8 +182,8 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-1"></div>
-    <div class="col-2">
+    <div class="col-md-1 d-none d-md-block"></div>
+    <div class="col-md-11 col-12">
       <button class="btn btn-danger mt-3" @click="exportToPDF">
         <i class="bi bi-file-pdf"></i> Exportar
       </button>
@@ -254,9 +254,23 @@ const exportToPDF = async () => {
 
 .linha-azul-vertical {
   position: relative;
-  left: 360px;
+  margin: 0 auto;
   width: 20px;
   height: 38px;
   background-color: #004980;
+}
+
+@media (max-width: 768px) {
+  .box-timeline {
+    border-radius: 14px;
+    min-height: auto;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .linha-azul-vertical {
+    width: 14px;
+    height: 24px;
+  }
 }
 </style>

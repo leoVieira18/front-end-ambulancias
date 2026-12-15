@@ -65,6 +65,7 @@ const carregarOpcoes = () => {
   baseStore.getOpcao("EmpresaAmbulancia");
   baseStore.getOpcao("Cid");
   baseStore.getOpcao("base");
+  baseStore.getOpcao("MotivoCancelamento");
 };
 
 onMounted(() => {
@@ -107,9 +108,11 @@ watch(
 <style>
 #app-container {
   min-height: 100vh;
-  min-width: 100%;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 #main-container {
@@ -117,16 +120,33 @@ watch(
   flex-direction: column;
   flex: 1;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 16px 12px 24px;
 }
 
 main {
   flex-grow: 1;
+  min-width: 0;
 }
 
 .page-wrapper {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   flex: 1;
+}
+
+@media (max-width: 1100px) {
+  #main-container {
+    padding: 10px 8px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  #main-container {
+    padding: 8px 6px 16px;
+  }
 }
 
 .page-slide-enter-active,

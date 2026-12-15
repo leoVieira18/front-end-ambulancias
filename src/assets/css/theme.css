@@ -116,7 +116,12 @@
 
 /* ── TabelaGrid-inspired Tables ──────────────────────────────────────────── */
 .sms-table-card {
-  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   border-radius: 12px;
   border: 1px solid rgba(2, 6, 24, 0.08);
   background-color: var(--background);
@@ -257,6 +262,71 @@
   box-shadow: inset 4px 0 0 #cbd5e1;
 }
 
+/* Compact time/date columns and single-line aligned action icons */
+.table th.col-hora-prevista,
+.table td.col-hora-prevista {
+  width: 84px;
+  min-width: 76px;
+  max-width: 98px;
+  white-space: normal !important;
+  line-height: 1.2;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+.table th.col-compact,
+.table td.col-compact {
+  white-space: normal !important;
+  line-height: 1.2;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.table th.col-acoes,
+.table td.col-acoes {
+  white-space: nowrap !important;
+  width: 1%;
+  min-width: 198px;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.table th.col-acoes-4,
+.table td.col-acoes-4 {
+  white-space: nowrap !important;
+  width: 1%;
+  min-width: 162px;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.table th.col-acoes-compact,
+.table td.col-acoes-compact {
+  white-space: nowrap !important;
+  width: 1%;
+  min-width: 92px;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.acoes-icons {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.acoes-icons .iconeLiberar,
+.acoes-icons .iconeInativo {
+  width: 30px;
+  height: 30px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  display: block;
+}
+
 /* Action icons inside tables */
 .table .iconeLiberar {
   height: 32px !important;
@@ -275,6 +345,213 @@
   opacity: 0.45;
   filter: grayscale(100%);
   margin: 0 2px;
+}
+
+/* Responsive layout for smaller viewports (<1400px, <1100px, mobile) */
+@media (max-width: 1400px) {
+  .conteudo,
+  .conteudo-maior,
+  .conteudo-maior-extra {
+    width: 99%;
+    padding: 14px;
+  }
+
+  .table.table-vaga-zero thead tr:first-child th,
+  .table.table-acompanhar thead tr:first-child th,
+  .table.table-autorizar thead tr:first-child th,
+  .table.table-agendamento thead tr:first-child th {
+    font-size: 0.72rem;
+    padding: 10px 8px !important;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .table.table-vaga-zero tbody td,
+  .table.table-acompanhar tbody td,
+  .table.table-autorizar tbody td,
+  .table.table-agendamento tbody td {
+    font-size: 0.82rem;
+    padding: 8px 8px !important;
+  }
+
+  .acoes-icons {
+    gap: 5px;
+  }
+
+  .acoes-icons .iconeLiberar,
+  .acoes-icons .iconeInativo {
+    width: 28px;
+    height: 28px !important;
+  }
+
+  .table th.col-acoes,
+  .table td.col-acoes {
+    min-width: 180px;
+  }
+
+  .table th.col-acoes-4,
+  .table td.col-acoes-4 {
+    min-width: 148px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .conteudo,
+  .conteudo-menor,
+  .conteudo-maior,
+  .conteudo-maior-extra {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+    border-radius: 10px;
+  }
+
+  /* Keep tables readable with smooth horizontal scrolling instead of crushing columns */
+  .table.table-vaga-zero,
+  .table.table-autorizar,
+  .table.table-agendamento {
+    min-width: 960px;
+  }
+
+  .table.table-acompanhar {
+    min-width: 1080px;
+  }
+
+  .table.table-atualizacao-diaria,
+  .table.table-lista-ambulancia,
+  .table.table-lista-profissional {
+    min-width: 860px;
+  }
+
+  .table.table-desbloquear {
+    min-width: 620px;
+  }
+
+  .table.table-dados-clinicos {
+    min-width: 0 !important;
+  }
+
+  .table.table-vaga-zero thead tr:first-child th,
+  .table.table-acompanhar thead tr:first-child th,
+  .table.table-autorizar thead tr:first-child th,
+  .table.table-agendamento thead tr:first-child th,
+  .table.table-atualizacao-diaria thead tr:first-child th,
+  .table.table-lista-ambulancia thead tr:first-child th,
+  .table.table-desbloquear thead tr:first-child th,
+  .table.table-lista-profissional thead tr:first-child th {
+    font-size: 0.7rem;
+    padding: 9px 7px !important;
+  }
+
+  .table.table-vaga-zero tbody td,
+  .table.table-acompanhar tbody td,
+  .table.table-autorizar tbody td,
+  .table.table-agendamento tbody td,
+  .table.table-atualizacao-diaria tbody td,
+  .table.table-lista-ambulancia tbody td,
+  .table.table-desbloquear tbody td,
+  .table.table-lista-profissional tbody td {
+    font-size: 0.8rem;
+    padding: 7px 7px !important;
+  }
+
+  /* Prevent modals with fixed px/% widths from overflowing or crushing on <1100px */
+  .vue-modality-dialog {
+    max-width: 94vw !important;
+  }
+
+  .cancelarSolicitacao .vue-modality-dialog,
+  .cancelarSolicitacaoMotivo .vue-modality-dialog,
+  .tpAmb .vue-modality-dialog,
+  .alterarUnidadeExecutante .vue-modality-dialog,
+  .alterarUnidadeExecFinal .vue-modality-dialog {
+    width: min(560px, 94vw) !important;
+  }
+
+  .disparar .vue-modality-dialog,
+  .info .vue-modality-dialog,
+  .dadosClinicos .vue-modality-dialog,
+  .regular .vue-modality-dialog {
+    width: 94vw !important;
+    max-height: 90vh !important;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .conteudo,
+  .conteudo-menor,
+  .conteudo-maior,
+  .conteudo-maior-extra {
+    padding: 10px 8px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+
+  .nav-tabs {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav-tabs .nav-link {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+
+  .acoes-icons {
+    gap: 4px;
+  }
+
+  .acoes-icons .iconeLiberar,
+  .acoes-icons .iconeInativo {
+    width: 26px;
+    height: 26px !important;
+  }
+
+  .table th.col-acoes,
+  .table td.col-acoes {
+    min-width: 164px;
+  }
+
+  .table th.col-acoes-4,
+  .table td.col-acoes-4 {
+    min-width: 136px;
+  }
+
+  .vue-modality-dialog {
+    width: 96vw !important;
+    max-width: 96vw !important;
+    max-height: 92vh !important;
+    margin: 0 auto !important;
+  }
+
+  .vue-modality-dialog .vm-body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 12px !important;
+  }
+
+  .table.table-dados-clinicos tbody td {
+    font-size: 0.8rem;
+    padding: 6px 8px !important;
+    word-break: break-word;
+  }
+
+  .table.table-dados-clinicos .label {
+    width: auto !important;
+  }
+
+  .pagination .page-link {
+    padding: 5px 9px;
+    font-size: 0.82rem;
+  }
 }
 
 /* Chat badges */

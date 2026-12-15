@@ -413,11 +413,11 @@
                 </button>
             </div>
             <div class="col-8 d-grid gap-2 d-md-flex justify-content-md-end">
-                <button v-if="props.item.status_sol.cod != 0 && props.item.status_sol.cod != 7"
+                <button v-if="!isCanceladaOuFinalizada"
                     class="btn btn-danger me-md-1" @click="openModalCancelar">
                     Cancelar Solicitação
                 </button>
-                <button class="btn btn-primary" @click="autorizarLiberacao" :disabled="!props.item.regulacao?.unidade_executante && !unidadeSelecionada
+                <button class="btn btn-primary" @click="autorizarLiberacao" :disabled="isCanceladaOuFinalizada || (!props.item.regulacao?.unidade_executante && !unidadeSelecionada)
                     ">
                     Autorizar Liberação
                 </button>
@@ -435,15 +435,11 @@
             </div>
         </vue-modality>
 
-        <vue-modality class="cancelarSolicitacao" ref="cancelarSol" title="Cancelar Solicitação" hide-cancel centered
-            width="38%" ok-title="Confirmar" @ok="setCancelar">
-            <div class="mb-2">
-                <span>Motivo</span>
-            </div>
-            <div class="text-center">
-                <textarea name="motivo" class="form-control" v-model="motivoCancelamento" rows="5"></textarea>
-            </div>
-        </vue-modality>
+        <ModalCancelarSolicitacao
+            ref="cancelarSol"
+            endpoint="solicitacao/setCancelar"
+            @cancelled="onSolicitacaoCancelada"
+        />
 
         <vue-modality class="alterarUnidadeExecutanteFinal" :class="{
             regulacao:
@@ -605,6 +601,8 @@
 import { onMounted, computed, ref, watch, nextTick } from "vue";
 import { useBaseStore } from "@/stores/base";
 import Titulo from "@/components/layout/Titulo.vue";
+import ModalCancelarSolicitacao from "@/components/shared/ModalCancelarSolicitacao.vue";
+import { isSolicitacaoCanceladaOuFinalizada } from "@/utils/formatters";
 import axios from "@/axios/axios-api";
 import { useRegulacaoStore } from "@/stores/regulacao";
 // import vTooltip from 'v-tooltip';
@@ -830,9 +828,12 @@ defineExpose({
     hide
 });
 const regular = ref(null);
-const motivoCancelamento = ref(null);
 const tipoAmbulancia = ref(null);
 const cancelarSol = ref(null);
+
+const isCanceladaOuFinalizada = computed(() =>
+    isSolicitacaoCanceladaOuFinalizada(props.item)
+);
 const justDefRegulador = ref("");
 const justDefReguladorFinal = ref(null);
 const alterarUnidadeExec = ref(null);
@@ -1005,7 +1006,12 @@ const openModal = () => {
 };
 
 const openModalCancelar = () => {
-    cancelarSol.value.open();
+    cancelarSol.value?.open(props.item.id);
+};
+
+const onSolicitacaoCancelada = () => {
+    regulacaoStore.desbloquearSolicitacao(props.item.id);
+    emit("close");
 };
 
 const openModalAterarExec = () => {
@@ -1272,6 +1278,7 @@ const changeTipoUrgencia = async (payload) => {
 };
 
 const autorizarLiberacao = async (payload) => {
+    if (isCanceladaOuFinalizada.value) return;
     baseStore.loading = true;
     baseStore.error = null;
     const config = {
@@ -1334,49 +1341,11 @@ const setEmRegulacao = async () => {
         };
     }
 };
-
-const setCancelar = async () => {
-    baseStore.loading = true;
-    baseStore.error = null;
-    const config = {
-        headers: {
-            Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-        },
-    };
-    const dados = {
-        idSolicitacao: props.item.id,
-        justificativa: motivoCancelamento.value,
-    };
-    try {
-        const resp = await axios.post("solicitacao/setCancelar", dados, config);
-        baseStore.loading = false;
-        regulacaoStore.desbloquearSolicitacao(props.item.id);
-        if (resp.data.success) {
-            emit("close");
-            baseStore.error = {
-                status: true,
-                msg: `Solicitação cancelada com sucesso!`,
-            };
-        } else {
-            baseStore.error = { status: false, msg: resp.data.content };
-        }
-    } catch (e) {
-        baseStore.loading = false;
-        baseStore.error = {
-            status: false,
-            msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
-        };
-    }
-};
 </script>
 
 <style>
 .tpAmb .vue-modality-dialog {
     max-height: 20vh;
-}
-
-.cancelarSolicitacao .vue-modality-dialog {
-    max-height: 35vh;
 }
 
 .alterarUnidadeExecutante .vue-modality-dialog {

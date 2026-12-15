@@ -1,11 +1,11 @@
 <template>
   <nav :class="horizontal ? 'sms-nav-horizontal' : 'sms-nav-vertical'">
-    <a href="/painel" :class="linkClass" @click="emit('navigate')">
+    <a href="/painel" :class="linkClass" title="Painel SMSRio" @click="emit('navigate')">
       <i class="bi bi-house-door sms-nav-icon"></i>
       <span :class="{ 'sms-hide-lg': horizontal }">Painel SMSRio</span>
     </a>
 
-    <router-link to="/" :class="linkClass" @click="emit('navigate')">
+    <router-link to="/" :class="linkClass" title="Início" @click="emit('navigate')">
       <i class="bi bi-grid sms-nav-icon"></i>
       <span :class="{ 'sms-hide-lg': horizontal }">Início</span>
     </router-link>
@@ -15,6 +15,7 @@
       <button
         type="button"
         :class="[linkClass, 'sms-nav-dropdown-btn']"
+        title="Solicitar"
         @click="toggleSubmenu('solicitar')"
       >
         <i class="bi bi-plus-circle sms-nav-icon"></i>
@@ -49,6 +50,7 @@
       v-if="allowedRoutes.regular"
       to="/regular"
       :class="linkClass"
+      title="Regular"
       @click="handleNavigate"
     >
       <i class="bi bi-clipboard2-pulse sms-nav-icon"></i>
@@ -59,6 +61,7 @@
       v-if="allowedRoutes.autorizar"
       to="/autorizar"
       :class="linkClass"
+      title="Autorizar"
       @click="handleNavigate"
     >
       <i class="bi bi-truck sms-nav-icon"></i>
@@ -69,6 +72,7 @@
       v-if="allowedRoutes.acompanhar"
       to="/acompanhar/acompanharSolicitacao"
       :class="linkClass"
+      title="Acompanhar"
       @click="handleNavigate"
     >
       <i class="bi bi-geo-alt sms-nav-icon"></i>
@@ -80,6 +84,7 @@
       <button
         type="button"
         :class="[linkClass, 'sms-nav-dropdown-btn']"
+        title="Cadastro"
         @click="toggleSubmenu('cadastro')"
       >
         <i class="bi bi-folder-plus sms-nav-icon"></i>
@@ -122,6 +127,7 @@
       <button
         type="button"
         :class="[linkClass, 'sms-nav-dropdown-btn']"
+        title="Relatórios"
         @click="toggleSubmenu('relatorios')"
       >
         <i class="bi bi-bar-chart-line sms-nav-icon"></i>
@@ -160,6 +166,7 @@
       <button
         type="button"
         :class="[linkClass, 'sms-nav-dropdown-btn']"
+        title="Histórico"
         @click="toggleSubmenu('historico')"
       >
         <i class="bi bi-clock-history sms-nav-icon"></i>
@@ -196,7 +203,7 @@
       </div>
     </div>
 
-    <router-link to="/naoautorizado" :class="linkClass" @click="handleNavigate">
+    <router-link to="/naoautorizado" :class="linkClass" title="Suporte" @click="handleNavigate">
       <i class="bi bi-question-circle sms-nav-icon"></i>
       <span :class="{ 'sms-hide-lg': horizontal }">Suporte</span>
     </router-link>
@@ -398,9 +405,13 @@ const handleNavigate = () => {
   color: #b91c1c;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1100px) {
   .sms-hide-lg {
     display: none;
+  }
+
+  .sms-nav-link-horizontal {
+    padding: 6px 8px;
   }
 }
 

@@ -206,4 +206,53 @@ const allowedItems = computed(() => {
     height: 145px;
   }
 }
+
+@media (max-width: 1100px) {
+  .box-sistemas {
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  .box-sistemas-container {
+    gap: 18px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 659.98px) {
+  .box-sistemas {
+    margin-top: 16px;
+    margin-bottom: 20px;
+  }
+
+  .box-sistemas-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 8px;
+  }
+
+  .box-item {
+    min-height: 118px;
+    padding: 14px 10px;
+    border-radius: 12px;
+  }
+
+  .icone {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 6px;
+  }
+
+  .box-item h5 {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .box-sistemas-container {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

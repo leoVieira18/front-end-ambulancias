@@ -112,12 +112,14 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding-left: 8px;
+  min-width: 0;
 }
 
 .sms-brand-link {
   display: flex;
   flex-direction: column;
   text-decoration: none;
+  min-width: 0;
 }
 
 .sms-brand-title {
@@ -212,13 +214,63 @@ onMounted(() => {
   }
 }
 
+@media (max-width: 1100px) {
+  .sms-header-inner {
+    padding: 6px 10px 6px 12px;
+    gap: 8px;
+  }
+
+  .sms-brand {
+    padding-left: 0;
+  }
+
+  .sms-brand-title {
+    font-size: 22px;
+  }
+
+  .sms-brand-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.25rem;
+  }
+
+  .sms-pref-logo {
+    height: 38px;
+    margin: 0 6px;
+  }
+
+  .sms-header-right {
+    gap: 8px;
+    padding-right: 4px;
+  }
+}
+
 @media (max-width: 767.98px) {
   .sms-logo-nav {
     display: none;
   }
 
+  .sms-header-inner {
+    padding: 8px 10px;
+  }
+
+  .sms-brand-title {
+    font-size: 19px;
+  }
+
+  .sms-brand-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.15rem;
+  }
+
   .sms-header-right {
-    padding-right: 4px;
+    padding-right: 0;
+    flex-shrink: 0;
+  }
+
+  .sms-header-controls {
+    flex-direction: row;
+    gap: 10px;
+    padding: 0;
   }
 }
 </style>

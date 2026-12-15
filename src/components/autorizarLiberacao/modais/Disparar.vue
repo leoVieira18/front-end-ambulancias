@@ -281,10 +281,7 @@
 
       <div class="d-flex justify-content-between">
         <button
-          v-if="
-            !props.item.statusSolicitacao == 0 ||
-            !props.item.statusSolicitacao == 7
-          "
+          v-if="!isCanceladaOuFinalizada"
           class="btn btn-danger"
           @click="openModalCancelar"
         >
@@ -293,6 +290,7 @@
         <button
           v-if="props.item.statusSolicitacao == 2"
           class="btn btn-primary"
+          :disabled="isCanceladaOuFinalizada"
           @click="setDisparo"
         >
           Autorizar Liberação
@@ -370,28 +368,11 @@
     <div class="text-center"></div>
   </vue-modality>
 
-  <vue-modality
-    class="cancelarSolicitacao"
+  <ModalCancelarSolicitacao
     ref="cancelarSol"
-    title="Cancelar Solicitação"
-    hide-cancel
-    centered
-    width="38%"
-    ok-title="Confirmar"
-    @ok="setCancelar"
-  >
-    <div class="mb-2">
-      <span>Motivo</span>
-    </div>
-    <div class="text-center">
-      <textarea
-        name="motivo"
-        class="form-control"
-        v-model="motivoCancelamento"
-        rows="5"
-      ></textarea>
-    </div>
-  </vue-modality>
+    endpoint="solicitacao/setCancelar"
+    @cancelled="emit('close')"
+  />
 </template>
 
 <script setup>
@@ -403,6 +384,8 @@ import axios from "@/axios/axios-api";
 import { onMounted } from "vue";
 import moment from "moment/moment";
 import Tempos from "@/components/autorizarLiberacao/Tempos.vue";
+import ModalCancelarSolicitacao from "@/components/shared/ModalCancelarSolicitacao.vue";
+import { isSolicitacaoCanceladaOuFinalizada } from "@/utils/formatters";
 import { useVuelidate } from "@vuelidate/core";
 import { required,numeric } from "@vuelidate/validators";
 const baseStore = useBaseStore();
@@ -412,7 +395,10 @@ const selects = computed(() => baseStore.selects);
 const props = defineProps(["item"]);
 const emit = defineEmits(["close"]);
 
-const motivoCancelamento = ref(null);
+const isCanceladaOuFinalizada = computed(() =>
+  isSolicitacaoCanceladaOuFinalizada(props.item)
+);
+
 const cancelarSol = ref(null);
 const tipoAmbulancia = ref(null);
 const alterarDataHora = ref(null);
@@ -490,6 +476,7 @@ const buscaEquipe = async () => {
 };
 
 const setDisparo = async () => {
+  if (isCanceladaOuFinalizada.value) return;
 
   vForm.value.$touch();
   if (vForm.value.$invalid) {
@@ -548,45 +535,6 @@ console.log("Dados para disparo:", dados);
         msg: `Ocorreu um erro ao realizar o disparo (${e.message})`,
       };
     }
-  }
-};
-
-const setCancelar = async () => {
-  baseStore.loading = true;
-  baseStore.error = null;
-
-  if (!motivoCancelamento.value) {
-    baseStore.loading = false;
-    baseStore.error = { status: false, msg: "Motivo Cancelamento não pode ser vazio" };
-    return;
-  }
-  const config = {
-    headers: {
-      Authorization: "Bearer " + baseStore.usuario.tokenAcesso,
-    },
-  };
-  const dados = {
-    idSolicitacao: props.item.id,
-    justificativa: motivoCancelamento.value,
-  };
-  try {
-    const resp = await axios.post("solicitacao/setCancelar", dados, config);
-    baseStore.loading = false;
-    if (resp.data.success) {
-      emit("close");
-      baseStore.error = {
-        status: true,
-        msg: `Solicitação cancelada com sucesso!`,
-      };
-    } else {
-      baseStore.error = { status: false, msg: resp.data.content };
-    }
-  } catch (e) {
-    baseStore.loading = false;
-    baseStore.error = {
-      status: false,
-      msg: `Ocorreu um erro ao realizar o cancelamento (${e.message})`,
-    };
   }
 };
 
@@ -680,7 +628,7 @@ const openModalAlterarDataHora = () => {
 };
 
 const openModalCancelar = () => {
-  cancelarSol.value.open();
+  cancelarSol.value?.open(props.item.id);
 };
 
 const formatPhoneNumber = (phoneNumber) => {
@@ -709,10 +657,6 @@ h2 {
 .input-tempo-estimado {
   width: 80%;
   left: -37px;
-}
-
-.cancelarSolicitacao .vue-modality-dialog {
-  max-height: 35vh;
 }
 
 .table-autorizar-modal {

@@ -4,25 +4,40 @@
     <Titulo v-if="item.iconeSelect == 2" nome="Dados da Ambulância" />
     <Titulo v-if="item.iconeSelect == 3" nome="Timeline" />
   </div>
-  <div v-if="item" class="row">
-    <div class="col-sm-1 p-0">
-      <div style="cursor: pointer">
-        <img src="/img/icone_dados_clinicos_user.svg" alt="" @click="item.iconeSelect = 1" />
+  <div v-if="item" class="row g-2">
+    <div class="col-md-1 p-0 dados-clinicos-tabs">
+      <div
+        class="dados-clinicos-tab-btn"
+        :class="{ 'is-selected': item.iconeSelect == 1 }"
+        style="cursor: pointer"
+      >
+        <img src="/img/icone_dados_clinicos_user.svg" alt="Dados Clínicos" @click="item.iconeSelect = 1" />
         <div v-if="item.iconeSelect == 1" class="linha-azul-1"></div>
       </div>
-      <div v-if="props.item.regulacao?.disparo" style="cursor: pointer">
-        <img src="/img/icone_ambulancia_vermelha.svg" alt="" @click="item.iconeSelect = 2" />
+      <div
+        v-if="props.item.regulacao?.disparo"
+        class="dados-clinicos-tab-btn"
+        :class="{ 'is-selected': item.iconeSelect == 2 }"
+        style="cursor: pointer"
+      >
+        <img src="/img/icone_ambulancia_vermelha.svg" alt="Dados da Ambulância" @click="item.iconeSelect = 2" />
         <div v-if="item.iconeSelect == 2" class="linha-azul-2"></div>
       </div>
-      <div v-else><img src="/img/icone_ambulancia_cinza.svg" alt="" /></div>
-      <div style="cursor: pointer">
-        <img src="/img/icone_timeline.svg" alt="" @click="item.iconeSelect = 3" />
+      <div v-else class="dados-clinicos-tab-btn">
+        <img src="/img/icone_ambulancia_cinza.svg" alt="Dados da Ambulância" />
+      </div>
+      <div
+        class="dados-clinicos-tab-btn"
+        :class="{ 'is-selected': item.iconeSelect == 3 }"
+        style="cursor: pointer"
+      >
+        <img src="/img/icone_timeline.svg" alt="Timeline" @click="item.iconeSelect = 3" />
         <div v-if="item.iconeSelect == 3" class="linha-azul-3"></div>
       </div>
     </div>
 
     <template v-if="item.iconeSelect == 1">
-      <div class="col-sm-11">
+      <div class="col-md-11 table-responsive">
         <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
           <tbody>
             <tr>
@@ -81,9 +96,9 @@
       <div>
         <Titulo nome="Dados Clinicos do Paciente" />
       </div>
-      <div class="row">
-        <div class="col-sm-1 p-0"></div>
-        <div class="col-sm-11">
+      <div class="row g-2">
+        <div class="col-md-1 p-0 d-none d-md-block"></div>
+        <div class="col-md-11 table-responsive">
           <table class="table-dados-clinicos table table-vaga-zero text-start">
             <tbody>
               <tr>
@@ -132,6 +147,20 @@
                 </td>
                 <td v-else colspan="4">Sem observações</td>
               </tr>
+              <tr v-if="isCancelada">
+                <td class="text-start label" colspan="2">Motivo do Cancelamento</td>
+                <td colspan="4">
+                  {{ motivoCancelamentoTexto || "Não informado" }}
+                </td>
+              </tr>
+              <tr v-if="isCancelada && justificativaCancelamentoTexto">
+                <td class="text-start label" colspan="2">
+                  Justificativa do Cancelamento
+                </td>
+                <td colspan="4" style="white-space: pre-line">
+                  {{ justificativaCancelamentoTexto }}
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -139,7 +168,7 @@
     </template>
 
     <template v-if="item.iconeSelect == 2">
-      <div class="col-sm-11">
+      <div class="col-md-11 table-responsive">
         <table class="table-dados-clinicos table table-vaga-zero text-start mt-2">
           <tbody>
             <tr>
@@ -198,11 +227,58 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
 import Titulo from "@/components/layout/Titulo.vue";
 import ModalTimeline from "@/components/shared/ModalTimeline.vue";
+import { useBaseStore } from "@/stores/base";
 import { getDetailsByOpcaoCargo } from "@/utils/formatters";
 
 const props = defineProps(["item"]);
+const baseStore = useBaseStore();
+
+const isCancelada = computed(() => {
+  const status = props.item?.status_sol?.cod ?? props.item?.statusSolicitacao;
+  return (
+    (status !== undefined && status !== null && status !== "" && Number(status) === 0) ||
+    Boolean(props.item?.dadosCancelamento)
+  );
+});
+
+const motivoCancelamentoTexto = computed(() => {
+  const dc = props.item?.dadosCancelamento;
+  const descricaoDireta =
+    dc?.motivo_cancelamento?.descricao ??
+    dc?.motivoCancelamento?.descricao ??
+    (typeof dc?.motivoCancelamento === "string" ? dc.motivoCancelamento : null) ??
+    dc?.descricaoMotivoCancelamento ??
+    null;
+
+  if (descricaoDireta && String(descricaoDireta).trim()) {
+    return String(descricaoDireta).trim();
+  }
+
+  const idMotivo = dc?.idMotivoCancelamento ?? props.item?.idMotivoCancelamento;
+  if (idMotivo !== undefined && idMotivo !== null && idMotivo !== "") {
+    const lista = baseStore.selects.MotivoCancelamento || [];
+    const opcao = lista.find((m) => String(m.id) === String(idMotivo));
+    const labelOpcao = opcao?.descricao ?? opcao?.motivo ?? opcao?.nome;
+    if (labelOpcao && String(labelOpcao).trim()) {
+      return String(labelOpcao).trim();
+    }
+  }
+
+  const fallback =
+    dc?.motivo ?? props.item?.motivoCancelamento ?? dc?.justificativa ?? "";
+  return String(fallback).trim();
+});
+
+const justificativaCancelamentoTexto = computed(() => {
+  const dc = props.item?.dadosCancelamento;
+  const justificativa = String(dc?.justificativa ?? "").trim();
+  if (!justificativa) return "";
+  if (justificativa === motivoCancelamentoTexto.value) return "";
+  return justificativa;
+});
 </script>
 
 <style>
@@ -252,5 +328,41 @@ const props = defineProps(["item"]);
   width: 35px;
   height: 20px;
   background-color: #004980;
+}
+
+@media (max-width: 992px) {
+  .linha-azul-1,
+  .linha-azul-2,
+  .linha-azul-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dados-clinicos-tabs {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 0 10px !important;
+    border-bottom: 1px solid rgba(2, 6, 24, 0.08);
+    margin-bottom: 8px;
+  }
+
+  .dados-clinicos-tab-btn {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+  }
+
+  .dados-clinicos-tab-btn.is-selected {
+    border-color: #004980;
+    background-color: rgba(0, 73, 128, 0.08);
+  }
+
+  .dados-clinicos-tab-btn img {
+    height: 36px;
+  }
 }
 </style>

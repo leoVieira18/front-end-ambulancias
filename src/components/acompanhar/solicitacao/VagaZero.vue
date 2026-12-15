@@ -21,31 +21,31 @@
   <table class="table table-acompanhar">
     <thead>
       <tr>
-        <th scope="col" class="text-center">Ordem</th>
-        <th style="width: 25%" scope="col" class="text-center">
+        <th scope="col" class="text-center col-compact">Ordem</th>
+        <th style="width: 17%" scope="col" class="text-center">
           Nome paciente
         </th>
-        <th scope="col" class="text-center">Prioridade</th>
-        <th scope="col" class="text-center">Dados Clínicos</th>
-        <th style="width: 5%" scope="col" class="text-center">Data/hora</th>
-        <th style="width: 15%" scope="col" class="text-center">
+        <th scope="col" class="text-center col-compact">Prioridade</th>
+        <th scope="col" class="text-center col-compact">Dados Clínicos</th>
+        <th scope="col" class="text-center col-compact">Data/hora</th>
+        <th style="width: 12%" scope="col" class="text-center">
           Unidade solicitante
         </th>
-        <th style="width: 15%" scope="col" class="text-center">
+        <th style="width: 12%" scope="col" class="text-center">
           Unidade de destino
         </th>
         <th scope="col" class="text-center">Status</th>
-        <th scope="col" class="text-center">
+        <th scope="col" class="text-center col-compact">
           Chat
           <span class="infoTtChat" v-if="totalMensagensNaoLidas > 0">
             {{ totalMensagensNaoLidas }}
           </span>
         </th>
-        <th scope="col" class="text-center">Hora de Liberação</th>
-        <th scope="col" class="text-center">Hora Prevista Chegar</th>
-        <th scope="col" class="text-center">Tempo decorrido</th>
-        <th scope="col" class="text-center">Hora Chegada Solicitante</th>
-        <th style="width: 16%" scope="col" class="text-center">Informações</th>
+        <th scope="col" class="text-center col-hora-prevista">Hora de Liberação</th>
+        <th scope="col" class="text-center col-hora-prevista">Hora Prevista Chegar</th>
+        <th scope="col" class="text-center col-compact">Tempo decorrido</th>
+        <th scope="col" class="text-center col-hora-prevista">Hora Chegada Solicitante</th>
+        <th scope="col" class="text-center col-acoes-4">Informações</th>
       </tr>
     </thead>
     <tbody>
@@ -112,73 +112,80 @@
             style="margin: -10px; position: absolute; color: white"
           >{{ getTotalMensagens(item.id) }}</span>
         </td>
-        <td v-if="item.regulacao?.disparo" class="text-center">
+        <td v-if="item.regulacao?.disparo" class="text-center col-hora-prevista">
           {{ item.regulacao.disparo.tempos_disparo?.[0]?.dataHora?.split(" ")[1] }}
         </td>
-        <td v-else class="text-center">-</td>
-        <td v-if="item.regulacao?.disparo" class="text-center">
+        <td v-else class="text-center col-hora-prevista">-</td>
+        <td v-if="item.regulacao?.disparo" class="text-center col-hora-prevista">
           <span v-if="item.statusSolicitacao > 2">{{
             getFormattedTime(item)
           }}</span>
         </td>
-        <td v-else class="text-center">-</td>
-        <td v-if="item.regulacao?.disparo" class="text-center">
-          {{ elapsedTime[index] }}
+        <td v-else class="text-center col-hora-prevista">-</td>
+        <td v-if="item.regulacao?.disparo" class="text-center col-compact">
+          {{
+            getElapsedTimeSolicitacao(
+              item,
+              currentTime,
+              item.regulacao?.disparo?.tempos_disparo?.[0]?.dataHora ?? null
+            )
+          }}
         </td>
-        <td v-else class="text-center">-</td>
+        <td v-else class="text-center col-compact">-</td>
         <td
           v-if="
             item.regulacao?.disparo &&
             item.regulacao.disparo.tempos_disparo?.length > 1 &&
             item.regulacao.disparo.tempos_disparo[0].statusSolicitacao == '3'
           "
-          class="text-center"
+          class="text-center col-hora-prevista"
         >
           {{ item.regulacao.disparo.tempos_disparo[1].dataHora?.split(" ")[1] }}
         </td>
-        <td v-else class="text-center">-</td>
-        <td class="text-center">
-          <img
-            class="iconeLiberar"
-            @click="openMyModal(item.id, 1)"
-            src="/img/icone_dados_clinicos_user.svg"
-            alt="Dados Clínicos"
-          />
-          <img
-            class="iconeLiberar"
-            @click="openMyModal(item.id, 3)"
-            src="/img/icone_timeline.svg"
-            alt="Timeline"
-          />
-          <img
-            v-if="item.regulacao?.disparo"
-            class="iconeLiberar"
-            @click="openMyModal(item.id, 2)"
-            src="/img/icone_ambulancia_vermelha.svg"
-            alt="Dados Ambulância"
-          />
-          <img
-            v-else
-            class="iconeInativo"
-            src="/img/icone_ambulancia_cinza.svg"
-            alt="Dados Ambulância"
-          />
-          <template v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0">
+        <td v-else class="text-center col-hora-prevista">-</td>
+        <td class="text-center col-acoes-4">
+          <div class="acoes-icons">
             <img
               class="iconeLiberar"
-              style="cursor: default"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
+              @click="openMyModal(item.id, 1)"
+              src="/img/icone_dados_clinicos_user.svg"
+              alt="Dados Clínicos"
             />
-          </template>
-          <template v-else>
             <img
               class="iconeLiberar"
-              @click="openModalCancelarTb(item)"
-              src="/img/icone_cancelar_vermelho.svg"
-              alt="Cancelar Solicitação"
+              @click="openMyModal(item.id, 3)"
+              src="/img/icone_timeline.svg"
+              alt="Timeline"
             />
-          </template>
+            <img
+              v-if="item.regulacao?.disparo"
+              class="iconeLiberar"
+              @click="openMyModal(item.id, 2)"
+              src="/img/icone_ambulancia_vermelha.svg"
+              alt="Dados Ambulância"
+            />
+            <img
+              v-else
+              class="iconeInativo"
+              src="/img/icone_ambulancia_cinza.svg"
+              alt="Dados Ambulância"
+            />
+            <template v-if="item.statusSolicitacao === 7 || item.statusSolicitacao === 0">
+              <img
+                class="iconeInativo"
+                src="/img/icone_cancelar_vermelho.svg"
+                alt="Cancelar Solicitação"
+              />
+            </template>
+            <template v-else>
+              <img
+                class="iconeLiberar"
+                @click="openModalCancelarTb(item)"
+                src="/img/icone_cancelar_vermelho.svg"
+                alt="Cancelar Solicitação"
+              />
+            </template>
+          </div>
         </td>
       </tr>
     </tbody>
@@ -221,7 +228,7 @@ import {
   getFormattedTime,
   getStatusLabel,
   getStatusClass,
-  calculateElapsedTime,
+  getElapsedTimeSolicitacao,
 } from "@/utils/formatters";
 
 const baseStore = useBaseStore();
@@ -253,19 +260,11 @@ const modalChat = ref(null);
 const itemSelecionado = ref(null);
 const cancelarSol = ref(null);
 const myRef = ref(null);
-const elapsedTime = ref([]);
+const currentTime = ref(new Date());
 
-const updateElapsedTimes = () => {
-  const currentTime = new Date();
-  if (dados.value?.content) {
-    elapsedTime.value = dados.value.content.map((item) => {
-      const dataHora = item?.regulacao?.disparo?.tempos_disparo?.[0]?.dataHora;
-      return dataHora ? calculateElapsedTime(dataHora, currentTime) : "-";
-    });
-  }
-};
-
-const intervalId = setInterval(updateElapsedTimes, 1000);
+const intervalId = setInterval(() => {
+  currentTime.value = new Date();
+}, 1000);
 
 const getTotalNaoLidas = (idSolicitacao) =>
   chatStore.getTotalNaoLidasPorSolicitacao(idSolicitacao, baseStore.usuario?.cnes);

@@ -1,24 +1,27 @@
 <template>
-  <div class="row my-4 p-2">
-    <div class="col-md-10">
-      <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(0)">
-        Cancelados ({{ countCancelados }} )
-      </button>
-      <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }" style="margin-right: 5px"
-        @click="toggleFilterStatus(3)">
-        Não Autorizado ( {{ countNaoAutorizado }})
-      </button>
-    </div>
+  <div class="my-3">
+    <div class="row align-items-center mb-3 g-2">
+      <div class="col-md-10 d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary" :class="{ active: canceladoActive }"
+          @click="toggleFilterStatus(0)">
+          Cancelados ({{ countCancelados }})
+        </button>
+        <button class="btn btn-outline-secondary" :class="{ active: naoAutorizadoActive }"
+          @click="toggleFilterStatus(3)">
+          Não Autorizado ({{ countNaoAutorizado }})
+        </button>
+      </div>
 
-    <div class="col-md-2">
-      <div class="input-group mb-3">
-        <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
-          aria-describedby="basic-addon2" />
-        <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+      <div class="col-md-2">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Filtro" aria-label="Recipient's username"
+            aria-describedby="basic-addon2" />
+          <span class="input-group-text" id="basic-addon2"><i class="bi bi-search"></i></span>
+        </div>
       </div>
     </div>
 
+    <div class="sms-table-card table-responsive">
     <table class="table table-autorizar">
       <thead>
         <tr>
@@ -39,7 +42,7 @@
             Unidade de destino
           </th>
           <th scope="col" class="text-center">Status</th>
-          <th style="width: 5%" scope="col" class="text-center">Ações</th>
+          <th scope="col" class="text-center col-acoes-compact">Ações</th>
         </tr>
       </thead>
 
@@ -91,8 +94,9 @@
             {{ getStatusLabel(item.idStatus) }}
           </td>
 
-          <td class="text-center d-flex justify-content-center align-items-center">
-              <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="" />
+          <td class="text-center col-acoes-compact">
+            <div class="acoes-icons">
+              <img class="iconeLiberar" @click="openMyModal(item.id, '1')" src="/img/icone_dados_clinicos_user.svg" alt="Dados Clínicos" />
               <img 
                 v-if="item.idStatus != 0 && item.idStatus != 7 && item.idStatus != 3" 
                 class="iconeLiberar" 
@@ -106,11 +110,13 @@
                 src="/img/icone_cancelar_vermelho.svg" 
                 alt="Cancelar Solicitação" 
               />
+            </div>
           </td>
           
         </tr>
       </tbody>
     </table>
+    </div>
 
     <vue-modality class="dadosClinicos" ref="myRef" centered width="890px" title="" hide-cancel ok-title="Fechar"
       @ok="myRef.hide()">

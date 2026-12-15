@@ -36,19 +36,33 @@ export const formattedTel = (num) => {
   return str;
 };
 
-export const calculateElapsedTime = (startDateStr, endDateInput = new Date()) => {
-  if (!startDateStr) return "-";
-  const startTime = new Date(
-    typeof startDateStr === "string"
-      ? startDateStr.replace(/-/g, "/")
-      : startDateStr
-  );
-  const endTime =
-    endDateInput instanceof Date
-      ? endDateInput
-      : new Date(String(endDateInput).replace(/-/g, "/"));
+const parseDateInput = (input) => {
+  if (!input) return null;
+  if (input instanceof Date) return Number.isNaN(input.getTime()) ? null : input;
 
-  if (Number.isNaN(startTime.getTime()) || Number.isNaN(endTime.getTime())) {
+  const str = String(input).trim();
+  if (!str) return null;
+
+  if (/^\d{2}\/\d{2}\/\d{4}/.test(str)) {
+    const parsed = moment(
+      str,
+      ["DD/MM/YYYY HH:mm:ss", "DD/MM/YYYY HH:mm", "DD/MM/YYYY"],
+      true
+    );
+    return parsed.isValid() ? parsed.toDate() : null;
+  }
+
+  const normalized = str.includes("T") ? str : str.replace(/-/g, "/");
+  const date = new Date(normalized);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+export const calculateElapsedTime = (startDateStr, endDateInput = new Date()) => {
+  if (!startDateStr || endDateInput === null || endDateInput === "") return "-";
+  const startTime = parseDateInput(startDateStr);
+  const endTime = parseDateInput(endDateInput);
+
+  if (!startTime || !endTime) {
     return "-";
   }
 
@@ -58,6 +72,27 @@ export const calculateElapsedTime = (startDateStr, endDateInput = new Date()) =>
   const secondsDiff = diffInSeconds % 60;
 
   return `${pad(hoursDiff)}:${pad(minutesDiff)}:${pad(secondsDiff)}`;
+};
+
+export const isSolicitacaoCanceladaOuFinalizada = (item) => {
+  const rawStatus =
+    item?.status_sol?.cod ?? item?.statusSolicitacao ?? item?.idStatus;
+  if (rawStatus === undefined || rawStatus === null || rawStatus === "") {
+    return false;
+  }
+  return [0, 7].includes(Number(rawStatus));
+};
+
+export const isStatusSemTempoDecorrido = (item) =>
+  isSolicitacaoCanceladaOuFinalizada(item);
+
+export const getElapsedTimeSolicitacao = (
+  item,
+  currentTime = new Date(),
+  startDateStr = item?.dhSolicitacao
+) => {
+  if (!item || isStatusSemTempoDecorrido(item)) return "-";
+  return calculateElapsedTime(startDateStr, currentTime);
 };
 
 export const calculaHoraEstimada = (dataHora, tempoEstimado = 0) => {
