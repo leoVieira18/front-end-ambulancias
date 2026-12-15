@@ -1,5 +1,33 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400');
 
+:root {
+    --default: #000000a6;
+    --navbar: #000000;
+    --azul: #004a80;
+    --azul-logo: #14344c;
+    --azul-escuro: #004a80;
+    --azul-escuro-2: #14344c;
+    --azul-claro: #019ac2;
+    --azul-texto: #14344c;
+    --rosa: #e91e63;
+    --background: #ffffff;
+    --background-2: #ececec;
+    --foreground: #020618;
+}
+
+.dark {
+    --azul: #52dbff;
+    --azul-logo: #52dbff;
+    --azul-escuro: #004a80;
+    --azul-escuro-2: #14344c;
+    --azul-claro: #52dbff;
+    --azul-texto: #ffffff;
+    --rosa: #ff4987;
+    --background: #181a1b;
+    --background-2: #2d2e2f;
+    --foreground: #f8fafc;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -13,7 +41,8 @@ body {
 }
 
 body {
-    background-color: rgb(236, 236, 236);
+    background-color: var(--background-2);
+    color: var(--foreground);
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -21,6 +50,54 @@ body {
     margin: 0;
     overflow: auto;
     min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .conteudo,
+.dark .conteudo-menor,
+.dark .conteudo-maior,
+.dark .conteudo-maior-extra,
+.dark .box-branco,
+.dark .card {
+    background-color: #1f2326;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .form-control,
+.dark .form-select {
+    background-color: #181a1b;
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dark .form-control:disabled,
+.dark .form-select:disabled {
+    background-color: #272b2f;
+    color: #94a3b8;
+}
+
+.bg-linear-azul {
+    background: linear-gradient(to right, #01bdef 35%, #004a80);
+}
+
+.bg-linear-azul-reverse {
+    background: linear-gradient(to right, #004a80 35%, #01bdef);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--azul-escuro);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #575e62;
 }
 
 

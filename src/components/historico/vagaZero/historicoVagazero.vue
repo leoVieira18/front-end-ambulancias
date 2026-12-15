@@ -63,8 +63,8 @@
         </button>
       </div>
     </div>
-    <div class="card p-4 shadow-sm table-responsive">
-      <table class="table table-vaga-zero table-hover ">
+    <div class="sms-table-card table-responsive">
+      <table class="table table-vaga-zero table-hover">
         <thead>
           <tr>
             <th scope="col">Exportar</th>
@@ -600,75 +600,6 @@ const openMyModal = (id, iconNumber) => {
   max-height: 85vh;
 }
 
-.trCancelado {
-  --bs-table-bg: #f6c1c1 !important;
-}
-
-.trFinalizado {
-  --bs-table-bg: #99ff99 !important;
-}
-
-.trLiberar {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trEmRegula {
-  --bs-table-bg: #fdfd9f !important;
-}
-
-.trAguardando {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trAguardandoLiberacao {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trNormal {
-  --bs-table-bg: #f2f1f3 !important;
-}
-
-.repetido {
-  color: red;
-}
-
-.table-vaga-zero {
-  border-collapse: separate;
-  border-spacing: 4px;
-}
-
-.table-vaga-zero th,
-td {
-  padding: 0.75rem;
-  vertical-align: middle;
-  border-top: 0 !important;
-  border-collapse: separate;
-  border-spacing: 4px;
-  /* background-color: #aeaeae; */
-  /* cursor: pointer; */
-}
-
-.bg-transparent {
-  background-color: transparent !important;
-}
-
-.table-vaga-zero thead th {
-  border: 0 !important;
-  background-color: #013a80;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  color: #fff;
-  font-weight: 500;
-  padding: 6px !important;
-  /* cursor: default; */
-}
-
-.table-vaga-zero thead tr.linha-filtros-coluna th {
-  background-color: #e9eef5;
-  border-radius: 0;
-  padding: 4px !important;
-}
-
 .filtro-coluna {
   min-width: 90px;
   font-size: 0.8rem;
@@ -680,25 +611,8 @@ td {
   margin-bottom: 4px;
 }
 
-.table-vaga-zero tbody td {
-  border: 0 !important;
-  color: #000;
-  font-weight: 400;
-  padding: 6px !important;
-}
-
 .cancelarSolicitacao .vue-modality-dialog {
   max-height: 35vh;
-}
-
-.iconeLiberar {
-  height: 40px;
-  cursor: pointer;
-}
-
-.iconeInativo {
-  height: 40px;
-  cursor: default;
 }
 
 .chat-container {

@@ -1,223 +1,224 @@
 <template>
-    <header class="header">
-        <div class="cabecario">
-            <figure>
-                <img src="https://web2.smsrio.org/publico/img/LogoPrefeitura.png" alt="Logotipo Prefeitura" id="logopref">
-            </figure>
-            <div id="cabecario_borda"></div>
-            <div id="cabecario_titulos">
-                <h1 id="cabecario_titulo">Plataforma SMSRio</h1>
-                <h2 id="cabecario_subtitulo">{{ sistema }}</h2>
-            </div>
-            <div id="dados_login">
-                <div class="info_user ml-2">
-                    <span>Olá, {{ usuario }}</span>
-                </div>
-                <div class="info_user">
-                    <strong>{{ unidade }}</strong>
-                </div>
-                <a href="/usuariopainel">PAINEL DO USUÁRIO</a>
-            </div>
+  <header class="sms-header">
+    <div class="sms-header-inner">
+      <div class="sms-brand">
+        <router-link to="/" class="sms-brand-link">
+          <h1 class="sms-brand-title">Plataforma SMSRio</h1>
+          <h4 class="sms-brand-subtitle">{{ sistema }}</h4>
+        </router-link>
+      </div>
+
+      <div class="sms-header-right">
+        <div class="sms-logo-nav">
+          <img
+            src="https://web2.smsrio.org/publico/img/Logo_PCRJ-Saude_Horizontal%2BSUS_UmaCor-Branco.png"
+            alt="Logotipo Prefeitura"
+            class="sms-pref-logo"
+          />
+          <NavLinks :horizontal="true" />
         </div>
-        <div class="navegacao">
-            <i aria-hidden="true" class="fa fa-bars burger" @click="navbarStatus = !navbarStatus"></i>
-            <transition name="slide">
-                <mobile-navbar v-if="navbarStatus" @fechaNavbar="navbarStatus = false" />
-            </transition>
-            <main-navbar />
+
+        <div class="sms-header-controls">
+          <button
+            type="button"
+            class="sms-theme-switch"
+            :class="{ 'is-dark': isDark }"
+            :aria-label="isDark ? 'Ativar modo claro' : 'Ativar modo escuro'"
+            :title="isDark ? 'Modo claro' : 'Modo escuro'"
+            @click="toggleDarkMode"
+          >
+            <span class="sms-theme-thumb">
+              <i :class="isDark ? 'bi bi-moon-fill' : 'bi bi-sun-fill'"></i>
+            </span>
+          </button>
+
+          <UserButton :usuario="usuario" :unidade="unidade" />
         </div>
-    </header>
+      </div>
+    </div>
+  </header>
 </template>
 
-<script>
-import MobileNavbar from './navbar/MobileNavbar.vue'
-import MainNavbar from './navbar/MainNavbar.vue'
-export default {
-    components: {
-        MobileNavbar,
-        MainNavbar
-    },
-    props: {
-        sistema: {
-            type: String
-        },
-        usuario: {
-            type: String
-        },
-        unidade: {
-            type: String
-        }
-    },
-    data() {
-        return {
-            navbarStatus: false
-        }
-    },
-    watch: {
-        navbarStatus(value) {
-            value == true ?
-                document.querySelector('html').classList.add('menu-ativo') :
-                document.querySelector('html').classList.remove('menu-ativo');
-        }
+<script setup>
+import { onMounted, ref } from "vue";
+import NavLinks from "./navbar/NavLinks.vue";
+import UserButton from "./navbar/UserButton.vue";
+
+defineProps({
+  sistema: {
+    type: String,
+    default: "",
+  },
+  usuario: {
+    type: String,
+    default: "",
+  },
+  unidade: {
+    type: String,
+    default: "",
+  },
+});
+
+const isDark = ref(false);
+
+const aplicarTema = (dark) => {
+  isDark.value = dark;
+  document.documentElement.classList.toggle("dark", dark);
+  try {
+    localStorage.setItem("smsrio-theme", dark ? "dark" : "light");
+  } catch (_) {
+    // ignore storage errors
+  }
+};
+
+const toggleDarkMode = () => {
+  aplicarTema(!isDark.value);
+};
+
+onMounted(() => {
+  try {
+    const saved = localStorage.getItem("smsrio-theme");
+    if (saved === "dark") {
+      aplicarTema(true);
     }
-}
+  } catch (_) {
+    // ignore storage errors
+  }
+});
 </script>
 
-<style>
-/* MOBILE FIRST */
-.header {
-    display: flex;
-    flex-direction: column;
-    color: #FFF;
+<style scoped>
+.sms-header {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to right, #01bdef 35%, #004a80);
+  color: #ffffff;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 1000;
 }
 
-.cabecario {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: baseline;
-    flex-wrap: nowrap;
-    min-height: 135px;
-    /* background-color: #056f94; */
-    background-color: #004a80;
+.sms-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6px 12px 6px 16px;
+  gap: 12px;
 }
 
-#logopref {
-    width: 12rem;
-    margin: 0 14px;
+.sms-brand {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
 }
 
-#cabecario_borda {
-    border-right: 1px solid #1b7296;
-    height: 6.6rem;
-    margin-right: 1.2rem;
+.sms-brand-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.sms-brand-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 24px;
+  color: #14344c;
+  letter-spacing: 0.025em;
+  line-height: 1;
+}
+
+.sms-brand-subtitle {
+  margin: -2px 0 0;
+  color: #ffffff;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.5rem;
+}
+
+.sms-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+}
+
+.sms-logo-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.sms-pref-logo {
+  height: 52px;
+  margin: 0 14px;
+  object-fit: contain;
+}
+
+.sms-header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.sms-theme-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.25);
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.sms-theme-switch.is-dark {
+  background-color: #14344c;
+}
+
+.sms-theme-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #004a80;
+  font-size: 0.68rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.sms-theme-switch.is-dark .sms-theme-thumb {
+  transform: translateX(20px);
+  background-color: #0f172a;
+  color: #52dbff;
+}
+
+@media (min-width: 640px) {
+  .sms-brand-title {
+    font-size: 29px;
+  }
+
+  .sms-brand-subtitle {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sms-logo-nav {
     display: none;
-}
+  }
 
-#cabecario_titulos {
-    align-self: flex-start;
-    margin: 20px 10px 0 0;
-}
-
-#cabecario_titulo {
-    display: none;
-    color: #fff;
-    font-weight: 300;
-    font-size: 2.5rem;
-    letter-spacing: 1px;
-}
-
-#cabecario_subtitulo {
-    color: #fff;
-    font-size: 1.3rem;
-    display: none;
-}
-
-#dados_login {
-    display: none;
-    font-size: 0.9rem;
-    font-weight: 300;
-}
-
-#user_icon {
-    width: 1.2rem;
-}
-
-#unidade_icon {
-    width: 1.8rem;
-}
-
-#dados_login a {
-    color: #ffbebe;
-    font-size: 0.8rem;
-    font-weight: bolder;
-}
-
-.info_user {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    margin-bottom: 0.2rem;
-}
-
-.navegacao {
-    min-height: 38px;
-    background-color: #FFF;
-    font-size: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-}
-
-.burger {
-    margin-left: 1rem;
-    display: block;
-    color: black;
-}
-
-.main-nav {
-    display: none;
-}
-
-@media (min-width: 768px) {
-    .cabecario {
-        justify-content: center;
-    }
-
-    #cabecario_borda {
-        display: block;
-    }
-
-    #cabecario_titulos {
-        flex-grow: 0.4;
-        align-self: inherit;
-        margin: 0;
-    }
-
-    #cabecario_titulo {
-        display: block;
-    }
-
-    #cabecario_subtitulo {
-        font-size: 1.8rem;
-        display: inline-block;
-    }
-
-    .burger {
-        display: none !important;
-    }
-
-    .navegacao {
-        font-size: 1rem;
-        justify-content: center;
-        align-items: stretch;
-    }
-
-    .main-nav {
-        display: flex;
-        align-items: center;
-    }
-}
-
-
-@media (min-width: 1120px) {
-    #dados_login {
-        display: flex;
-        flex-direction: column;
-    }
-}
-
-.slide-leave-active,
-.slide-enter-active {
-    transition: .6s;
-}
-
-.slide-enter {
-    transform: translate(-100%, 0);
-}
-
-.slide-leave-to {
-    transform: translate(-100%, 0);
+  .sms-header-right {
+    padding-right: 4px;
+  }
 }
 </style>
-

@@ -17,6 +17,7 @@
       @update:searchQuery="searchQuery = $event"
     />
 
+    <div class="sms-table-card table-responsive p-0">
     <table class="table table-autorizar">
       <thead>
         <tr>
@@ -147,6 +148,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <vue-modality
       class="dadosClinicos"
@@ -304,82 +306,7 @@ const openModalDisparar = (id) => {
   max-height: 85vh;
 }
 
-.trCancelado {
-  --bs-table-bg: #f6c1c1 !important;
-}
-
-.trFinalizado {
-  --bs-table-bg: #99ff99 !important;
-}
-
-.trLiberar,
-.trAguardando,
-.trAguardandoLiberacao {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trEmRegula {
-  --bs-table-bg: #fdfd9f !important;
-}
-
-.trNormal {
-  --bs-table-bg: #f2f1f3 !important;
-}
-
-.table-autorizar {
-  border-collapse: separate;
-  border-spacing: 4px;
-}
-
-.table-autorizar th,
-td {
-  padding: 0.75rem;
-  vertical-align: middle;
-  border-top: 0 !important;
-  border-collapse: separate;
-  border-spacing: 4px;
-}
-
 .bg-transparent {
   background-color: transparent !important;
-}
-
-.table-autorizar thead th {
-  border: 0 !important;
-  background-color: #013a80;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  color: #fff;
-  font-weight: 500;
-  padding: 6px !important;
-}
-
-.table-autorizar tbody td {
-  border: 0 !important;
-  color: #000;
-  font-weight: 400;
-  padding: 6px !important;
-}
-
-.iconeLiberar {
-  height: 40px;
-  cursor: pointer;
-}
-
-.iconeInativo {
-  height: 40px;
-  cursor: pointer;
-}
-
-span.infoTtChat {
-  background-color: red;
-  padding: 5px;
-  border-radius: 10px;
-}
-
-span.infoTtChatTotal {
-  background-color: rgb(187, 187, 187);
-  padding: 5px;
-  border-radius: 10px;
 }
 </style>

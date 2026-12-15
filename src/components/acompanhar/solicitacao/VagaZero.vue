@@ -17,6 +17,7 @@
     @update:searchQuery="searchQuery = $event"
   />
 
+  <div class="sms-table-card table-responsive">
   <table class="table table-acompanhar">
     <thead>
       <tr>
@@ -182,6 +183,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <vue-modality
     class="info"
@@ -304,101 +306,29 @@ const openMyModal = (id, iconNumber) => {
 </script>
 
 <style>
-.trCancelado {
-  --bs-table-bg: #f6c1c1 !important;
-}
-
-.trFinalizado {
-  --bs-table-bg: #99ff99 !important;
-}
-
-.trLiberar,
-.trAguardando,
-.trAguardandoLiberacao {
-  --bs-table-bg: #a9d3ff !important;
-}
-
-.trEmRegula {
-  --bs-table-bg: #fdfd9f !important;
-}
-
-.trNormal {
-  --bs-table-bg: #f2f1f3 !important;
-}
-
 .info .vue-modality-dialog {
   height: 95vh;
-}
-
-.table-acompanhar {
-  border-collapse: separate;
-  border-spacing: 4px;
-}
-
-.table-acompanhar th,
-td {
-  padding: 0.75rem;
-  vertical-align: middle;
-  border-top: 0 !important;
-  border-collapse: separate;
-  border-spacing: 4px;
-  background-color: #aeaeae;
-  cursor: pointer;
 }
 
 .bg-transparent {
   background-color: transparent !important;
 }
 
-.table-acompanhar thead th {
-  border: 0 !important;
-  background-color: #013a80;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  color: #fff;
-  font-weight: 500;
-  padding: 6px !important;
-  cursor: default;
-}
-
-.table-acompanhar tbody td {
-  border: 0 !important;
-  color: #000;
-  font-weight: 400;
-  padding: 6px !important;
-}
-
 .emergencia {
-  height: 25px;
-  width: 25px;
-  background-color: #dc1e15 !important;
+  height: 22px;
+  width: 22px;
+  background-color: #dc2626 !important;
   border-radius: 50%;
   display: inline-block;
-  vertical-align: center;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 .urgencia {
-  height: 25px;
-  width: 25px;
-  background-color: #e4d32b;
+  height: 22px;
+  width: 22px;
+  background-color: #eab308;
   border-radius: 50%;
   display: inline-block;
-}
-
-.iconeLiberar,
-.iconeInativo {
-  height: 40px;
-}
-
-span.infoTtChat {
-  background-color: red;
-  padding: 5px;
-  border-radius: 10px;
-}
-
-span.infoTtChatTotal {
-  background-color: rgb(187, 187, 187);
-  padding: 5px;
-  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
 }
 </style>

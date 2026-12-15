@@ -1,0 +1,458 @@
+/* ==========================================================================
+   SMS-Rio Modern UI Theme (inspired by frontend-agendamento-ambulancia)
+   Brand palette: #004a80 (azul-escuro), #01bdef (ciano), #019ac2 (azul-claro),
+                  #14344c (azul-logo)
+   ========================================================================== */
+
+/* ── Page surfaces & cards ───────────────────────────────────────────────── */
+.conteudo,
+.conteudo-menor,
+.conteudo-maior,
+.conteudo-maior-extra {
+  background-color: var(--background);
+  border: 1px solid rgba(2, 6, 24, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 74, 128, 0.05);
+  padding: 20px;
+  margin-top: 12px;
+  margin-bottom: 48px;
+}
+
+.box-branco,
+.card {
+  background-color: var(--background);
+  border: 1px solid rgba(2, 6, 24, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 74, 128, 0.04) !important;
+}
+
+.sombra {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 74, 128, 0.07) !important;
+}
+
+/* ── Modern Buttons (SMS-Rio palette) ────────────────────────────────────── */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: #004a80;
+  --bs-btn-border-color: #004a80;
+  --bs-btn-hover-bg: #019ac2;
+  --bs-btn-hover-border-color: #019ac2;
+  --bs-btn-active-bg: #14344c;
+  --bs-btn-active-border-color: #14344c;
+  --bs-btn-disabled-bg: #004a80;
+  --bs-btn-disabled-border-color: #004a80;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #004a80;
+  --bs-btn-border-color: #004a80;
+  --bs-btn-hover-bg: #004a80;
+  --bs-btn-hover-border-color: #004a80;
+  --bs-btn-active-bg: #14344c;
+  --bs-btn-active-border-color: #14344c;
+}
+
+.btn-success {
+  --bs-btn-bg: #15803d;
+  --bs-btn-border-color: #15803d;
+  --bs-btn-hover-bg: #166534;
+  --bs-btn-hover-border-color: #166534;
+}
+
+/* ── Form controls ───────────────────────────────────────────────────────── */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border-color: rgba(2, 6, 24, 0.15);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #004a80;
+  box-shadow: 0 0 0 3px rgba(1, 189, 239, 0.22);
+}
+
+.input-group-text {
+  border-color: rgba(2, 6, 24, 0.15);
+  background-color: #f8fafc;
+  color: #475569;
+}
+
+/* ── Tabs (Vaga Zero / Agendamento / Tempos) ─────────────────────────────── */
+.nav-tabs {
+  border-bottom: 1px solid rgba(2, 6, 24, 0.1);
+  gap: 6px;
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  color: #475569;
+  font-weight: 500;
+  padding: 10px 18px;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #004a80;
+  background-color: rgba(1, 189, 239, 0.08);
+  border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+  color: #004a80;
+  font-weight: 600;
+  background-color: rgba(0, 74, 128, 0.06);
+  border-bottom: 2px solid #004a80;
+}
+
+/* ── TabelaGrid-inspired Tables ──────────────────────────────────────────── */
+.sms-table-card {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(2, 6, 24, 0.08);
+  background-color: var(--background);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 74, 128, 0.04);
+}
+
+.table.table-vaga-zero,
+.table.table-acompanhar,
+.table.table-autorizar,
+.table.table-agendamento,
+.table.table-atualizacao-diaria,
+.table.table-lista-ambulancia,
+.table.table-desbloquear,
+.table.table-lista-profissional {
+  width: 100%;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin-bottom: 0;
+  background-color: transparent;
+}
+
+.table.table-vaga-zero thead tr:first-child th,
+.table.table-acompanhar thead tr:first-child th,
+.table.table-autorizar thead tr:first-child th,
+.table.table-agendamento thead tr:first-child th,
+.table.table-atualizacao-diaria thead tr:first-child th,
+.table.table-lista-ambulancia thead tr:first-child th,
+.table.table-desbloquear thead tr:first-child th,
+.table.table-lista-profissional thead tr:first-child th {
+  background: linear-gradient(180deg, #f5f9fd 0%, #eaf2fa 100%) !important;
+  color: #14344c !important;
+  font-size: 0.76rem;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  padding: 12px 12px !important;
+  border: 0 !important;
+  border-bottom: 2px solid rgba(0, 74, 128, 0.18) !important;
+  border-radius: 0 !important;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table.table-vaga-zero thead tr.linha-filtros-coluna th {
+  background-color: #f8fafc !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(2, 6, 24, 0.1) !important;
+  border-radius: 0 !important;
+  padding: 6px 8px !important;
+}
+
+.table.table-vaga-zero tbody tr,
+.table.table-acompanhar tbody tr,
+.table.table-autorizar tbody tr,
+.table.table-agendamento tbody tr,
+.table.table-atualizacao-diaria tbody tr,
+.table.table-lista-ambulancia tbody tr,
+.table.table-desbloquear tbody tr,
+.table.table-lista-profissional tbody tr {
+  border-bottom: 1px solid rgba(2, 6, 24, 0.07);
+  transition: background-color 0.15s ease, filter 0.15s ease;
+}
+
+.table.table-vaga-zero tbody tr:last-child,
+.table.table-acompanhar tbody tr:last-child,
+.table.table-autorizar tbody tr:last-child,
+.table.table-agendamento tbody tr:last-child,
+.table.table-atualizacao-diaria tbody tr:last-child,
+.table.table-lista-ambulancia tbody tr:last-child,
+.table.table-desbloquear tbody tr:last-child,
+.table.table-lista-profissional tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table.table-vaga-zero tbody td,
+.table.table-acompanhar tbody td,
+.table.table-autorizar tbody td,
+.table.table-agendamento tbody td,
+.table.table-atualizacao-diaria tbody td,
+.table.table-lista-ambulancia tbody td,
+.table.table-desbloquear tbody td,
+.table.table-lista-profissional tbody td {
+  padding: 10px 12px !important;
+  border: 0 !important;
+  font-size: 0.875rem;
+  color: #1e293b !important;
+  vertical-align: middle;
+}
+
+.table.table-vaga-zero tbody tr:hover td,
+.table.table-acompanhar tbody tr:hover td,
+.table.table-autorizar tbody tr:hover td,
+.table.table-agendamento tbody tr:hover td,
+.table.table-atualizacao-diaria tbody tr:hover td,
+.table.table-lista-ambulancia tbody tr:hover td,
+.table.table-desbloquear tbody tr:hover td,
+.table.table-lista-profissional tbody tr:hover td {
+  filter: brightness(0.965);
+}
+
+/* Status row tints (respecting existing semantic colors with refined palette) */
+.trCancelado {
+  --bs-table-bg: #fef2f2 !important;
+}
+.trCancelado td:first-child {
+  box-shadow: inset 4px 0 0 #dc2626;
+}
+
+.trFinalizado {
+  --bs-table-bg: #ecfdf5 !important;
+}
+.trFinalizado td:first-child {
+  box-shadow: inset 4px 0 0 #16a34a;
+}
+
+.trLiberar,
+.trAguardando,
+.trAguardandoLiberacao {
+  --bs-table-bg: #eff6ff !important;
+}
+.trLiberar td:first-child,
+.trAguardando td:first-child,
+.trAguardandoLiberacao td:first-child {
+  box-shadow: inset 4px 0 0 #019ac2;
+}
+
+.trEmRegula {
+  --bs-table-bg: #fefce8 !important;
+}
+.trEmRegula td:first-child {
+  box-shadow: inset 4px 0 0 #eab308;
+}
+
+.trNormal {
+  --bs-table-bg: #ffffff !important;
+}
+.trNormal td:first-child {
+  box-shadow: inset 4px 0 0 #cbd5e1;
+}
+
+/* Action icons inside tables */
+.table .iconeLiberar {
+  height: 32px !important;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  margin: 0 2px;
+}
+
+.table .iconeLiberar:hover {
+  transform: scale(1.12);
+}
+
+.table .iconeInativo {
+  height: 32px !important;
+  cursor: default;
+  opacity: 0.45;
+  filter: grayscale(100%);
+  margin: 0 2px;
+}
+
+/* Chat badges */
+span.infoTtChat,
+span.infoTtChatTotal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px !important;
+  border-radius: 9999px !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  vertical-align: middle;
+}
+
+span.infoTtChat {
+  background-color: #dc2626 !important;
+}
+
+span.infoTtChatTotal {
+  background-color: #94a3b8 !important;
+}
+
+/* Clinical detail tables inside modals keep clean bordered cells */
+.table.table-dados-clinicos {
+  border-collapse: separate !important;
+  border-spacing: 3px !important;
+}
+
+.table.table-dados-clinicos tbody td {
+  background-color: #f1f5f9 !important;
+  border-radius: 4px;
+  padding: 8px 10px !important;
+}
+
+/* ── Pagination ──────────────────────────────────────────────────────────── */
+.pagination {
+  gap: 4px;
+}
+
+.pagination .page-link {
+  border-radius: 8px !important;
+  border: 1px solid rgba(2, 6, 24, 0.1);
+  color: #14344c;
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+.pagination .page-link:hover {
+  background-color: rgba(1, 189, 239, 0.12);
+  color: #004a80;
+  border-color: rgba(0, 74, 128, 0.25);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #004a80;
+  border-color: #004a80;
+  color: #ffffff;
+}
+
+/* ── Modals ──────────────────────────────────────────────────────────────── */
+.vue-modality-dialog {
+  border-radius: 14px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ── Dark Mode Overrides ─────────────────────────────────────────────────── */
+.dark .sms-table-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #1f2326;
+}
+
+.dark .table.table-vaga-zero thead tr:first-child th,
+.dark .table.table-acompanhar thead tr:first-child th,
+.dark .table.table-autorizar thead tr:first-child th,
+.dark .table.table-agendamento thead tr:first-child th,
+.dark .table.table-atualizacao-diaria thead tr:first-child th,
+.dark .table.table-lista-ambulancia thead tr:first-child th,
+.dark .table.table-desbloquear thead tr:first-child th,
+.dark .table.table-lista-profissional thead tr:first-child th {
+  background: linear-gradient(180deg, #1b2430 0%, #141c26 100%) !important;
+  color: #e2e8f0 !important;
+  border-bottom-color: rgba(82, 219, 255, 0.25) !important;
+}
+
+.dark .table.table-vaga-zero thead tr.linha-filtros-coluna th {
+  background-color: #171c22 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .table.table-vaga-zero tbody tr,
+.dark .table.table-acompanhar tbody tr,
+.dark .table.table-autorizar tbody tr,
+.dark .table.table-agendamento tbody tr,
+.dark .table.table-atualizacao-diaria tbody tr,
+.dark .table.table-lista-ambulancia tbody tr,
+.dark .table.table-desbloquear tbody tr,
+.dark .table.table-lista-profissional tbody tr {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .table.table-vaga-zero tbody td,
+.dark .table.table-acompanhar tbody td,
+.dark .table.table-autorizar tbody td,
+.dark .table.table-agendamento tbody td,
+.dark .table.table-atualizacao-diaria tbody td,
+.dark .table.table-lista-ambulancia tbody td,
+.dark .table.table-desbloquear tbody td,
+.dark .table.table-lista-profissional tbody td {
+  color: #f1f5f9 !important;
+}
+
+.dark .trCancelado {
+  --bs-table-bg: rgba(220, 38, 38, 0.16) !important;
+}
+.dark .trFinalizado {
+  --bs-table-bg: rgba(22, 163, 74, 0.16) !important;
+}
+.dark .trLiberar,
+.dark .trAguardando,
+.dark .trAguardandoLiberacao {
+  --bs-table-bg: rgba(1, 154, 194, 0.18) !important;
+}
+.dark .trEmRegula {
+  --bs-table-bg: rgba(234, 179, 8, 0.18) !important;
+}
+.dark .trNormal {
+  --bs-table-bg: #1f2326 !important;
+}
+
+.dark .table.table-dados-clinicos tbody td {
+  background-color: #272c31 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark .input-group-text {
+  background-color: #272b2f;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+}
+
+.dark .nav-tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .nav-tabs .nav-link {
+  color: #94a3b8;
+}
+
+.dark .nav-tabs .nav-link:hover {
+  color: #52dbff;
+  background-color: rgba(82, 219, 255, 0.08);
+}
+
+.dark .nav-tabs .nav-link.active {
+  color: #52dbff;
+  background-color: rgba(82, 219, 255, 0.1);
+  border-bottom-color: #52dbff;
+}
+
+.dark .pagination .page-link {
+  background-color: #1f2326;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.dark .pagination .page-item.active .page-link {
+  background-color: #004a80;
+  border-color: #52dbff;
+  color: #ffffff;
+}
+
+.dark .vue-modality-dialog {
+  background-color: #1f2326 !important;
+  color: #f8fafc !important;
+}

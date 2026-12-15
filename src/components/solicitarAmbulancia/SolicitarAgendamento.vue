@@ -439,8 +439,9 @@
             </div>
             <div class="col-sm-3">
               <label class="form-label">CRM</label>
-              <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.crmMedicoAsstOrigem
-                " type="text" name="numero_conselho" :class="vForm.transfProcedHospitalar.crmMedicoAsstOrigem.$error
+              <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.crmMedicoAsstOrigem"
+                type="text" name="numero_conselho" v-maska data-maska="['##-#####-#', '##-######-#', '##-#######-#']"
+                placeholder="52-00000-0" :class="vForm.transfProcedHospitalar.crmMedicoAsstOrigem.$error
                   ? 'form-control is-invalid'
                   : 'form-control'
                   " />
@@ -457,8 +458,9 @@
             </div>
             <div class="col-sm-3">
               <label class="form-label">Telefone Contato Origem</label>
-              <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.telContatoOrigem
-                " :class="vForm.transfProcedHospitalar.telContatoOrigem.$error
+              <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.telContatoOrigem"
+                v-maska data-maska="['(##) ####-####', '(##) #####-####']" placeholder="(21) 99999-9999"
+                :class="vForm.transfProcedHospitalar.telContatoOrigem.$error
                   ? 'form-control is-invalid'
                   : 'form-control'
                   " type="tel" name="tel_profissional" />
@@ -496,6 +498,7 @@
             <div class="col-sm-3">
               <label class="form-label">Telefone Contato Origem</label>
               <input class="form-control" v-model="storeAgendamento.origem.telContato"
+                v-maska data-maska="['(##) ####-####', '(##) #####-####']" placeholder="(21) 99999-9999"
                 :class="vForm.origem.telContato.$error ? 'form-control is-invalid' : 'form-control'" type="tel"
                 name="tel_profissional" />
             </div>
@@ -611,11 +614,10 @@
               </div>
               <div class="col-sm-3">
                 <label class="form-label">CRM</label>
-                <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.crmMedicoAsstOrigem
-                  "
+                <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.crmMedicoAsstOrigem"
+                  v-maska data-maska="['##-#####-#', '##-######-#', '##-#######-#']" placeholder="52-00000-0"
                   :class="vForm.transfProcedHospitalar.crmMedicoAsstOrigem.$error ? 'form-control is-invalid' : 'form-control'"
-                  type="
-                  text" name="numero_conselho" />
+                  type="text" name="numero_conselho" />
               </div>
             </div>
             <div class="row align-items-end mb-3">
@@ -628,8 +630,8 @@
               </div>
               <div class="col-sm-3">
                 <label class="form-label">Telefone Contato Origem</label>
-                <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.telContatoOrigem
-                  "
+                <input class="form-control" v-model="storeAgendamento.transfProcedHospitalar.telContatoOrigem"
+                  v-maska data-maska="['(##) ####-####', '(##) #####-####']" placeholder="(21) 99999-9999"
                   :class="vForm.transfProcedHospitalar.telContatoOrigem.$error ? 'form-control is-invalid' : 'form-control'"
                   type="tel" name="tel_profissional" />
               </div>
@@ -679,6 +681,7 @@
             <div class="col-sm-3">
               <label class="form-label">Telefone Contato Origem</label>
               <input class="form-control" v-model="storeAgendamento.origem.telContato" type="tel"
+                v-maska data-maska="['(##) ####-####', '(##) #####-####']" placeholder="(21) 99999-9999"
                 name="tel_profissional" />
             </div>
           </div>
@@ -762,13 +765,17 @@
         </div>
 
         <div v-if="storeAgendamento.destino.idtipoContato == '1'" class="row align-items-end mb-3">
-          <div class="col-md-2">
+          <div class="col-md-3">
             <label class="form-label">Nº da Solicitação</label>
-            <input class="form-control" type="text" name="numeroSolSisreg"
+            <input class="form-control" type="text" name="numeroSolSisreg" inputmode="numeric"
+              v-maska data-maska="#########" maxlength="9" placeholder="000000000"
               v-model="storeAgendamento.destino.numeroLaudoSisreg" :class="vForm.destino.numeroLaudoSisreg.$error
                 ? 'form-control is-invalid'
                 : 'form-control'
                 " />
+            <small v-if="vForm.destino.numeroLaudoSisreg.$error" class="text-danger">
+              Informe 9 dígitos
+            </small>
           </div>
         </div>
 
@@ -783,7 +790,8 @@
           </div>
           <div class="col-md-3">
             <label class="form-label">Tel. Contato Destino:</label>
-            <input class="form-control" type="text" name="telContatoDestino"
+            <input class="form-control" type="tel" name="telContatoDestino"
+              v-maska data-maska="['(##) ####-####', '(##) #####-####']" placeholder="(21) 99999-9999"
               v-model="storeAgendamento.destino.telContato" :class="vForm.destino.telContato.$error
                 ? 'form-control is-invalid'
                 : 'form-control'
@@ -792,13 +800,17 @@
         </div>
 
         <div v-else-if="storeAgendamento.destino.idtipoContato == '3'" class="row align-items-end mb-3">
-          <div class="col-md-2">
+          <div class="col-md-3">
             <label class="form-label">Nº da Solicitação</label>
-            <input class="form-control" type="text" name="numeroSolSer"
+            <input class="form-control" type="text" name="numeroSolSer" inputmode="numeric"
+              v-maska data-maska="#######" maxlength="7" placeholder="0000000"
               v-model="storeAgendamento.destino.numeroLaudoSer" :class="vForm.destino.numeroLaudoSer.$error
                 ? 'form-control is-invalid'
                 : 'form-control'
                 " />
+            <small v-if="vForm.destino.numeroLaudoSer.$error" class="text-danger">
+              Informe 7 dígitos
+            </small>
           </div>
         </div>
       </div>
@@ -832,7 +844,7 @@ import { vMaska } from "maska";
 import { useBaseStore } from "@/stores/base";
 import { useSolicitacaoStore } from "@/stores/solicitacao";
 import { useVuelidate } from "@vuelidate/core";
-import { required, minLength, requiredIf } from "@vuelidate/validators";
+import { required, minLength, maxLength, requiredIf } from "@vuelidate/validators";
 import { useSolicitacaoAgendamentoStore } from "@/stores/agendamento/solicitacao";
 
 const baseStore = useBaseStore();
@@ -1074,7 +1086,10 @@ const rulesOrigem = {
     required: requiredIf(() => storeAgendamento.origem.idTipoUnidade == "2")
   },
   nomeContato: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia == "4") },
-  telContato: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia == "4") },
+  telContato: {
+    required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia == "4"),
+    minLength: minLength(14),
+  },
   endereco: {
     required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia == "4" || storeAgendamento.origem.idTipoUnidade >= "2"),
   },
@@ -1096,13 +1111,18 @@ const rulesDestino = {
   },
   telContato: {
     required: requiredIf(() => storeAgendamento.destino.idtipoContato == "2"),
+    minLength: minLength(14),
   },
   idTipoUnidade: { required },
   numeroLaudoSisreg: {
     required: requiredIf(() => storeAgendamento.destino.idtipoContato == "1"),
+    minLength: minLength(9),
+    maxLength: maxLength(9),
   },
   numeroLaudoSer: {
     required: requiredIf(() => storeAgendamento.destino.idtipoContato == "3"),
+    minLength: minLength(7),
+    maxLength: maxLength(7),
   },
   idtipoContato: { required },
   endereco: { required: requiredIf(() => storeAgendamento.destino.idTipoUnidade == "2") },
@@ -1119,8 +1139,14 @@ const rulesTransfProcedHospitalar = {
   enfermariaOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "4") },
   leitoOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia != "4") },
   medicoAssistenteOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
-  crmMedicoAsstOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
-  telContatoOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
+  crmMedicoAsstOrigem: {
+    required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2"),
+    minLength: minLength(10),
+  },
+  telContatoOrigem: {
+    required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2"),
+    minLength: minLength(14),
+  },
   nomeContatoOrigem: { required: requiredIf(() => storeAgendamento.solicitacao.idTipoTransferencia <= "3" || storeAgendamento.origem.idTipoUnidade == "2") },
 };
 

@@ -11,10 +11,12 @@ const props = defineProps(['icone', 'nome'])
 <style>
 .barratitulo {
     text-align: center;
-    border-bottom: 1px solid #004a80;
-    margin-bottom: 14px;
-    font-size: 20px;
-    padding: 5px;
-    color: #004a80;
+    border-bottom: 2px solid rgba(0, 74, 128, 0.2);
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 8px 12px 10px;
+    color: var(--azul-texto, #14344c);
+    letter-spacing: 0.01em;
 }
 </style>

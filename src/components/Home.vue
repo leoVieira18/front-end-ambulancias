@@ -145,71 +145,65 @@ const allowedItems = computed(() => {
   width: 100%;
   display: flex;
   flex-direction: column;
-  margin-top: 80px;
+  margin-top: 48px;
+  margin-bottom: 48px;
 }
 
 .box-sistemas-container {
-  max-width: 864px;
+  max-width: 920px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 70px;
+  gap: 28px;
 }
 
 .icone {
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
 }
 
 .box-item {
   width: 100%;
-  height: 90px;
-  background: #004980;
+  min-height: 120px;
+  background: linear-gradient(135deg, #004a80 0%, #019ac2 100%);
   color: white;
-  margin-right: 2px;
-  margin-left: 2px;
-  margin-top: 4px;
   cursor: pointer;
-  padding: 5px;
+  padding: 16px 20px;
   justify-content: center;
   align-items: center;
   text-align: center;
-  border-radius: 1rem;
-  gap: 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 6px;
   display: flex;
   flex-direction: column;
-  -webkit-box-shadow: 15px 15px 15px 0px rgba(0, 0, 0, 0.2);
-  -moz-box-shadow: 15px 15px 15px 0px rgba(0, 0, 0, 0.2);
-  box-shadow: 15px 15px 15px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 74, 128, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .box-item:hover {
-  opacity: 0.8;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 74, 128, 0.3);
+  filter: brightness(1.05);
 }
 
-.box-item h4 {
-  font-size: 22px;
-  font-weight: bold;
-  letter-spacing: 0.4px;
+.box-item:hover .icone {
+  transform: scale(1.08);
 }
 
-@media (max-width: 1380px) {
-  .titulo-interno-principal {
-    display: none;
-  }
+.box-item h5 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
 }
 
 @media (min-width: 660px) {
   .box-item {
-    width: 190px;
-    height: 130px;
-    padding: 5px 25px;
-  }
-}
-
-@media (min-width: 700px) {
-  .titulo-interno-principal {
-    font-size: 50px;
+    width: 205px;
+    height: 145px;
   }
 }
 </style>

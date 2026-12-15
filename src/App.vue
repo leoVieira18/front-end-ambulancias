@@ -5,7 +5,13 @@
       :unidade="dados.usuario.unidade" />
 
     <main id="main-container">
-      <router-view />
+      <router-view v-slot="{ Component, route }">
+        <Transition name="page-slide" mode="out-in">
+          <div :key="route.path" class="page-wrapper">
+            <component :is="Component" />
+          </div>
+        </Transition>
+      </router-view>
     </main>
 
     <vue-modality ref="modalSucesso" hide-header success ok-title="Fechar" @ok="fechaModalSucesso()" hide-cancel
@@ -108,15 +114,33 @@ watch(
 
 #main-container {
   display: flex;
+  flex-direction: column;
   flex: 1;
   width: 100%;
+  padding: 16px 12px 24px;
 }
 
 main {
   flex-grow: 1;
 }
 
-header {
-  margin-bottom: 0.6rem;
+.page-wrapper {
+  width: 100%;
+  flex: 1;
+}
+
+.page-slide-enter-active,
+.page-slide-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.page-slide-enter-from {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.page-slide-leave-to {
+  opacity: 0;
+  transform: translateX(-16px);
 }
 </style>
